@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(*check_update*)",
+      "Bash(*oiloil-image*)",
+      "Bash(*oil-cli*)",
+      "WebFetch(domain:ui.oiloil.org)"
+    ]
+  },
+  "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1"
+  }
+}
