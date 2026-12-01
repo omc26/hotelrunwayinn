@@ -8,11 +8,25 @@ brief only when whole-project context is needed.
 
 ## 1. Development status
 
-- **Technology stack: NOT YET SELECTED.** Do not choose, scaffold, install or recommend-and-proceed
-  with any framework, site generator, CSS/animation library, form library, search library or build tool.
-- **No website implementation may begin** until the owner records an architecture decision in
-  `PROJECT_BRIEF.md` §15. Until then, allowed work is limited to planning, content collection and
-  verification, design exploration on request, and documentation.
+- **Architecture: APPROVED, with conditions** (`PROJECT_BRIEF.md` §15, architecture decision).
+  - Astro with static generation.
+  - English at `/` and Hindi at `/hi/` (`defaultLocale: en`, `prefixDefaultLocale: false`).
+  - Deployed to GitHub Pages through GitHub Actions, with correct `/hotelrunwayinn` base-path
+    handling.
+  - No UI framework by default: semantic native HTML and lightweight JavaScript.
+  - Animation: CSS and WAAPI first. Motion (plain JavaScript) only when genuinely needed.
+  - Search: Pagefind.
+  - Images: Astro's optimised image pipeline for approved local photographs. Video is handled
+    separately and never blocks usability.
+- **No React, Base UI, GSAP or additional animation libraries** without a demonstrated need and
+  the owner's approval.
+- **Still to be tested before choosing:**
+  - Pagefind's Hindi indexing and search quality.
+  - The gallery lightbox: PhotoSwipe compared against a custom native-dialog lightbox.
+  - Full accessibility of native popovers and dialogs. Never assume native APIs alone meet
+    every interaction requirement.
+- **Implementation has NOT started.** Do not install dependencies, scaffold or create website code
+  until the owner explicitly says to begin.
 - Using `/pick-ui-library` or `/oil-ui` produces advice only. It is never a stack decision.
 - WebMCP/OpenAPI agent actions are **Phase 2 only**, and only after a real booking backend exists
   (brief §14).

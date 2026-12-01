@@ -302,14 +302,33 @@ Format: date — decision.
   - The loading overlay must not block interaction.
   - Clarity and GA4 exclusions.
   - WebMCP/OpenAPI deferred to Phase 2.
-- *(Architecture decision: pending.)*
+- **2026-12-02** — **Architecture decision: Astro static site, approved with these conditions:**
+  1. Astro with static generation.
+  2. English URLs at `/` and Hindi URLs at `/hi/` (`defaultLocale: en`, `prefixDefaultLocale: false`).
+  3. Deployment to GitHub Pages through GitHub Actions, with correct `/hotelrunwayinn` base-path
+     handling.
+  4. No UI framework by default. Use semantic native HTML and lightweight JavaScript.
+  5. CSS and WAAPI first for animation. Motion (plain JavaScript) only when genuinely needed.
+  6. Pagefind for multilingual search. Hindi indexing and search quality must be tested.
+  7. PhotoSwipe is to be tested against a custom native-dialog lightbox before the gallery
+     implementation is chosen.
+  8. Astro's optimised image pipeline for approved local photographs. Video is handled
+     separately and never blocks usability.
+  9. Native popovers and dialogs get full accessibility testing. Do not assume native APIs
+     alone solve every interaction requirement.
+  10. No React, Base UI, GSAP or additional animation libraries without a demonstrated need and
+      the owner's approval.
+
+  Implementation has not started. It begins only when the owner explicitly says so.
 
 ## 16. Unresolved items (TBC)
 
-1. **Architecture/technology stack.** Blocks all implementation.
+1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
+   be tested: Pagefind's Hindi quality, the gallery lightbox (PhotoSwipe or custom native
+   dialog), and native popover/dialog accessibility.
 2. **Registered legal entity and data fiduciary identity.**
-3. **Production domain, GitHub Pages deployment configuration** (branch/folder, build method), and
-   the redirect method for production migration.
+3. **Production domain** and the redirect method for production migration. The GitHub Pages
+   build method is resolved: GitHub Actions (§15).
 4. **Devanagari companion font.** Chosen after visual testing.
 5. **Colour hex tokens.** To be sampled from the original logo file, which must be supplied to the repo.
 6. **Junior Family Suite category name.**
