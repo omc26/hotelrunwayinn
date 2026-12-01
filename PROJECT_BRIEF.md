@@ -80,6 +80,23 @@ assets.** RI's brand rules (§2) always apply.
   (`@media (hover:hover) and (pointer:fine)`). Touch devices use tap interactions and never depend
   on hover.
 
+### Logo-transition fallbacks (confirmed)
+
+1. **Preferred behaviour:** the same original RI logo element moves continuously from the centre
+   of the loading screen to the top-left header, scaling proportionally. It is never duplicated.
+2. **Reduced motion:** the slide and scale animation is disabled. The loading screen fades away
+   naturally, and the original logo appears statically in its final header position, with no
+   entrance animation.
+3. **JavaScript unavailable:** no blocking loading overlay is shown. The normal page and the static
+   header logo stay visible and fully usable.
+4. **JavaScript loads late:** the page stays usable. Interaction never waits for the loader script
+   or the animation.
+5. **Browser doesn't support page transitions:** normal page navigation is used, with the header
+   logo already in its correct static position.
+6. **Transition fails or looks unreliable:** it is disabled and the static-header fallback is used.
+   Never sacrifice usability or visual stability to keep the animation.
+7. **Never show two visible logos at the same time.**
+
 ## 6. Pages (confirmed)
 
 ### Homepage, in this order
