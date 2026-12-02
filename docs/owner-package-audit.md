@@ -79,12 +79,12 @@ Flags, not removals:
 - **`simply-benares-01`** has "CHICKEN SIZZLER" and social icons printed on it. It is in the gallery only. The name is not used as a menu claim.
 - **`simply-benares-27`** shows framed certificates. No claim is made from them.
 - **`business-class-20`** shows a safe, an ironing board and an iron. These are not confirmed amenities, so the alt text describes the photo and nothing more.
-- **Satvik Bhoj poster**: genuine ambiguity, so it is registered and approved but **not placed on a page yet**. It prints:
+- **Satvik Bhoj poster**: **approved for display exactly as supplied** (owner, 2026-12-03, in conversation), including all text, artwork and the printed phone numbers. It is shown whole in the Satvik Bhoj section of Dine: uncropped (a 1:1 frame, matching the 1600×1600 original), unedited, without rounded corners, and only scaled for responsive delivery. The original file is preserved unchanged (sha256-checked). It prints:
   - the name **"Satvik Bhojan"**
   - the tagline "An Airport Hotel"
-  - advance-booking numbers **+91 88537 54446 / 75189 16666**, which are not confirmed hotel contacts. The handoff says "use only confirmed hotel contact details".
+  - advance-booking numbers **+91 88537 54446 / 75189 16666**
 
-  Its dining-area panels also appear to show the Simply Benares interior and a banquet-style hall. It goes on the Dine page and in the gallery as soon as the owner says the numbers may appear. A cropped version without the contact strip is the alternative.
+  The numbers are part of the artwork only. They are never turned into links and never listed as hotel contact details: they are not in the fact registry, and `tests/site.cjs` checks this. The alt text reproduces them as "printed" numbers so screen-reader users get the poster's content. The poster is not repeated in the gallery.
 - **Satvik Bhoj banner**: it also reads "Satvik Bhojan". The website text keeps the recorded name "Satvik Bhoj" until the owner says which name is correct.
 
 ## 3. Confirmed business facts (owner-confirmed in the package; now Confirmed in the registry)
@@ -123,7 +123,7 @@ Flags, not removals:
 | # | Item | Sources | Status / what was done |
 |---|---|---|---|
 | 1 | Satvik Bhoj vs **"Satvik Bhojan"** | Brief and all package text say Satvik Bhoj; both Satvik Bhoj images read "Satvik Bhojan" | **Owner to confirm** the name. Text unchanged. |
-| 2 | Poster phone numbers +91 88537 54446 / 75189 16666 | Satvik Bhoj poster only | Not confirmed hotel contacts; poster held from pages (§2). |
+| 2 | Poster phone numbers +91 88537 54446 / 75189 16666 | Satvik Bhoj poster only | **Resolved (owner, 2026-12-03):** the poster is displayed as supplied, numbers included. They are not hotel contacts: never linked, never in the registry (§2). |
 | 3 | "An Airport Hotel" tagline | Poster, Simply Benares menu back page | Not adopted as site copy (not in the brief). |
 | 4 | ☆ marks and a "BEST SELLER" badge (Satvik Bhoj); chef's-hat icons (Simply Benares) | Menu PDFs; no legend explains them | Reproduced as printed, with a note that the printed menu does not explain them. **Owner to supply meanings** if they should be explained. |
 | 5 | Tax note wording | Handoff: "government tax"; Simply Benares PDF prints "**TAX APPLICABLE ON ALL ITEMS"; Satvik Bhoj PDF "**GOVT TAX APPLICABLE ON ALL ITEMS" | Each menu shows its own printed wording. |
@@ -176,7 +176,7 @@ Flags, not removals:
 ## 6. Remaining production blockers (gates stay in force)
 
 1. **Owner content decisions:**
-   - the Satvik Bhoj name (#1) and poster numbers (#2)
+   - the Satvik Bhoj name (#1); the poster (#2) is approved and displayed
    - meanings of the menu symbols, if wanted (#4)
    - approval of every `<Draft>` passage, page by page
 2. **Verification before launch:**

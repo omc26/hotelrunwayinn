@@ -133,7 +133,12 @@ for (const f of pages) {
     if (/data-menu-ratings/.test(sb) || !/Tripadvisor<\/span> 4\.8/.test(sv) || !/data-menu-ratings-qualifier>Ratings are subject to change\.</.test(sv)) m.push('ratings on Satvik Bhoj only, with the qualifier');
     if (/Non-veg/.test(sv)) m.push('no non-veg marker on the vegetarian menu');
     if (/data-menu-pending/.test(html)) m.push('no menu TBC once both are approved');
-    check('9 Content rules', `${tag} menus: each outlet's own notes, disclaimer, ratings with qualifier`, m.length === 0, m.join('; ') || `${menuPriceSlots} printed prices`);
+    // The Satvik Bhoj poster (owner, 2026-12-03): shown whole, as supplied; its printed numbers are never links or contacts.
+    const poster = (html.match(/<figure class="media-frame is-contain satvik-poster"[\s\S]*?<\/figure>/) ?? [''])[0];
+    if (!/satvik-bhoj-restaurant-and-food-promotional-poster/.test(poster) || !/--ratio: 1 \/ 1/.test(poster)) m.push('poster shown whole (1:1, contained)');
+    if (/href="tel:[^"]*(8853754446|7518916666)/.test(html) || /wa\.me\/[^"]*(8853754446|7518916666)/.test(html)) m.push('poster numbers never linked');
+    if (/88537|75189/.test(fs.readFileSync('src/facts/registry.ts', 'utf8'))) m.push('poster numbers never registered as contacts');
+    check('9 Content rules', `${tag} menus: each outlet's own notes, disclaimer, ratings with qualifier; Satvik Bhoj poster whole, numbers never linked`, m.length === 0, m.join('; ') || `${menuPriceSlots} printed prices`);
   }
   const visibleNoMenuPrices = html.replace(/<span class="menu-price" data-menu-price>[^<]*<\/span>/g, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visibleNoMenuPrices)) rIssues.push('price or rate wording');

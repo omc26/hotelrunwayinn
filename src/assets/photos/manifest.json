@@ -1505,11 +1505,15 @@
       "receivedOn": "2026-12-03",
       "subject": "Satvik Bhoj: Satvik Bhoj promotional poster with food and dining-area collage",
       "alt": {
-        "en": "Promotional poster with the Hotel Runway Inn logo, “Satvik Bhojan” artwork, photographs of vegetarian thalis and dining areas, and advance-booking phone numbers."
+        "en": "Satvik Bhoj promotional poster, shown as supplied: the Hotel Runway Inn logo, “Satvik Bhojan” artwork, photographs of vegetarian thalis and dining areas, and printed advance-booking numbers +91 88537 54446 and 75189 16666."
       },
       "approval": {
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      },
+      "displayApproval": {
+        "by": "Owner (conversation 2026-12-03): display exactly as supplied, including all text, artwork and printed phone numbers; numbers are not hotel contact details",
         "date": "2026-12-03"
       }
     },

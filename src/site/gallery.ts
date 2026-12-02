@@ -101,5 +101,5 @@ export const galleryPhotos: string[] = [
 /** Approved photographs deliberately not shown in the gallery, with the reason. */
 export const galleryHeld: Record<string, string> = {
   'business-class-07-in-room-kettle-tea-and-water-station': 'same photograph as premium-economy-05 (re-encoded); shown once',
-  'satvik-bhoj-restaurant-and-food-promotional-poster': 'held: prints unconfirmed advance-booking numbers and the name "Satvik Bhojan" (owner to confirm)',
+  'satvik-bhoj-restaurant-and-food-promotional-poster': 'shown whole on Dine (Satvik Bhoj section, owner approval 2026-12-03); not repeated in the gallery',
 };

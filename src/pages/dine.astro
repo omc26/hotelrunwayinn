@@ -54,7 +54,12 @@ const menuSets = [
 
   <section class="section container" id="satvik-bhoj" aria-labelledby="satvik-heading">
     <div class="split is-reversed">
-      <MediaFrame photo="satvik-bhoj-brand-banner" section="dine" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 900px) 45vw, 100vw" />
+      <div class="stack satvik-media">
+        <MediaFrame photo="satvik-bhoj-brand-banner" section="dine" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 900px) 45vw, 100vw" />
+        {/* Owner, 2026-12-03: the poster is shown exactly as supplied (whole, uncropped: frame ratio = its own 1:1).
+            Its printed phone numbers are part of the artwork only: never links, never listed as hotel contacts. */}
+        <MediaFrame photo="satvik-bhoj-restaurant-and-food-promotional-poster" section="dine" need="Satvik Bhoj poster" ratio="1 / 1" fit="contain" sizes="(min-width: 900px) 45vw, 100vw" class="satvik-poster" />
+      </div>
       <div class="stack">
         <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
         <h2 id="satvik-heading" data-pagefind-weight="10"><Fact id="dine.satvikBhoj.name" /></h2>

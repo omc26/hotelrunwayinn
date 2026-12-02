@@ -62,6 +62,7 @@
   /* Brand artwork shown whole on white (never cropped): the Satvik Bhoj banner. */
   .media-frame.is-contain { background: var(--color-media-mat); }
   .media-frame.is-contain picture, .media-frame.is-contain img { object-fit: contain; }
+  .media-frame.satvik-poster { border-radius: 0; } /* owner: shown exactly as supplied, so not even the corners are trimmed */
   .media-credit {
     position: absolute; inset: auto var(--space-xs) var(--space-xs) auto; padding: 0 var(--space-2xs);
     font-size: var(--text-caption-size); color: var(--color-overlay-text); background: var(--color-scrim-media); border-radius: var(--radius-s);
