@@ -117,13 +117,18 @@
   .hero-media video { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
   .hero-media.video-on video { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .hero-media video { transition: none; } }
+  /* Bottom-right (owner, 2026-12-02), on the same 16px inset as the hero copy, clear of the safe area. */
   .video-toggle {
-    position: absolute; left: 16px; bottom: 16px; z-index: 2;
+    position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 16px; z-index: 2;
+    transition: transform var(--dur-instant) var(--ease-out);
     display: grid; place-items: center;
     width: var(--target-min); height: var(--target-min); padding: 0; /* 44×44 minimum touch target */
     color: var(--color-text); background: var(--color-scrim-media); border: var(--line-width) solid var(--color-line-media); border-radius: var(--radius-pill); cursor: pointer;
   }
   .video-toggle svg { fill: currentColor; }
+  .video-toggle:active { transform: scale(0.97); } /* press feedback (animate recipe) */
+  @media (hover: hover) and (pointer: fine) { .video-toggle:hover { border-color: var(--color-accent); } }
+  @media (prefers-reduced-motion: reduce) { .video-toggle { transition: none; } .video-toggle:active { transform: none; } }
   .video-toggle .icon-pause, .video-toggle[data-state="paused"] .icon-pause { display: none; }
   .video-toggle[data-state="playing"] .icon-pause { display: block; }
   .video-toggle[data-state="playing"] .icon-play { display: none; }

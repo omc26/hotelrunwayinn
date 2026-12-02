@@ -699,6 +699,33 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await nj.close();
     }
 
+    // ---------- 8d. Hero video control: bottom-right, clear of the copy and the screen edges, still works ----------
+    {
+      const out = [];
+      for (const [w, h, mob] of [[320, 568, true], [390, 844, true], [844, 390, true], [768, 1024, true], [1440, 900, false]]) {
+        const vc = await browser.newContext({ viewport: { width: w, height: h }, ...(mob ? { isMobile: true, hasTouch: true } : {}) });
+        const vp = await vc.newPage();
+        await vp.goto(BASE, { waitUntil: 'load' }); await seen(vp); await vp.reload({ waitUntil: 'load' });
+        await vp.waitForSelector('.video-toggle:not([hidden])', { timeout: 6000 });
+        const m = await vp.evaluate(() => {
+          const b = document.querySelector('.video-toggle').getBoundingClientRect(); const hero = document.querySelector('.hero').getBoundingClientRect();
+          const copy = document.querySelector('.hero-copy').getBoundingClientRect();
+          return { right: Math.round(hero.right - b.right), bottom: Math.round(hero.bottom - b.bottom), left: Math.round(b.left), w: Math.round(b.width),
+            overlapsCopy: !(b.right <= copy.left || b.left >= copy.right || b.bottom <= copy.top || b.top >= copy.bottom), onRight: b.left > hero.width / 2 };
+        });
+        const before = await vp.$eval('.hero-media video', (v) => v.paused);
+        if (mob) await vp.tap('.video-toggle'); else await vp.click('.video-toggle');
+        await vp.waitForTimeout(250);
+        const after = await vp.$eval('.hero-media video', (v) => v.paused);
+        if (mob) await vp.tap('.video-toggle'); else await vp.click('.video-toggle');
+        await vp.waitForTimeout(250);
+        const again = await vp.$eval('.hero-media video', (v) => v.paused);
+        const ok = m.onRight && m.right >= 16 && m.bottom >= 16 && m.w >= 44 && !m.overlapsCopy && before !== after && after !== again;
+        out.push(`${w}×${h}: ${ok ? 'ok' : 'FAIL'} ${JSON.stringify({ ...m, toggles: [before, after, again] })}`);
+      }
+      check('8 Pages', 'hero video control bottom-right at every size: inside the safe inset, clear of the hero copy, pauses and resumes', out.every((x) => x.includes(': ok')), out.join(' | '));
+    }
+
     // ---------- 8c. Logo replays the homepage opening; introduction statement and CTA ----------
     {
       const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });

@@ -134,7 +134,7 @@ assets.** RI's brand rules (§2) always apply.
 - Priority images load before video. **Video never blocks usability.**
 - **Autoplay video** is always muted, has a discreet pause/resume control, and respects
   `prefers-reduced-motion`. When reduced motion is set, it does not autoplay and shows a still frame.
-- **Hero video control (confirmed):** bottom-left, 44×44px, icon-only with no visible text. It shows a
+- **Hero video control (confirmed):** bottom-right (moved from bottom-left by the owner, 2026-12-02), 44×44px, icon-only with no visible text. It shows a
   pause icon while the video plays and a play icon while it is paused. Its accessible label
   (`aria-label`) changes with the state: "Pause background video" or "Play background video". No
   tooltip (no `title` attribute), so no visible text appears.
@@ -509,6 +509,10 @@ Format: date — decision.
   below the hero becomes a prominent editorial statement (about 56–76px on desktop, 36–46px on phones) with
   readable supporting copy and one purposeful "Explore the rooms" link to the featured rooms; content and draft
   labels unchanged.
+
+- **2026-12-02** — **Hero video control moved to the bottom-right** (owner), to keep the bottom-left for the
+  hotel name and its accompanying content. Same 44×44px icon-only control, same labels and behaviour, on the hero's
+  16px inset; hover, focus and pressed states. This replaces "bottom-left" in §5.
 
 ## 16. Unresolved items (TBC)
 

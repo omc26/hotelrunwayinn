@@ -361,10 +361,12 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const ctl = () => btn.evaluate((b) => {
         const r = b.getBoundingClientRect(); const hero = b.closest('.hero').getBoundingClientRect();
         const shown = [...b.querySelectorAll('svg')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.getAttribute('class'));
-        return { label: b.getAttribute('aria-label'), title: b.title, text: b.innerText.trim(), icons: shown, w: r.width, h: r.height, left: r.left - hero.left, bottom: hero.bottom - r.bottom };
+        const copy = document.querySelector('.hero-copy').getBoundingClientRect();
+        const overlaps = !(r.right <= copy.left || r.left >= copy.right || r.bottom <= copy.top || r.top >= copy.bottom);
+        return { label: b.getAttribute('aria-label'), title: b.title, text: b.innerText.trim(), icons: shown, w: r.width, h: r.height, right: hero.right - r.right, bottom: hero.bottom - r.bottom, overlaps };
       });
       const before = await ctl();
-      check('4 Image & video', 'control: bottom-left, ≥44×44, no visible text', before.left <= 20 && before.bottom <= 20 && before.w >= 44 && before.h >= 44 && before.text === '', JSON.stringify(before));
+      check('4 Image & video', 'control: bottom-right (owner, 2026-12-02), ≥44×44, no visible text, clear of the hero copy', before.right <= 20 && before.right >= 14 && before.bottom <= 20 && before.w >= 44 && before.h >= 44 && before.text === '' && !before.overlaps, JSON.stringify(before));
       check('4 Image & video', 'playing: pause icon only, aria-label "Pause…", no title tooltip', JSON.stringify(before.icons) === '["icon-pause"]' && /^Pause/.test(before.label) && before.title === '', JSON.stringify(before));
       await btn.click();
       await page.waitForTimeout(200);
