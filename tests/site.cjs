@@ -171,6 +171,39 @@ for (const f of pages) {
   check('8 Shared structure', `${tag} header state, Book a Stay, seven-page menu, footer contacts and legal links`, sIssues.length === 0, sIssues.join('; ') || 'ok');
 }
 
+// ---------- 11. Search and AI-crawler readiness (brief §9) ----------
+{
+  const indexable = pages.filter((f) => { const h = read(f); return f !== '404.html' && !noindex(h); }).map((f) => SITE + urlOf(f)).sort();
+  const sitemap = fs.existsSync(path.join(DIST, 'sitemap.xml')) ? read('sitemap.xml') : '';
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+  check('11 Search & crawlers', 'sitemap.xml lists exactly the indexable pages at their canonical URLs (no fixtures, no 404)', JSON.stringify(locs) === JSON.stringify(indexable), `${locs.length} urls; missing: ${indexable.filter((u) => !locs.includes(u)).join(', ') || 'none'}; extra: ${locs.filter((u) => !indexable.includes(u)).join(', ') || 'none'}`);
+  const robots = fs.existsSync(path.join(DIST, 'robots.txt')) ? read('robots.txt') : '';
+  const block = (ua) => new RegExp(`User-agent: ${ua}\\nDisallow: /`).test(robots);
+  const allow = (ua) => new RegExp(`User-agent: ${ua}\\nAllow: /`).test(robots);
+  const rOk = ['Googlebot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User'].every(allow) && ['GPTBot', 'ClaudeBot', 'Google-Extended'].every(block)
+    && /^Sitemap: https:\/\/\S+\/sitemap\.xml$/m.test(robots) && /voluntary signal/i.test(robots) && !/\benforce[sd]?\b(?! ?ment)/i.test(robots.replace(/not enforcement/i, ''));
+  check('11 Search & crawlers', 'robots.txt allows the named search crawlers, blocks the named training crawlers, links the sitemap, claims no enforcement', rOk, robots.split('\n').filter(Boolean).length + ' lines');
+  // Structured data: homepage only, Confirmed values only, none of the properties that depend on unresolved facts.
+  const ld = [];
+  for (const f of pages) for (const m of read(f).matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)) ld.push([f, m[1]]);
+  const ldIssues = [];
+  if (ld.length !== 1 || ld[0][0] !== 'index.html') ldIssues.push(`expected one block on the homepage, found ${ld.map((x) => x[0]).join(', ') || 'none'}`);
+  for (const [f, raw] of ld) {
+    let data; try { data = JSON.parse(raw); } catch { ldIssues.push(`${f}: invalid JSON`); continue; }
+    const flat = JSON.stringify(data);
+    for (const k of ['address', 'openingHours', 'openingHoursSpecification', 'priceRange', 'aggregateRating', 'review', 'checkinTime', 'checkoutTime', 'geo', 'starRating', 'amenityFeature']) if (flat.includes(`"${k}"`)) ldIssues.push(`${f}: unverified property ${k}`);
+    if (/\[TBC|Verify|Draft/i.test(flat)) ldIssues.push(`${f}: unresolved text`);
+    if (data['@type'] !== 'Hotel' || data.name !== 'Hotel Runway Inn' || data.url !== SITE + BASE) ldIssues.push(`${f}: type/name/url`);
+  }
+  const registry = fs.readFileSync('src/facts/registry.ts', 'utf8');
+  for (const [, raw] of ld) { try { const d = JSON.parse(raw); for (const v of [d.name, d.telephone, d.email, ...(d.containsPlace || []).flatMap((r) => [r.name, r.servesCuisine])].filter(Boolean)) if (!registry.includes(v)) ldIssues.push(`value not in registry: ${v}`); } catch {} }
+  check('11 Search & crawlers', 'structured data: one Hotel block on the homepage, Confirmed registry values only, no address/hours/price/rating until verified', ldIssues.length === 0, ldIssues.join('; ') || ld.map((x) => x[1]).join(''));
+  const ogMissing = pages.filter((f) => { const h = read(f); return f !== '404.html' && !noindex(h) && !['og:title', 'og:description', 'og:url', 'og:site_name'].every((k) => h.includes(`property="${k}"`)); });
+  check('11 Search & crawlers', 'Open Graph title, description, URL and site name on every indexable page (no og:image until an approved photograph)', ogMissing.length === 0 && !pages.some((f) => read(f).includes('og:image')), ogMissing.join(', ') || 'ok');
+  const llms = fs.existsSync(path.join(DIST, 'llms.txt')) ? read('llms.txt') : '';
+  check('11 Search & crawlers', 'llms.txt present, Confirmed facts only (no TBC, Verify, draft or price content)', llms.startsWith('# Hotel Runway Inn') && !/\[TBC|verify|draft|₹|per night|sq ft/i.test(llms), `${llms.length} chars`);
+}
+
 let area = '';
 for (const r of results) {
   if (r.area !== area) { area = r.area; console.log(`\n## ${area}`); }

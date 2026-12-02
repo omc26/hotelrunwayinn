@@ -7,6 +7,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { hindiEnabled, siteStage } from '../site.config';
 import { hindiRoutes } from '../site/navigation';
+import { hotelStructuredData } from '../site/seo';
+import { requireConfirmed } from '../facts';
 import logo from '../assets/brand/logo-derivatives.json';
 import '../styles/global.css';
 
@@ -40,6 +42,13 @@ const alternates = indexable && hindiRoutes.has(path) ? { en: getAbsoluteLocaleU
 // Same faithful logo copies as the header (preloaded: the loader shows the logo first).
 const logoSrcset = logo.files.map((f) => `${base}brand/derived/${f.name} ${f.width}w`).join(', ');
 const logoSizes = 'min(31.3vmin, 161px)';
+// Social metadata and structured data (brief §9): Confirmed values only. No og:image until an approved photograph
+// exists; structured data only on the homepage.
+const siteName = requireConfirmed('hotel.name');
+const homeAbsolute = getAbsoluteLocaleUrl('en', '');
+const structured = path === '' && lang === 'en'
+  ? JSON.stringify(hotelStructuredData(homeAbsolute, new URL(`${base}brand/derived/${logo.files[3].name}`, homeAbsolute).href))
+  : null;
 ---
 <!doctype html>
 <html lang={lang} data-stage={siteStage} data-no-loader={loader ? undefined : ''} data-home={path === '' ? '' : undefined}>
@@ -53,6 +62,17 @@ const logoSizes = 'min(31.3vmin, 161px)';
     {(kind === 'fixture' || !indexable) && <meta name="robots" content="noindex" />}
     {kind !== 'page' && <meta name="ri-content" content={kind} />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={siteName} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary" />
+      </>
+    )}
+    {structured && <script type="application/ld+json" set:html={structured} />}
     {hindiEnabled && alternates && (
       <>
         <link rel="alternate" hreflang="en" href={alternates.en} />
