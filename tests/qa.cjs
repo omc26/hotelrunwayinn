@@ -84,6 +84,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.goto(BASE, { waitUntil: 'load' });
       await page.click('.menu-button');
       await page.waitForTimeout(300);
+      // Measure the settled menu, not mid-way through its open transition (the dialog scales from 0.98).
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'), null, { timeout: 3000 }).catch(() => {});
       const nav = await page.evaluate(() => {
         const d = document.querySelector('#site-nav'); const vw = d.clientWidth; const out = [];
         if (d.scrollWidth > vw + 1) out.push(`menu scrolls sideways (${d.scrollWidth} > ${vw})`);
@@ -409,8 +411,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       for (const f of [...routes.map((r) => path.join('dist', r, 'index.html')), 'dist/404.html']) {
         const html = fs.readFileSync(f, 'utf8');
         for (const m of html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
-          const h = m[1];
-          if (h.startsWith('#') || /^(https?:|mailto:|tel:)/.test(h)) continue;
+          const h = m[1].split('#')[0]; // an in-page #fragment does not change the URL convention
+          if (!h || /^(https?:|mailto:|tel:)/.test(h)) continue;
           if (!h.startsWith('/hotelrunwayinn/')) issues.push(`${f}: relative or off-base link "${h}"`);
           else if (!h.endsWith('/') && !/\.[a-z0-9]+$/i.test(h)) issues.push(`${f}: link without trailing slash "${h}"`);
         }
@@ -650,6 +652,51 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       }
       check('8 Pages', 'draft copy is visibly labelled "Draft copy" on staging', !drafts.includes('UNLABELLED'), drafts.join('; '));
       await c.close();
+    }
+
+    // 8b. Homepage motion and the Google trust line.
+    {
+      // Trust line: one quiet line inside the hero copy, never a badge (Story Hero-informed placement).
+      const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const p = await c.newPage();
+      await p.goto(BASE, { waitUntil: 'load' }); await seen(p); await p.reload({ waitUntil: 'load' });
+      const trust = await p.evaluate(() => {
+        const t = document.querySelectorAll('.hero-trust'); const el = t[0]; const cs = getComputedStyle(el);
+        return { count: t.length, inHero: !!el.closest('.hero-copy'), bg: cs.backgroundColor, border: cs.borderStyle, size: parseFloat(cs.fontSize), h1: parseFloat(getComputedStyle(document.querySelector('.hero-copy h1')).fontSize), facts: [...el.querySelectorAll('[data-fact]')].map((f) => `${f.dataset.fact}:${f.dataset.factStatus}`) };
+      });
+      check('8 Pages', 'homepage hero: one understated Google trust line (no badge, smaller than body), figures from the registry (TBC until verified)',
+        trust.count === 1 && trust.inHero && trust.bg === 'rgba(0, 0, 0, 0)' && trust.border === 'none' && trust.size <= 16 && trust.size < trust.h1 / 3
+        && JSON.stringify(trust.facts) === JSON.stringify(['google.rating:tbc', 'google.reviewCount:tbc']), JSON.stringify(trust));
+      // Reveals: everything visible once scrolled into view; nothing left clipped.
+      for (let y = 0; y < 8000; y += 600) { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(60); }
+      await p.waitForTimeout(800);
+      const clipped = await p.$$eval('.reveal', (els) => els.filter((e) => getComputedStyle(e).clipPath !== 'none' && getComputedStyle(e).clipPath !== 'inset(0px)').length);
+      check('8 Pages', 'homepage scroll reveals: every revealed element ends fully visible', clipped === 0, `${clipped} still clipped`);
+      await c.close();
+      // Opening reveal: clipped while the loader shows, full-bleed after; never under reduced motion; no JS = no clip.
+      const l = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await l.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, 900)); r.continue(); });
+      const q = await l.newPage();
+      await q.goto(BASE, { waitUntil: 'domcontentloaded' });
+      const during = await q.$eval('.hero-media', (e) => getComputedStyle(e).clipPath);
+      await q.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 8000 });
+      const after = await q.$eval('.hero-media', (e) => ({ clip: getComputedStyle(e).clipPath, anims: e.getAnimations().length }));
+      check('8 Pages', 'homepage opening: hero imagery opens from an inset to full bleed as the logo settles (first visit)', /inset/.test(during) && after.clip === 'none' && after.anims === 0, `${during} → ${JSON.stringify(after)}`);
+      await l.close();
+      const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      const r = await rm.newPage();
+      await r.goto(BASE, { waitUntil: 'domcontentloaded' });
+      const rmClip = await r.$eval('.hero-media', (e) => getComputedStyle(e).clipPath);
+      await r.waitForLoadState('load');
+      const rmState = await r.evaluate(() => ({ ready: document.documentElement.classList.contains('reveal-ready'), parallax: getComputedStyle(document.querySelector('.parallax > .media-frame')).animationName }));
+      check('8 Pages', '[reduced motion] no opening clip, no scroll reveal, no parallax', rmClip === 'none' && !rmState.ready && rmState.parallax === 'none', JSON.stringify({ rmClip, ...rmState }));
+      await rm.close();
+      const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+      const n = await nj.newPage();
+      await n.goto(BASE, { waitUntil: 'load' });
+      const njClip = await n.$$eval('.hero-media, .reveal', (els) => els.filter((e) => getComputedStyle(e).clipPath !== 'none').length);
+      check('8 Pages', '[no JavaScript] homepage fully visible: no clipped hero or media', njClip === 0, `${njClip} clipped`);
+      await nj.close();
     }
 
     await browser.close();

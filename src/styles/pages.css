@@ -185,3 +185,56 @@
   /* A section after a charcoal band needs its own top space (the band has no outer margin to share). */
   .section.is-band + .section { padding-block-start: var(--space-section); }
 }
+
+/* ---------- Homepage (Step 3.4) ---------- */
+@layer components {
+  /* Hero copy: place line and the single understated Google trust line (Story Hero-informed placement:
+     one quiet line of text in the copy column, never a badge). */
+  .hero-place { font-size: var(--text-label-size); letter-spacing: var(--text-label-tracking); text-transform: uppercase; font-weight: var(--weight-semibold); margin-block: 0 var(--space-2xs); order: -1; }
+  .hero-copy { display: flex; flex-direction: column; }
+  .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; margin-block-start: var(--space-s); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
+  .hero-trust-star { fill: var(--color-accent); flex: none; }
+  /* Opening reveal starts from this inset while the loader shows (first visit only; src/scripts/loader.ts). */
+  .js-loading:not(.rm) .hero-media { clip-path: inset(12% 9% round 28px); }
+
+  .home-intro .section-head { margin-block-end: 0; }
+
+  /* Rooms showcase: two featured rooms, the first leading. */
+  .feature-grid { list-style: none; margin: 0 0 var(--space-l); padding: 0; display: grid; gap: var(--space-xl) var(--space-l); }
+  @media (min-width: 900px) { .feature-grid { grid-template-columns: 3fr 2fr; align-items: end; } }
+  .feature-link { display: block; color: inherit; text-decoration: none; }
+  .feature-link h3 { margin-block-start: var(--space-s); }
+  @media (hover: hover) and (pointer: fine) { .feature-link:hover h3 { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .2em; } }
+
+  /* Aqua Lounge: a full-bleed moment with large type beneath (Red Dot-informed pacing). */
+  .home-aqua { padding-block: 0 var(--space-section); }
+  .home-aqua > .media-frame { width: 100%; max-height: 70vh; max-height: 70svh; }
+  .home-aqua-copy { display: grid; gap: var(--space-s); justify-items: start; margin-block-start: var(--space-xl); }
+  .inline-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); color: var(--color-text-muted); }
+
+  /* Dining: Simply Benares prominent, Satvik Bhoj secondary. */
+  .dine-grid { display: grid; gap: var(--space-xl) var(--space-l); margin-block-end: var(--space-l); }
+  @media (min-width: 900px) { .dine-grid { grid-template-columns: 2fr 1fr; align-items: end; } }
+  .dine-grid article > * + * { margin-block-start: var(--space-xs); }
+  .dine-grid .media-frame { margin-block-end: var(--space-s); }
+
+  .explore-tz { margin-block-start: var(--space-l); padding-block-start: var(--space-m); border-top: var(--line-width) solid var(--color-line); }
+
+  /* Scroll reveal (animate RECIPES): hidden only while src/scripts/reveal.ts runs; once per element. */
+  .reveal-ready .reveal { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-long) var(--ease-in-out); }
+  .reveal-ready .reveal[data-visible] { clip-path: inset(0 0 0 0); }
+
+  /* Explore Varanasi: subtle parallax (brief §6), compositor-only, scroll-linked; static without support or
+     under reduced motion. The frame is overscanned 12% vertically (the drift axis) so ±5% never shows an edge. */
+  .parallax { overflow: hidden; border-radius: var(--radius-m); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .parallax > .media-frame { scale: 1 1.12; border-radius: 0; animation: parallax-drift linear both; animation-timeline: view(); animation-range: cover; }
+    }
+  }
+  @keyframes parallax-drift { from { translate: 0 -5%; } to { translate: 0 5%; } }
+}
+@layer components {
+  /* Placeholder frames stay legible on any background (e.g. the charcoal band): a faint dashed outline. */
+  .media-frame.is-placeholder { outline: var(--line-width) dashed var(--color-line-strong); outline-offset: -1px; }
+}

@@ -18,6 +18,8 @@ function finishStatic() {
     try { logo.getAnimations().forEach((a) => a.cancel()); } catch { /* animation API unavailable */ }
     logo.style.transform = '';
   }
+  const heroMedia = document.querySelector<HTMLElement>('.hero-media');
+  if (heroMedia) { try { heroMedia.getAnimations().forEach((a) => a.cancel()); } catch { /* animation API unavailable */ } }
   root.classList.remove('js-loading', 'logo-staged');
   root.classList.add('loader-done');
   try { sessionStorage.setItem('poc-loader-seen', '1'); } catch { /* storage may be unavailable */ }
@@ -61,6 +63,13 @@ function run() {
       const move = !reduced && stage
         ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' })
         : null;
+      // Homepage only (Casa Momo-informed, adapted): the hero imagery opens from a rounded inset to full bleed
+      // while the same logo travels to the header, on the same duration and curve, so the two read as one motion.
+      // It starts from the inset set by CSS (.js-loading .hero-media); never under reduced motion; skipped with it.
+      const heroMedia = move ? document.querySelector<HTMLElement>('.hero-media') : null;
+      const reveal = heroMedia
+        ? animate(heroMedia, [{ clipPath: 'inset(12% 9% round 28px)' }, { clipPath: 'inset(0% 0% round 0px)' }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' })
+        : null;
       if (!move) { // reduced motion, no staging, or the animation could not start: static header
         if (logo) logo.style.transform = '';
         if (!fade) return finishStatic();
@@ -70,7 +79,7 @@ function run() {
       addEventListener('resize', onResize, { once: true });
       // Animations that stall (paused timeline, throttled tab) must not hold the overlay: cap at duration + 500ms.
       const cap = new Promise((r) => setTimeout(r, (move ? 900 : fadeMs) + 500));
-      Promise.race([Promise.all([move?.finished, fade?.finished]), cap])
+      Promise.race([Promise.all([move?.finished, fade?.finished, reveal?.finished]), cap])
         .then(() => { removeEventListener('resize', onResize); finishStatic(); }, () => { log('anim-failed'); finishStatic(); });
     } catch {
       log('anim-failed');

@@ -29,6 +29,8 @@ module.exports = {
     'dine/': ['dine.simplyBenares.name', 'dine.simplyBenares.cuisine', 'dine.simplyBenares.hours', 'dine.satvikBhoj.name',
       'dine.satvikBhoj.diet', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menus'],
     'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryFields'],
+    '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.maharajaSuite.name', 'room.businessClass.name',
+      'aqua.spaces', 'dine.simplyBenares.name', 'dine.satvikBhoj.name', 'travelZone.relationship'],
     'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],
     'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.airportWalkDistance', 'contact.mobile', 'contact.whatsapp',
       'contact.managerOperations', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'aqua.airportTransfer', 'location.airportTransferEnquiry'],

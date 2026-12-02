@@ -1,18 +1,109 @@
 ---
-// Homepage shell. Its content (brief §6 Homepage) is Step 3. Until then: the neutral placeholder hero (a
-// labelled graphic, not a photograph; the hero imagery is TBC, §16.10), the confirmed hotel name as the
-// heading, and a visible TBC marker. Indexable on staging; refused by the production release gate.
+// Homepage (brief §6, in this order): full-screen hero with one understated Google trust element; a short
+// editorial introduction; rooms showcase (two featured rooms, links to all four); Aqua Lounge; dining (Simply
+// Benares prominent, Satvik Bhoj secondary); Explore Varanasi with subtle parallax (Purvanchal secondary, Travel
+// Zone introduced within the section); then the normal footer.
+// Reference-informed (adapted, never copied): Casa Momo (hero imagery opening out as the logo settles, in
+// src/scripts/loader.ts), Red Dot Tours (editorial pacing: full-bleed moments, quiet centred text, large type over
+// imagery), Story Hero (the trust line's restrained placement, src/components/GoogleTrust.astro).
+// Hero media: the neutral placeholder until the owner approves the hero footage or exterior photograph (§16.10).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import Tbc from '../components/Tbc.astro';
-import { requireConfirmed } from '../facts';
+import GoogleTrust from '../components/GoogleTrust.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Fact from '../components/Fact.astro';
+import Draft from '../components/Draft.astro';
+import { requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+// Two featured rooms (brief: "two featured rooms, with links to all four"; current preferred direction). Which two
+// is a reversible presentation choice, recorded in docs/owner-decision-register.md.
+const featured: { key: string; name: FactId; area: FactId }[] = [
+  { key: 'maharaja-suite', name: 'room.maharajaSuite.name', area: 'room.maharajaSuite.area' },
+  { key: 'business-class', name: 'room.businessClass.name', area: 'room.businessClass.area' },
+];
 ---
-<BaseLayout lang="en" path="" kind="shell" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}.`}>
-  <Hero lang="en" heading={name} />
-  <div class="page-shell-body container">
-    <p><Tbc label="Page content" /></p>
-  </div>
+<BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
+  <Hero lang="en" heading={name}>
+    <p class="hero-place"><Fact id="hotel.locality" /></p>
+    <GoogleTrust />
+  </Hero>
+
+  <section class="section container home-intro" aria-labelledby="intro-heading">
+    <div class="section-head is-centred">
+      <p class="eyebrow">Welcome</p>
+      <h2 id="intro-heading" class="text-title-1"><Draft as="span">A calm stay at the edge of Varanasi</Draft></h2>
+      <Draft class="text-lead">Four room categories, two restaurants and a rooftop Aqua Lounge, all under one roof.</Draft>
+      <p class="text-lead"><Fact id="location.airportWalkable" /></p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="rooms-heading">
+    <div class="section-head">
+      <p class="eyebrow">Stay</p>
+      <h2 id="rooms-heading">Rooms &amp; Suites</h2>
+    </div>
+    <ul class="feature-grid" role="list">
+      {featured.map((room, i) => (
+        <li class:list={['feature-card', i === 0 && 'is-lead']}>
+          <a class="feature-link" href={`${base}rooms/#${room.key}`}>
+            <MediaFrame section="home" need="Room photograph" ratio={i === 0 ? '4 / 3' : '4 / 5'} sizes="(min-width: 900px) 50vw, 100vw" class="reveal" />
+            <h3><Fact id={room.name} /></h3>
+          </a>
+          <p class="text-footnote text-muted"><Fact id={room.area} /></p>
+        </li>
+      ))}
+    </ul>
+    <p><a class="onward" href={`${base}rooms/`}>All four rooms and suites</a></p>
+  </section>
+
+  <section class="section home-aqua" aria-labelledby="aqua-heading">
+    <MediaFrame section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed reveal" sizes="100vw" />
+    <div class="container home-aqua-copy">
+      <p class="eyebrow">Rooftop</p>
+      <h2 id="aqua-heading" class="text-display">Aqua Lounge</h2>
+      <Fact id="aqua.spaces" class="inline-list" />
+      <p><a class="onward" href={`${base}aqua-lounge/`}>Discover Aqua Lounge</a></p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="dine-heading">
+    <div class="section-head">
+      <p class="eyebrow">Dine</p>
+      <h2 id="dine-heading">Two restaurants</h2>
+    </div>
+    <div class="dine-grid">
+      <article class="dine-lead" aria-labelledby="home-sb">
+        <MediaFrame section="home" need="Photograph of Simply Benares" ratio="3 / 2" sizes="(min-width: 900px) 62vw, 100vw" class="reveal" />
+        <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
+        <h3 id="home-sb" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h3>
+      </article>
+      <article class="dine-second" aria-labelledby="home-satvik">
+        <MediaFrame section="home" need="Photograph of Satvik Bhoj" ratio="4 / 5" sizes="(min-width: 900px) 30vw, 100vw" class="reveal" />
+        <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
+        <h3 id="home-satvik"><Fact id="dine.satvikBhoj.name" /></h3>
+      </article>
+    </div>
+    <p><a class="onward" href={`${base}dine/`}>Menus, hours and how to reach us</a></p>
+  </section>
+
+  <section class="section is-band home-explore" aria-labelledby="explore-heading">
+    <div class="container split is-media-wide">
+      <div class="parallax">
+        <MediaFrame section="explore-varanasi" need="Licensed photograph of Varanasi" ratio="4 / 5" sizes="(min-width: 900px) 55vw, 100vw" />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Explore Varanasi</p>
+        <h2 id="explore-heading" class="text-title-1">Explore Varanasi</h2>
+        <Draft class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</Draft>
+        <div class="explore-tz">
+          <h3 class="text-label">Travel Zone</h3>
+          <p><Fact id="travelZone.relationship" /></p>
+          <p><a class="onward" href={`${base}about/#travel-zone`}>Travel Zone’s services</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

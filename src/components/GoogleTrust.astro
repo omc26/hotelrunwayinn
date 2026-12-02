@@ -1,0 +1,11 @@
+---
+// The single, understated Google trust element inside the homepage hero (brief §6). Story Hero-informed
+// placement only: one quiet line of text in the hero copy, no badge, pill, background or competing card. Figures
+// come only from the fact registry (taken from the live Google Business Profile, then Verify); until supplied they
+// are visibly TBC and a production build refuses them. No Trustpilot or other third-party branding is copied.
+import Fact from './Fact.astro';
+---
+<p class="hero-trust">
+  <svg class="hero-trust-star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg>
+  <Fact id="google.rating" /> <span>on Google</span> <span aria-hidden="true">·</span> <Fact id="google.reviewCount" />
+</p>

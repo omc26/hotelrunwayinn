@@ -33,5 +33,6 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   <div class="hero-copy">
     <h1>{heading}</h1>
     {lede && <p>{lede}</p>}
+    <slot />
   </div>
 </section>
