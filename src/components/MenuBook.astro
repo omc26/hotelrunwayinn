@@ -1,0 +1,39 @@
+---
+// A continuous menu with category navigation (brief §6 Dine). The category bar stays in view while the menu
+// scrolls and marks the category being read (src/scripts/menu-nav.ts); every category is an ordinary in-page link,
+// so it works without JavaScript. Items, prices and markers are rendered exactly as in the approved record.
+import { formatPrice, type Menu } from '../menus/rules.ts';
+
+interface Props { menu: Menu; title: string; fixture?: boolean }
+const { menu, title, fixture = false } = Astro.props;
+const prefix = `menu-${menu.restaurant}`;
+---
+<section class="menu-book" aria-label={`${title} menu`} data-menu-approved={fixture ? 'fixture' : 'approved'} data-menu-source={menu.source}>
+  <nav class="menu-nav" aria-label={`${title} menu categories`}>
+    <ul role="list">
+      {menu.categories.map((c) => <li><a href={`#${prefix}-${c.id}`}>{c.title}</a></li>)}
+    </ul>
+  </nav>
+  {menu.categories.map((c) => (
+    <section class="menu-category" id={`${prefix}-${c.id}`} aria-labelledby={`${prefix}-${c.id}-h`}>
+      <h4 id={`${prefix}-${c.id}-h`} class="text-title-3">{c.title}</h4>
+      <ul class="menu-items" role="list">
+        {c.items.map((i) => (
+          <li class="menu-item">
+            <div class="menu-item-head">
+              <span class="menu-item-name">{i.name}</span>
+              {i.price !== undefined && <span class="menu-price" data-menu-price>{formatPrice(i.price)}</span>}
+            </div>
+            {i.description && <p class="menu-item-desc">{i.description}</p>}
+            {i.markers && i.markers.length > 0 && <p class="menu-item-markers">{i.markers.join(' · ')}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {menu.pdf && <p><a class="onward" href={menu.pdf}>Download the menu (PDF)</a></p>}
+</section>
+
+<script>
+  import '../scripts/menu-nav';
+</script>

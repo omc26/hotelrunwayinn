@@ -62,6 +62,10 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           for (const el of document.querySelectorAll('header *, main *, footer *')) {
             const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
             if (!r.width || cs.visibility === 'hidden' || el.closest('[hidden]') || el.closest('.hero-media')) continue;
+            // Inside an intentional horizontal scroller (e.g. the menu category bar): reachable by scrolling it.
+            let sc = el.parentElement, inScroller = false;
+            while (sc && sc !== document.body) { const o = getComputedStyle(sc).overflowX; if (o === 'auto' || o === 'scroll') { inScroller = true; break; } sc = sc.parentElement; }
+            if (inScroller) continue;
             if (r.right > vw + 1 || r.left < -1) out.push(`${el.tagName.toLowerCase()}.${el.className} outside viewport (${Math.round(r.left)}–${Math.round(r.right)})`);
           }
           // Project rule: 44×44 for buttons/summaries/logo link. Text links follow WCAG 2.5.8 (24px, or a
@@ -696,6 +700,45 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await n.goto(BASE, { waitUntil: 'load' });
       const njClip = await n.$$eval('.hero-media, .reveal', (els) => els.filter((e) => getComputedStyle(e).clipPath !== 'none').length);
       check('8 Pages', '[no JavaScript] homepage fully visible: no clipped hero or media', njClip === 0, `${njClip} clipped`);
+      await nj.close();
+    }
+
+    // ---------- 8e. Click-to-load map and menu presentation (fixtures on the test page) ----------
+    {
+      const mc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const mp = await mc.newPage();
+      const frames = []; mp.on('framenavigated', (f) => { if (f !== mp.mainFrame()) frames.push(f.url()); });
+      await mp.goto(BASE + 'sample/', { waitUntil: 'load' }); await seen(mp); await mp.reload({ waitUntil: 'load' });
+      const before = await mp.evaluate(() => ({ iframes: document.querySelectorAll('.click-map iframe').length, button: !!document.querySelector('.click-map-load') }));
+      await mp.focus('.click-map-load'); await mp.keyboard.press('Enter'); await mp.waitForTimeout(200);
+      const after = await mp.evaluate(() => { const f = document.querySelector('.click-map iframe'); return { iframe: !!f, title: f?.title, focused: document.activeElement === f, consent: !!document.querySelector('.click-map-consent') }; });
+      check('8 Pages', 'map: nothing is framed or requested before the visitor asks; "Show the map" loads it, titled, with focus moved to it',
+        before.iframes === 0 && before.button && after.iframe && after.focused && !after.consent && /Hotel Runway Inn/.test(after.title || ''), JSON.stringify({ before, after }));
+      const location = await (await mc.newPage()).goto(BASE + 'location/').then((r) => r.frame().page().evaluate(() => ({ tbc: !!document.querySelector('.map-frame [data-fact="location.map"][data-fact-status="tbc"]'), iframes: document.querySelectorAll('iframe').length })));
+      check('8 Pages', 'Location & Contact: map stays a visible TBC until the location is verified; no iframe, no fabricated location', location.tbc && location.iframes === 0, JSON.stringify(location));
+      // Menu: sticky category bar, category links reach their section and are marked current.
+      await mp.$eval('.menu-book', (e) => e.scrollIntoView({ block: 'start' }));
+      await mp.mouse.wheel(0, 600); await mp.waitForTimeout(500);
+      const sticky = await mp.evaluate(() => ({ navTop: Math.round(document.querySelector('.menu-nav').getBoundingClientRect().top), header: Math.round(document.querySelector('.site-header').getBoundingClientRect().bottom) }));
+      await mp.click('.menu-nav a[href$="category-three"]'); await mp.waitForTimeout(700);
+      const jumped = await mp.evaluate(() => { const h = document.getElementById('menu-simply-benares-category-three'); const nav = document.querySelector('.menu-nav').getBoundingClientRect(); const r = h.getBoundingClientRect(); return { top: Math.round(r.top), navBottom: Math.round(nav.bottom), current: document.querySelector('.menu-nav a[aria-current="true"]')?.textContent }; });
+      check('8 Pages', 'menu: category bar stays under the header; a category link lands below the bar and becomes current',
+        Math.abs(sticky.navTop - sticky.header) <= 2 && jumped.top >= jumped.navBottom - 2 && jumped.top < 600 && jumped.current === 'Test category three', JSON.stringify({ sticky, jumped }));
+      await mc.close();
+      const sc = await browser.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+      const sp = await sc.newPage();
+      await sp.goto(BASE + 'sample/', { waitUntil: 'load' }); await seen(sp); await sp.reload({ waitUntil: 'load' });
+      const narrow = await sp.evaluate(() => { const ul = document.querySelector('.menu-nav ul'); return { pageOverflow: document.documentElement.scrollWidth > innerWidth, barScrolls: ul.scrollWidth > ul.clientWidth }; });
+      await sp.$eval('#menu-simply-benares-category-four', (e) => e.scrollIntoView({ block: 'start' })); await sp.waitForTimeout(500);
+      const tracked = await sp.evaluate(() => ({ current: document.querySelector('.menu-nav a[aria-current="true"]')?.textContent, scrollY }));
+      check('8 Pages', '[320px] menu category bar scrolls sideways without page overflow, follows the reader, and never moves the page itself',
+        !narrow.pageOverflow && narrow.barScrolls && tracked.current === 'Test category four', JSON.stringify({ narrow, tracked }));
+      await sc.close();
+      const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+      const np = await nj.newPage();
+      await np.goto(BASE + 'sample/', { waitUntil: 'load' });
+      const nojs = await np.evaluate(() => ({ button: getComputedStyle(document.querySelector('.click-map-load')).display, menuLinks: document.querySelectorAll('.menu-nav a[href^="#"]').length }));
+      check('8 Pages', '[no JavaScript] map button hidden (no dead control); menu categories are ordinary in-page links', nojs.button === 'none' && nojs.menuLinks === 4, JSON.stringify(nojs));
       await nj.close();
     }
 

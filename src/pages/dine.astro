@@ -9,11 +9,18 @@ import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
 import Draft from '../components/Draft.astro';
 import { requireConfirmed } from '../facts';
+import MenuBook from '../components/MenuBook.astro';
+import { approvedMenu } from '../menus';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const simply = requireConfirmed('dine.simplyBenares.name');
 const satvik = requireConfirmed('dine.satvikBhoj.name');
+// Only owner-approved menus are shown; each restaurant without one keeps its visible TBC.
+const menuSets = [
+  { id: 'simply-benares' as const, name: simply, menu: approvedMenu('simply-benares') },
+  { id: 'satvik-bhoj' as const, name: satvik, menu: approvedMenu('satvik-bhoj') },
+];
 ---
 <BaseLayout lang="en" path="dine/" title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
   <PageIntro eyebrow="Dine" title="Dine">
@@ -62,10 +69,17 @@ const satvik = requireConfirmed('dine.satvikBhoj.name');
         <h2 id="menus-heading">Browse the menus</h2>
         <Draft>The full menus for both restaurants will appear here, with a category for every part of the menu.</Draft>
       </div>
-      <dl class="details">
-        <div><dt>Menus</dt><dd><Fact id="dine.menus" /></dd></div>
-        <div><dt>Download</dt><dd><Fact id="dine.menuPdf" /></dd></div>
-      </dl>
+      {menuSets.map(({ id, name, menu }) => (
+        <div class="menu-restaurant">
+          <h3 class="text-label">{name}</h3>
+          {menu ? <MenuBook menu={menu} title={name} /> : (
+            <dl class="details" data-menu-pending={id}>
+              <div><dt>Menu</dt><dd><Fact id="dine.menus" /></dd></div>
+              <div><dt>Download</dt><dd><Fact id="dine.menuPdf" /></dd></div>
+            </dl>
+          )}
+        </div>
+      ))}
     </div>
   </section>
 </BaseLayout>

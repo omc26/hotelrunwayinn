@@ -304,3 +304,34 @@
     .home-statement { max-width: none; }
   }
 }
+
+/* ---------- Click-to-load map (Step 4.2) ---------- */
+@layer components {
+  .click-map { display: grid; place-items: center; }
+  .click-map-consent { display: grid; gap: var(--space-s); justify-items: center; text-align: center; padding: var(--space-l); max-width: 30rem; }
+  .click-map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  html:not(.js) .click-map-load { display: none; } /* without JavaScript: the plain "Open in Google Maps" link */
+}
+
+/* ---------- Menus (Step 4.2): continuous menu with a sticky category bar ---------- */
+@layer components {
+  .menu-restaurant + .menu-restaurant { margin-block-start: var(--space-2xl); }
+  .menu-restaurant > h3 { margin-block-end: var(--space-s); color: var(--color-accent); }
+  .menu-nav { position: sticky; top: var(--header-h); z-index: 1; background: var(--color-brand); padding-block: var(--space-2xs); border-bottom: var(--line-width) solid var(--color-line); }
+  .menu-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; }
+  .menu-nav a {
+    display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 var(--space-s); white-space: nowrap;
+    border-radius: var(--radius-pill); text-decoration: none; font-size: var(--text-footnote-size); font-weight: var(--weight-nav); color: var(--color-text-muted);
+  }
+  .menu-nav a[aria-current="true"] { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+  @media (hover: hover) and (pointer: fine) { .menu-nav a:hover { color: var(--color-text); } }
+  /* The page's scroll-padding already clears the header; this adds only the sticky category bar. */
+  .menu-category { padding-block: var(--space-l) var(--space-s); scroll-margin-top: 3.5rem; }
+  .menu-category h4 { margin-block-end: var(--space-s); }
+  .menu-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-2xl); grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+  .menu-item { padding-block: var(--space-s); border-top: var(--line-width) solid var(--color-line); }
+  .menu-item-head { display: flex; justify-content: space-between; gap: var(--space-s); align-items: baseline; }
+  .menu-item-name { font-weight: var(--weight-semibold); }
+  .menu-price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .menu-item-desc, .menu-item-markers { margin-block-start: var(--space-3xs); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
+}

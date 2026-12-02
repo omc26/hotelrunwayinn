@@ -2,12 +2,30 @@
 // Temporary test fixture (not a site page): search, routing and accordion tests. noindex; refused in
 // production. Removed once real pages carry these tests (tests/fixtures.cjs).
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ClickToLoadMap from '../components/ClickToLoadMap.astro';
+import MenuBook from '../components/MenuBook.astro';
+import type { Menu } from '../menus/rules.ts';
+
+// Placeholder test data for the menu component (never shown on a site page; this page is noindex and refused in
+// production). Names are deliberately not dishes.
+const fixtureMenu: Menu = {
+  restaurant: 'simply-benares', source: 'tests (fixture)', approval: { status: 'approved', by: 'test fixture', date: '2026-01-01' },
+  categories: ['one', 'two', 'three', 'four'].map((n) => ({
+    id: `category-${n}`, title: `Test category ${n}`,
+    items: [1, 2, 3, 4, 5].map((k) => ({ name: `Test item ${n}-${k}`, description: 'Placeholder description for layout testing.', price: k * 10, markers: ['Test marker'] })),
+  })),
+};
 ---
 <BaseLayout lang="en" path="sample/" kind="fixture" title="POC sample page (placeholder)" description="Test fixture for routing, search and accordion tests.">
   <div class="content">
     <h1>Sample page</h1>
     <p>Placeholder text about a river, a bridge and a morning walk. Used only to test search across pages.</p>
     <p>This paragraph exists only to test search. It mentions a quiet garden, a lantern and a library with many books.</p>
+    <h2>Map and menu fixtures</h2>
+    <p>Test fixtures only: a click-to-load map pointed at a blank page, and a menu made of placeholder test items. Neither is RI content.</p>
+    <ClickToLoadMap fixtureSrc="about:blank" />
+    <h3>Fixture restaurant</h3>
+    <MenuBook menu={fixtureMenu} title="Fixture restaurant" fixture />
     <h2>Exclusive accordion test</h2>
     <div class="accordion">
       <details name="poc-accordion"><summary>Item one</summary><div><p>Placeholder detail one.</p></div></details>

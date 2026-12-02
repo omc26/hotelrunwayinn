@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Fact from '../components/Fact.astro';
 import Draft from '../components/Draft.astro';
+import ClickToLoadMap from '../components/ClickToLoadMap.astro';
 import { requireConfirmed } from '../facts';
 
 const name = requireConfirmed('hotel.name');
@@ -19,9 +20,7 @@ const locality = requireConfirmed('hotel.locality');
 
   <section class="section container" aria-labelledby="map-heading">
     <h2 class="visually-hidden" id="map-heading">Map</h2>
-    <figure class="map-frame media-frame is-placeholder" style="--ratio: 16 / 9">
-      <Fact id="location.map" />
-    </figure>
+    <ClickToLoadMap />
     <Draft class="text-footnote text-muted map-note">Once the location is confirmed, the map will load only when you choose to open it, so nothing is shared with a map provider before then.</Draft>
   </section>
 

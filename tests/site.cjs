@@ -115,7 +115,14 @@ for (const f of pages) {
   const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
   const rIssues = [];
   // No accommodation tariffs, rates, starting prices or discounts (menu prices only once approved menus exist).
-  if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visible)) rIssues.push('price or rate wording');
+  // The one exception (brief §6 Dine): menu prices inside an owner-approved menu's price slots. They are removed
+  // before the check; any other price anywhere fails, and price slots outside an approved menu fail too.
+  const menuPriceSlots = (html.match(/data-menu-price/g) ?? []).length;
+  const approvedMenus = (html.match(/data-menu-approved="(approved|fixture)"/g) ?? []).length;
+  if (menuPriceSlots && !approvedMenus) rIssues.push('menu prices outside an approved menu');
+  if (stage(html) === 'production' && /data-menu-approved="fixture"/.test(html)) rIssues.push('fixture menu in production');
+  const visibleNoMenuPrices = html.replace(/<span class="menu-price" data-menu-price>[^<]*<\/span>/g, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
+  if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visibleNoMenuPrices)) rIssues.push('price or rate wording');
   // No delivery disclaimer and no promise of delivery (Dine decision).
   if (/deliver|guarantee/i.test(visible)) rIssues.push('delivery or guarantee wording');
   // Room sizes as approximate ranges only, never length × width.
