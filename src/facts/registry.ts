@@ -73,6 +73,7 @@ export const facts = {
     source: 'PROJECT_BRIEF.md §6 Dine, §16.8', note: 'Check against current official information.',
   },
   'dine.satvikBhoj.name': { status: 'confirmed', label: 'Vegetarian restaurant', value: 'Satvik Bhoj', source: 'PROJECT_BRIEF.md §6 Dine' },
+  'dine.satvikBhoj.hours': { status: 'tbc', label: 'Satvik Bhoj hours', source: 'PROJECT_BRIEF.md §6 Dine' },
   'dine.satvikBhoj.diet': { status: 'confirmed', label: 'Satvik Bhoj diet', value: 'Fully vegetarian', source: 'PROJECT_BRIEF.md §6 Dine' },
   // Simply Benares is listed on the platforms as "Hotel Runway Inn"; the links carry that label (no delivery claims).
   'dine.zomato': { status: 'confirmed', label: 'Zomato listing (Simply Benares)', value: { text: 'Hotel Runway Inn', href: 'https://www.zomato.com/varanasi/hotel-runway-inn-babatpur/order' }, source: 'PROJECT_BRIEF.md §6 Dine' },

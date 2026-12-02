@@ -617,6 +617,41 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       }
     }
 
+    // ---------- 8. Pages (Step 3) ----------
+    {
+      const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const p = await c.newPage();
+      await p.goto(BASE + 'rooms/', { waitUntil: 'load' }); await seen(p); await p.reload({ waitUntil: 'load' });
+      const state = () => p.$$eval('.room-list details', (d) => d.map((x) => x.open));
+      const initial = await state();
+      await p.click('.room-list details:nth-child(3) summary');
+      await p.waitForTimeout(300);
+      const afterClick = await state();
+      await p.focus('.room-list details:nth-child(2) summary');
+      await p.keyboard.press('Enter');
+      await p.waitForTimeout(300);
+      const afterKey = await state();
+      const names = await p.$$eval('.room-list summary .room-title .fact', (e) => e.map((x) => x.childNodes[0].textContent.trim()));
+      check('8 Pages', 'Rooms & Suites: four rooms in brief order; first open; opening one closes the previous (mouse and keyboard)',
+        JSON.stringify(names) === JSON.stringify(['Premium Economy', 'Business Class', 'Junior Family Suite', 'Maharaja Luxury Family Suite'])
+        && JSON.stringify(initial) === '[true,false,false,false]' && JSON.stringify(afterClick) === '[false,false,true,false]' && JSON.stringify(afterKey) === '[false,true,false,false]',
+        JSON.stringify({ names, initial, afterClick, afterKey }));
+      const openBody = await p.$eval('.room-list details[open] .room-body', (b) => { const r = b.getBoundingClientRect(); return r.height > 100; });
+      check('8 Pages', 'Rooms & Suites: the open room shows its details (accordion content visible after the transition)', openBody);
+      await p.goto(BASE + 'dine/', { waitUntil: 'load' });
+      const dine = await p.evaluate(() => [...document.querySelectorAll('.platform-links li')].map((li) => ({ platform: li.querySelector('.platform').textContent.trim(), text: li.querySelector('a').textContent.trim(), host: new URL(li.querySelector('a').href).host, target: li.querySelector('a').getAttribute('target') })));
+      check('8 Pages', 'Dine: Zomato and Swiggy links labelled "Hotel Runway Inn", platform named alongside, same tab', JSON.stringify(dine) === JSON.stringify([{ platform: 'Zomato', text: 'Hotel Runway Inn', host: 'www.zomato.com', target: null }, { platform: 'Swiggy', text: 'Hotel Runway Inn', host: 'www.swiggy.com', target: null }]), JSON.stringify(dine));
+      const drafts = [];
+      for (const r of ['rooms/', 'dine/', 'aqua-lounge/']) {
+        await p.goto(BASE + r, { waitUntil: 'load' });
+        const d = await p.$$eval('[data-copy-status="draft"]', (els) => els.map((e) => { const f = e.querySelector(':scope > .draft-flag'); return !!f && f.getBoundingClientRect().width > 0 && getComputedStyle(f).visibility !== 'hidden'; }));
+        drafts.push(`/${r}: ${d.length} drafts, ${d.filter(Boolean).length} visibly labelled`);
+        if (d.some((x) => !x)) drafts.push('UNLABELLED');
+      }
+      check('8 Pages', 'draft copy is visibly labelled "Draft copy" on staging', !drafts.includes('UNLABELLED'), drafts.join('; '));
+      await c.close();
+    }
+
     await browser.close();
   } finally {
     server.kill();

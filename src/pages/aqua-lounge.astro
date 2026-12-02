@@ -1,4 +1,76 @@
 ---
-import ShellPage from '../layouts/ShellPage.astro';
+// Aqua Lounge (brief §6): opens with a full-bleed photograph of the rooftop/swimming pool; covers the rooftop,
+// swimming pool, dining, and parties and celebrations. Restrictions published exactly as approved. One party
+// enquiry form (§8: Basin; fields TBC; an enquiry, never a booking). Until the form's fields and endpoint are
+// approved, the page offers the confirmed direct contacts instead of a form that could not be sent.
+// The header turns transparent over the opening photograph only once that photograph exists (owner decision).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Fact from '../components/Fact.astro';
+import Draft from '../components/Draft.astro';
+import { presentFact, requireConfirmed } from '../facts';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
+/** Approved photograph of the rooftop/swimming pool (photo library id); null until the owner approves one. */
+const opening: string | null = null;
+const spacesFact = presentFact('aqua.spaces');
+const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
-<ShellPage pageKey="aqua-lounge" />
+<BaseLayout lang="en" path="aqua-lounge/" overlayHeader={opening !== null} title={`Aqua Lounge · ${name}`} description={`Aqua Lounge at ${name}, ${locality}: rooftop, swimming pool, dining, and parties and celebrations.`}>
+  <div class:list={['page-opening', opening && 'is-under-header']}>
+    <MediaFrame photo={opening} section="aqua-lounge" need="Full-bleed photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed" priority />
+  </div>
+
+  <PageIntro eyebrow="Rooftop" title="Aqua Lounge">
+    <Draft>Up on the rooftop: the swimming pool, dining, and room for parties and celebrations.</Draft>
+  </PageIntro>
+
+  <section class="section container" aria-labelledby="spaces-heading">
+    <h2 class="visually-hidden" id="spaces-heading">Spaces</h2>
+    <ul class="space-grid" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
+      {spaces.map((space) => (
+        <li class="space-card">
+          <MediaFrame section="aqua-lounge" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 900px) 25vw, (min-width: 640px) 50vw, 100vw" />
+          <h3>{space}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container" aria-labelledby="know-heading">
+    <div class="split">
+      <div class="section-head">
+        <p class="eyebrow">Before you visit</p>
+        <h2 id="know-heading">Good to know</h2>
+      </div>
+      <div>
+        <p class="notice"><Fact id="aqua.poolAccess" /></p>
+        <p class="notice"><Fact id="aqua.airportTransfer" /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-band" id="party-enquiry" aria-labelledby="enquiry-heading">
+    <div class="container split">
+      <div class="section-head">
+        <p class="eyebrow">Parties and celebrations</p>
+        <h2 id="enquiry-heading">Plan a celebration</h2>
+        <p><Fact id="aqua.enquiryNotBooking" /></p>
+      </div>
+      <div class="stack">
+        <dl class="details">
+          <div><dt>Enquiry form</dt><dd><Fact id="aqua.enquiryEndpoint" /></dd></div>
+          <div><dt>Form fields</dt><dd><Fact id="aqua.enquiryFields" /></dd></div>
+        </dl>
+        <h3 class="text-label">Enquire directly</h3>
+        <ul class="plain-list" role="list">
+          <li>Call <Fact id="contact.mobile" /></li>
+          <li>WhatsApp <Fact id="contact.whatsapp" /></li>
+          <li>Email <Fact id="contact.emailGeneral" /></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

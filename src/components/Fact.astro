@@ -12,8 +12,10 @@ interface Props {
   plain?: boolean;
   /** Extra classes, e.g. for a list's layout. */
   class?: string;
+  /** Classes for the <a> of a link value, e.g. "button". */
+  linkClass?: string;
 }
-const { id, plain = false, class: className } = Astro.props;
+const { id, plain = false, class: className, linkClass } = Astro.props;
 const shown = presentFact(id);
 const status = shown.kind === 'value' ? 'confirmed' : shown.kind === 'flagged' ? 'verify' : 'tbc';
 const value = shown.kind === 'placeholder' ? null : shown.value;
@@ -29,7 +31,7 @@ const Wrapper = isList ? 'div' : 'span';
     {isList ? (
       <ul role="list">{(value as readonly string[]).map((item) => <li>{item}</li>)}</ul>
     ) : link && !plain ? (
-      <a href={link.href} {...(external ? { rel: 'noopener' } : {})}>{link.text}</a>
+      <a href={link.href} class={linkClass} {...(external ? { rel: 'noopener' } : {})}>{link.text}</a>
     ) : link ? link.text : value}
     {status === 'verify' && <span class="fact-flag" data-pagefind-ignore>Verify<span class="visually-hidden">: to be checked before launch</span></span>}
   </Wrapper>

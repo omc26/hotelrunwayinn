@@ -127,6 +127,10 @@ for (const f of pages) {
   const draftFlags = (html.match(/class="draft-flag"/g) ?? []).length;
   if (drafts !== draftFlags) rIssues.push(`${drafts} draft blocks but ${draftFlags} visible "Draft copy" labels`);
   if (stage(html) === 'production' && drafts) rIssues.push('draft copy in a production build');
+  const route0 = f.replace(/index\.html$/, '');
+  const wantFacts = FX.pageFacts[route0] ?? [];
+  const missingFacts = wantFacts.filter((id) => !html.includes(`data-fact="${id}"`));
+  if (wantFacts.length) check('10 Page content', `${tag} renders its ${wantFacts.length} required facts from the registry`, missingFacts.length === 0, missingFacts.join(', ') || 'all present');
   check('9 Content rules', `${tag} no prices, delivery claims, room dimensions or Travel Zone website link; drafts labelled (${drafts})`, rIssues.length === 0, rIssues.join('; ') || 'ok');
 
   // ---------- Shared structure (Step 2): header, Book a Stay, menu, footer ----------

@@ -111,3 +111,58 @@
     .nav-dialog[open] .nav-links li:nth-child(7) { transition-delay: 180ms; }
   }
 }
+
+/* ---------- Page-specific compositions (Rooms & Suites, Dine, Aqua Lounge) ---------- */
+@layer components {
+  /* Full-bleed opening imagery. Below a charcoal header it starts under the header; once an approved
+     photograph exists the header overlays it (is-under-header). */
+  .page-opening { padding-block-start: var(--header-h); }
+  .page-opening.is-under-header { padding-block-start: 0; }
+  .page-opening .media-frame { max-height: 78vh; max-height: 78svh; width: 100%; }
+  .page-opening + .page-intro { padding-block-start: var(--space-2xl); }
+
+  /* Rooms & Suites: an index of four rooms; one open at a time. */
+  .room-list details { border-top: var(--line-width) solid var(--color-line); }
+  .room-list details:last-child { border-bottom: var(--line-width) solid var(--color-line); }
+  .room-list summary {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2xs) var(--space-m);
+    min-height: var(--target-min); padding-block: var(--space-m); cursor: pointer; list-style: none;
+  }
+  .room-list summary::-webkit-details-marker { display: none; }
+  .room-index { font-size: var(--text-footnote-size); font-variant-numeric: tabular-nums; color: var(--color-accent); font-weight: var(--weight-semibold); }
+  .room-title { font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); letter-spacing: var(--text-title-2-tracking); font-weight: var(--weight-heading); }
+  .room-area { grid-column: 2; font-size: var(--text-footnote-size); color: var(--color-text-muted); }
+  .room-chevron { grid-column: 3; grid-row: 1 / span 2; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
+  .room-list details[open] .room-chevron { transform: rotate(180deg); }
+  @media (min-width: 640px) {
+    .room-list summary { grid-template-columns: 3rem 1fr auto auto; }
+    .room-area { grid-column: 3; }
+    .room-chevron { grid-column: 4; grid-row: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .room-chevron { transition: none; } }
+  .room-body { padding-block: var(--space-xs) var(--space-xl); }
+  .room-note { margin-block-start: var(--space-m); }
+
+  /* Dine */
+  .hours ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); font-variant-numeric: tabular-nums; }
+  .platform-links li { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: baseline; }
+  .platform { min-width: 5.5rem; color: var(--color-text-muted); font-size: var(--text-footnote-size); }
+
+  /* Aqua Lounge: four spaces */
+  .space-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+  .space-card h3 { margin-block-start: var(--space-s); }
+}
+
+/* ---------- Rhythm refinements (visual review, Step 3.2) ---------- */
+@layer components {
+  .page-intro + .section, .page-intro + .section.container { padding-block-start: var(--space-l); }
+  .split > .section-head { margin-block-end: 0; }
+  .room-body.split { align-items: start; }
+  /* A Verify list keeps its single flag; no underline on every line. */
+  div.fact[data-fact-status="verify"] { text-decoration: none; }
+}
+@layer components {
+  /* Contact links in lists: at least 24px tall with spacing (WCAG 2.5.8), and long addresses wrap. */
+  .details dd a, .plain-list a { display: inline-block; padding-block: var(--space-3xs); }
+  .details dd { overflow-wrap: anywhere; }
+}

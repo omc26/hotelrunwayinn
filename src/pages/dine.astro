@@ -1,4 +1,71 @@
 ---
-import ShellPage from '../layouts/ShellPage.astro';
+// Dine (brief §6): one page. Simply Benares (main, multicuisine) featured; Satvik Bhoj (fully vegetarian)
+// secondary. RI's site has no ordering system: only external Zomato/Swiggy links for Simply Benares, labelled
+// "Hotel Runway Inn" as on the platforms, with no delivery disclaimer and no delivery promise. Calls and
+// WhatsApp use the RI mobile. Menus (continuous layout with category navigation) wait for the approved menus.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Fact from '../components/Fact.astro';
+import Draft from '../components/Draft.astro';
+import { requireConfirmed } from '../facts';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
+const simply = requireConfirmed('dine.simplyBenares.name');
+const satvik = requireConfirmed('dine.satvikBhoj.name');
 ---
-<ShellPage pageKey="dine" />
+<BaseLayout lang="en" path="dine/" title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
+  <PageIntro eyebrow="Dine" title="Dine">
+    <Draft>Two restaurants under one roof: <Fact id="dine.simplyBenares.name" /> and <Fact id="dine.satvikBhoj.name" />.</Draft>
+  </PageIntro>
+
+  <section class="section container" id="simply-benares" aria-labelledby="sb-heading">
+    <div class="split is-media-wide">
+      <MediaFrame section="dine" need="Photograph of Simply Benares" ratio="4 / 3" sizes="(min-width: 900px) 55vw, 100vw" />
+      <div class="stack">
+        <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
+        <h2 id="sb-heading" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h2>
+        <h3 class="text-label">Hours</h3>
+        <Fact id="dine.simplyBenares.hours" class="hours" />
+        <h3 class="text-label">Call or message</h3>
+        <ul class="plain-list" role="list">
+          <li>Call <Fact id="contact.mobile" /></li>
+          <li>WhatsApp <Fact id="contact.whatsapp" /></li>
+        </ul>
+        <h3 class="text-label">Zomato and Swiggy</h3>
+        <Draft>On Zomato and Swiggy, <Fact id="dine.simplyBenares.name" /> is listed as “<Fact id="hotel.name" />”.</Draft>
+        <ul class="plain-list platform-links" role="list">
+          <li><span class="platform">Zomato</span> <Fact id="dine.zomato" /></li>
+          <li><span class="platform">Swiggy</span> <Fact id="dine.swiggy" /></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="satvik-bhoj" aria-labelledby="satvik-heading">
+    <div class="split is-reversed">
+      <MediaFrame section="dine" need="Photograph of Satvik Bhoj" ratio="4 / 3" sizes="(min-width: 900px) 45vw, 100vw" />
+      <div class="stack">
+        <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
+        <h2 id="satvik-heading"><Fact id="dine.satvikBhoj.name" /></h2>
+        <h3 class="text-label">Hours</h3>
+        <p><Fact id="dine.satvikBhoj.hours" /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-band" id="menus" aria-labelledby="menus-heading">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Menus</p>
+        <h2 id="menus-heading">Browse the menus</h2>
+        <Draft>The full menus for both restaurants will appear here, with a category for every part of the menu.</Draft>
+      </div>
+      <dl class="details">
+        <div><dt>Menus</dt><dd><Fact id="dine.menus" /></dd></div>
+        <div><dt>Download</dt><dd><Fact id="dine.menuPdf" /></dd></div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

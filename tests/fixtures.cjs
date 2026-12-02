@@ -21,6 +21,15 @@ module.exports = {
   mainPages: ['', 'rooms/', 'dine/', 'aqua-lounge/', 'gallery/', 'about/', 'location/'],
   mainLabels: ['Home', 'Rooms & Suites', 'Dine', 'Aqua Lounge', 'Gallery', 'About RI', 'Location & Contact'],
   legalPages: ['privacy/', 'cookies/', 'terms/'],
+  /** Facts each finished page must render through <Fact> (checked by tests/site.cjs). Extend as pages grow. */
+  pageFacts: {
+    'rooms/': ['room.premiumEconomy.name', 'room.premiumEconomy.area', 'room.businessClass.name', 'room.businessClass.area',
+      'room.juniorFamilySuite.name', 'room.juniorFamilySuite.area', 'room.maharajaSuite.name', 'room.maharajaSuite.area',
+      'rooms.occupancy', 'rooms.bedConfigurations', 'rooms.amenities', 'booking.makeMyTrip', 'booking.bookingCom'],
+    'dine/': ['dine.simplyBenares.name', 'dine.simplyBenares.cuisine', 'dine.simplyBenares.hours', 'dine.satvikBhoj.name',
+      'dine.satvikBhoj.diet', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menus'],
+    'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryFields'],
+  },
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
   overlayHeaderPages: [''],
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */

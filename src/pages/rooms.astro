@@ -1,4 +1,73 @@
 ---
-import ShellPage from '../layouts/ShellPage.astro';
+// Rooms & Suites (brief §6): one page, an exclusive accordion (opening one room closes the previous one).
+// Approximate area ranges only (Verify), never length × width; no tariffs, rates or discounts. Occupancy, beds,
+// amenities and inclusions are TBC. Booking only through the approved channels (MakeMyTrip, Booking.com).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Fact from '../components/Fact.astro';
+import Draft from '../components/Draft.astro';
+import { requireConfirmed, type FactId } from '../facts';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
+// Brief order (§6 Rooms & Suites table). Photo ids stay null until the owner approves photographs.
+const rooms: { key: string; name: FactId; area: FactId; photo: string | null }[] = [
+  { key: 'premium-economy', name: 'room.premiumEconomy.name', area: 'room.premiumEconomy.area', photo: null },
+  { key: 'business-class', name: 'room.businessClass.name', area: 'room.businessClass.area', photo: null },
+  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name', area: 'room.juniorFamilySuite.area', photo: null },
+  { key: 'maharaja-suite', name: 'room.maharajaSuite.name', area: 'room.maharajaSuite.area', photo: null },
+];
 ---
-<ShellPage pageKey="rooms" />
+<BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: approximate sizes and booking through MakeMyTrip and Booking.com.`}>
+  <PageIntro eyebrow="Stay" title="Rooms & Suites">
+    <Draft>Four ways to stay, from <Fact id="room.premiumEconomy.name" /> to the <Fact id="room.maharajaSuite.name" />. Open a room to see what is confirmed so far.</Draft>
+  </PageIntro>
+
+  <section class="section container" aria-labelledby="rooms-heading">
+    <h2 class="visually-hidden" id="rooms-heading">Room categories</h2>
+    <div class="accordion room-list">
+      {rooms.map((room, i) => (
+        <details name="rooms" id={room.key} open={i === 0}>
+          <summary>
+            <span class="room-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="room-title"><Fact id={room.name} /></span>
+            <span class="room-area"><Fact id={room.area} /></span>
+            <svg class="room-chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </summary>
+          <div class="room-body split is-media-wide">
+            <MediaFrame photo={room.photo} section="rooms" need="Room photograph" ratio="4 / 3" sizes="(min-width: 900px) 55vw, 100vw" />
+            <div class="stack">
+              <dl class="details">
+                <div><dt>Approximate area</dt><dd><Fact id={room.area} /></dd></div>
+                <div><dt>Occupancy</dt><dd><Fact id="rooms.occupancy" /></dd></div>
+                <div><dt>Beds</dt><dd><Fact id="rooms.bedConfigurations" /></dd></div>
+                <div><dt>Amenities and inclusions</dt><dd><Fact id="rooms.amenities" /></dd></div>
+              </dl>
+              <div class="actions">
+                <Fact id="booking.makeMyTrip" linkClass="button" />
+                <Fact id="booking.bookingCom" linkClass="button is-quiet" />
+              </div>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+    <p class="room-note text-footnote text-muted">Room sizes are approximate ranges.</p>
+  </section>
+
+  <section class="section container" aria-labelledby="stay-heading">
+    <div class="split">
+      <div class="section-head">
+        <p class="eyebrow">Your stay</p>
+        <h2 id="stay-heading">Arriving and departing</h2>
+      </div>
+      <dl class="details">
+        <div><dt>Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd></div>
+        <div><dt>Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd></div>
+        <div><dt>Questions before you book</dt><dd><Fact id="contact.mobile" /></dd></div>
+        <div><dt>Reservations email</dt><dd><Fact id="contact.emailReservations" /></dd></div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
