@@ -1,0 +1,12 @@
+---
+// Self-hosted Montserrat (astro.config.mjs → fonts). Emits the @font-face rules, the metric-matched
+// fallback, and a preload for the latin upright file only: that file covers all English text. Italic and
+// latin-ext are fetched only when a page uses them (unicode-range), so preloading them would waste bandwidth.
+import { Font, fontData } from 'astro:assets';
+
+// Astro keeps the variant order from astro.config.mjs, where latin upright is declared first.
+const latin = fontData['--font-montserrat']?.find((f) => f.style === 'normal')?.src.find((s) => s.url.endsWith('.woff2'));
+if (!latin) throw new Error('Montserrat latin upright face not found: check `fonts` in astro.config.mjs');
+---
+<Font cssVariable="--font-montserrat" />
+<link rel="preload" href={latin.url} as="font" type="font/woff2" crossorigin />

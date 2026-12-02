@@ -27,17 +27,23 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results: prototype checks 86/86 (English-only, twice) and 100/100 (Phase 2); QA suite
-    64/64 (English-only, twice) and 78/78 (Phase 2). Chromium only.
+  - Latest results (Step 1): unit 21/21; static site audit 21/21 (English-only) and 35/35 (Phase 2);
+    prototype checks 86/86 (English-only) and 100/100 (Phase 2); QA suite 69/69 (English-only) and 83/83
+    (Phase 2, including typography checks). Chromium only.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and
     live GitHub Pages routing checks. Never assume native APIs alone meet every interaction requirement.
   - Still to be tested before choosing: the gallery lightbox, PhotoSwipe compared against a custom
     native-dialog lightbox.
-- **Production implementation has NOT started.** Only the owner-approved technical proof of concept
-  exists, on branch `claude/ri-astro-poc`, with the real logo and placeholder content. Do not add dependencies, build
-  real pages or add real content until the owner explicitly says to begin.
+- **Production implementation: Step 1 (foundations) authorised and completed** (owner, 2026-12-02), on branch
+  `claude/ri-production-build` (from the POC at `66a38c1`). In place: design tokens and layered CSS
+  (`docs/design-system.md`), self-hosted Montserrat, the fact registry with its staging/production gate and
+  the photo library (`docs/content-architecture.md`), and test suites ready for real pages. **Step 2 (shared
+  website structure) and page implementation each require separate, explicit owner authorisation.** Do not
+  add dependencies, build real pages or add real content until the owner explicitly says to begin the next step.
+- Hotel facts are rendered only through `<Fact id="…" />` from `src/facts/registry.ts`, and photographs only
+  through `getPhoto()`. Never type a fact into markup.
 - Using `/pick-ui-library` or `/oil-ui` produces advice only. It is never a stack decision.
 - WebMCP/OpenAPI agent actions are **Phase 2 only**, and only after a real booking backend exists
   (brief §14).
@@ -62,13 +68,18 @@ tracking, leading and hierarchy rules to Montserrat instead.
 - **Facts:** never invent or infer them: names, numbers, prices, distances, dimensions, ratings,
   review counts, hours, menus, amenities, policies, awards, testimonials or imagery. Label each fact
   Confirmed, *Verify* or TBC, and use a visible `[TBC: …]` placeholder for anything unresolved.
-  When sources disagree, flag the discrepancy rather than choosing.
+  When sources disagree, flag the discrepancy rather than choosing. Visible *Verify* and TBC indicators
+  are acceptable on indexable staging pages: keep them visible, never present them as verified facts, and
+  never let them reach a production build.
+- **Location wording:** keep "Babatpur, Varanasi, India" and "the airport is within walking distance" as
+  recorded. The exact airport distance, travel time and route stay TBC until verified.
 - **Logo:** the original RI logo, completely unchanged. The master JPEG is never modified; responsive
   copies and favicons are scaled from it without cropping, recolouring or distortion. Favicons keep
   the complete logo, even at 16px.
 - **Type:** Montserrat for Latin script. The Devanagari companion font is TBC.
 - **Colour:** only colours sampled from the logo, plus white. Approved: charcoal `#2B2A28`, champagne
-  gold `#D7B56D`; others TBC. Never invent hex values.
+  gold `#D7B56D`; others TBC. Never invent hex values. Red is not approved as a UI colour: never
+  introduce a red interface token (the logo itself is unchanged).
 - **Imagery:** only genuine, owner-approved RI media from the Google Business Profile. Full rules:
   brief §2 Photography policy and §6 Explore Varanasi imagery policy.
   - **RI photographs:** AI-assisted post-production is allowed (exposure, white balance, colour

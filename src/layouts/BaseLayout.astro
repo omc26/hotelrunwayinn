@@ -2,7 +2,8 @@
 import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../i18n';
 import NavDialog from '../components/NavDialog.astro';
-import { hindiEnabled } from '../site.config';
+import SiteFonts from '../components/SiteFonts.astro';
+import { hindiEnabled, siteStage } from '../site.config';
 import logo from '../assets/brand/logo-derivatives.json';
 import '../styles/global.css';
 
@@ -14,9 +15,15 @@ interface Props {
   path: string | null;
   /** false: no loading screen (e.g. the 404 page gets the visitor straight to the way out). */
   loader?: boolean;
+  /**
+   * 'placeholder' marks a proof-of-concept fixture page with no real RI content: it is kept out of search
+   * engines and can never ship in a production build (scripts/check-release.mjs). Real pages omit this
+   * and are indexable on staging too (brief §9: no noindex just to keep staging out of search engines).
+   */
+  content?: 'real' | 'placeholder';
 }
 
-const { lang, title, description, path, loader = true } = Astro.props;
+const { lang, title, description, path, loader = true, content = 'real' } = Astro.props;
 const indexable = path !== null; // 404: no canonical, no hreflang, not in the search index
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -31,14 +38,16 @@ const logoFallback = `${base}brand/derived/${logo.files[2].name}`;
 const otherLangs: Lang[] = ['en', 'hi'];
 ---
 <!doctype html>
-<html lang={lang} data-no-loader={loader ? undefined : ''}>
+<html lang={lang} data-stage={siteStage} data-no-loader={loader ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- POC only: placeholder pages must never be indexed. Real staging pages follow PROJECT_BRIEF.md §9. -->
-    <meta name="robots" content="noindex, nofollow" />
+    <SiteFonts />
+    {/* Indexable by default, staging included (brief §9). Only placeholder fixtures and the 404 page opt out. */}
+    {(content === 'placeholder' || !indexable) && <meta name="robots" content="noindex" />}
+    {content === 'placeholder' && <meta name="ri-content" content="placeholder" />}
     {canonical && <link rel="canonical" href={canonical} />}
     {hindiEnabled && alternates && (
       <>

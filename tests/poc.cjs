@@ -2,12 +2,14 @@
 // Uses the pre-installed Playwright (no project dependency). Run: npm run build && npm run test:poc
 const { chromium, devices } = require('playwright');
 const { spawn } = require('node:child_process');
+const FX = require('./fixtures.cjs'); // page-specific routes and search terms
 
 // POC_HINDI=true tests a build made with PUBLIC_ENABLE_HINDI=true (Phase 2); otherwise Phase 1 (English only).
 const HINDI = process.env.POC_HINDI === 'true';
 const PORT = 4329;
 const ORIGIN = `http://localhost:${PORT}`;
 const BASE = `${ORIGIN}/hotelrunwayinn/`;
+const HERO = BASE + FX.routes.hero; // page with the hero image and video (loader readiness is measured there)
 const results = [];
 const check = (area, name, ok, detail = '') => results.push({ area, name, ok: !!ok, detail });
 
@@ -41,7 +43,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const page = await ctx.newPage();
       const bad = [];
       page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === ORIGIN && (!u.pathname.startsWith('/hotelrunwayinn/') || r.status() >= 400)) bad.push(`${r.status()} ${u.pathname}`); });
-      const expect = HINDI ? { '': 'en', 'sample/': 'en', 'hi/': 'hi', 'hi/sample/': 'hi' } : { '': 'en', 'sample/': 'en' };
+      const expect = FX.expectedPages;
       for (const [p, lang] of Object.entries(expect)) {
         const res = await page.goto(BASE + p, { waitUntil: 'load' });
         const info = await page.evaluate(() => ({
@@ -65,26 +67,27 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const en404 = await page.goto(BASE + 'en/');
       check('1 Base path & routing', 'no /en/ prefix (prefixDefaultLocale: false)', en404.status() === 404, `status ${en404.status()}`);
       if (!HINDI) {
-        const hi = await page.goto(BASE + 'hi/');
-        const hiSample = await page.goto(BASE + 'hi/sample/');
-        check('1 Base path & routing', '[Phase 1] no Hindi pages published (/hi/, /hi/sample/ → 404)', hi.status() === 404 && hiSample.status() === 404, `${hi.status()}, ${hiSample.status()}`);
+        const statuses = [];
+        for (const h of FX.hindiPages) statuses.push((await page.goto(BASE + h)).status());
+        check('1 Base path & routing', `[Phase 1] no Hindi pages published (${FX.hindiPages.map((h) => '/' + h).join(', ')} → 404)`, statuses.every((x) => x === 404), statuses.join(', '));
       }
       check('1 Base path & routing', 'every same-origin request stays under /hotelrunwayinn/ and succeeds', bad.filter((b) => !/\/(en|hi)\//.test(b)).length === 0, bad.join(', ') || 'none outside base');
 
       // Language switch keeps the same page.
       if (HINDI) {
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      const sec = FX.routes.secondary;
+      await page.goto(BASE + sec, { waitUntil: 'load' });
       await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
       await page.click('.lang-button');
       await page.click('#lang-menu a[hreflang="hi"]');
-      await page.waitForURL(BASE + 'hi/sample/');
-      check('1 Base path & routing', 'language popover switches /sample/ → /hi/sample/', page.url() === BASE + 'hi/sample/', page.url());
+      await page.waitForURL(BASE + 'hi/' + sec);
+      check('1 Base path & routing', `language popover switches /${sec} → /hi/${sec}`, page.url() === BASE + 'hi/' + sec, page.url());
       const labels = { hi: (await page.textContent('.lang-button')).trim() };
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.goto(BASE + sec, { waitUntil: 'load' });
       labels.en = (await page.textContent('.lang-button')).trim();
       check('1 Base path & routing', '[Phase 2] dropdown button shows the current language (ENG / हिन्दी)', labels.en === 'ENG' && labels.hi === 'हिन्दी', JSON.stringify(labels));
       } else {
-        await page.goto(BASE, { waitUntil: 'load' });
+        await page.goto(HERO, { waitUntil: 'load' });
         const lang = await page.evaluate(() => ({
           visible: document.querySelector('.lang-indicator [aria-hidden="true"]')?.innerText.trim(),
           hiddenLabel: getComputedStyle(document.querySelector('.lang-indicator .visually-hidden')).clipPath,
@@ -112,19 +115,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         await page.waitForTimeout(150);
         return page.$$eval('.nav-search-results a', (as) => as.map((a) => new URL(a.href).pathname));
       };
-      const allCases = [
-        ['en', 'garden', ['/hotelrunwayinn/']],
-        ['en', 'river', ['/hotelrunwayinn/sample/']],
-        ['en', 'lant', ['/hotelrunwayinn/']], // prefix match
-        ['en', 'बगीचा', []], // Hindi term must not leak into the English index
-        ['hi', 'बगीचा', ['/hotelrunwayinn/hi/']],
-        ['hi', 'नदी', ['/hotelrunwayinn/hi/sample/']],
-        ['hi', 'पुस्तक', ['/hotelrunwayinn/hi/']], // prefix of पुस्तकों / पुस्तकालय
-        ['hi', 'पुस्तकें', null], // inflected form not on the page: records stemming behaviour
-        ['hi', 'सैर', ['/hotelrunwayinn/hi/sample/']], // must not also match सारी
-        ['hi', 'सर', []], // vowel signs must not be folded away
-        ['hi', 'garden', []], // English term must not leak into the Hindi index
-      ];
+      const allCases = FX.search.cases;
       const cases = HINDI ? allCases : allCases.filter(([l]) => l === 'en');
       const entry = await (await fetch(BASE + 'pagefind/pagefind-entry.json')).json();
       const langs = Object.keys(entry.languages).sort();
@@ -145,23 +136,24 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const status = await page.textContent('#nav-search-status');
       check('2 Search', `live status region announces results (${HINDI ? 'hi' : 'en'})`, HINDI ? /परिणाम/.test(status || '') : /result|No results/.test(status || ''), status);
       // Clicking a result stays inside the base path.
-      await search(HINDI ? 'नदी' : 'river');
+      const [clickQuery, clickRoute] = FX.search.clickThrough[HINDI ? 'hi' : 'en'];
+      await search(clickQuery);
       await page.click('.nav-search-results a');
       await page.waitForLoadState('load');
-      const target = BASE + (HINDI ? 'hi/sample/' : 'sample/');
+      const target = BASE + clickRoute;
       check('2 Search', 'result link navigates inside /hotelrunwayinn/', page.url() === target, page.url());
       await ctx.close();
     }
 
     // ---------- 3. Loader, logo geometry, fallbacks ----------
-    const slowImages = async (ctx, ms) => ctx.route(/placeholder-hero.*\.(avif|webp|jpg)$/, async (r) => { await new Promise((x) => setTimeout(x, ms)); r.continue(); });
+    const slowImages = async (ctx, ms) => ctx.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, ms)); r.continue(); });
     {
       // 3a. Preferred behaviour (desktop)
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await slowImages(ctx, 1200);
       const page = await ctx.newPage();
       const samples = [];
-      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.goto(HERO, { waitUntil: 'commit' });
       await page.waitForSelector('.site-logo');
       const t0 = Date.now();
       while (Date.now() - t0 < 4000) {
@@ -195,7 +187,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         const ctx = await browser.newContext(opts);
         await slowImages(ctx, 2500);
         const page = await ctx.newPage();
-        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await page.goto(HERO, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => { const i = document.querySelector('.site-logo img'); return i.complete && i.naturalWidth > 0; });
         await page.waitForTimeout(150);
         const shot = await page.screenshot();
@@ -225,7 +217,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await slowImages(ctx, 2500);
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+      await page.goto(HERO, { waitUntil: 'domcontentloaded' });
       const wasLoading = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
       const overlayPE = await page.$eval('.loader', (e) => getComputedStyle(e).pointerEvents);
       const t = Date.now();
@@ -244,7 +236,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const page = await ctx.newPage();
       const mp4 = [];
       page.on('request', (r) => { if (r.url().endsWith('.mp4')) mp4.push(r.url()); });
-      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.goto(HERO, { waitUntil: 'commit' });
       await page.waitForSelector('.site-logo');
       const tf = [];
       for (let i = 0; i < 25; i++) { tf.push(await page.evaluate(`({t:getComputedStyle(document.querySelector('.site-logo')).transform, b:(${logoBox})(), n:(${visibleLogos})()})`)); await page.waitForTimeout(80); }
@@ -262,7 +254,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       // 3d. JavaScript unavailable: no overlay, static logo, menu still opens (Invoker Commands).
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       const overlay = await page.$eval('.loader', (e) => getComputedStyle(e).display);
       const b = await page.evaluate(logoBox);
       const n = await page.evaluate(visibleLogos);
@@ -285,7 +277,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
     {
       // 3e. Loader script never arrives: failsafe clears the overlay; content usable meanwhile.
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      await ctx.route(BASE, async (route) => {
+      await ctx.route(HERO, async (route) => {
         const res = await route.fetch();
         let html = await res.text();
         // Remove the bundled module script(s), inline or external: the loader then never arrives.
@@ -293,7 +285,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         route.fulfill({ response: res, body: html });
       });
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       const removed = await page.evaluate(() => document.documentElement.innerHTML.includes('loader module removed'));
       const during = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
       await page.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 5000 });
@@ -305,7 +297,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       // 3f. Unreliable geometry: resize mid-transition snaps to static header.
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.goto(HERO, { waitUntil: 'commit' });
       await page.waitForFunction(() => (window.__pocLoaderEvents || []).some((e) => e.endsWith('exit')), null, { timeout: 5000 });
       await page.setViewportSize({ width: 800, height: 900 });
       await page.waitForTimeout(300);
@@ -318,9 +310,9 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       // 3g. Second page in the session: no loader, logo already static.
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       await page.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 6000 });
-      await page.goto(BASE + 'sample/', { waitUntil: 'domcontentloaded' });
+      await page.goto(BASE + FX.routes.secondary, { waitUntil: 'domcontentloaded' });
       const loading = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
       check('3 Loader & logo', 'later navigation: no loader, header logo already in place', !loading);
       await ctx.close();
@@ -330,7 +322,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
     {
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       const links = await page.$$eval('link[rel~="icon"], link[rel="apple-touch-icon"]', (ls) => ls.map((l) => l.href));
       const res = await Promise.all(links.map(async (h) => { const r = await fetch(h); return `${r.status} ${new URL(h).pathname.split('/').pop()}`; }));
       check('3 Loader & logo', 'favicons generated from the logo master are declared and served', links.length === 4 && res.every((r) => r.startsWith('200')) && links.every((h) => h.includes('/hotelrunwayinn/brand/derived/')), res.join(', '));
@@ -347,11 +339,11 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       const log = [];
-      page.on('request', (r) => { if (/placeholder-hero/.test(r.url())) log.push({ t: Date.now(), kind: r.url().endsWith('.mp4') ? 'video-req' : 'img-req', u: r.url().split('/').pop() }); });
-      page.on('requestfinished', (r) => { if (/placeholder-hero\.[^.]+_.*\.(avif|webp|jpg)$/.test(r.url())) log.push({ t: Date.now(), kind: 'img-done' }); });
+      page.on('request', (r) => { if (FX.heroImageName.test(r.url())) log.push({ t: Date.now(), kind: r.url().endsWith('.mp4') ? 'video-req' : 'img-req', u: r.url().split('/').pop() }); });
+      page.on('requestfinished', (r) => { if (FX.heroImageOptimised.test(r.url())) log.push({ t: Date.now(), kind: 'img-done' }); });
       let loadAt = 0;
       page.on('load', () => { loadAt = Date.now(); });
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       await page.waitForTimeout(3000);
       const imgDone = log.find((x) => x.kind === 'img-done')?.t;
       const vid = log.find((x) => x.kind === 'video-req');
@@ -385,7 +377,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
     for (const vp of [{ name: 'desktop', opts: { viewport: { width: 1440, height: 900 } } }, { name: 'mobile', opts: { ...devices['iPhone 13'] } }]) {
       const ctx = await browser.newContext(vp.opts);
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
       await page.reload({ waitUntil: 'load' });
       const tag = `[${vp.name}]`;
@@ -439,7 +431,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       }
       }
 
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.goto(BASE + FX.routes.accordion, { waitUntil: 'load' });
       const s = page.locator('.accordion summary');
       await s.nth(0).click();
       await s.nth(1).click();

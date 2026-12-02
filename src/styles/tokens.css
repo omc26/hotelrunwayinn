@@ -1,0 +1,180 @@
+/* =====================================================================================================
+   Hotel Runway Inn design tokens: the single source of every colour, type, space and motion value.
+   Documentation: docs/design-system.md. Primary authority: `apple-design`, with Montserrat mandated in
+   place of the system font (CLAUDE.md §2).
+
+   Colour rules (PROJECT_BRIEF.md §2, §16.5):
+   - The approved palette is charcoal #2B2A28 and champagne gold #D7B56D (sampled from the logo) plus white.
+     Only these three hex values may appear in the APPROVED block.
+   - Every other colour still in use is a prototype grey carried over from the proof of concept. Each one
+     stays in the PROVISIONAL block with its value unchanged, until the owner approves a replacement
+     (red and any further tokens are TBC). Never "fix" a provisional value by guessing a new one.
+   - Components use SEMANTIC tokens only, never primitives or literal colours (tests/tokens.cjs enforces it).
+   ===================================================================================================== */
+
+:root {
+  /* ---------- Colour: APPROVED primitives (owner decision log, 2026-12-02) ---------- */
+  --ri-charcoal: #2B2A28; /* sampled from the logo background */
+  --ri-gold: #D7B56D;     /* sampled champagne gold */
+  --ri-white: #FFFFFF;
+
+  /* ---------- Colour: PROVISIONAL prototype values (NOT approved; owner decision pending, §16.5) ---------- */
+  --provisional-canvas: #111;         /* page background */
+  --provisional-raised: #1c1c1c;      /* popover surface */
+  --provisional-text: #f2f2f2;        /* body text */
+  --provisional-muted: #b5b5b5;       /* secondary text */
+  --provisional-black: #000;          /* menu overlay ("full-screen black overlay", brief §4; black hex not sampled) */
+  --provisional-field: #151515;       /* search field */
+  --provisional-preview-a: #2b2b2b;   /* menu preview placeholder tone */
+  --provisional-preview-b: #474747;   /* menu preview placeholder tone */
+  --provisional-scrim-header: rgb(0 0 0 / .55); /* header legibility gradient over the hero */
+  --provisional-scrim-control: rgb(0 0 0 / .35);
+  --provisional-scrim-media: rgb(0 0 0 / .45);  /* video control over imagery */
+  --provisional-line-faint: rgb(255 255 255 / .15);
+  --provisional-line: rgb(255 255 255 / .2);
+  --provisional-line-medium: rgb(255 255 255 / .25);
+  --provisional-line-strong: rgb(255 255 255 / .35);
+  --provisional-line-control: rgb(255 255 255 / .4);
+  --provisional-line-media: rgb(255 255 255 / .3);
+  --provisional-hover: rgb(255 255 255 / .12);
+  --provisional-gold-track: rgb(215 181 109 / .14); /* the approved gold at 14% opacity: loader ring track */
+
+  /* ---------- Colour: SEMANTIC roles (the only colour tokens components may use) ---------- */
+  --color-canvas: var(--provisional-canvas);
+  --color-text: var(--provisional-text);
+  --color-text-muted: var(--provisional-muted);
+  --color-raised: var(--provisional-raised);
+  --color-overlay: var(--provisional-black);
+  --color-overlay-text: var(--ri-white);
+  --color-field: var(--provisional-field);
+  --color-brand: var(--ri-charcoal);          /* loader background: matches the logo's own background */
+  --color-accent: var(--ri-gold);             /* active navigation underline, loading indicator, highlights */
+  --color-accent-track: var(--provisional-gold-track);
+  --color-on-accent: var(--ri-charcoal);      /* text on a gold fill (7.3:1) */
+  --color-on-brand: var(--ri-white);          /* text on charcoal (14.3:1) */
+  --color-focus: var(--ri-white);
+  --color-line-faint: var(--provisional-line-faint);
+  --color-line: var(--provisional-line);
+  --color-line-medium: var(--provisional-line-medium);
+  --color-line-strong: var(--provisional-line-strong);
+  --color-line-control: var(--provisional-line-control);
+  --color-line-media: var(--provisional-line-media);
+  --color-hover: var(--provisional-hover);
+  --color-scrim-header: var(--provisional-scrim-header);
+  --color-scrim-control: var(--provisional-scrim-control);
+  --color-scrim-media: var(--provisional-scrim-media);
+  --color-preview-a: var(--provisional-preview-a);
+  --color-preview-b: var(--provisional-preview-b);
+  /* Never use gold as text or a fill behind text on white: 1.96:1 fails WCAG AA. */
+
+  /* ---------- Typography ---------- */
+  /* Montserrat for Latin script (self-hosted; --font-montserrat is defined by Astro's Fonts API with a
+     metric-matched fallback). Devanagari companion: TBC (§16.4, Phase 2); system fonts until then. */
+  --font-sans: var(--font-montserrat, sans-serif);
+  /* No Devanagari token until the companion font is chosen: Hindi glyphs fall back to the system font. */
+
+  /* Weights by role (brief §2): headings SemiBold/Bold, body Regular, navigation Medium, buttons SemiBold. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-body: var(--weight-regular);
+  --weight-nav: var(--weight-medium);
+  --weight-button: var(--weight-semibold);
+  --weight-heading: var(--weight-semibold);
+  --weight-display: var(--weight-bold);
+
+  /* Type scale. Each step sets size, leading and tracking as one set (apple-design §15): tracking tightens
+     and leading closes as size grows; small text opens up slightly. Sizes are in rem (plus a vw component
+     for headings), so they follow the visitor's text-size setting and browser zoom. Montserrat is wide, so
+     display tracking is a little tighter than Apple's SF values, and uppercase labels need positive tracking. */
+  --text-label-size: .75rem;      --text-label-leading: 1.4;  --text-label-tracking: .08em; /* uppercase only */
+  --text-caption-size: .8125rem;  --text-caption-leading: 1.45; --text-caption-tracking: .01em;
+  --text-footnote-size: .875rem;  --text-footnote-leading: 1.5; --text-footnote-tracking: .005em;
+  --text-body-size: 1rem;         --text-body-leading: 1.6;   --text-body-tracking: 0;
+  --text-lead-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); --text-lead-leading: 1.5;  --text-lead-tracking: -.005em;
+  --text-title-3-size: clamp(1.25rem, 1.15rem + .5vw, 1.5rem);    --text-title-3-leading: 1.3;  --text-title-3-tracking: -.01em;
+  --text-title-2-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);   --text-title-2-leading: 1.15; --text-title-2-tracking: -.015em;
+  --text-title-1-size: clamp(1.75rem, 1.2rem + 2.75vw, 3.25rem);  --text-title-1-leading: 1.1;  --text-title-1-tracking: -.02em;
+  --text-display-size: clamp(2rem, 1.1rem + 4.5vw, 4.5rem);       --text-display-leading: 1.04; --text-display-tracking: -.025em;
+  --text-nav-size: clamp(1.75rem, 1.2rem + 2.75vw, 3rem);         --text-nav-leading: 1.2;      --text-nav-tracking: -.015em;
+  --measure: 65ch;        /* comfortable line length for running text */
+  --measure-narrow: 45ch; /* captions, intros */
+
+  /* ---------- Space (4px grid, in rem so it scales with text) ---------- */
+  --space-3xs: .25rem;  /*  4 */
+  --space-2xs: .5rem;   /*  8 */
+  --space-xs: .75rem;   /* 12 */
+  --space-s: 1rem;      /* 16 */
+  --space-m: 1.5rem;    /* 24 */
+  --space-l: 2rem;      /* 32 */
+  --space-xl: 3rem;     /* 48 */
+  --space-2xl: 4rem;    /* 64 */
+  --space-3xl: 6rem;    /* 96 */
+  --space-4xl: 8rem;    /* 128 */
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem); /* vertical rhythm between page sections */
+
+  /* ---------- Layout ---------- */
+  /* Breakpoints (fixed by the brief, cannot be custom properties): 640px tablet, 900px menu split,
+     1024px desktop. */
+  --gutter: 16px;            /* page side margin: 16 / 24 / 32px (see below); never less than the safe area */
+  --container: 80rem;        /* 1280px content width */
+  --container-wide: 100rem;  /* 1600px for full-bleed editorial grids */
+  --header-h: 88px;          /* header and logo sizes: owner-approved (brief §4) */
+  --logo-h: 72px;
+  --target-min: 44px;        /* minimum touch target (brief §10) */
+
+  /* ---------- Shape ---------- */
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-pill: 999px;
+  --line-width: 1px;
+
+  /* ---------- Focus ---------- */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* ---------- Motion (apple-design §4, §14) ---------- */
+  /* Default curve: a critically damped spring (damping 1.0, response 0.4s), sampled into linear().
+     It settles in about 590ms with no overshoot. Browsers without linear() (before Safari 17.2) fall back
+     to the initial `ease` because the var() is invalid at computed time, so nothing breaks. */
+  --ease-spring: linear(0, .1145 6.25%, .3209 12.5%, .5166 18.75%, .6712 25%, .7832 31.25%, .8602 37.5%, .9114 43.75%, .9445 50%, .9657 56.25%, .9789 62.5%, .9872 68.75%, .9922 75%, .9953 81.25%, .9972 87.5%, .9983 93.75%, 1);
+  --dur-spring: 590ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);   /* entering, fading in: fast start, gentle settle */
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1); /* moving between two resting places */
+  --dur-instant: 100ms;  /* press feedback */
+  --dur-short: 250ms;    /* menus, small state changes */
+  --dur-medium: 450ms;   /* overlay fades */
+  --dur-long: 600ms;     /* media cross-fades */
+  --dur-logo: 900ms;     /* loader-to-header logo travel (mirrored in src/scripts/loader.ts) */
+
+  /* ---------- Layers ---------- */
+  --z-loader: 20;
+  --z-header-loading: 25;
+  --z-logo-loading: 26;
+  --z-header: 30;
+  --z-overlay: 50;
+  --z-skip: 100;
+
+  color-scheme: dark;
+}
+
+/* Approved header and logo sizes (brief §4) and the matching page gutters. */
+@media (min-width: 640px) { :root { --header-h: 104px; --logo-h: 88px; --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --header-h: 120px; --logo-h: 104px; --gutter: 32px; } }
+
+/* Visitor preferences (brief §10; apple-design §14). Only existing token values are re-mapped: no new colours. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-text-muted: var(--color-text);
+    --color-line: var(--color-line-control);
+    --color-line-faint: var(--color-line-control);
+    --color-line-medium: var(--color-line-control);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-scrim-control: var(--color-canvas);
+    --color-scrim-media: var(--color-canvas);
+  }
+}

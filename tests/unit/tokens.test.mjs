@@ -1,0 +1,92 @@
+// Design-token rules (src/styles/tokens.css, docs/design-system.md). Run: npm run test:unit
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+
+const TOKENS = 'src/styles/tokens.css';
+const css = readFileSync(TOKENS, 'utf8');
+const root = css.slice(css.indexOf(':root {'), css.indexOf('\n}', css.indexOf(':root {')));
+const defs = Object.fromEntries([...root.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const resolve = (name, seen = []) => {
+  const v = defs[name];
+  assert.ok(v !== undefined, `token ${name} is not defined (via ${seen.join(' → ')})`);
+  const ref = v.match(/^var\((--[a-z0-9-]+)\)$/);
+  return ref ? resolve(ref[1], [...seen, name]) : v;
+};
+const hexes = (s) => [...s.matchAll(/#([0-9a-f]{3}|[0-9a-f]{6})\b/gi)].map((m) => m[1].toUpperCase());
+
+test('approved block holds exactly the owner-approved colours: charcoal, champagne gold, white', () => {
+  const block = css.slice(css.indexOf('APPROVED primitives'), css.indexOf('PROVISIONAL prototype values'));
+  assert.deepEqual([...new Set(hexes(block))].sort(), ['2B2A28', 'D7B56D', 'FFFFFF']);
+  assert.equal(resolve('--ri-charcoal'), '#2B2A28');
+  assert.equal(resolve('--ri-gold'), '#D7B56D');
+});
+
+test('every colour value outside the approved block is a named provisional token', () => {
+  for (const [name, value] of Object.entries(defs)) {
+    if (!/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(value)) continue;
+    assert.ok(name.startsWith('--ri-') || name.startsWith('--provisional-'), `${name}: ${value} is a raw colour outside the approved/provisional blocks`);
+  }
+});
+
+const srcFiles = readdirSync('src', { recursive: true }).map((f) => path.join('src', f)).filter((f) => /\.(css|astro)$/.test(f) && f !== path.normalize(TOKENS));
+// CSS text of a file: whole file for .css; <style> blocks and style="" attributes for .astro.
+const cssOf = (f) => {
+  const s = readFileSync(f, 'utf8');
+  if (f.endsWith('.css')) return s.replace(/\/\*[\s\S]*?\*\//g, '');
+  return [...s.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g), ...s.matchAll(/\sstyle="([^"]*)"/g)].map((m) => m[1]).join('\n');
+};
+
+test('no colour literals anywhere in src/ except tokens.css', () => {
+  const found = [];
+  for (const f of srcFiles) {
+    const text = cssOf(f);
+    for (const m of text.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch|color-mix)\(|:\s*(?:black|white|red|gold|gr[ae]y|silver)\b/gi)) found.push(`${f}: ${m[0]}`);
+  }
+  assert.deepEqual(found, []);
+});
+
+test('components use semantic tokens only (never --ri-* or --provisional-* directly)', () => {
+  const found = [];
+  for (const f of srcFiles) for (const m of cssOf(f).matchAll(/var\((--(?:ri|provisional)-[a-z0-9-]+)/g)) found.push(`${f}: ${m[1]}`);
+  assert.deepEqual(found, []);
+});
+
+test('every token referenced in src/ is defined', () => {
+  const generated = new Set(['--font-montserrat', '--ring', '--flow-space', '--cluster-space', '--grid-gap', '--grid-min']); // set by Astro, inline script or per-use
+  const missing = [];
+  for (const f of [...srcFiles, TOKENS]) for (const m of cssOf(f).matchAll(/var\((--[a-z0-9-]+)/g)) if (!(m[1] in defs) && !generated.has(m[1])) missing.push(`${f}: ${m[1]}`);
+  assert.deepEqual([...new Set(missing)], []);
+});
+
+// WCAG 2.2 relative luminance and contrast.
+const lum = (hex) => {
+  const h = hex.replace('#', '');
+  const full = h.length === 3 ? [...h].map((c) => c + c).join('') : h;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+test('every text/background pairing in use meets WCAG 2.2 AA', () => {
+  // [foreground, background, minimum]: 4.5 for text, 3 for non-text (focus ring, indicator, underline).
+  const pairs = [
+    ['--color-text', '--color-canvas', 4.5], ['--color-text-muted', '--color-canvas', 4.5],
+    ['--color-text', '--color-raised', 4.5], ['--color-text-muted', '--color-raised', 4.5],
+    ['--color-overlay-text', '--color-overlay', 4.5], ['--color-text-muted', '--color-overlay', 4.5],
+    ['--color-overlay-text', '--color-field', 4.5], ['--color-canvas', '--color-text', 4.5], // skip link
+    ['--color-on-accent', '--color-accent', 4.5], ['--color-on-brand', '--color-brand', 4.5],
+    ['--color-accent', '--color-canvas', 4.5], ['--color-accent', '--color-overlay', 3], ['--color-accent', '--color-brand', 3],
+    ['--color-focus', '--color-canvas', 3], ['--color-focus', '--color-overlay', 3], ['--color-focus', '--color-brand', 3],
+  ];
+  const report = pairs.map(([fg, bg, min]) => ({ fg, bg, min, ratio: contrast(resolve(fg), resolve(bg)) }));
+  const failing = report.filter((r) => r.ratio < r.min).map((r) => `${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} < ${r.min}`);
+  assert.deepEqual(failing, []);
+});
+
+test('approved palette: gold on white is never used (1.96:1 fails AA)', () => {
+  assert.ok(contrast('#D7B56D', '#FFFFFF') < 3);
+  assert.ok(Math.abs(contrast('#D7B56D', '#2B2A28') - 7.32) < 0.05);
+  assert.ok(Math.abs(contrast('#FFFFFF', '#2B2A28') - 14.33) < 0.05);
+});

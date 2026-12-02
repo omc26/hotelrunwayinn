@@ -1,0 +1,36 @@
+---
+// Renders one hotel fact from src/facts/registry.ts, with its status made visible on staging.
+//   Confirmed → the value (links become <a>, lists become <ul>).
+//   Verify    → staging: the value plus a visible "Verify" flag. Production: build error.
+//   TBC       → staging: a visible [TBC: …] placeholder, excluded from search. Production: build error.
+// The data-fact-* attributes let scripts/check-release.mjs and the tests audit every built page.
+import { presentFact, type FactId, type FactLink } from '../facts';
+
+interface Props {
+  id: FactId;
+  /** Render a link value as plain text instead of <a> (e.g. inside another link). */
+  plain?: boolean;
+  /** Extra classes, e.g. for a list's layout. */
+  class?: string;
+}
+const { id, plain = false, class: className } = Astro.props;
+const shown = presentFact(id);
+const status = shown.kind === 'value' ? 'confirmed' : shown.kind === 'flagged' ? 'verify' : 'tbc';
+const value = shown.kind === 'placeholder' ? null : shown.value;
+const isList = Array.isArray(value);
+const link = value && !isList && typeof value === 'object' ? (value as FactLink) : null;
+const external = link?.href.startsWith('https://');
+const Wrapper = isList ? 'div' : 'span';
+---
+{shown.kind === 'placeholder' ? (
+  <span class:list={['fact', 'fact-tbc', className]} data-fact={id} data-fact-status="tbc" data-pagefind-ignore>{shown.text}</span>
+) : (
+  <Wrapper class:list={['fact', className]} data-fact={id} data-fact-status={status}>
+    {isList ? (
+      <ul role="list">{(value as readonly string[]).map((item) => <li>{item}</li>)}</ul>
+    ) : link && !plain ? (
+      <a href={link.href} {...(external ? { rel: 'noopener' } : {})}>{link.text}</a>
+    ) : link ? link.text : value}
+    {status === 'verify' && <span class="fact-flag" data-pagefind-ignore>Verify<span class="visually-hidden">: to be checked before launch</span></span>}
+  </Wrapper>
+)}

@@ -1,0 +1,22 @@
+/* Utilities layer: single-purpose classes that win over components. */
+@layer utilities {
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+
+  /* Text styles: one class per step of the type scale (size + leading + tracking + weight together).
+     Use them when the visual level differs from the heading level the document outline needs. */
+  .text-display { font-size: var(--text-display-size); line-height: var(--text-display-leading); letter-spacing: var(--text-display-tracking); font-weight: var(--weight-display); }
+  .text-title-1 { font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); font-weight: var(--weight-heading); }
+  .text-title-2 { font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); letter-spacing: var(--text-title-2-tracking); font-weight: var(--weight-heading); }
+  .text-title-3 { font-size: var(--text-title-3-size); line-height: var(--text-title-3-leading); letter-spacing: var(--text-title-3-tracking); font-weight: var(--weight-heading); }
+  .text-lead { font-size: var(--text-lead-size); line-height: var(--text-lead-leading); letter-spacing: var(--text-lead-tracking); }
+  .text-body { font-size: var(--text-body-size); line-height: var(--text-body-leading); letter-spacing: var(--text-body-tracking); }
+  .text-footnote { font-size: var(--text-footnote-size); line-height: var(--text-footnote-leading); letter-spacing: var(--text-footnote-tracking); }
+  .text-caption { font-size: var(--text-caption-size); line-height: var(--text-caption-leading); letter-spacing: var(--text-caption-tracking); }
+  .text-label { font-size: var(--text-label-size); line-height: var(--text-label-leading); letter-spacing: var(--text-label-tracking); font-weight: var(--weight-semibold); text-transform: uppercase; }
+  .text-muted { color: var(--color-text-muted); }
+  .text-accent { color: var(--color-accent); } /* only on charcoal or darker: never on white (1.96:1) */
+  .tabular { font-variant-numeric: tabular-nums; } /* aligned figures: prices, hours, phone numbers */
+}

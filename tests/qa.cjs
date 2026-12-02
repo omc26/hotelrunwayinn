@@ -6,11 +6,14 @@ const { devices } = pw;
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const FX = require('./fixtures.cjs'); // page-specific routes and search terms
 
 const ENGINE = process.env.QA_BROWSER || 'chromium';
 const PORT = 4329;
 const ORIGIN = `http://localhost:${PORT}`;
 const BASE = `${ORIGIN}/hotelrunwayinn/`;
+const HERO = BASE + FX.routes.hero;
+const SECONDARY = BASE + FX.routes.secondary;
 const SHOTS = process.env.QA_SHOTS || '';
 const results = [];
 const notes = [];
@@ -137,7 +140,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         check('2 Keyboard', `[${label}] /${r} focus never hidden behind the fixed header (WCAG 2.4.11)`, obscured.length === 0, obscured.join(', ') || 'none hidden');
       }
       // Skip link moves keyboard focus into the main content.
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.goto(SECONDARY, { waitUntil: 'load' });
       await page.keyboard.press('Tab');
       await page.keyboard.press('Enter');
       await page.keyboard.press('Tab');
@@ -157,20 +160,21 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       check('2 Keyboard', `[${label}] Space opens menu; Escape closes and returns focus`, s1.open && s1.focus === 'nav-close' && !s2.open && s2.focus === 'menu-button', `${JSON.stringify(s1)} → ${JSON.stringify(s2)} (passed through "${link}")`);
       await page.keyboard.press('Enter');
       await page.keyboard.press('Tab');
-      await page.keyboard.press('Enter'); // first nav link: Home
-      await page.waitForURL(BASE, { timeout: 3000 }).catch(() => {});
-      check('2 Keyboard', `[${label}] menu link followed with Enter`, page.url() === BASE, page.url());
+      await page.keyboard.press('Enter'); // first nav link
+      const firstLink = BASE + FX.firstNavLink.route;
+      await page.waitForURL(firstLink, { timeout: 3000 }).catch(() => {});
+      check('2 Keyboard', `[${label}] menu link followed with Enter`, page.url() === firstLink, page.url());
       // Escape inside a filled search field: first clears, second closes.
       await page.focus('.menu-button');
       await page.keyboard.press('Enter');
-      await page.fill('#nav-search-input', 'garden');
+      await page.fill('#nav-search-input', FX.search.anyHit);
       await page.keyboard.press('Escape');
       const e1 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, value: document.querySelector('#nav-search-input').value }));
       await page.keyboard.press('Escape');
       const e2 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, focus: document.activeElement.className }));
       check('2 Keyboard', `[${label}] Escape in search: 1st clears text, 2nd closes menu, focus returns`, (e1.open && e1.value === '' && !e2.open && e2.focus === 'menu-button') || (!e1.open && e2.focus === 'menu-button'), `${JSON.stringify(e1)} → ${JSON.stringify(e2)}`);
       // Video control by keyboard.
-      await page.goto(BASE, { waitUntil: 'load' });
+      await page.goto(HERO, { waitUntil: 'load' });
       await page.waitForSelector('.video-toggle:not([hidden])', { timeout: 6000 }).catch(() => {});
       const vt = await page.$('.video-toggle:not([hidden])');
       if (vt) {
@@ -184,8 +188,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         const l3 = await vt.getAttribute('aria-label');
         check('2 Keyboard', `[${label}] video control toggles with Enter and Space`, l1 !== l2 && l2 !== l3 && l1 === l3, `${l1} → ${l2} → ${l3}`);
       } else check('2 Keyboard', `[${label}] video control toggles with Enter and Space`, false, 'control never appeared');
-      // Accordion with keyboard (sample page).
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      // Accordion with keyboard.
+      await page.goto(BASE + FX.routes.accordion, { waitUntil: 'load' });
       await page.focus('.accordion summary');
       await page.keyboard.press('Space');
       const acc = await page.$$eval('.accordion details', (d) => d.map((x) => x.open));
@@ -196,9 +200,9 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
     // ---------- 3. Reduced motion ----------
     {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      await ctx.route(/placeholder-hero.*\.(avif|webp|jpg)$/, async (r) => { await new Promise((x) => setTimeout(x, 800)); r.continue(); });
+      await ctx.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, 800)); r.continue(); });
       const page = await ctx.newPage();
-      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.goto(HERO, { waitUntil: 'commit' });
       await page.waitForSelector('.site-logo');
       const moving = new Set(); let logoTransformed = false;
       const t0 = Date.now();
@@ -225,7 +229,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       check('3 Reduced motion', 'hero video does not autoplay (still frame)', vid.paused && !vid.src, JSON.stringify(vid));
       // Cross-page transitions: follow a link and confirm no view transition starts.
       await page.evaluate(() => { window.__vt = false; addEventListener('pageswap', (e) => { window.__vt = !!e.viewTransition; }); });
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.goto(SECONDARY, { waitUntil: 'load' });
       const vtRule = await page.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.media && /no-preference/.test(r.media.mediaText) && /@view-transition/.test(r.cssText)));
       check('3 Reduced motion', 'cross-page view transitions only declared for no-preference', vtRule, vtRule ? '@view-transition sits inside (prefers-reduced-motion: no-preference)' : 'rule not found');
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/reduced-motion-home.png` });
@@ -261,7 +265,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.waitForTimeout(400); // the menu fades out over 250ms
       const hidden = await page.$eval('#site-nav', (d) => getComputedStyle(d).display === 'none');
       check('4 Fallbacks', '[JS disabled] close link hides the menu', hidden);
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.goto(SECONDARY, { waitUntil: 'load' });
       const nav = await page.$$eval('main a, .accordion summary', (e) => e.length);
       check('4 Fallbacks', '[JS disabled] nested page renders with content and accordion', nav > 0);
       await ctx.close();
@@ -277,14 +281,14 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
     ]) {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await ctx.addInitScript(init);
-      await ctx.route(/\/hotelrunwayinn\/(sample\/)?$/, async (route) => {
+      await ctx.route((u) => u.href === HERO || u.href === SECONDARY, async (route) => {
         const res = await route.fetch();
         let html = (await res.text()).replace(/\s(commandfor|command)="[^"]*"/g, '');
         if (strip) html = html.replace(/<script type="module"[^>]*>[\s\S]*?<\/script>/g, '');
         route.fulfill({ response: res, body: html });
       });
       const page = await ctx.newPage();
-      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.goto(SECONDARY, { waitUntil: 'load' });
       await seen(page);
       await page.focus('.menu-button');
       await page.keyboard.press('Enter');
@@ -307,7 +311,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await setup(ctx);
       const page = await ctx.newPage();
       const errors = []; page.on('pageerror', (e) => errors.push(e.message));
-      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.goto(HERO, { waitUntil: 'commit' });
       await page.waitForSelector('.site-logo');
       let maxLogos = 0; const t0 = Date.now(); let cleared = null;
       while (Date.now() - t0 < expectEnd) {
@@ -321,7 +325,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await ctx.close();
     };
     // Delayed JavaScript: the main thread is blocked for 3s before the loader script runs.
-    await runCase('JS delayed 3s', (ctx) => ctx.route(BASE, async (route) => {
+    await runCase('JS delayed 3s', (ctx) => ctx.route(HERO, async (route) => {
       const res = await route.fetch(); let html = await res.text();
       html = html.replace('<main', '<script>var __t=Date.now();while(Date.now()-__t<3000){}</script><main');
       route.fulfill({ response: res, body: html });
@@ -342,7 +346,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       Element.prototype.animate = function (...a) { const an = orig.apply(this, a); an.pause(); return an; };
     }), 9000);
     // Loader script fails to load / errors.
-    await runCase('loader script errors', (ctx) => ctx.route(BASE, async (route) => {
+    await runCase('loader script errors', (ctx) => ctx.route(HERO, async (route) => {
       const res = await route.fetch(); let html = await res.text();
       html = html.replace('<main', '<script>window.__pocLoaderActive=true;</script><main'); // loader claims control, then never finishes
       html = html.replace(/<script type="module">[^<]*__pocLoaderActive[\s\S]*?<\/script>/, '');
@@ -415,6 +419,47 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         }
       }
       check('5 Pages paths', 'URL convention: every internal link base-absolute with trailing slash; canonical/hreflang absolute https with trailing slash', issues.length === 0, issues.join(' | ') || 'consistent');
+      await ctx.close();
+    }
+
+    // ---------- 6. Typography (brief §2: Montserrat; weights by role; self-hosted) ----------
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      const fontRequests = [];
+      page.on('requestfinished', async (r) => { if (r.resourceType() === 'font') fontRequests.push({ url: r.url(), status: (await r.response())?.status() }); });
+      page.on('requestfailed', (r) => { if (r.resourceType() === 'font') fontRequests.push({ url: r.url(), status: 'failed' }); });
+      await page.goto(HERO, { waitUntil: 'load' });
+      await seen(page);
+      await page.reload({ waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const t = await page.evaluate(async () => {
+        const family = getComputedStyle(document.body).fontFamily.split(',')[0].trim().replace(/"/g, '');
+        await document.fonts.load(`16px "${family}"`, '₹');
+        // A glyph comes from Montserrat if its width does not change when the generic fallback does.
+        const c = document.createElement('canvas').getContext('2d');
+        const w = (fb) => { c.font = `32px "${family}", ${fb}`; return c.measureText('₹').width; };
+        const faces = [...document.fonts].filter((f) => f.family.replace(/"/g, '') === family);
+        const cs = (sel) => { const e = document.querySelector(sel); return e && getComputedStyle(e); };
+        document.querySelector('.menu-button').click();
+        const nav = cs('.nav-links a');
+        const res = {
+          family,
+          loaded: faces.filter((f) => f.status === 'loaded').map((f) => `${f.style}/${f.unicodeRange.slice(0, 11)}`),
+          rupeeInMontserrat: w('monospace') === w('serif'),
+          body: cs('body').fontWeight, h1: cs('h1').fontWeight, h1Tracking: parseFloat(cs('h1').letterSpacing),
+          nav: nav.fontWeight, button: cs('.nav-close').fontWeight,
+          navFamily: nav.fontFamily.split(',')[0].replace(/"/g, ''),
+        };
+        document.querySelector('#site-nav').close();
+        return res;
+      });
+      check('6 Typography', 'Montserrat is the rendered family, and its upright latin face is loaded', /^Montserrat-/.test(t.family) && t.navFamily === t.family && t.loaded.some((l) => l.startsWith('normal/U+0-FF')), JSON.stringify({ family: t.family, loaded: t.loaded }));
+      check('6 Typography', 'weights by role: body 400, headings 600/700, navigation 500, buttons 600', t.body === '400' && ['600', '700'].includes(t.h1) && t.nav === '500' && t.button === '600', JSON.stringify({ body: t.body, h1: t.h1, nav: t.nav, button: t.button }));
+      check('6 Typography', 'display heading tracking is negative (size-specific tracking)', t.h1Tracking < 0, `${t.h1Tracking}px`);
+      check('6 Typography', 'the rupee sign ₹ is drawn by Montserrat (latin-ext), not a fallback font', t.rupeeInMontserrat);
+      const offsite = fontRequests.filter((r) => !r.url.startsWith(`${ORIGIN}/hotelrunwayinn/_astro/fonts/`) || !(r.status < 400)); // 304 = revalidated from cache
+      check('6 Typography', 'every font request is self-hosted under the base and succeeds', fontRequests.length > 0 && offsite.length === 0, `${fontRequests.length} font requests${offsite.length ? '; bad: ' + JSON.stringify(offsite) : ''}`);
       await ctx.close();
     }
 

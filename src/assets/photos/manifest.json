@@ -1,0 +1,6 @@
+{
+  "$comment": "Photo register. Schema and rules: src/assets/photos/README.md. Checked by scripts/check-photos.mjs before every build.",
+  "originals": [],
+  "derivatives": [],
+  "external": []
+}

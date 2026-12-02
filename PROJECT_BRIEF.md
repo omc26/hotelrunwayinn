@@ -452,6 +452,23 @@ Format: date — decision.
   while content is still being completed. No `noindex` directives are added just to keep staging out
   of search engines (§9). All rules against invented hotel facts and misleading content still apply.
 
+- **2026-12-02** — **Production Step 1 (foundations) authorised**, on branch `claude/ri-production-build`
+  from the POC at `66a38c1`. Scope: design system, self-hosted Montserrat, colour tokens for confirmed
+  colours only, the Confirmed / *Verify* / TBC fact architecture with a production gate, the photography
+  originals/derivatives structure, and test suites prepared for real pages. Shared website structure and
+  page implementation are not part of Step 1.
+- **2026-12-02** — **Step 1 review: constraints confirmed.**
+  - **Staging fact indicators:** visible *Verify* and TBC indicators are acceptable on indexable staging
+    pages. They must stay visible and must never be presented as verified facts. The production
+    release gate continues to block unresolved facts.
+  - **Location wording:** keep "Babatpur, Varanasi, India" and "the airport is within walking distance"
+    as recorded (§1, §6). The exact airport distance, travel time and route stay TBC until verified
+    (§16.7).
+  - **Red:** not approved as a UI colour. No red interface token is introduced. The red in the logo
+    itself is unaffected (§2).
+  - **Steps:** Step 1 (foundations) is authorised and completed. Step 2 (shared website structure) and
+    page implementation each require separate, explicit owner authorisation.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
@@ -509,9 +526,10 @@ content is placeholder.
     the Phase 2 language dropdown. Keyboard behaviour passed in Chromium; screen-reader behaviour is
     unverified.
   - Live GitHub Pages routing (see URL convention below).
-- **Still to decide before production:** real content (§16), the Montserrat and Devanagari fonts,
-  colour tokens beyond charcoal and gold (the menu, search and preview panels still use prototype
-  greys), and the gallery lightbox (PhotoSwipe or custom).
+- **Still to decide before production:** real content (§16), the Devanagari font, colour tokens beyond
+  charcoal, gold and white (the page background, text greys, menu overlay, lines and scrims still use the
+  prototype values, kept as named provisional tokens; a production build fails while they are in use), and
+  the gallery lightbox (PhotoSwipe or custom). Montserrat is now self-hosted (Step 1).
 
 ### Browser support (from MDN browser-compat-data 8.1.11; only Chromium actually tested)
 
