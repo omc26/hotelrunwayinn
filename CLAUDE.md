@@ -28,8 +28,8 @@ brief only when whole-project context is needed.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
   - Latest results (Step 3 + homepage refinements): unit 22/22; static site audit 114/114 (English-only) and
-    132/132 (Phase 2); prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 174/174
-    (English-only) and 188/188 (Phase 2, including typography, shared-structure, page and replay checks).
+    132/132 (Phase 2); prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 175/175
+    (English-only) and 189/189 (Phase 2, including typography, shared-structure, page and replay checks).
     Chromium only.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).

@@ -769,7 +769,33 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         document.removeEventListener('click', stop); sessionStorage.removeItem('ri-replay-opening');
         return { modified, plain };
       });
-      check('8 Pages', 'logo replay: only a plain click asks for it (new-tab / modified clicks do not)', flags.modified === null && flags.plain === '1', JSON.stringify(flags));
+      check('8 Pages', 'logo replay: only a plain click asks for it (new-tab / modified clicks do not); the flag is the click time',
+        flags.modified === null && Math.abs(Date.now() - Number(flags.plain)) < 5000, JSON.stringify(flags));
+      // Expiry: a cancelled/abandoned logo navigation must not replay on a later, ordinary visit to the homepage.
+      const exp = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const e = await exp.newPage();
+      const eSnap = () => e.evaluate(() => ({ path: location.pathname, loading: document.documentElement.classList.contains('js-loading'), starts: (window.__pocLoaderEvents || []).filter((x) => x.endsWith(':start')).length, flag: sessionStorage.getItem('ri-replay-opening') }));
+      await e.goto(BASE, { waitUntil: 'load' }); await e.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 8000 });
+      await e.goto(BASE + 'rooms/', { waitUntil: 'load' });
+      await e.evaluate(() => { document.addEventListener('click', (ev) => ev.preventDefault(), { once: true }); document.querySelector('.site-logo').click(); });
+      const abandoned = await e.evaluate(() => sessionStorage.getItem('ri-replay-opening'));
+      await e.waitForTimeout(10600);
+      await e.click('.menu-button'); await e.waitForTimeout(300);
+      await e.click('.nav-links a[data-key="home"]'); await e.waitForURL(BASE);
+      const afterAbandon = await eSnap();
+      for (const bad of [String(Date.now() - 60000), 'yes', String(Date.now() + 60000)]) {
+        await e.evaluate((v) => sessionStorage.setItem('ri-replay-opening', v), bad);
+        await e.reload({ waitUntil: 'domcontentloaded' });
+        const st = await eSnap();
+        if (st.loading || st.starts || st.flag !== null) afterAbandon.badFlag = `${bad} → ${JSON.stringify(st)}`;
+      }
+      await e.goto(BASE + 'dine/', { waitUntil: 'load' });
+      await e.click('.site-logo'); await e.waitForURL(BASE);
+      const success = await eSnap();
+      check('8 Pages', 'logo replay flag expires: an abandoned logo click does not replay a later ordinary homepage visit; stale or malformed flags are ignored and removed; a real logo click still replays',
+        abandoned && !afterAbandon.loading && afterAbandon.starts === 0 && afterAbandon.flag === null && !afterAbandon.badFlag && success.loading && success.starts === 1 && success.flag === null,
+        JSON.stringify({ abandoned: !!abandoned, afterAbandon, success }));
+      await exp.close();
       await c.close();
 
       const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });

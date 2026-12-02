@@ -85,10 +85,17 @@ const logoSizes = 'min(31.3vmin, 161px)';
         d.classList.add('js');
         // Header overlay state (src/scripts/header.ts) is decided before first paint, so it never flashes.
         if ('IntersectionObserver' in window) d.classList.add('header-live');
-        // Logo replay (owner request): a plain click on the RI logo sets a one-time flag (SiteHeader.astro). It is
-        // consumed on every page, so it can never fire later, and replays the opening only on the homepage.
+        // Logo replay (owner request): a plain click on the RI logo stores the time of the click (SiteHeader.astro).
+        // The flag is removed on every page load, whatever its state, so it is consumed exactly once, and it replays
+        // the opening only on the homepage and only within 10 seconds of the click. Expired or malformed flags (for
+        // example from a cancelled or abandoned logo navigation) are ignored.
         var replay = false;
-        try { replay = sessionStorage.getItem('ri-replay-opening') === '1'; sessionStorage.removeItem('ri-replay-opening'); } catch (e) {}
+        try {
+          var clickedAt = Number(sessionStorage.getItem('ri-replay-opening'));
+          sessionStorage.removeItem('ri-replay-opening');
+          var age = Date.now() - clickedAt;
+          replay = clickedAt > 0 && age >= 0 && age <= 10000;
+        } catch (e) {}
         if (d.hasAttribute('data-no-loader')) return;
         var seen = false;
         try { seen = sessionStorage.getItem('poc-loader-seen') === '1'; } catch (e) {}

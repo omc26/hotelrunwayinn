@@ -78,7 +78,8 @@ const langHref = (l: Lang) => (path !== null && (l === 'en' || hindiRoutes.has(p
     if (!logo) return;
     logo.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      try { sessionStorage.setItem('ri-replay-opening', '1'); } catch (err) {}
+      // The time of the click: the homepage honours it only briefly (see the bootstrap in BaseLayout.astro).
+      try { sessionStorage.setItem('ri-replay-opening', String(Date.now())); } catch (err) {}
     });
   })();
 </script>
