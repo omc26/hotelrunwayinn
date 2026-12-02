@@ -61,9 +61,12 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 | Simply Benares hours verified | Dine | §16.8 |
 | Room details: occupancy, beds, amenities and inclusions; Junior Family Suite name; area verification | Rooms & Suites | §16.6, §16.15, §16.16 |
 | Check-in and check-out times | Rooms & Suites | §16.17 |
-| Aqua Lounge form fields, the Basin form, any response-time commitment | Party enquiry form | §16.18 |
+| Aqua Lounge form: Basin form endpoint, fields, spam method, consent wording, response time (blockers B1–B6 in `docs/step4-owner-inputs.md`) | Party enquiry form | §8, §16.18 |
 | Airport transfer enquiry contact; airport walking distance and route | Location & Contact | §6, §16.7 |
 | Legal entity; legal page content; the Indian lawyer's review | Privacy, Cookie and Terms pages; copyright line | §16.2, §16.14 |
 | Remaining colour decisions (17 provisional tokens) | Production colour gate | §16.5 |
 | Owner approval of every `<Draft>` passage (listed by `grep -rn "<Draft" src/pages`) | Production copy gate | Step 3 |
 | Production domain and redirect method | Canonicals at migration | §16.3 |
+| Review of the robots.txt training-crawler list | Production robots.txt | §9 |
+
+The full Step 4 audit, with the exact format for each input and where it is entered, is in `docs/step4-owner-inputs.md`.

@@ -117,3 +117,14 @@ It also warns while `site` is still the staging host: the production domain is T
 
 As of Step 1, a production build is expected to fail on items 3 and 5. That is the gate working: the real
 pages and the colour decisions do not exist yet.
+
+## Menus (Step 4)
+
+Menus live in `src/menus/index.ts` as typed data (`src/menus/rules.ts`: restaurant → categories → items, prices
+in rupees). `publishable()` accepts a menu only when it is marked approved (with who approved it and the date) and
+passes `validateMenu()`: a recorded source, no empty categories, unique category ids, named items, positive prices
+with at most two decimals. Prices are the one price exception the brief allows (§3 Prices:
+approved Simply Benares and Satvik Bhoj menu prices). They render only inside `.menu-price` within an approved menu;
+`tests/site.cjs` fails on any other `₹`. Until a menu is supplied, Dine shows its TBC.
+
+Owner inputs still needed for every TBC and Verify fact, with formats: `docs/step4-owner-inputs.md`.

@@ -255,3 +255,11 @@ Not animated, deliberately: search results, facts, contact details, and anything
 | Red Dot Tours | Editorial pacing: full-bleed moments, quiet centred text, large type over imagery | Homepage |
 | Hotel 6000 | Close control in the trigger's place; brief link entrance; contextual previews | Menu |
 | Story Hero | One restrained trust line inside the hero copy, never a badge | `GoogleTrust.astro` |
+
+## Step 4 components
+
+| Component | Behaviour | Motion | Reduced motion / no JavaScript |
+|---|---|---|---|
+| `ClickToLoadMap.astro` | Nothing loads from Google until "Show the map" is pressed; a notice names Google Maps first. The iframe is titled and receives focus. Only `https://www.google.com/maps/embed?…` values are accepted. TBC frame until `location.map` is Confirmed. | None | Without JavaScript the button is hidden; the directions link (once Confirmed) still works |
+| `MenuBook.astro` + `menu-nav.ts` | Sticky category bar (`aria-current` on the section in view; a clicked category stays current until the visitor scrolls). Prices only in `.menu-price`, only from approved menus (`src/menus/`). | Smooth scroll to a category | Instant jump; plain anchor links |
+| `Lightbox.astro` + `lightbox.ts` | Modal `<dialog>`, counter "n of N" (live region), 44px close/previous/next, arrows/Home/End, wrap-around, focus returned on close. Swipe tracks 1:1 with rubber-band at the ends; commits at 25% width or 0.5 px/ms. Comparison with PhotoSwipe: `docs/lightbox-evaluation.md`. | Settle with `--ease-out` | Instant change (tracking stays); without JavaScript thumbnails link to the full image |
