@@ -35,8 +35,8 @@ brief only when whole-project context is needed.
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and
     live GitHub Pages routing checks. Never assume native APIs alone meet every interaction requirement.
-  - Still to be tested before choosing: the gallery lightbox, PhotoSwipe compared against a custom
-    native-dialog lightbox.
+  - Gallery lightbox: PhotoSwipe compared against a native `<dialog>` lightbox in Chromium (Step 4); the native
+    lightbox was adopted (`docs/lightbox-evaluation.md`). Firefox, Safari and real devices are untested.
 - **Production implementation: Step 1 (foundations) authorised and completed** (owner, 2026-12-02), on branch
   `claude/ri-production-build` (from the POC at `66a38c1`). In place: design tokens and layered CSS
   (`docs/design-system.md`), self-hosted Montserrat, the fact registry with its staging/production gate and

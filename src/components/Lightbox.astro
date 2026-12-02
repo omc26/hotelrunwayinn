@@ -1,0 +1,50 @@
+---
+// Full-screen gallery lightbox (brief §6 Gallery): previous/next, swipe on touch, full keyboard support.
+// Native <dialog> (focus containment, Escape, inert background) plus src/scripts/lightbox.ts for navigation and the
+// swipe gesture. Chosen over PhotoSwipe after a side-by-side test: docs/lightbox-evaluation.md.
+// Items are owner-approved photographs (getPhoto) or, on the test page only, the neutral placeholder graphic.
+// Each thumbnail is a real link to the full image, so the gallery still works without JavaScript.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface LightboxItem { image: ImageMetadata; alt: string; credit?: string }
+interface Props { items: LightboxItem[]; label: string; id?: string }
+const { items, label, id = 'lightbox' } = Astro.props;
+const prepared = await Promise.all(items.map(async (it) => {
+  const full = await getImage({ src: it.image, width: Math.min(it.image.width, 2400), format: 'webp' });
+  const thumb = await getImage({ src: it.image, width: 800, format: 'webp' });
+  return { ...it, full: full.src, thumb: thumb.src, w: it.image.width, h: it.image.height };
+}));
+---
+<ul class="masonry lightbox-grid" role="list" data-lightbox={id}>
+  {prepared.map((it, i) => (
+    <li>
+      <a class="lightbox-thumb" href={it.full} data-index={i} data-full={it.full} data-alt={it.alt} data-credit={it.credit} data-w={it.w} data-h={it.h}>
+        <img src={it.thumb} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog id={id} class="lightbox" aria-label={label} data-count={prepared.length}>
+  <div class="lightbox-stage">
+    <figure class="lightbox-figure">
+      <img class="lightbox-image" alt="" width={prepared[0]?.w ?? 1} height={prepared[0]?.h ?? 1} />
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <p class="lightbox-counter" aria-live="polite"></p>
+  <button class="lightbox-close" type="button" aria-label="Close" autofocus>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <button class="lightbox-prev" type="button" aria-label="Previous photograph">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <button class="lightbox-next" type="button" aria-label="Next photograph">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</dialog>
+
+<script>
+  import '../scripts/lightbox';
+</script>

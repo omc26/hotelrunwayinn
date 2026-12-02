@@ -2,11 +2,12 @@
 // Gallery (brief §6): editorial masonry of owner-approved RI photographs, with a full-screen lightbox
 // (previous/next, swipe, full keyboard support; hover zoom on mouse/trackpad only).
 // No photograph is approved yet (§16.10), so the page shows a visible TBC and a neutral, decorative preview of
-// the layout. The lightbox is built with the first approved set, after the PhotoSwipe vs. native-dialog test
-// that the architecture decision requires (§15, condition 7): there is nothing to compare it on until then.
+// the layout. Once approved ids are listed in src/site/gallery.ts, the native lightbox (chosen after the
+// PhotoSwipe comparison required by §15 condition 7; docs/lightbox-evaluation.md) presents them.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import MediaFrame from '../components/MediaFrame.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getPhoto } from '../photos';
 import Draft from '../components/Draft.astro';
 import Tbc from '../components/Tbc.astro';
 import { requireConfirmed } from '../facts';
@@ -15,6 +16,7 @@ import { galleryPhotos } from '../site/gallery';
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const ratios = ['4 / 5', '3 / 2', '1 / 1', '4 / 3', '2 / 3', '3 / 2'];
+const photos = await Promise.all(galleryPhotos.map((id) => getPhoto(id, 'gallery')));
 ---
 <BaseLayout lang="en" path="gallery/" title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
   <PageIntro eyebrow="Gallery" title="Gallery">
@@ -23,10 +25,8 @@ const ratios = ['4 / 5', '3 / 2', '1 / 1', '4 / 3', '2 / 3', '3 / 2'];
 
   <section class="section container" aria-labelledby="photos-heading">
     <h2 class="visually-hidden" id="photos-heading">Photographs</h2>
-    {galleryPhotos.length ? (
-      <ul class="masonry" role="list">
-        {galleryPhotos.map((id) => <li><MediaFrame photo={id} section="gallery" need="Photograph" ratio="auto" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" /></li>)}
-      </ul>
+    {photos.length ? (
+      <Lightbox items={photos} label="Gallery" id="gallery-lightbox" />
     ) : (
       <>
         <p class="gallery-empty"><Tbc label="Approved photographs from the Google Business Profile" /></p>

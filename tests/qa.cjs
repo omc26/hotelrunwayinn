@@ -742,6 +742,56 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await nj.close();
     }
 
+    // ---------- 8f. Gallery lightbox (native <dialog>; fixture slides on the test page) ----------
+    {
+      const lc = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const lp = await lc.newPage();
+      await lp.goto(BASE + 'sample/', { waitUntil: 'load' }); await seen(lp); await lp.reload({ waitUntil: 'load' });
+      const counter = () => lp.$eval('#fixture-lightbox .lightbox-counter', (e) => e.textContent);
+      await lp.$eval('[data-lightbox] .lightbox-thumb', (e) => e.scrollIntoView({ block: 'center' }));
+      await lp.focus('[data-lightbox] .lightbox-thumb'); await lp.keyboard.press('Enter'); await lp.waitForTimeout(200);
+      const opened = await lp.evaluate(() => { const d = document.querySelector('#fixture-lightbox'); const img = d.querySelector('.lightbox-image'); return { modal: d.matches(':modal'), name: d.getAttribute('aria-label'), focusIn: !!document.activeElement.closest('#fixture-lightbox'), alt: img.alt, sized: img.width > 1 && img.height > 1 }; });
+      await lp.keyboard.press('ArrowRight'); await lp.waitForTimeout(500); const right = await counter();
+      await lp.keyboard.press('End'); const end = await counter();
+      await lp.keyboard.press('ArrowRight'); await lp.waitForTimeout(500); const wrap = await counter();
+      await lp.keyboard.press('ArrowLeft'); await lp.waitForTimeout(500); const back = await counter();
+      const tabs = []; for (let i = 0; i < 8; i++) { await lp.keyboard.press('Tab'); tabs.push(await lp.evaluate(() => document.activeElement === document.body ? 'body' : document.activeElement.closest('#fixture-lightbox') ? 'in' : 'OUT')); }
+      await lp.keyboard.press('Escape'); await lp.waitForTimeout(200);
+      const closed = await lp.evaluate(() => ({ open: document.querySelector('#fixture-lightbox').open, focusBack: document.activeElement === document.querySelector('[data-lightbox] .lightbox-thumb') }));
+      check('8 Pages', 'lightbox: opens from the keyboard as a named modal dialog; arrows, End and wrap-around move through the set; focus stays inside; Escape closes and returns focus',
+        opened.modal && opened.name && opened.focusIn && opened.alt === 'Test slide 1 (placeholder graphic)' && opened.sized && right === '2 of 6' && end === '6 of 6' && wrap === '1 of 6' && back === '6 of 6' && !tabs.includes('OUT') && !closed.open && closed.focusBack,
+        JSON.stringify({ opened, right, end, wrap, back, tabs: tabs.join(','), closed }));
+      await lc.close();
+      const tc = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      const tp = await tc.newPage();
+      await tp.goto(BASE + 'sample/', { waitUntil: 'load' }); await seen(tp); await tp.reload({ waitUntil: 'load' });
+      await tp.$eval('[data-lightbox] .lightbox-thumb', (e) => e.scrollIntoView({ block: 'center' })); await tp.tap('[data-lightbox] .lightbox-thumb'); await tp.waitForTimeout(300);
+      const cdp = await tc.newCDPSession(tp);
+      const swipe = async (xs) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: xs[0], y: 420 }] }); for (const x of xs.slice(1)) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 420 }] }); await tp.waitForTimeout(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await tp.waitForTimeout(700); return tp.$eval('#fixture-lightbox .lightbox-counter', (e) => e.textContent); };
+      const back0 = await swipe([90, 150, 220, 300]); // rightward on the first photograph: rubber-band, stays
+      const next = await swipe([300, 260, 200, 140, 90]); // leftward: next
+      const small = await swipe([200, 195, 188]); // too short and slow: snaps back
+      const buttons = await tp.evaluate(() => [...document.querySelectorAll('#fixture-lightbox button')].map((bt) => { const r = bt.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }));
+      check('8 Pages', '[touch] lightbox swipe follows distance/velocity: next on a swipe, rubber-band at the first photograph, snap-back on a short drag; controls 44px and on screen',
+        back0 === '1 of 6' && next === '2 of 6' && small === '2 of 6' && buttons.every(Boolean), JSON.stringify({ back0, next, small, buttons }));
+      await tc.close();
+      const rc = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      const rp = await rc.newPage();
+      await rp.goto(BASE + 'sample/', { waitUntil: 'load' }); await seen(rp); await rp.reload({ waitUntil: 'load' });
+      await rp.$eval('[data-lightbox] .lightbox-thumb', (e) => e.scrollIntoView({ block: 'center' })); await rp.click('[data-lightbox] .lightbox-thumb'); await rp.waitForTimeout(200);
+      await rp.keyboard.press('ArrowRight'); await rp.waitForTimeout(30);
+      const rmAnims = await rp.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+      check('8 Pages', '[reduced motion] lightbox changes photograph without sliding', rmAnims === 0 && (await rp.$eval('#fixture-lightbox .lightbox-counter', (e) => e.textContent)) === '2 of 6', `${rmAnims} running animations`);
+      await rc.close();
+      const nc = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+      const np = await nc.newPage();
+      await np.goto(BASE + 'sample/', { waitUntil: 'load' });
+      const href = await np.$eval('[data-lightbox] .lightbox-thumb', (a) => a.getAttribute('href'));
+      const res = await np.request.get(new URL(href, BASE).href);
+      check('8 Pages', '[no JavaScript] each thumbnail is a link to the full image', /^\/hotelrunwayinn\/_astro\/.+\.webp$/.test(href) && res.status() === 200, `${href} ${res.status()}`);
+      await nc.close();
+    }
+
     // ---------- 8d. Hero video control: bottom-right, clear of the copy and the screen edges, still works ----------
     {
       const out = [];

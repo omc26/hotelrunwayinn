@@ -517,8 +517,8 @@ Format: date — decision.
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
-   be tested: Pagefind's Hindi quality, the gallery lightbox (PhotoSwipe or custom native
-   dialog), and native popover/dialog accessibility.
+   be tested: Pagefind's Hindi quality and native popover/dialog accessibility with real screen readers.
+   Gallery lightbox: compared in Chromium and the native dialog adopted (`docs/lightbox-evaluation.md`).
 2. **Registered legal entity and data fiduciary identity.**
 3. **Production domain** and the redirect method for production migration. The GitHub Pages
    build method is resolved: GitHub Actions (§15).
@@ -575,7 +575,8 @@ content is placeholder.
 - **Still to decide before production:** real content (§16), the Devanagari font, colour tokens beyond
   charcoal, gold and white (the page background, text greys, menu overlay, lines and scrims still use the
   prototype values, kept as named provisional tokens; a production build fails while they are in use), and
-  the gallery lightbox (PhotoSwipe or custom). Montserrat is now self-hosted (Step 1).
+  the gallery lightbox was decided in Step 4 (native dialog; `docs/lightbox-evaluation.md`). Montserrat is now
+  self-hosted (Step 1).
 
 ### Browser support (from MDN browser-compat-data 8.1.11; only Chromium actually tested)
 
