@@ -592,6 +592,11 @@ Format: date — decision.
   - **Still open in the package:** the hotel's live Google rating and review count (a provisional indexed 4.1 /
     1,476 is not used); the Google Business Profile short link check; whether the site is English-only or English
     and Hindi (the package says this is undecided; Phase 2 Hindi stays gated off, so nothing changes now).
+  - **Satvik Bhoj artwork and name (owner, 2026-12-03):** the Satvik Bhoj poster is approved for display exactly as
+    supplied, including all text, artwork and printed phone numbers; the numbers are never links and never hotel
+    contact details. The official restaurant name is "Satvik Bhoj", not "Satvik Bhojan", in every public-facing use
+    (headings, navigation, copy, SEO metadata, structured data). The banner and poster stay unchanged as approved
+    final artwork although they read "Satvik Bhojan".
 
 ## 16. Unresolved items (TBC)
 

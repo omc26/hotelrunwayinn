@@ -142,6 +142,9 @@ for (const f of pages) {
   }
   const visibleNoMenuPrices = html.replace(/<span class="menu-price" data-menu-price>[^<]*<\/span>/g, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visibleNoMenuPrices)) rIssues.push('price or rate wording');
+  // The restaurant's public name is "Satvik Bhoj" (owner, 2026-12-03); "Satvik Bhojan" appears only inside the
+  // approved banner and poster artwork, never in page text, alt text, metadata or structured data.
+  if (/bhojan/i.test(html)) rIssues.push('"Bhojan" in the page (public name is Satvik Bhoj)');
   // No delivery disclaimer and no promise of delivery (Dine decision).
   if (/deliver|guarantee/i.test(visible)) rIssues.push('delivery or guarantee wording');
   // Room sizes as approximate ranges only, never length × width.

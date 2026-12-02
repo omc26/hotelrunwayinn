@@ -85,7 +85,7 @@ Flags, not removals:
   - advance-booking numbers **+91 88537 54446 / 75189 16666**
 
   The numbers are part of the artwork only. They are never turned into links and never listed as hotel contact details: they are not in the fact registry, and `tests/site.cjs` checks this. The alt text reproduces them as "printed" numbers so screen-reader users get the poster's content. The poster is not repeated in the gallery.
-- **Satvik Bhoj banner**: it also reads "Satvik Bhojan". The website text keeps the recorded name "Satvik Bhoj" until the owner says which name is correct.
+- **Satvik Bhoj banner**: it also reads "Satvik Bhojan". Owner, 2026-12-03: the official name is **Satvik Bhoj**. The banner and poster stay unchanged as approved final artwork, and their alt text describes them without the variant name.
 
 ## 3. Confirmed business facts (owner-confirmed in the package; now Confirmed in the registry)
 
@@ -122,7 +122,7 @@ Flags, not removals:
 
 | # | Item | Sources | Status / what was done |
 |---|---|---|---|
-| 1 | Satvik Bhoj vs **"Satvik Bhojan"** | Brief and all package text say Satvik Bhoj; both Satvik Bhoj images read "Satvik Bhojan" | **Owner to confirm** the name. Text unchanged. |
+| 1 | Satvik Bhoj vs **"Satvik Bhojan"** | Brief and all package text say Satvik Bhoj; both Satvik Bhoj images read "Satvik Bhojan" | **Resolved (owner, 2026-12-03):** the official name is **Satvik Bhoj**, used for every public-facing name (headings, navigation, copy, metadata, structured data, alt text). The banner and poster are approved final artwork and stay unchanged although they read "Satvik Bhojan". `tests/site.cjs` fails any built page containing "Bhojan". |
 | 2 | Poster phone numbers +91 88537 54446 / 75189 16666 | Satvik Bhoj poster only | **Resolved (owner, 2026-12-03):** the poster is displayed as supplied, numbers included. They are not hotel contacts: never linked, never in the registry (§2). |
 | 3 | "An Airport Hotel" tagline | Poster, Simply Benares menu back page | Not adopted as site copy (not in the brief). |
 | 4 | ☆ marks and a "BEST SELLER" badge (Satvik Bhoj); chef's-hat icons (Simply Benares) | Menu PDFs; no legend explains them | Reproduced as printed, with a note that the printed menu does not explain them. **Owner to supply meanings** if they should be explained. |
@@ -176,7 +176,7 @@ Flags, not removals:
 ## 6. Remaining production blockers (gates stay in force)
 
 1. **Owner content decisions:**
-   - the Satvik Bhoj name (#1); the poster (#2) is approved and displayed
+   - the Satvik Bhoj name (#1) is resolved (Satvik Bhoj); the poster (#2) is approved and displayed
    - meanings of the menu symbols, if wanted (#4)
    - approval of every `<Draft>` passage, page by page
 2. **Verification before launch:**

@@ -34,6 +34,7 @@ owner gave one. Claude's own design opinions are never attributed to the owner.
 | Three room categories only: Premium Economy, Business Class, Junior Family Suite. The Maharaja Luxury Family Suite does not exist and never appears (no "sold out", "unavailable" or "coming soon"); its facts are `withdrawn` (audit record only); no photograph is associated with it; no replacement or rename. | Owner correction (2026-12-02) | `withdrawn` status in `src/facts/types.ts` (throws in every stage), `tests/unit/facts.test.mjs`, `tests/site.cjs` (10: withdrawn facts in no built file; exactly three rooms), `tests/qa.cjs` (8: rooms, featured rooms), search case "Maharaja" → no results |
 | Owner content package 2026-12-03 is the source of truth: facts recorded in brief §15; every package photograph approved; no video (the low-resolution footage is never used, the homepage hero is a photograph). | Owner, 2026-12-03 | Registry, `manifest.json` approvals, `tests/poc.cjs` (4: no video on the homepage) |
 | The two Satvik Bhoj images are the complete, final Satvik Bhoj set. | Owner, 2026-12-03 | `src/site/gallery.ts` |
+| The official restaurant name is **Satvik Bhoj** (not "Satvik Bhojan"), used everywhere public-facing: headings, navigation, copy, SEO metadata, structured data and alt text. The banner and poster stay unchanged as approved final artwork although they read "Satvik Bhojan". | Owner, 2026-12-03 | Fact `dine.satvikBhoj.name`, `tests/site.cjs` (9 Content rules: no "Bhojan" in any built page) |
 | The Satvik Bhoj poster is displayed exactly as supplied (all text, artwork and printed phone numbers): not cropped, edited or redesigned. Its printed numbers are never links and never presented as verified hotel contacts. | Owner, 2026-12-03 | `src/pages/dine.astro` (1:1 contained frame, square corners), `tests/site.cjs` (9 menus/poster check), registry holds no poster numbers |
 | Homepage featured room: **Business Class** only (the other two categories as links). | Owner, 2026-12-03 (package handoff) | `tests/fixtures.cjs` `featuredRooms`, `tests/qa.cjs` |
 | Room areas and rates are not published; maximum occupancy 2–3 guests, bed statement and shared amenities only. | Owner, 2026-12-03 | Registry (`withdrawn` areas), `tests/fixtures.cjs` `withdrawnText` |
@@ -65,7 +66,6 @@ airport transfer contact, Aqua Lounge fields and response time.
 
 | Needed | Unblocks | Source |
 |---|---|---|
-| The Satvik Bhoj name: both Satvik Bhoj images read "Satvik Bhojan" | Confirms the restaurant name | Audit §4 #1 |
 | Meanings of the menu symbols (☆, chef's hat, "BEST SELLER"), only if they should be explained | Replaces the draft "not explained" note | Audit §4 #4 |
 | Owner approval of every `<Draft>` passage (listed by `grep -rn "<Draft" src/pages`) | Production copy gate | Step 3 |
 | Live Google rating and review count with a dated screenshot (or omit) | Hero trust line | §16.9 |
