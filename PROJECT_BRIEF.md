@@ -77,7 +77,7 @@ assets.** RI's brand rules (§2) always apply.
 | Casa Momo | The loading animation, and the continuous logo transition from loader to header |
 | Red Dot Tours | Editorial storytelling on the homepage, and immersive scrolling |
 | Hotel 6000 | The full-screen navigation, with contextual image previews |
-| Story Hero | A single, understated Google trust element inside the hero |
+| Story Hero (https://www.story-hero.com/) | A single, understated Google trust element inside the hero: only its restrained placement of one third-party trust line in the hero copy. It uses Trustpilot; none of its branding, rating, count or wording is used. |
 
 ## 4. Structure and navigation (confirmed)
 
@@ -491,6 +491,14 @@ Format: date — decision.
     used. Other pages start with the charcoal header.
   - **Menu previews:** approved RI photographs only. Until they exist, neutral placeholder frames, never
     stock or AI-generated imagery.
+
+- **2026-12-02** — **Step 3 (the seven website pages) authorised**, with expanded implementation autonomy
+  (routine design and technical decisions, checkpoint commits and pushes to `claude/ri-production-build`; no
+  merge, deployment, force-push or hosting changes). Reference hierarchy: `apple-design` primary, then
+  `learn-taste`, `pick-ui-library`, `animate` with its recipes, `gestures`, `animate-expo`, UI Cheatsheet.
+  Draft editorial copy is allowed when grounded in confirmed information and clearly distinguished from
+  verified facts. Story Hero's URL supplied: https://www.story-hero.com/ (placement principle only; Google
+  figures must be authentic and verified, otherwise left pending).
 
 ## 16. Unresolved items (TBC)
 

@@ -136,8 +136,8 @@ visitor's text size and zoom.
 | Token | Value | Use |
 |---|---|---|
 | `--ease-spring` / `--dur-spring` | critically damped spring (damping 1.0, response 0.4s) sampled into `linear()` / 590ms | things that move: panels, image transitions |
-| `--ease-out` | `cubic-bezier(.22, 1, .36, 1)` | entering and fading in |
-| `--ease-in-out` | `cubic-bezier(.65, 0, .35, 1)` | moving between two resting places |
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | entering, exiting, press feedback (`animate` skill curve) |
+| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | moving or revealing on screen (`animate` skill curve) |
 | `--dur-instant` | 100ms | press feedback |
 | `--dur-short` | 250ms | menus, small state changes |
 | `--dur-medium` | 450ms | overlay fades |
@@ -215,3 +215,40 @@ three legal pages, with their permanent URLs).
 - Photographs come from `getPhoto(id, section)`, never direct imports (`src/assets/photos/README.md`).
 - Interactive states to design for every control: default, hover (fine pointer), focus-visible, active/pressed,
   disabled, and reduced motion.
+
+## Pages (Step 3)
+
+**Building blocks** (`src/components`, `src/styles/pages.css`):
+
+- `PageIntro`: eyebrow + the page's single `h1` (display size) + lead.
+- `MediaFrame`: an approved photo via `getPhoto`, or a neutral frame that names the photograph still needed, as a
+  visible TBC (faint dashed outline).
+- `Draft`: Claude-written copy awaiting owner approval. Labelled "Draft copy" on staging; a production build fails.
+- `Fact` (`linkClass` styles a registry link as a `.button`), `Tbc`, `GoogleTrust`.
+- Layout patterns: `.section` (with `.is-band`, a charcoal chapter), `.section-head` (`.is-centred`), `.split`
+  (`.is-media-wide`, `.is-reversed`), `.stack`, `.details` (label/value), `.notice` (approved restrictions),
+  `.plain-list`, `.onward` (a gold-underlined link that leads on), `.button` / `.button.is-quiet`.
+
+**Motion inventory.** Every item passed the `animate` gate: frequency, then purpose, then cheapest tool.
+
+| Motion | Where | Purpose | Tool and values | Reduced motion / fallback |
+|---|---|---|---|---|
+| Button press | `.button` | Feedback | CSS `scale(0.97)`, `--dur-instant`, `--ease-out` | No scale |
+| Accordion | Rooms & Suites | State indication | `::details-content` block-size, `--dur-short`, `--ease-out` | Instant |
+| Menu link entrance | Menu | Spatial cue | `@starting-style`, 8px lift and opacity, 30ms stagger | None |
+| Preview cross-fade | Menu | Preventing a jarring change | Opacity, `--dur-short` | Instant |
+| Header surface | Overlay header | State indication | Opacity layer, `--dur-short`; off until the first state is known | Instant |
+| Hero opening | Homepage, first visit | Spatial continuity (Casa Momo-informed) | WAAPI clip-path, same 900ms curve as the logo | None |
+| Scroll reveal | Homepage media | Preventing a jarring change (marketing surface) | clip-path, `--dur-long`, `--ease-in-out`, once | Visible |
+| Parallax | Explore Varanasi | Depth (brief §6) | Scroll-driven `translate` ±5%, 12% vertical overscan | Static |
+
+Not animated, deliberately: search results, facts, contact details, and anything opened by a keyboard shortcut.
+
+**Reference adaptations** (inspiration only; nothing copied):
+
+| Reference | Adapted idea | Where |
+|---|---|---|
+| Casa Momo | One continuous opening: the single logo travels to the header while the hero imagery opens out | `loader.ts`, `pages.css` |
+| Red Dot Tours | Editorial pacing: full-bleed moments, quiet centred text, large type over imagery | Homepage |
+| Hotel 6000 | Close control in the trigger's place; brief link entrance; contextual previews | Menu |
+| Story Hero | One restrained trust line inside the hero copy, never a badge | `GoogleTrust.astro` |

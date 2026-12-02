@@ -27,9 +27,9 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results (Step 2): unit 21/21; static site audit 96/96 (English-only) and 112/112 (Phase 2);
-    prototype checks 106/106 (English-only) and 120/120 (Phase 2); QA suite 154/154 (English-only) and
-    168/168 (Phase 2, including typography and shared-structure checks). Chromium only.
+  - Latest results (Step 3): unit 22/22; static site audit 114/114 (English-only) and 132/132 (Phase 2);
+    prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 163/163 (English-only) and
+    177/177 (Phase 2, including typography, shared-structure and page checks). Chromium only.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and
@@ -44,7 +44,14 @@ brief only when whole-project context is needed.
   add dependencies, build real pages or add real content until the owner explicitly says to begin the next step.
 - **Step 2 (shared website structure): authorised** (owner, 2026-12-02; decisions in brief §15). Implemented:
   header states, Book a Stay, the seven-page menu with preview mechanism, the footer, and indexable shell pages
-  at the permanent URLs (`src/site/navigation.ts`). **Page content (Step 3) is not authorised.**
+  at the permanent URLs (`src/site/navigation.ts`).
+- **Step 3 (the seven pages): authorised** (owner, 2026-12-02), with implementation autonomy for routine design
+  and technical decisions and checkpoint commits and pushes to this branch. No merge, deployment, force-push or
+  hosting change. All seven pages are built from the fact registry. Editorial copy Claude writes is wrapped in
+  `<Draft>` (visibly labelled; blocks production) until the owner approves it. Legal pages stay shells pending
+  content and legal review. Register of owner rules, defaults and pending inputs: `docs/owner-decision-register.md`.
+- Installed references: `apple-design`, `animate` (+ `RECIPES.md`), `gestures`, `pick-ui-library` and others in §4.
+  **Not installed:** `learn-taste`, `animate-expo` and the UI Cheatsheet. Never invent their contents.
 - Content status and indexing are separate: shell pages and pages with visible *Verify*/TBC markers stay
   indexable on staging; only the `/sample/` test fixture and the 404 page are `noindex`.
 - Hotel facts are rendered only through `<Fact id="…" />` from `src/facts/registry.ts`, and photographs only

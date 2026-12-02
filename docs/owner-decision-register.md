@@ -1,0 +1,63 @@
+# Owner decision register
+
+Working register for implementation. The authoritative record is `PROJECT_BRIEF.md` §15 (decision log) and
+§16 (unresolved items). This file adds three things:
+
+1. **Owner rules learned from corrections:** each with where it is enforced.
+2. **Reversible defaults Claude chose:** routine choices made under the Step 3 autonomy instruction.
+3. **Pending owner inputs:** what blocks a production launch.
+
+Rules here come only from the owner's own instructions or explicit approvals. A reason is recorded only when the
+owner gave one. Claude's own design opinions are never attributed to the owner.
+
+## 1. Owner rules (from explicit corrections and approvals)
+
+| Rule | Owner source | Enforced by |
+|---|---|---|
+| Staging stays indexable, shells and pages with visible Verify/TBC markers included. Content status never adds `noindex` by itself; only `/sample/` and the 404 are `noindex`. | Step 2 decision B, correction | `tests/site.cjs` (2 Indexing), `BaseLayout` `kind` |
+| Visible Verify/TBC indicators are fine on staging; never presented as verified; blocked in production. | Step 1 review | `<Fact>`, `<Tbc>`, `scripts/check-release.mjs`, `tests/site.cjs` (6 Facts) |
+| Black `#000000` is approved for the full-screen menu overlay only. | Step 2 correction | `tests/unit/tokens.test.mjs` ("approved black is used for the menu overlay only") |
+| No red interface token; no invented colours; unresolved treatments stay provisional behind the production gate. | Step 1 review, Step 2 decision F | Token tests, release gate (colour) |
+| Navigation label "Home" is kept. | Step 2 correction | `tests/fixtures.cjs` `mainLabels`, `tests/site.cjs` (8) |
+| Booking links open in the same tab; "Book" on narrow screens with the accessible name "Book a Stay" and a 44px target. | Step 2 decision C | `tests/qa.cjs` (7), `tests/site.cjs` (8) |
+| Footer contacts: main mobile, WhatsApp, both landlines, both emails; Manager Operations only on Location & Contact. No copyright line until the legal entity is verified. | Step 2 decisions D, E | `tests/site.cjs` (8), `tests/qa.cjs` (7) |
+| Transparent header only where full-bleed opening imagery is used (homepage; Aqua Lounge once its photograph exists). | Step 2 additional decision 1 | `tests/fixtures.cjs` `overlayHeaderPages`, `tests/qa.cjs` (7) |
+| Menu previews: approved RI photographs only; neutral placeholders until then; never stock or AI imagery. | Step 2 additional decision 2 | `getPhoto()` (approval required in every stage), `tests/qa.cjs` (7) |
+| Permanent URLs as approved; not renamed casually. | Step 2 decision A | `src/site/navigation.ts`, `tests/fixtures.cjs` |
+| Keep "Babatpur, Varanasi, India" and "the airport is within walking distance"; exact distance, time and route TBC. | Step 1 review | Registry (`hotel.locality`, `location.airportWalkable`, `location.airportWalkDistance` TBC), verbatim test |
+| Zomato/Swiggy links labelled "Hotel Runway Inn"; no delivery disclaimer or promise; no ordering system. | Brief §15 Dine decision | `tests/site.cjs` (9 Content rules: no delivery/guarantee wording), `tests/qa.cjs` (8) |
+| Story Hero: borrow only the restrained placement of one trust line inside the hero; no Trustpilot branding, rating, count or wording; Google figures pending verification, never invented. | Step 3 instruction | `GoogleTrust.astro`, `tests/qa.cjs` (8b) |
+| Drafted copy must be clearly distinguished from verified facts. | Step 3 instruction | `<Draft>` (visible "Draft copy"), release gate, `tests/site.cjs` (9), `tests/qa.cjs` (8) |
+
+## 2. Reversible defaults chosen by Claude (Step 3)
+
+Each is a single, easily changed choice. None changes a fact, the brand or a business commitment.
+
+| Choice | Where | Why (Claude's reasoning, not an owner preference) |
+|---|---|---|
+| Homepage features **Maharaja Luxury Family Suite** and **Business Class**. | `src/pages/index.astro` `featured` | The brief says "two featured rooms" without naming them; these two have Confirmed names (Junior Family Suite's name is still Verify). |
+| Rooms accordion opens with the first room expanded. | `src/pages/rooms.astro` | Shows the common path first (apple-design §16). |
+| Aqua Lounge party enquiry shows direct contacts (mobile, WhatsApp, general email) until the form exists. | `src/pages/aqua-lounge.astro` | Avoids a form that cannot be sent. The form's fields and Basin endpoint are TBC. |
+| Gallery lightbox not built yet. | `src/pages/gallery.astro` | The architecture decision requires a PhotoSwipe vs native-dialog test, which needs real approved photographs. |
+| Menu close control is icon-only, in the menu button's position. Menu links get a 30ms staggered entrance. | `NavDialog.astro`, `pages.css` | Spatial consistency (Hotel 6000-informed); no motion under reduced motion. |
+| Easing tokens changed to the `animate` skill's sanctioned curves. | `tokens.css` | The skill's rule: no hand-rolled curves. The Step 1 values were hand-picked. |
+| Loader logo travel keeps its approved timing (900ms `ease-in-out`); the hero reveal matches it. | `loader.ts` | The loader is owner-approved and tested; the reveal joins it rather than changing it. |
+
+## 3. Pending owner inputs (block a production launch)
+
+| Needed | Unblocks | Brief |
+|---|---|---|
+| Approved media set: hero footage or exterior photograph, rooms, restaurants, Aqua Lounge, gallery, menu previews | Every photograph slot, Aqua Lounge's transparent header, the gallery and its lightbox | §16.10 |
+| Licensed Explore Varanasi photographs with licence records | Explore Varanasi imagery | §6 |
+| Google rating and review count from the live Business Profile | Hero trust line | §16.9 |
+| Verified street address, plus the Google Business Profile place or directions link | Footer, Location & Contact, map, structured data | §16.13 |
+| Menus (Simply Benares, Satvik Bhoj) and optional PDF; Satvik Bhoj hours | Dine menus with category navigation | §16.12 |
+| Simply Benares hours verified | Dine | §16.8 |
+| Room details: occupancy, beds, amenities and inclusions; Junior Family Suite name; area verification | Rooms & Suites | §16.6, §16.15, §16.16 |
+| Check-in and check-out times | Rooms & Suites | §16.17 |
+| Aqua Lounge form fields, the Basin form, any response-time commitment | Party enquiry form | §16.18 |
+| Airport transfer enquiry contact; airport walking distance and route | Location & Contact | §6, §16.7 |
+| Legal entity; legal page content; the Indian lawyer's review | Privacy, Cookie and Terms pages; copyright line | §16.2, §16.14 |
+| Remaining colour decisions (17 provisional tokens) | Production colour gate | §16.5 |
+| Owner approval of every `<Draft>` passage (listed by `grep -rn "<Draft" src/pages`) | Production copy gate | Step 3 |
+| Production domain and redirect method | Canonicals at migration | §16.3 |

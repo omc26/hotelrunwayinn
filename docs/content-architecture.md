@@ -96,13 +96,19 @@ Library: `src/assets/photos/` (folders, record schemas and workflow in its `READ
 - Pages call `getPhoto(id, section)` (`src/photos/index.ts`). It refuses any photo that is not
   owner-approved, in every stage, and any external photo outside Explore Varanasi.
 
+## Draft copy
+
+Editorial copy that Claude writes from confirmed facts is wrapped in `<Draft>` (`src/components/Draft.astro`).
+It is labelled "Draft copy" on staging and fails a production build, until the owner approves the wording and
+the wrapper is removed. Facts inside a draft still come from `<Fact>`, never retyped.
+
 ## Release gate
 
 `npm run build:production` runs, in order: logo-master checksum, fact registry check, photo policy check,
 `astro build` with the production fact gate, then `scripts/check-release.mjs` over `dist/`, which fails on:
 
 1. pages not built in production mode,
-2. unresolved facts (Verify flags, TBC placeholders, `[TBC` text),
+2. unresolved facts (Verify flags, TBC placeholders, `[TBC` text) and unapproved draft copy,
 3. shell pages (content TBC) and test fixtures,
 4. GA4 or Clarity scripts (disabled until management approval and consent controls; brief §11),
 5. provisional (unapproved) colour tokens in the CSS.
