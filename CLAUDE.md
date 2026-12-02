@@ -27,9 +27,11 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results (Step 4): unit 27/27; static site audit 119/119 (English-only) and 137/137 (Phase 2);
-    prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 184/184 (English-only) and 198/198
-    (Phase 2, including map, menu, lightbox, replay and page checks). Chromium only.
+  - Latest results (Step 4 + footer booking links): unit 27/27; static site audit 131/131 (English-only) and
+    151/151 (Phase 2); prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 187/187 (English-only)
+    and 201/201 (Phase 2, including map, menu, lightbox, replay, footer booking and page checks). Chromium only.
+  - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
+    platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
   - Step 4 outstanding inputs and blockers (Basin form B1–B6 included): `docs/step4-owner-inputs.md`.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).

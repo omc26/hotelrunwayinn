@@ -285,6 +285,15 @@ assets.** RI's brand rules (§2) always apply.
 | Reservations email | bookings.runwayinn@gmail.com | |
 | MakeMyTrip | | https://www.makemytrip.com/hotels/hotel_runway_inn-details-varanasi.html |
 | Booking.com | | https://www.booking.com/hotel/in/runwayinn.html |
+| Agoda (footer only, §15) | | https://www.agoda.com/hotel-runway-inn-h34475485/hotel/varanasi-in.html |
+| Goibibo (footer only, §15) | | https://www.goibibo.com/hotels/runway-inn-hotel-in-varanasi-4510618858153716564/ |
+| Trip.com (footer only, §15) | | https://www.trip.com/hotels/bahutara-hotel-detail-42252071/hotel-runway-inn/ |
+| Hotels.com (footer only, §15) | | https://www.hotels.com/ho1353276032/hotel-runway-inn-varanasi-india/ |
+| ixigo (footer only, §15) | | https://www.ixigo.com/hotels/hotel-runway-inn-in-varanasi-4850160-d |
+| Bag2Bag (footer only, §15) | | https://bag2bag.in/hotels-stay/varanasi/babatpur/hotel-runway-inn |
+| Trivago (footer only, §15) | | https://www.trivago.in/en-IN/oar/hotel-runway-inn-varanasi?search=100-15463148 |
+| Skyscanner (footer only, §15) | | https://www.skyscanner.co.in/hotels/india/varanasi-hotels/hotel-runway-inn/ht-200633787 |
+| Google Hotels (footer only, §15) | | https://www.google.com/travel/hotels/entity/ChoIiNDuwsiN55DQARoNL2cvMTFoNm03dmZqZhAB |
 
 - **Address (*Verify*):** check it against both the existing official website and the Google
   Business Profile. If they conflict, flag the discrepancy and do not guess. The same address must
@@ -513,6 +522,19 @@ Format: date — decision.
 - **2026-12-02** — **Hero video control moved to the bottom-right** (owner), to keep the bottom-left for the
   hotel name and its accompanying content. Same 44×44px icon-only control, same labels and behaviour, on the hero's
   16px inset; hover, focus and pressed states. This replaces "bottom-left" in §5.
+
+- **2026-12-02** — **More booking options, footer only** (owner). MakeMyTrip and Booking.com stay the only
+  primary booking options (Book a Stay and every booking call to action), unchanged. A restrained footer subsection,
+  "More booking options", lists: *Direct booking platforms*: Agoda, Goibibo, Trip.com, Hotels.com, ixigo, Bag2Bag;
+  *Price comparison*: Trivago, Skyscanner, Google Hotels (URLs in the registry, `booking.more.*`). **Placement rule:**
+  these links appear only in the global footer: never in the hero, room cards or pages, Book a Stay, any booking
+  button, call to action, navigation menu or page content; no new booking section, badges or prices. They open in a
+  new tab (`rel="noopener noreferrer"`, announced to screen readers); this applies to these links only, and the
+  same-tab rule for the primary links (§15 Step 2) is unchanged. They are fallback options, not a guarantee of
+  availability. No standalone Expedia link without a verified property listing. Each link was checked on
+  2026-12-02: Trip.com, ixigo, Bag2Bag, Trivago and Google Hotels resolve to Hotel Runway Inn (Babatpur) and are
+  Confirmed. Agoda, Goibibo, Hotels.com and Skyscanner answered automated checks with bot protection or rate limits,
+  so they are *Verify* (visibly flagged on staging, blocked in production) until confirmed in a normal browser.
 
 ## 16. Unresolved items (TBC)
 

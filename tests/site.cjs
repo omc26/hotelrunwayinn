@@ -176,6 +176,24 @@ for (const f of pages) {
   for (const r of [...FX.mainPages, ...FX.legalPages]) if (lang === 'en' && !footerHrefs.includes(pageUrl(r))) sIssues.push(`footer has no link to /${r}`);
   if (!/<footer[^>]*>[\s\S]*<img class="footer-logo"[^>]*alt="Hotel Runway Inn"/.test(footer)) sIssues.push('footer logo missing or without its name');
   check('8 Shared structure', `${tag} header state, Book a Stay, seven-page menu, footer contacts and legal links`, sIssues.length === 0, sIssues.join('; ') || 'ok');
+
+  // More booking options (owner, 2026-12-02): footer only, in order, new tab with noopener noreferrer, no prices or
+  // badges; the platforms appear nowhere else on the page (hero, rooms, Book a Stay, menu, content, structured data).
+  const more = section(/<section class="container footer-more"[\s\S]*?<\/section>/);
+  const mIssues = [];
+  if (!more || !footer.includes(more)) mIssues.push('no "More booking options" subsection in the footer');
+  if (!/<h2 class="footer-heading"[^>]*>More booking options<\/h2>/.test(more)) mIssues.push('subsection heading');
+  const moreLinks = [...more.matchAll(/data-fact="([^"]+)"[^>]*><a href="([^"]+)" target="_blank" rel="noopener noreferrer">([^<]+)<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/g)].map((m) => [m[1], m[3]]);
+  const wantMore = FX.moreBooking.flatMap(([, ls]) => ls.map(([id, name]) => [id, name]));
+  if (JSON.stringify(moreLinks) !== JSON.stringify(wantMore)) mIssues.push(`links ${JSON.stringify(moreLinks)}`);
+  for (const [label] of FX.moreBooking) if (!more.includes(`>${label}</h3>`)) mIssues.push(`group label "${label}"`);
+  if (/₹|\bRs\.?\s?\d|\d+\s?%|\bdeal|\bbest price|\bbadge/i.test(more.replace(/<[^>]+>/g, ' '))) mIssues.push('price, discount or promotional wording');
+  const outside = html.replace(more, '');
+  for (const [, ls] of FX.moreBooking) for (const [id, , host] of ls) {
+    if (outside.includes(`https://${host}`) || outside.includes(`data-fact="${id}"`)) mIssues.push(`${id} appears outside the footer subsection`);
+  }
+  if ((book.match(/data-fact="/g) ?? []).length !== 2) mIssues.push('Book a Stay must hold only MakeMyTrip and Booking.com');
+  check('8 Shared structure', `${tag} More booking options: footer only, ${wantMore.length} links, new tab, no prices`, mIssues.length === 0, mIssues.join('; ') || 'ok');
 }
 
 // ---------- 11. Search and AI-crawler readiness (brief §9) ----------

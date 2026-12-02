@@ -621,6 +621,40 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         check('7 Shared structure', 'landmarks: one banner, one contentinfo, distinctly named navigation regions', f.landmarks.banner === 1 && f.landmarks.contentinfo === 1 && new Set(f.landmarks.navs).size === f.landmarks.navs.length && f.landmarks.navs.every(Boolean), JSON.stringify(f.landmarks));
         await c.close();
       }
+
+      // 7e. More booking options (owner, 2026-12-02): footer only; accessible names; keyboard order; new tab;
+      // compact on phones and desktop (no overflow, targets ≥24px tall); Book a Stay keeps only the two primary links.
+      for (const vp of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+        const c = await browser.newContext({ viewport: vp, hasTouch: vp.width < 900 });
+        const p = await open(c, 'rooms/');
+        const want = FX.moreBooking.flatMap(([, ls]) => ls.map(([, name]) => `${name} (opens in a new tab)`));
+        const names = [];
+        for (const [, ls] of FX.moreBooking) for (const [, name] of ls) {
+          const l = p.getByRole('link', { name: `${name} (opens in a new tab)`, exact: true });
+          names.push((await l.count()) === 1 && (await l.getAttribute('target')) === '_blank' && (await l.getAttribute('rel')) === 'noopener noreferrer' ? `${name} (opens in a new tab)` : `MISSING ${name}`);
+        }
+        const g = await p.evaluate(() => {
+          const sec = document.querySelector('.footer-more');
+          const r = sec.getBoundingClientRect();
+          const links = [...sec.querySelectorAll('a')];
+          return {
+            inFooter: !!sec.closest('footer.site-footer'),
+            elsewhere: [...document.querySelectorAll('a[target="_blank"]')].filter((a) => !sec.contains(a)).length,
+            bookMenu: [...document.querySelectorAll('#book-menu a')].map((a) => a.textContent.trim()),
+            overflow: document.documentElement.scrollWidth > innerWidth || r.right > innerWidth + 0.5 || r.left < -0.5,
+            minH: Math.min(...links.map((a) => a.getBoundingClientRect().height)),
+            height: Math.round(r.height),
+          };
+        });
+        // Keyboard: tab from the Book a Stay links in the footer through the subsection in order.
+        await p.locator('#booking a').last().focus();
+        const order = [];
+        for (let i = 0; i < want.length; i++) { await p.keyboard.press('Tab'); order.push(await p.evaluate(() => document.activeElement.closest('.footer-more') ? document.activeElement.textContent.trim() : 'outside')); }
+        const ok = names.every((n) => !n.startsWith('MISSING')) && g.inFooter && g.elsewhere === 0 && !g.overflow && g.minH >= 24
+          && JSON.stringify(g.bookMenu) === JSON.stringify(['MakeMyTrip', 'Booking.com']) && JSON.stringify(order) === JSON.stringify(want);
+        check('7 Shared structure', `More booking options at ${vp.width}px: footer only, named "… (opens in a new tab)", keyboard order, no overflow, ≥24px targets, Book a Stay unchanged (${g.height}px tall)`, ok, JSON.stringify({ names, order, ...g }));
+        await c.close();
+      }
     }
 
     // ---------- 8. Pages (Step 3) ----------

@@ -67,6 +67,7 @@ saying "enquiry, not a booking"; excluded from analytics and recordings; covered
 | Item | What is needed | Who |
 |---|---|---|
 | **Production domain** and redirect method | The domain name, who manages its DNS, and whether staging should redirect to it | Owner (§16.3) |
+| **Four footer booking links** | Open Agoda, Goibibo, Hotels.com and Skyscanner in a normal browser and confirm each shows Hotel Runway Inn, Babatpur. Reply "all four confirmed" (or name any that are wrong). Automated checks were blocked by bot protection on 2026-12-02. | Owner |
 | **robots.txt training-crawler list** | Review the blocked list. Brief §9 names GPTBot, ClaudeBot and Google-Extended "and other training crawlers"; Claude added anthropic-ai, CCBot, Applebot-Extended, Bytespider and meta-externalagent. Allowed: Googlebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User. robots.txt is a voluntary signal and only works at a domain root, so it takes effect at the production domain, not under `/hotelrunwayinn/`. | Owner: "approved" or edits |
 | **Analytics (GA4, Clarity)** | Stay disabled until management approves launch and a consent banner exists (§11). Then: GA4 measurement ID, Clarity project ID, and the consent wording | Management, later |
 | **Hindi (Phase 2)** | Timing, translator and approver; Devanagari font choice after visual testing | Owner (§16.4, §16.19) |

@@ -30,6 +30,7 @@ owner gave one. Claude's own design opinions are never attributed to the owner.
 | Clicking the RI logo replays the complete homepage opening (from any page and on the homepage); ordinary navigation and the menu's Home link never do; reduced motion gets the simplified version; no JavaScript = an ordinary link. | Homepage refinement | `tests/qa.cjs` (8c: replay paths, one logo, modified clicks, reduced motion, no JS) |
 | The homepage introduction is a prominent statement (about 56–76px desktop, 36–46px phones) with readable supporting copy (≥18px) and one "Explore the rooms" link; content and draft labels unchanged. | Homepage refinement | `--text-statement-*` token, `tests/qa.cjs` (8c: sizes, CTA by mouse, keyboard, touch, reduced motion) |
 | Hero video control sits bottom-right (the bottom-left is kept for the hotel name and its content). | Homepage refinement (supersedes brief §5 "bottom-left") | `tests/poc.cjs` (4), `tests/qa.cjs` (8d) |
+| Additional booking platforms (Agoda, Goibibo, Trip.com, Hotels.com, ixigo, Bag2Bag; Trivago, Skyscanner, Google Hotels) appear **only** in the footer's "More booking options": never in the hero, room cards or pages, Book a Stay, any button, call to action, menu or page content; no badges or prices. They open in a new tab; MakeMyTrip and Booking.com stay the only primary options, in the same tab. No Expedia link without a verified listing. | Footer booking links instruction (2026-12-02) | `src/site/booking.ts`, `tests/site.cjs` (8: More booking options, every page), `tests/qa.cjs` (7e) |
 | Drafted copy must be clearly distinguished from verified facts. | Step 3 instruction | `<Draft>` (visible "Draft copy"), release gate, `tests/site.cjs` (9), `tests/qa.cjs` (8) |
 
 ## 2. Reversible defaults chosen by Claude (Step 3)
@@ -68,5 +69,6 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 | Owner approval of every `<Draft>` passage (listed by `grep -rn "<Draft" src/pages`) | Production copy gate | Step 3 |
 | Production domain and redirect method | Canonicals at migration | §16.3 |
 | Review of the robots.txt training-crawler list | Production robots.txt | §9 |
+| Confirm in a normal browser that the Agoda, Goibibo, Hotels.com and Skyscanner links open Hotel Runway Inn (automated checks were blocked by bot protection) | Those four footer links in production | §15 (2026-12-02) |
 
 The full Step 4 audit, with the exact format for each input and where it is entered, is in `docs/step4-owner-inputs.md`.

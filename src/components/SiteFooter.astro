@@ -1,6 +1,7 @@
 ---
 // Site footer (brief §4): normal and understated. Logo, navigation, contact details, address, Google Maps
-// directions, MakeMyTrip, Booking.com and legal links. Owner decisions (Step 2): footer contacts are the main
+// directions, MakeMyTrip, Booking.com, the footer-only "More booking options" (owner, 2026-12-02; src/site/booking.ts)
+// and legal links. Owner decisions (Step 2): footer contacts are the main
 // mobile, WhatsApp, both landlines and both emails (Manager Operations stays on Location & Contact); no
 // copyright line until the legal entity is verified (§16.2). No booking banner or closing section.
 // Every factual detail comes from the fact registry: Verify/TBC items stay visibly marked on staging and
@@ -10,6 +11,7 @@ import { t, type Lang } from '../i18n';
 import { mainPages, legalPages } from '../site/navigation';
 import { pageHref } from '../site/links';
 import { requireConfirmed } from '../facts';
+import { primaryBooking, moreBookingGroups } from '../site/booking';
 import logo from '../assets/brand/logo-derivatives.json';
 
 interface Props { lang: Lang; path: string | null }
@@ -57,11 +59,22 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
     <section class="footer-section" id="booking" aria-labelledby="footer-book">
       <h2 class="footer-heading" id="footer-book">{s.bookStay}</h2>
       <ul class="footer-links" role="list">
-        <li><Fact id="booking.makeMyTrip" /></li>
-        <li><Fact id="booking.bookingCom" /></li>
+        {primaryBooking.map((id) => <li><Fact id={id} /></li>)}
       </ul>
     </section>
   </div>
+
+  <section class="container footer-more" aria-labelledby="footer-more-booking">
+    <h2 class="footer-heading" id="footer-more-booking">{s.moreBooking}</h2>
+    {moreBookingGroups.map((g) => (
+      <div class="footer-more-group">
+        <h3 class="footer-more-label" id={`footer-more-${g.key}`}>{s[g.key]}</h3>
+        <ul class="footer-more-links" role="list" aria-labelledby={`footer-more-${g.key}`}>
+          {g.ids.map((id) => <li><Fact id={id} newTab newTabLabel={s.newTab} /></li>)}
+        </ul>
+      </div>
+    ))}
+  </section>
 
   <div class="container footer-legal">
     <nav aria-label={s.legalNav}>

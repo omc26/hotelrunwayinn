@@ -14,8 +14,11 @@ interface Props {
   class?: string;
   /** Classes for the <a> of a link value, e.g. "button". */
   linkClass?: string;
+  /** Open an external link in a new tab (rel="noopener noreferrer"), announced by `newTabLabel` for screen readers. */
+  newTab?: boolean;
+  newTabLabel?: string;
 }
-const { id, plain = false, class: className, linkClass } = Astro.props;
+const { id, plain = false, class: className, linkClass, newTab = false, newTabLabel = '(opens in a new tab)' } = Astro.props;
 const shown = presentFact(id);
 const status = shown.kind === 'value' ? 'confirmed' : shown.kind === 'flagged' ? 'verify' : 'tbc';
 const value = shown.kind === 'placeholder' ? null : shown.value;
@@ -31,7 +34,11 @@ const Wrapper = isList ? 'div' : 'span';
     {isList ? (
       <ul role="list">{(value as readonly string[]).map((item) => <li>{item}</li>)}</ul>
     ) : link && !plain ? (
-      <a href={link.href} class={linkClass} {...(external ? { rel: 'noopener' } : {})}>{link.text}</a>
+      newTab && external ? (
+        <a href={link.href} class={linkClass} target="_blank" rel="noopener noreferrer">{link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
+      ) : (
+        <a href={link.href} class={linkClass} {...(external ? { rel: 'noopener' } : {})}>{link.text}</a>
+      )
     ) : link ? link.text : value}
     {status === 'verify' && <span class="fact-flag" data-pagefind-ignore>Verify<span class="visually-hidden">: to be checked before launch</span></span>}
   </Wrapper>

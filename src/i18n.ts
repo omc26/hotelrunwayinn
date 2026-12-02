@@ -34,6 +34,10 @@ export const t = {
     landline: 'Landline',
     email: 'Email',
     reservations: 'Reservations',
+    moreBooking: 'More booking options',
+    directPlatforms: 'Direct booking platforms',
+    priceComparison: 'Price comparison',
+    newTab: '(opens in a new tab)',
   },
   hi: {
     langName: 'हिन्दी',
@@ -69,5 +73,9 @@ export const t = {
     landline: 'Landline',
     email: 'Email',
     reservations: 'Reservations',
+    moreBooking: 'More booking options',
+    directPlatforms: 'Direct booking platforms',
+    priceComparison: 'Price comparison',
+    newTab: '(opens in a new tab)',
   },
 } as const;
