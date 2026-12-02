@@ -525,16 +525,17 @@ Format: date — decision.
 
 - **2026-12-02** — **More booking options, footer only** (owner). MakeMyTrip and Booking.com stay the only
   primary booking options (Book a Stay and every booking call to action), unchanged. A restrained footer subsection,
-  "More booking options", lists: *Direct booking platforms*: Agoda, Goibibo, Trip.com, Hotels.com, ixigo, Bag2Bag;
+  "More booking options", lists: *Booking platforms* (renamed from "Direct booking platforms" by the owner: these are third-party platforms, not direct hotel channels): Agoda, Goibibo, Trip.com, Hotels.com, ixigo, Bag2Bag;
   *Price comparison*: Trivago, Skyscanner, Google Hotels (URLs in the registry, `booking.more.*`). **Placement rule:**
   these links appear only in the global footer: never in the hero, room cards or pages, Book a Stay, any booking
   button, call to action, navigation menu or page content; no new booking section, badges or prices. They open in a
   new tab (`rel="noopener noreferrer"`, announced to screen readers); this applies to these links only, and the
   same-tab rule for the primary links (§15 Step 2) is unchanged. They are fallback options, not a guarantee of
   availability. No standalone Expedia link without a verified property listing. Each link was checked on
-  2026-12-02: Trip.com, ixigo, Bag2Bag, Trivago and Google Hotels resolve to Hotel Runway Inn (Babatpur) and are
-  Confirmed. Agoda, Goibibo, Hotels.com and Skyscanner answered automated checks with bot protection or rate limits,
-  so they are *Verify* (visibly flagged on staging, blocked in production) until confirmed in a normal browser.
+  2026-12-02: Trip.com, ixigo, Bag2Bag, Trivago and Google Hotels resolved to Hotel Runway Inn (Babatpur) in
+  Claude's check. Agoda, Goibibo, Hotels.com and Skyscanner blocked automated checks; the owner then confirmed in a
+  browser (2026-12-02) that all four are property-specific Hotel Runway Inn listings in Babatpur, Varanasi. All nine
+  are Confirmed. This confirms the listing identity, not availability in every country.
 
 ## 16. Unresolved items (TBC)
 

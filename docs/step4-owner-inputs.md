@@ -51,14 +51,14 @@ Until it exists, the page shows the confirmed direct contacts (mobile, WhatsApp,
 
 | Blocker | What is needed | Who |
 |---|---|---|
-| **B1. Basin form** | Create the form in the hotel's Basin account. Add both notification emails. Send Claude the form endpoint URL (`https://usebasin.com/f/…`). Say which plan it is on (submission limits). | Owner / hotel |
-| **B2. Fields** | The list of fields to collect (for example: name, phone, email, date, number of guests, type of occasion, message), with which are required. Only what the enquiry needs. | Owner |
+| **B1. Basin form** | Follow `docs/basin-form-setup.md` §2 (plan, form, both notification emails verified within 48 hours, Allowed Domains, spam version, retention). Create the form in the hotel's Basin account. Add both notification emails. Send Claude the form endpoint URL (`https://usebasin.com/f/…`). Say which plan it is on (submission limits). | Owner / hotel |
+| **B2. Fields** | Approve or edit the minimal form in `docs/basin-form-setup.md` §3. The list of fields to collect (for example: name, phone, email, date, number of guests, type of occasion, message), with which are required. Only what the enquiry needs. | Owner |
 | **B3. Spam protection** | Choose one: Basin's honeypot plus Basin's spam filter (no third party, recommended), or a CAPTCHA service (Cloudflare Turnstile, hCaptcha or reCAPTCHA). A CAPTCHA loads a third party and must then be named in the Privacy and Cookie policies. | Owner |
-| **B4. Consent and privacy wording** | Consent checkbox text, and a Privacy Policy that says Basin (a US service) processes the enquiry and how long data is kept. Needs the legal entity (4.1) and the lawyer's review (4.2). | Owner + lawyer |
+| **B4. Consent and privacy wording** | Consent checkbox text, and a Privacy Policy that says Basin (operated from Canada, some US sub-processors; `docs/basin-form-setup.md`) processes the enquiry and how long data is kept. Needs the legal entity (4.1) and the lawyer's review (4.2). | Owner + lawyer |
 | **B5. Response time** | Either a promise to approve (e.g. "within 24 hours") or confirmation that none is stated. | Owner |
-| **B6. Basin technical details** | Claude could not read Basin's documentation: `usebasin.com` and `docs.usebasin.com` do not resolve from this cloud session (blocked by its network policy, 2026-12-02). Before building, the honeypot field name, the JSON/AJAX submission headers and responses, CORS, redirect behaviour and data retention must be read from Basin's own docs, never assumed. Fix: allow `usebasin.com` and `docs.usebasin.com` in the environment's network settings, or paste the relevant pages. | Owner (environment setting) / Claude |
+| **B6. Basin technical details** | **Resolved 2026-12-02:** Basin's documentation was read and summarised in `docs/basin-form-setup.md` (exact owner steps in its §2, recommended fields in its §3). Behaviour Basin does not document (JSON responses, Reply-To, honeypot on Free) is checked with test submissions once the endpoint exists. | — |
 
-When B1–B6 are in place, the build is: a native HTML form that posts to Basin without JavaScript (with a thank-you
+When B1–B5 are in place, the build is: a native HTML form that posts to Basin without JavaScript (with a thank-you
 redirect back to the site) and is enhanced with JavaScript for inline validation and an in-page success state, both
 saying "enquiry, not a booking"; excluded from analytics and recordings; covered by the QA suite with a test endpoint.
 
@@ -67,7 +67,6 @@ saying "enquiry, not a booking"; excluded from analytics and recordings; covered
 | Item | What is needed | Who |
 |---|---|---|
 | **Production domain** and redirect method | The domain name, who manages its DNS, and whether staging should redirect to it | Owner (§16.3) |
-| **Four footer booking links** | Open Agoda, Goibibo, Hotels.com and Skyscanner in a normal browser and confirm each shows Hotel Runway Inn, Babatpur. Reply "all four confirmed" (or name any that are wrong). Automated checks were blocked by bot protection on 2026-12-02. | Owner |
 | **robots.txt training-crawler list** | Review the blocked list. Brief §9 names GPTBot, ClaudeBot and Google-Extended "and other training crawlers"; Claude added anthropic-ai, CCBot, Applebot-Extended, Bytespider and meta-externalagent. Allowed: Googlebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User. robots.txt is a voluntary signal and only works at a domain root, so it takes effect at the production domain, not under `/hotelrunwayinn/`. | Owner: "approved" or edits |
 | **Analytics (GA4, Clarity)** | Stay disabled until management approves launch and a consent banner exists (§11). Then: GA4 measurement ID, Clarity project ID, and the consent wording | Management, later |
 | **Hindi (Phase 2)** | Timing, translator and approver; Devanagari font choice after visual testing | Owner (§16.4, §16.19) |

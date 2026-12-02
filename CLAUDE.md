@@ -32,7 +32,8 @@ brief only when whole-project context is needed.
     and 201/201 (Phase 2, including map, menu, lightbox, replay, footer booking and page checks). Chromium only.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
-  - Step 4 outstanding inputs and blockers (Basin form B1–B6 included): `docs/step4-owner-inputs.md`.
+  - Step 4 outstanding inputs and blockers: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and
+    owner steps: `docs/basin-form-setup.md`; not built until the endpoint and owner decisions exist.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and

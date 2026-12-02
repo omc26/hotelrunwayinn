@@ -81,7 +81,7 @@ module.exports = {
   },
   /** Footer-only "More booking options" (owner, 2026-12-02): [group label, [[fact id, platform name, host], …]]. */
   moreBooking: [
-    ['Direct booking platforms', [
+    ['Booking platforms', [
       ['booking.more.agoda', 'Agoda', 'www.agoda.com'], ['booking.more.goibibo', 'Goibibo', 'www.goibibo.com'],
       ['booking.more.tripCom', 'Trip.com', 'www.trip.com'], ['booking.more.hotelsCom', 'Hotels.com', 'www.hotels.com'],
       ['booking.more.ixigo', 'ixigo', 'www.ixigo.com'], ['booking.more.bag2bag', 'Bag2Bag', 'bag2bag.in'],

@@ -8,7 +8,7 @@ import type { FactId } from '../facts';
 
 export const primaryBooking: FactId[] = ['booking.makeMyTrip', 'booking.bookingCom'];
 
-export const moreBookingGroups: { key: 'directPlatforms' | 'priceComparison'; ids: FactId[] }[] = [
-  { key: 'directPlatforms', ids: ['booking.more.agoda', 'booking.more.goibibo', 'booking.more.tripCom', 'booking.more.hotelsCom', 'booking.more.ixigo', 'booking.more.bag2bag'] },
+export const moreBookingGroups: { key: 'bookingPlatforms' | 'priceComparison'; ids: FactId[] }[] = [
+  { key: 'bookingPlatforms', ids: ['booking.more.agoda', 'booking.more.goibibo', 'booking.more.tripCom', 'booking.more.hotelsCom', 'booking.more.ixigo', 'booking.more.bag2bag'] },
   { key: 'priceComparison', ids: ['booking.more.trivago', 'booking.more.skyscanner', 'booking.more.googleHotels'] },
 ];
