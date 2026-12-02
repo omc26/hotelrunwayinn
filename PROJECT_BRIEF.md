@@ -222,7 +222,8 @@ assets.** RI's brand rules (§2) always apply.
   **Simply Benares**, which is listed on the platforms as "Hotel Runway Inn":
   - Zomato: https://www.zomato.com/varanasi/hotel-runway-inn-babatpur/order
   - Swiggy: https://www.swiggy.com/city/varanasi/hotel-runway-inn-sagunha-babatpur-rest1111969
-- Delivery coverage is limited. **Never guarantee delivery.**
+- Label both links **"Hotel Runway Inn"**, the name used on the platforms. Do not add a delivery
+  disclaimer, and do not advertise or imply guaranteed delivery: simply link to the listings.
 - Calls and WhatsApp use the RI mobile number (§7).
 - Copy menu items, prices and dietary markers exactly from the approved source.
 - **Menu prices** for Simply Benares and Satvik Bhoj may be shown, but only when sourced from the
@@ -300,7 +301,8 @@ assets.** RI's brand rules (§2) always apply.
 
 ## 9. SEO and AI crawlers (confirmed)
 
-- Google indexing is **enabled from staging**.
+- Google indexing is **enabled from staging**, including while content is still being completed
+  (owner-confirmed). Do not add `noindex` directives just to keep staging pages out of search engines.
 - Required: semantic HTML (one `h1` per page); structured data populated only from Confirmed or
   Verified facts; `sitemap.xml` (including the Hindi versions from Phase 2); `robots.txt`; an optional
   `llms.txt`.
@@ -443,6 +445,12 @@ Format: date — decision.
   (clear filenames or documented references). These rules apply to RI-owned photographs and do not
   grant permission to use any photograph without owner approval. The restrictions on misleading
   edits and invented property features are unchanged.
+- **2026-12-02** — **Dine delivery links:** the "delivery not guaranteed" disclaimer is removed and is
+  not displayed anywhere. The Zomato and Swiggy links for Simply Benares stay, labelled "Hotel Runway
+  Inn" as on the platforms, with no claim or implication of guaranteed delivery (§6 Dine).
+- **2026-12-02** — **Staging indexing:** staging pages may be indexed by search engines, including
+  while content is still being completed. No `noindex` directives are added just to keep staging out
+  of search engines (§9). All rules against invented hotel facts and misleading content still apply.
 
 ## 16. Unresolved items (TBC)
 

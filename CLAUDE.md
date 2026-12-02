@@ -96,7 +96,8 @@ tracking, leading and hierarchy rules to Montserrat instead.
 - **Travel Zone:** no numerical claims. Never link its current website. Offer direct phone,
   WhatsApp and email contact only.
 - **Ordering:** no ordering system on RI's site. Only external Zomato/Swiggy links for Simply
-  Benares (listed there as Hotel Runway Inn). Delivery coverage is limited and never guaranteed.
+  Benares, labelled "Hotel Runway Inn" as listed there. No delivery disclaimer, and never advertise
+  or imply guaranteed delivery.
 - **Loading overlay:** it never blocks interaction, focus or assistive technology once the page is
   usable. Video never blocks usability.
 - **Analytics:** GA4 and Clarity stay **disabled** until management approves launch and consent
@@ -106,7 +107,8 @@ tracking, leading and hierarchy rules to Montserrat instead.
 - **Hindi:** Phase 2 only. Never publish incomplete Hindi content. Once published, Hindi keeps every
   fact from the English.
 - **Hosting:** GitHub Pages project sub-path handling is mandatory. Staging stays indexable until
-  the production migration.
+  the production migration, including while content is incomplete; never add `noindex` just to keep
+  staging out of search engines.
 - **Crawlers:** AI search crawlers are allowed and AI training crawlers are blocked. Never claim
   that `robots.txt` enforces anything.
 - **Launch:** an Indian lawyer reviews the legal pages before the public launch.
