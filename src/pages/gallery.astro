@@ -1,4 +1,39 @@
 ---
-import ShellPage from '../layouts/ShellPage.astro';
+// Gallery (brief §6): editorial masonry of owner-approved RI photographs, with a full-screen lightbox
+// (previous/next, swipe, full keyboard support; hover zoom on mouse/trackpad only).
+// No photograph is approved yet (§16.10), so the page shows a visible TBC and a neutral, decorative preview of
+// the layout. The lightbox is built with the first approved set, after the PhotoSwipe vs. native-dialog test
+// that the architecture decision requires (§15, condition 7): there is nothing to compare it on until then.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Draft from '../components/Draft.astro';
+import Tbc from '../components/Tbc.astro';
+import { requireConfirmed } from '../facts';
+import { galleryPhotos } from '../site/gallery';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
+const ratios = ['4 / 5', '3 / 2', '1 / 1', '4 / 3', '2 / 3', '3 / 2'];
 ---
-<ShellPage pageKey="gallery" />
+<BaseLayout lang="en" path="gallery/" title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
+  <PageIntro eyebrow="Gallery" title="Gallery">
+    <Draft>The hotel, its rooms, its restaurants and Aqua Lounge, in photographs.</Draft>
+  </PageIntro>
+
+  <section class="section container" aria-labelledby="photos-heading">
+    <h2 class="visually-hidden" id="photos-heading">Photographs</h2>
+    {galleryPhotos.length ? (
+      <ul class="masonry" role="list">
+        {galleryPhotos.map((id) => <li><MediaFrame photo={id} section="gallery" need="Photograph" ratio="auto" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" /></li>)}
+      </ul>
+    ) : (
+      <>
+        <p class="gallery-empty"><Tbc label="Approved photographs from the Google Business Profile" /></p>
+        <ul class="masonry is-preview" role="list" aria-hidden="true">
+          {ratios.map((r) => <li><div class="media-frame" style={`--ratio: ${r}`}></div></li>)}
+        </ul>
+      </>
+    )}
+  </section>
+</BaseLayout>

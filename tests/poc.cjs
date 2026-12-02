@@ -133,6 +133,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         }
         const got = await search(q);
         if (want === null) check('2 Search', `[${lang}] "${q}" (stemming probe)`, true, `results: ${JSON.stringify(got)}`);
+        else if (want.first) check('2 Search', `[${lang}] "${q}" → ${want.first} ranked first`, got[0] === want.first, `got ${JSON.stringify(got)}`);
         else check('2 Search', `[${lang}] "${q}" → ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}`);
       }
       const status = await page.textContent('#nav-search-status');

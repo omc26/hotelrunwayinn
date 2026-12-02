@@ -1,4 +1,56 @@
 ---
-import ShellPage from '../layouts/ShellPage.astro';
+// About RI (brief §6): Hotel Runway Inn first; Travel Zone introduced secondarily (same owners; their first
+// venture). Travel Zone: the confirmed services, direct contact only (phone, WhatsApp, email). Never a link to its
+// website, never a numerical claim (years, trips, clients).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MediaFrame from '../components/MediaFrame.astro';
+import Fact from '../components/Fact.astro';
+import Draft from '../components/Draft.astro';
+import { requireConfirmed } from '../facts';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<ShellPage pageKey="about" />
+<BaseLayout lang="en" path="about/" title={`About RI · ${name}`} description={`About ${name}, ${locality}, and Travel Zone, run by the same owners.`}>
+  <PageIntro eyebrow="About RI" title="About RI">
+    <Draft><Fact id="hotel.name" /> is in <Fact id="hotel.locality" />, where two restaurants, a rooftop Aqua Lounge and four room categories share one address.</Draft>
+  </PageIntro>
+
+  <section class="section container" aria-labelledby="ri-heading">
+    <div class="split is-media-wide">
+      <MediaFrame section="about" need="Photograph of the hotel exterior" ratio="4 / 3" sizes="(min-width: 900px) 55vw, 100vw" />
+      <div class="stack">
+        <p class="eyebrow">The hotel</p>
+        <h2 id="ri-heading"><Fact id="hotel.name" /></h2>
+        <p class="text-lead"><Fact id="location.airportWalkable" /></p>
+        <ul class="plain-list" role="list">
+          <li><a class="onward" href={`${base}rooms/`}>Rooms &amp; Suites</a></li>
+          <li><a class="onward" href={`${base}dine/`}>Dine</a></li>
+          <li><a class="onward" href={`${base}aqua-lounge/`}>Aqua Lounge</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-band" id="travel-zone" aria-labelledby="tz-heading">
+    <div class="container split">
+      <div class="section-head">
+        <p class="eyebrow">Travel Zone</p>
+        <h2 id="tz-heading">Travel Zone</h2>
+        <p class="text-lead"><Fact id="travelZone.relationship" /></p>
+      </div>
+      <div class="stack">
+        <h3 class="text-label">Services</h3>
+        <Fact id="travelZone.services" class="tz-services" />
+        <h3 class="text-label">Contact Travel Zone directly</h3>
+        <ul class="plain-list" role="list">
+          <li>Call <Fact id="travelZone.phone" /></li>
+          <li>WhatsApp <Fact id="travelZone.whatsapp" /></li>
+          <li>Email <Fact id="travelZone.email" /></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

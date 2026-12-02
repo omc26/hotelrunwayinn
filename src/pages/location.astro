@@ -1,4 +1,75 @@
 ---
-import ShellPage from '../layouts/ShellPage.astro';
+// Location & Contact (brief §6, §7, §11): one large interactive map (never two), loaded only on request so no
+// visitor data reaches a map provider first; it stays TBC until the location is verified. The airport is within
+// walking distance (approved wording); exact distance, time and route are TBC. Every number is an E.164 tel: link.
+// Manager Operations appears here (not in the footer). Airport transfer enquiries are kept separate.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Fact from '../components/Fact.astro';
+import Draft from '../components/Draft.astro';
+import { requireConfirmed } from '../facts';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
 ---
-<ShellPage pageKey="location" />
+<BaseLayout lang="en" path="location/" title={`Location & Contact · ${name}`} description={`How to reach ${name}, ${locality}: contact numbers, email and booking channels.`}>
+  <PageIntro eyebrow="Location & Contact" title="Location & Contact">
+    <Fact id="location.airportWalkable" />
+  </PageIntro>
+
+  <section class="section container" aria-labelledby="map-heading">
+    <h2 class="visually-hidden" id="map-heading">Map</h2>
+    <figure class="map-frame media-frame is-placeholder" style="--ratio: 16 / 9">
+      <Fact id="location.map" />
+    </figure>
+    <Draft class="text-footnote text-muted map-note">Once the location is confirmed, the map will load only when you choose to open it, so nothing is shared with a map provider before then.</Draft>
+  </section>
+
+  <section class="section container" aria-labelledby="find-heading">
+    <div class="split">
+      <div class="section-head">
+        <p class="eyebrow">Find us</p>
+        <h2 id="find-heading">Address and airport</h2>
+      </div>
+      <dl class="details">
+        <div><dt>Street address</dt><dd><Fact id="hotel.streetAddress" /></dd></div>
+        <div><dt>Locality</dt><dd><Fact id="hotel.locality" /></dd></div>
+        <div><dt>Directions</dt><dd><Fact id="location.mapsDirections" /></dd></div>
+        <div><dt>Walking to the airport</dt><dd><Fact id="location.airportWalkDistance" /></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section is-band" aria-labelledby="contact-heading">
+    <div class="container split">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-heading">Call, message or write</h2>
+      </div>
+      <dl class="details">
+        <div><dt>Hotel mobile</dt><dd><Fact id="contact.mobile" /></dd></div>
+        <div><dt>WhatsApp</dt><dd><Fact id="contact.whatsapp" /></dd></div>
+        <div><dt>Manager Operations</dt><dd><Fact id="contact.managerOperations" /></dd></div>
+        <div><dt>Landlines</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
+        <div><dt>General email</dt><dd><Fact id="contact.emailGeneral" /></dd></div>
+        <div><dt>Reservations email</dt><dd><Fact id="contact.emailReservations" /></dd></div>
+        <div><dt>Book a Stay</dt><dd><Fact id="booking.makeMyTrip" /></dd><dd><Fact id="booking.bookingCom" /></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section container" id="airport-transfers" aria-labelledby="transfer-heading">
+    <div class="split">
+      <div class="section-head">
+        <p class="eyebrow">Airport transfers</p>
+        <h2 id="transfer-heading">Pickup and drop</h2>
+      </div>
+      <div class="stack">
+        <p class="notice"><Fact id="aqua.airportTransfer" /></p>
+        <dl class="details">
+          <div><dt>Transfer enquiries</dt><dd><Fact id="location.airportTransferEnquiry" /></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

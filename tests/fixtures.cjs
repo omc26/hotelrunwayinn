@@ -29,6 +29,9 @@ module.exports = {
     'dine/': ['dine.simplyBenares.name', 'dine.simplyBenares.cuisine', 'dine.simplyBenares.hours', 'dine.satvikBhoj.name',
       'dine.satvikBhoj.diet', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menus'],
     'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryFields'],
+    'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],
+    'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.airportWalkDistance', 'contact.mobile', 'contact.whatsapp',
+      'contact.managerOperations', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'aqua.airportTransfer', 'location.airportTransferEnquiry'],
   },
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
   overlayHeaderPages: [''],
@@ -55,7 +58,10 @@ module.exports = {
       ['en', 'garden', ['/hotelrunwayinn/sample/']],
       ['en', 'river', ['/hotelrunwayinn/sample/']],
       ['en', 'lant', ['/hotelrunwayinn/sample/']], // prefix match
-      ['en', 'aqua', ['/hotelrunwayinn/aqua-lounge/']], // a real page heading (shell)
+      ['en', 'aqua', { first: '/hotelrunwayinn/aqua-lounge/' }], // real content: the Aqua Lounge page ranks first
+      ['en', 'Satvik', { first: '/hotelrunwayinn/dine/' }],
+      ['en', 'darshans', ['/hotelrunwayinn/about/']], // Travel Zone services: About only
+      ['en', 'Manager', ['/hotelrunwayinn/location/']], // Manager Operations: Location & Contact only
       ['en', 'TBC', []], // [TBC: …] markers stay out of the search index
       ['en', 'बगीचा', []], // Hindi term must not leak into the English index
       ['hi', 'बगीचा', ['/hotelrunwayinn/hi/']],

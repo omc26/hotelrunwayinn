@@ -166,3 +166,22 @@
   .details dd a, .plain-list a { display: inline-block; padding-block: var(--space-3xs); }
   .details dd { overflow-wrap: anywhere; }
 }
+
+/* ---------- About, Location & Contact, Gallery (Step 3.3) ---------- */
+@layer components {
+  .tz-services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+  .tz-services li { padding-block: var(--space-2xs); border-top: var(--line-width) solid var(--color-line); }
+
+  .map-frame { width: 100%; max-height: 70vh; max-height: 70svh; }
+  .map-note { margin-block-start: var(--space-s); max-width: var(--measure); }
+
+  /* Editorial masonry: CSS columns keep each photograph's own proportions (brief §6 Gallery). */
+  .masonry { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: var(--space-m); }
+  .masonry > li { break-inside: avoid; margin-block-end: var(--space-m); }
+  .masonry.is-preview { opacity: .6; }
+  .gallery-empty { margin-block-end: var(--space-l); }
+}
+@layer components {
+  /* A section after a charcoal band needs its own top space (the band has no outer margin to share). */
+  .section.is-band + .section { padding-block-start: var(--space-section); }
+}
