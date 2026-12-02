@@ -1,0 +1,419 @@
+// Proof-of-concept checks, run against the production build served under /hotelrunwayinn/.
+// Uses the pre-installed Playwright (no project dependency). Run: npm run build && npm run test:poc
+const { chromium, devices } = require('playwright');
+const { spawn } = require('node:child_process');
+
+// POC_HINDI=true tests a build made with PUBLIC_ENABLE_HINDI=true (Phase 2); otherwise Phase 1 (English only).
+const HINDI = process.env.POC_HINDI === 'true';
+const PORT = 4329;
+const ORIGIN = `http://localhost:${PORT}`;
+const BASE = `${ORIGIN}/hotelrunwayinn/`;
+const results = [];
+const check = (area, name, ok, detail = '') => results.push({ area, name, ok: !!ok, detail });
+
+async function waitForServer(url, ms = 20000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try { if ((await fetch(url)).ok) return; } catch {}
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw new Error('preview server did not start');
+}
+
+// Visible copies of the logo image (opacity/visibility/size aware).
+const visibleLogos = () => [...document.querySelectorAll('img[src*="placeholder-logo"]')].filter((el) => {
+  const r = el.getBoundingClientRect();
+  let n = el, op = 1;
+  while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; op *= +cs.opacity; n = n.parentElement; }
+  return r.width > 0 && r.height > 0 && op > 0.01;
+}).length;
+const logoBox = () => { const r = document.querySelector('.site-logo').getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, h: r.height, top: r.top, left: r.left }; };
+
+(async () => {
+  const server = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
+  try {
+    await waitForServer(BASE);
+    const browser = await chromium.launch();
+
+    // ---------- 1. Base path, routing, SEO tags ----------
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const bad = [];
+      page.on('response', (r) => { const u = new URL(r.url()); if (u.origin === ORIGIN && (!u.pathname.startsWith('/hotelrunwayinn/') || r.status() >= 400)) bad.push(`${r.status()} ${u.pathname}`); });
+      const expect = HINDI ? { '': 'en', 'sample/': 'en', 'hi/': 'hi', 'hi/sample/': 'hi' } : { '': 'en', 'sample/': 'en' };
+      for (const [p, lang] of Object.entries(expect)) {
+        const res = await page.goto(BASE + p, { waitUntil: 'load' });
+        const info = await page.evaluate(() => ({
+          lang: document.documentElement.lang,
+          canonical: document.querySelector('link[rel=canonical]')?.href,
+          alt: Object.fromEntries([...document.querySelectorAll('link[rel=alternate]')].map((l) => [l.hreflang, l.href])),
+        }));
+        const enPath = p.replace(/^hi\//, '');
+        check('1 Base path & routing', `/hotelrunwayinn/${p} → 200, lang=${lang}`, res.status() === 200 && info.lang === lang, `status ${res.status()}, lang ${info.lang}`);
+        if (!HINDI) {
+          check('1 Base path & routing', `/hotelrunwayinn/${p} canonical, no hreflang (English only)`,
+            info.canonical === `https://omc26.github.io/hotelrunwayinn/${p}` && Object.keys(info.alt).length === 0, JSON.stringify(info));
+          continue;
+        }
+        check('1 Base path & routing', `/hotelrunwayinn/${p} canonical + hreflang`,
+          info.canonical === `https://omc26.github.io/hotelrunwayinn/${p}` &&
+          info.alt.en === `https://omc26.github.io/hotelrunwayinn/${enPath}` &&
+          info.alt.hi === `https://omc26.github.io/hotelrunwayinn/hi/${enPath}` &&
+          info.alt['x-default'] === info.alt.en, JSON.stringify(info));
+      }
+      const en404 = await page.goto(BASE + 'en/');
+      check('1 Base path & routing', 'no /en/ prefix (prefixDefaultLocale: false)', en404.status() === 404, `status ${en404.status()}`);
+      if (!HINDI) {
+        const hi = await page.goto(BASE + 'hi/');
+        const hiSample = await page.goto(BASE + 'hi/sample/');
+        check('1 Base path & routing', '[Phase 1] no Hindi pages published (/hi/, /hi/sample/ → 404)', hi.status() === 404 && hiSample.status() === 404, `${hi.status()}, ${hiSample.status()}`);
+      }
+      check('1 Base path & routing', 'every same-origin request stays under /hotelrunwayinn/ and succeeds', bad.filter((b) => !/\/(en|hi)\//.test(b)).length === 0, bad.join(', ') || 'none outside base');
+
+      // Language switch keeps the same page.
+      if (HINDI) {
+      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
+      await page.click('.lang-button');
+      await page.click('#lang-menu a[hreflang="hi"]');
+      await page.waitForURL(BASE + 'hi/sample/');
+      check('1 Base path & routing', 'language popover switches /sample/ → /hi/sample/', page.url() === BASE + 'hi/sample/', page.url());
+      const labels = { hi: (await page.textContent('.lang-button')).trim() };
+      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      labels.en = (await page.textContent('.lang-button')).trim();
+      check('1 Base path & routing', '[Phase 2] dropdown button shows the current language (ENG / हिन्दी)', labels.en === 'ENG' && labels.hi === 'हिन्दी', JSON.stringify(labels));
+      } else {
+        await page.goto(BASE, { waitUntil: 'load' });
+        const lang = await page.evaluate(() => ({
+          visible: document.querySelector('.lang-indicator [aria-hidden="true"]')?.innerText.trim(),
+          hiddenLabel: getComputedStyle(document.querySelector('.lang-indicator .visually-hidden')).clipPath,
+          isControl: !!document.querySelector('.header-actions .lang-button, #lang-menu, [popovertarget]'),
+          hindiLinks: document.querySelectorAll('a[hreflang="hi"], a[href*="/hi/"]').length,
+          style: (() => { const cs = getComputedStyle(document.querySelector('.lang-indicator')); return { bg: cs.backgroundColor, border: cs.borderStyle, radius: cs.borderRadius, size: cs.fontSize, transform: cs.textTransform, pointer: cs.cursor }; })(),
+        }));
+        const snap = await page.locator('.lang-indicator').ariaSnapshot();
+        check('1 Base path & routing', '[Phase 1] header shows "ENG" only, as a plain indicator', lang.visible === 'ENG' && !lang.isControl, JSON.stringify(lang));
+        check('1 Base path & routing', '[Phase 1] ENG is small uppercase text: no pill, background or border', lang.style.bg === 'rgba(0, 0, 0, 0)' && lang.style.border === 'none' && parseFloat(lang.style.size) <= 13 && lang.style.transform === 'uppercase', JSON.stringify(lang.style));
+        check('1 Base path & routing', '[Phase 1] no Hindi selector or Hindi links exposed', lang.hindiLinks === 0, `Hindi links: ${lang.hindiLinks}`);
+        check('1 Base path & routing', '[Phase 1] indicator has an accessible name', /Language: English/.test(snap), snap.replace(/\n/g, ' ⏎ '));
+      }
+      await ctx.close();
+    }
+
+    // ---------- 2. Pagefind multilingual search ----------
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const search = async (q) => {
+        await page.fill('#nav-search-input', '');
+        await page.fill('#nav-search-input', q);
+        await page.waitForFunction(() => { const s = document.querySelector('#nav-search-status').textContent; return s && !s.includes('…'); }, null, { timeout: 8000 });
+        await page.waitForTimeout(150);
+        return page.$$eval('.nav-search-results a', (as) => as.map((a) => new URL(a.href).pathname));
+      };
+      const allCases = [
+        ['en', 'garden', ['/hotelrunwayinn/']],
+        ['en', 'river', ['/hotelrunwayinn/sample/']],
+        ['en', 'lant', ['/hotelrunwayinn/']], // prefix match
+        ['en', 'बगीचा', []], // Hindi term must not leak into the English index
+        ['hi', 'बगीचा', ['/hotelrunwayinn/hi/']],
+        ['hi', 'नदी', ['/hotelrunwayinn/hi/sample/']],
+        ['hi', 'पुस्तक', ['/hotelrunwayinn/hi/']], // prefix of पुस्तकों / पुस्तकालय
+        ['hi', 'पुस्तकें', null], // inflected form not on the page: records stemming behaviour
+        ['hi', 'सैर', ['/hotelrunwayinn/hi/sample/']], // must not also match सारी
+        ['hi', 'सर', []], // vowel signs must not be folded away
+        ['hi', 'garden', []], // English term must not leak into the Hindi index
+      ];
+      const cases = HINDI ? allCases : allCases.filter(([l]) => l === 'en');
+      const entry = await (await fetch(BASE + 'pagefind/pagefind-entry.json')).json();
+      const langs = Object.keys(entry.languages).sort();
+      check('2 Search', `index languages = ${HINDI ? 'en, hi' : 'en only'}`, JSON.stringify(langs) === JSON.stringify(HINDI ? ['en', 'hi'] : ['en']), langs.join(', '));
+      let current = null;
+      for (const [lang, q, want] of cases) {
+        if (current !== lang) {
+          await page.goto(BASE + (lang === 'hi' ? 'hi/' : ''), { waitUntil: 'load' });
+          await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
+          await page.reload({ waitUntil: 'load' });
+          await page.click('.menu-button');
+          current = lang;
+        }
+        const got = await search(q);
+        if (want === null) check('2 Search', `[${lang}] "${q}" (stemming probe)`, true, `results: ${JSON.stringify(got)}`);
+        else check('2 Search', `[${lang}] "${q}" → ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}`);
+      }
+      const status = await page.textContent('#nav-search-status');
+      check('2 Search', `live status region announces results (${HINDI ? 'hi' : 'en'})`, HINDI ? /परिणाम/.test(status || '') : /result|No results/.test(status || ''), status);
+      // Clicking a result stays inside the base path.
+      await search(HINDI ? 'नदी' : 'river');
+      await page.click('.nav-search-results a');
+      await page.waitForLoadState('load');
+      const target = BASE + (HINDI ? 'hi/sample/' : 'sample/');
+      check('2 Search', 'result link navigates inside /hotelrunwayinn/', page.url() === target, page.url());
+      await ctx.close();
+    }
+
+    // ---------- 3. Loader, logo geometry, fallbacks ----------
+    const slowImages = async (ctx, ms) => ctx.route(/placeholder-hero.*\.(avif|webp|jpg)$/, async (r) => { await new Promise((x) => setTimeout(x, ms)); r.continue(); });
+    {
+      // 3a. Preferred behaviour (desktop)
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await slowImages(ctx, 1200);
+      const page = await ctx.newPage();
+      const samples = [];
+      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.waitForSelector('.site-logo');
+      const t0 = Date.now();
+      while (Date.now() - t0 < 4000) {
+        samples.push(await page.evaluate(`({n:(${visibleLogos})(), b:(${logoBox})(), loading:document.documentElement.classList.contains('js-loading'), ring:getComputedStyle(document.querySelector('.loader-progress')).strokeDashoffset})`));
+        await page.waitForTimeout(60);
+      }
+      const first = samples.find((s) => s.loading && s.n === 1);
+      const last = samples[samples.length - 1];
+      const maxLogos = Math.max(...samples.map((s) => s.n));
+      const rings = [...new Set(samples.filter((s) => s.loading).map((s) => Math.round(parseFloat(s.ring))))];
+      const events = await page.evaluate(() => window.__pocLoaderEvents);
+      check('3 Loader & logo', 'logo starts at viewport centre while loading', first && Math.abs(first.b.cx - 720) < 2 && Math.abs(first.b.cy - 450) < 2, first && JSON.stringify(first.b));
+      check('3 Loader & logo', 'logo is scaled up at centre (proportional scale)', first && first.b.h > last.b.h * 2, first && `centre h ${first.b.h.toFixed(0)}px → header h ${last.b.h.toFixed(0)}px`);
+      check('3 Loader & logo', 'logo ends in top-left header slot, untransformed', !last.loading && last.b.top < 20 && last.b.left < 40 && (await page.$eval('.site-logo', (e) => getComputedStyle(e).transform)) === 'none', JSON.stringify(last.b));
+      check('3 Loader & logo', 'never more than one visible logo', maxLogos <= 1, `max visible logos ${maxLogos} over ${samples.length} samples`);
+      check('3 Loader & logo', 'radial indicator advanced with real image readiness', rings.length >= 2, `dashoffset values seen: ${rings.join(' → ')}`);
+      const positions = samples.filter((s) => s.n === 1).map((s) => Math.round(s.b.cx));
+      const jumps = positions.slice(1).map((x, i) => Math.abs(x - positions[i]));
+      check('3 Loader & logo', 'movement is continuous (no single-frame jump > 25% of path)', Math.max(...jumps) < 0.25 * Math.abs(positions[0] - positions[positions.length - 1]), `largest step ${Math.max(...jumps)}px`);
+      check('3 Loader & logo', 'loader events', true, (events || []).join(', '));
+      await ctx.close();
+    }
+    {
+      // 3b. Interaction is never held back: click the menu while the loader is still up.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await slowImages(ctx, 2500);
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+      const wasLoading = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
+      const overlayPE = await page.$eval('.loader', (e) => getComputedStyle(e).pointerEvents);
+      const t = Date.now();
+      await page.click('.menu-button', { timeout: 2000 });
+      const open = await page.$eval('#site-nav', (d) => d.open);
+      check('3 Loader & logo', 'menu opens on first click while loader is showing', wasLoading && open, `loading=${wasLoading}, dialog open=${open}, ${Date.now() - t}ms`);
+      check('3 Loader & logo', 'overlay never intercepts input (pointer-events: none)', overlayPE === 'none', overlayPE);
+      const mainHidden = await page.$eval('main', (m) => m.closest('[aria-hidden="true"]') !== null || m.inert);
+      check('3 Loader & logo', 'page is not hidden from assistive tech during loading', !mainHidden);
+      await ctx.close();
+    }
+    {
+      // 3c. Reduced motion: no slide/scale, logo static in header, overlay fades.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      await slowImages(ctx, 800);
+      const page = await ctx.newPage();
+      const mp4 = [];
+      page.on('request', (r) => { if (r.url().endsWith('.mp4')) mp4.push(r.url()); });
+      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.waitForSelector('.site-logo');
+      const tf = [];
+      for (let i = 0; i < 25; i++) { tf.push(await page.evaluate(`({t:getComputedStyle(document.querySelector('.site-logo')).transform, b:(${logoBox})(), n:(${visibleLogos})()})`)); await page.waitForTimeout(80); }
+      check('3 Loader & logo', '[reduced motion] logo never transformed', tf.every((x) => x.t === 'none'), [...new Set(tf.map((x) => x.t))].join(' | '));
+      check('3 Loader & logo', '[reduced motion] logo stays in header position', tf.every((x) => x.b.top < 20 && x.b.left < 40));
+      check('3 Loader & logo', '[reduced motion] one visible logo throughout', tf.every((x) => x.n === 1));
+      await page.waitForLoadState('load');
+      await page.waitForTimeout(2500);
+      const btn = await page.$eval('.video-toggle', (b) => ({ hidden: b.hidden, label: b.getAttribute('aria-label'), title: b.title, state: b.dataset.state }));
+      check('4 Image & video', '[reduced motion] video not requested, still frame kept', mp4.length === 0, `mp4 requests: ${mp4.length}`);
+      check('4 Image & video', '[reduced motion] control offers "Play" (play icon)', !btn.hidden && /Play/.test(btn.label) && btn.title === '' && btn.state === 'paused', JSON.stringify(btn));
+      await ctx.close();
+    }
+    {
+      // 3d. JavaScript unavailable: no overlay, static logo, menu still opens (Invoker Commands).
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'load' });
+      const overlay = await page.$eval('.loader', (e) => getComputedStyle(e).display);
+      const b = await page.evaluate(logoBox);
+      const n = await page.evaluate(visibleLogos);
+      check('3 Loader & logo', '[no JS] no loading overlay', overlay === 'none', `display ${overlay}`);
+      check('3 Loader & logo', '[no JS] static logo in header, single copy', b.top < 20 && b.left < 40 && n === 1, JSON.stringify(b));
+      await page.click('.menu-button');
+      const open = await page.$eval('#site-nav', (d) => d.open);
+      const searchHidden = await page.$eval('.nav-search', (f) => getComputedStyle(f).display === 'none');
+      check('5 Navigation & a11y', '[no JS] menu dialog still opens (Invoker Commands)', open);
+      check('5 Navigation & a11y', '[no JS] dead search control hidden', searchHidden);
+      await page.keyboard.press('Escape');
+      if (HINDI) {
+        await page.click('.lang-button');
+        const pop = await page.$eval('#lang-menu', (p) => p.matches(':popover-open'));
+        check('5 Navigation & a11y', '[no JS] language popover works', pop);
+      }
+      await ctx.close();
+    }
+    {
+      // 3e. Loader script never arrives: failsafe clears the overlay; content usable meanwhile.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.route(BASE, async (route) => {
+        const res = await route.fetch();
+        let html = await res.text();
+        html = html.replace(/<script type="module">[^<]*__pocLoaderActive[\s\S]*?<\/script>/, '<!-- loader module removed for test -->');
+        route.fulfill({ response: res, body: html });
+      });
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'load' });
+      const removed = await page.evaluate(() => document.documentElement.innerHTML.includes('loader module removed'));
+      const during = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
+      await page.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 5000 });
+      const b = await page.evaluate(logoBox);
+      check('3 Loader & logo', '[loader script missing] failsafe removes overlay, static logo', removed && during && b.top < 20 && b.left < 40, `module removed=${removed}, overlay present before failsafe=${during}`);
+      await ctx.close();
+    }
+    {
+      // 3f. Unreliable geometry: resize mid-transition snaps to static header.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'commit' });
+      await page.waitForFunction(() => (window.__pocLoaderEvents || []).some((e) => e.endsWith('exit')), null, { timeout: 5000 });
+      await page.setViewportSize({ width: 800, height: 900 });
+      await page.waitForTimeout(300);
+      const ev = await page.evaluate(() => window.__pocLoaderEvents.join(', '));
+      const tfm = await page.$eval('.site-logo', (e) => getComputedStyle(e).transform);
+      check('3 Loader & logo', '[resize mid-transition] animation cancelled, static fallback', /resize-snap/.test(ev) && tfm === 'none', ev);
+      await ctx.close();
+    }
+    {
+      // 3g. Second page in the session: no loader, logo already static.
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'load' });
+      await page.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 6000 });
+      await page.goto(BASE + 'sample/', { waitUntil: 'domcontentloaded' });
+      const loading = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
+      check('3 Loader & logo', 'later navigation: no loader, header logo already in place', !loading);
+      await ctx.close();
+    }
+
+    // ---------- 4. Priority image, then deferred video ----------
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await ctx.newPage();
+      const log = [];
+      page.on('request', (r) => { if (/placeholder-hero/.test(r.url())) log.push({ t: Date.now(), kind: r.url().endsWith('.mp4') ? 'video-req' : 'img-req', u: r.url().split('/').pop() }); });
+      page.on('requestfinished', (r) => { if (/placeholder-hero\.[^.]+_.*\.(avif|webp|jpg)$/.test(r.url())) log.push({ t: Date.now(), kind: 'img-done' }); });
+      let loadAt = 0;
+      page.on('load', () => { loadAt = Date.now(); });
+      await page.goto(BASE, { waitUntil: 'load' });
+      await page.waitForTimeout(3000);
+      const imgDone = log.find((x) => x.kind === 'img-done')?.t;
+      const vid = log.find((x) => x.kind === 'video-req');
+      const imgReq = log.find((x) => x.kind === 'img-req');
+      const prio = await page.$eval('.hero-media img', (i) => ({ fp: i.getAttribute('fetchpriority'), loading: i.loading, chosen: i.currentSrc.split('/').pop() }));
+      check('4 Image & video', 'hero image: fetchpriority=high, eager, modern format chosen', prio.fp === 'high' && prio.loading === 'eager' && /\.avif$/.test(prio.chosen), JSON.stringify(prio));
+      check('4 Image & video', 'video requested only after image finished and after load event', vid && imgDone && vid.t >= imgDone && vid.t >= loadAt, vid ? `image req→done ${imgDone - imgReq.t}ms; video req ${vid.t - imgDone}ms after image, ${vid.t - loadAt}ms after load` : 'no video request');
+      const v = await page.$eval('.hero-media video', (v) => ({ muted: v.muted, paused: v.paused, err: v.error && v.error.code, rs: v.readyState, canMp4: v.canPlayType('video/mp4; codecs="avc1.42E01E"') }));
+      check('4 Image & video', 'video is muted', v.muted, JSON.stringify(v));
+      check('4 Image & video', 'video autoplays (no reduced motion)', !v.paused, JSON.stringify(v));
+      const btn = page.locator('.video-toggle');
+      const ctl = () => btn.evaluate((b) => {
+        const r = b.getBoundingClientRect(); const hero = b.closest('.hero').getBoundingClientRect();
+        const shown = [...b.querySelectorAll('svg')].filter((s) => getComputedStyle(s).display !== 'none').map((s) => s.getAttribute('class'));
+        return { label: b.getAttribute('aria-label'), title: b.title, text: b.innerText.trim(), icons: shown, w: r.width, h: r.height, left: r.left - hero.left, bottom: hero.bottom - r.bottom };
+      });
+      const before = await ctl();
+      check('4 Image & video', 'control: bottom-left, ≥44×44, no visible text', before.left <= 20 && before.bottom <= 20 && before.w >= 44 && before.h >= 44 && before.text === '', JSON.stringify(before));
+      check('4 Image & video', 'playing: pause icon only, aria-label "Pause…", no title tooltip', JSON.stringify(before.icons) === '["icon-pause"]' && /^Pause/.test(before.label) && before.title === '', JSON.stringify(before));
+      await btn.click();
+      await page.waitForTimeout(200);
+      const after = await ctl();
+      const paused = await page.$eval('.hero-media video', (v) => v.paused);
+      check('4 Image & video', 'paused: play icon only, aria-label "Play…", no title tooltip', paused && JSON.stringify(after.icons) === '["icon-play"]' && /^Play/.test(after.label) && after.title === '', JSON.stringify(after));
+      const name = await btn.ariaSnapshot();
+      check('4 Image & video', 'control exposes its name to assistive technology', /button "Play background video"/.test(name), name);
+      await ctx.close();
+    }
+
+    // ---------- 5. Navigation & native interactions (keyboard) ----------
+    for (const vp of [{ name: 'desktop', opts: { viewport: { width: 1440, height: 900 } } }, { name: 'mobile', opts: { ...devices['iPhone 13'] } }]) {
+      const ctx = await browser.newContext(vp.opts);
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'load' });
+      await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
+      await page.reload({ waitUntil: 'load' });
+      const tag = `[${vp.name}]`;
+
+      await page.keyboard.press('Tab');
+      const mb = await page.$eval('.menu-button', (b) => { const r = b.getBoundingClientRect(); return { text: b.innerText.trim(), title: b.title, label: b.getAttribute('aria-label'), icon: !!b.querySelector('svg'), w: r.width, h: r.height }; });
+      check('5 Navigation & a11y', `${tag} menu trigger: icon only, "${HINDI ? '' : 'Open menu'}" label, ≥44×44`, mb.text === '' && mb.title === '' && mb.icon && (HINDI || mb.label === 'Open menu') && mb.w >= 44 && mb.h >= 44, JSON.stringify(mb));
+      const firstFocus = await page.evaluate(() => document.activeElement.className);
+      check('5 Navigation & a11y', `${tag} first Tab reaches skip link`, firstFocus === 'skip-link', firstFocus);
+
+      await page.focus('.menu-button');
+      const ring = await page.$eval('.menu-button', (b) => { const cs = getComputedStyle(b); return { style: cs.outlineStyle, width: cs.outlineWidth }; });
+      check('5 Navigation & a11y', `${tag} menu trigger shows a visible focus ring (keyboard)`, ring.style === 'solid' && parseFloat(ring.width) >= 2, JSON.stringify(ring));
+      await page.keyboard.press('Enter');
+      const st = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, exp: document.querySelector('.menu-button').getAttribute('aria-expanded'), label: document.querySelector('.menu-button').getAttribute('aria-label'), focus: document.activeElement.className }));
+      check('5 Navigation & a11y', `${tag} trigger label becomes "Close menu" while open`, st.label === 'Close menu', st.label);
+      check('5 Navigation & a11y', `${tag} Enter opens dialog, focus on close button, aria-expanded=true`, st.open && st.exp === 'true' && st.focus === 'nav-close', JSON.stringify(st));
+
+      const trapped = [];
+      for (let i = 0; i < 8; i++) { await page.keyboard.press('Tab'); trapped.push(await page.evaluate(() => document.activeElement === document.body ? 'chrome' : document.activeElement.closest('#site-nav') ? 'in' : 'OUT')); }
+      // Native modal dialogs let Tab reach the browser UI (activeElement = body), never page content behind the dialog.
+      check('5 Navigation & a11y', `${tag} Tab never reaches page content behind the modal`, !trapped.includes('OUT'), trapped.join(' → '));
+
+      const layout = await page.evaluate(() => { const p = document.querySelector('.nav-preview').getBoundingClientRect(); const l = document.querySelector('.nav-links').getBoundingClientRect(); return { previewRight: p.left > l.left + 50, previewAbove: p.bottom <= l.top + 1 }; });
+      check('5 Navigation & a11y', `${tag} preview placement (${vp.name === 'desktop' ? 'right of links' : 'above links'})`, vp.name === 'desktop' ? layout.previewRight : layout.previewAbove, JSON.stringify(layout));
+
+      await page.keyboard.press('Escape');
+      const after = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, exp: document.querySelector('.menu-button').getAttribute('aria-expanded'), label: document.querySelector('.menu-button').getAttribute('aria-label'), focus: document.activeElement.className }));
+      check('5 Navigation & a11y', `${tag} trigger label returns to "Open menu" after closing`, after.label === 'Open menu', after.label);
+      check('5 Navigation & a11y', `${tag} Escape closes, focus returns to menu button, aria-expanded=false`, !after.open && after.exp === 'false' && after.focus === 'menu-button', JSON.stringify(after));
+
+      if (HINDI) {
+      await page.focus('.lang-button');
+      await page.keyboard.press('Enter');
+      const popOpen = await page.$eval('#lang-menu', (p) => p.matches(':popover-open'));
+      // The popover 'toggle' event is async; give it a moment before reading the state.
+      await page.waitForFunction(() => document.querySelector('.lang-button').getAttribute('aria-expanded') === 'true', null, { timeout: 1000 }).catch(() => {});
+      const btnExpanded = await page.locator('.lang-button').ariaSnapshot();
+      await page.keyboard.press('Tab');
+      const inPop = await page.evaluate(() => !!document.activeElement.closest('#lang-menu'));
+      await page.keyboard.press('Escape');
+      const popFocus = await page.evaluate(() => ({ open: document.querySelector('#lang-menu').matches(':popover-open'), focus: document.activeElement.className }));
+      check('5 Navigation & a11y', `${tag} language popover: opens, Tab enters it, Escape closes and returns focus`, popOpen && inPop && !popFocus.open && popFocus.focus === 'lang-button', `open=${popOpen}, tabbed in=${inPop}, after Esc ${JSON.stringify(popFocus)}`);
+      check('5 Navigation & a11y', `${tag} language button exposes expanded state when open`, /\[expanded\]/.test(btnExpanded), btnExpanded);
+
+      if (vp.name === 'mobile') {
+        await page.click('.lang-button');
+        await page.mouse.click(10, 600);
+        const lightDismiss = await page.$eval('#lang-menu', (p) => !p.matches(':popover-open'));
+        check('5 Navigation & a11y', `${tag} tap outside light-dismisses popover`, lightDismiss);
+      }
+      }
+
+      await page.goto(BASE + 'sample/', { waitUntil: 'load' });
+      const s = page.locator('.accordion summary');
+      await s.nth(0).click();
+      await s.nth(1).click();
+      const openStates = await page.$$eval('.accordion details', (d) => d.map((x) => x.open));
+      check('5 Navigation & a11y', `${tag} exclusive accordion (<details name>) keeps one open`, JSON.stringify(openStates) === '[false,true,false]', JSON.stringify(openStates));
+      await s.nth(2).focus();
+      await page.keyboard.press('Enter');
+      const kb = await page.$$eval('.accordion details', (d) => d.map((x) => x.open));
+      check('5 Navigation & a11y', `${tag} accordion operable by keyboard`, JSON.stringify(kb) === '[false,false,true]', JSON.stringify(kb));
+
+      const snap = await page.locator('header').ariaSnapshot();
+      check('5 Navigation & a11y', `${tag} header accessibility tree`, /link "Placeholder logo, home"/.test(snap) && /button "Open menu"/.test(snap) && (HINDI || !/button "Language/.test(snap)), snap.replace(/\n/g, ' ⏎ '));
+      await ctx.close();
+    }
+
+    await browser.close();
+  } finally {
+    server.kill();
+    // Astro 7 preview runs as a background singleton; stop it explicitly.
+    await new Promise((r) => spawn('npx', ['astro', 'preview', 'stop'], { stdio: 'ignore' }).on('exit', r));
+  }
+
+  let area = '';
+  for (const r of results) {
+    if (r.area !== area) { area = r.area; console.log(`\n## ${area}`); }
+    console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? `\n      ${r.detail}` : ''}`);
+  }
+  const failed = results.filter((r) => !r.ok).length;
+  console.log(`\n${results.length - failed}/${results.length} checks passed`);
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(2); });

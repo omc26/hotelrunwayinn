@@ -47,9 +47,25 @@ assets.** RI's brand rules (§2) always apply.
 ## 4. Structure and navigation (confirmed)
 
 - **Pages:** Homepage · Rooms & Suites · Dine · Aqua Lounge · Gallery · About RI · Location & Contact.
-- **Languages:** English and Hindi, switched with a single dropdown language selector.
+- **Language rollout (confirmed): English first, Hindi second.**
+  - **Phase 1: English only.** The header shows "ENG" as small, restrained, static uppercase text,
+    with no pill or background. It is not a control. No Hindi pages, Hindi links, `hreflang`
+    alternates or Hindi search index are published.
+  - **Phase 2: complete Hindi support** at `/hi/`. A single dropdown language selector shows the
+    current language, ENG or हिन्दी.
+  - **Incomplete Hindi content must never be published.** Hindi goes live only when every page is
+    complete and keeps every fact from the English (§13).
+  - Hindi requirements elsewhere in this brief apply from Phase 2: the Devanagari font (§2),
+    Hindi search (§4), bilingual tags and metadata (§9), Hindi alt text (§10) and translation (§13).
 - **Header:** transparent over the homepage hero, charcoal after scrolling. A **Book a Stay** dropdown
   links to MMT and Booking.com.
+- **Header controls (confirmed):**
+  - **Language (Phase 1):** "ENG" as small, static uppercase text, with no pill or background. It is
+    not interactive. The Phase 2 dropdown is described under Language rollout below.
+  - **Menu trigger:** a hamburger icon only, with no visible text, and a 44×44px touch target. Its
+    accessible label (`aria-label`) changes with the menu state: "Open menu" when closed, "Close menu"
+    when open. No visible text label and no tooltip (no `title` attribute). It keeps full keyboard
+    support and a visible focus indicator.
 - **Desktop menu:** full-screen black overlay with white typography, champagne details, and a
   contextual image preview on the right.
 - **Mobile menu:** image-led, with a photograph above and subpage links below.
@@ -71,6 +87,10 @@ assets.** RI's brand rules (§2) always apply.
 - Priority images load before video. **Video never blocks usability.**
 - **Autoplay video** is always muted, has a discreet pause/resume control, and respects
   `prefers-reduced-motion`. When reduced motion is set, it does not autoplay and shows a still frame.
+- **Hero video control (confirmed):** bottom-left, 44×44px, icon-only with no visible text. It shows a
+  pause icon while the video plays and a play icon while it is paused. Its accessible label
+  (`aria-label`) changes with the state: "Pause background video" or "Play background video". No
+  tooltip (no `title` attribute), so no visible text appears.
 - **Page transitions:** subtle for ordinary navigation. Cinematic transitions are only for selected
   major sections, which are TBC.
 - **Scrolling:** smooth, with no forced scroll lock and no aggressive snapping.
@@ -220,9 +240,9 @@ assets.** RI's brand rules (§2) always apply.
 
 - Google indexing is **enabled from staging**.
 - Required: semantic HTML (one `h1` per page); structured data populated only from Confirmed or
-  Verified facts; `sitemap.xml` (including both language versions); `robots.txt`; an optional
+  Verified facts; `sitemap.xml` (including the Hindi versions from Phase 2); `robots.txt`; an optional
   `llms.txt`.
-- **Bilingual tags:**
+- **Bilingual tags (Phase 2, when Hindi is published):**
   - Each English and Hindi page has a self-referencing canonical.
   - Reciprocal `hreflang` (`en`, `hi`, plus `x-default`) uses absolute URLs.
   - Titles, descriptions and Open Graph tags exist for each language.
@@ -337,6 +357,10 @@ Format: date — decision.
       the owner's approval.
 
   Implementation has not started. It begins only when the owner explicitly says so.
+- **2026-12-02** — **Language rollout: English first, Hindi second.** Phase 1 is English-only, with a
+  static "ENG" indicator in the header. Phase 2 introduces complete Hindi support, with a single
+  dropdown showing ENG or हिन्दी. Incomplete Hindi content is never published. The URL structure
+  (`/` and `/hi/`) from the architecture decision is kept for Phase 2.
 
 ## 16. Unresolved items (TBC)
 
@@ -346,7 +370,7 @@ Format: date — decision.
 2. **Registered legal entity and data fiduciary identity.**
 3. **Production domain** and the redirect method for production migration. The GitHub Pages
    build method is resolved: GitHub Actions (§15).
-4. **Devanagari companion font.** Chosen after visual testing.
+4. **Devanagari companion font** (Phase 2). Chosen after visual testing.
 5. **Colour hex tokens.** To be sampled from the original logo file, which must be supplied to the repo.
 6. **Junior Family Suite category name.**
 7. **Airport walking distance and route.**
@@ -363,3 +387,22 @@ Format: date — decision.
 16. **Verified room amenities and inclusions.**
 17. **Hotel check-in and check-out times.**
 18. **Exact Aqua Lounge enquiry form fields**, and any response-time commitment.
+19. **Phase 2 Hindi timing**, and who translates and approves the Hindi content.
+
+## 17. Technical POC validation
+
+The proof of concept is on branch `claude/ri-astro-poc`, with neutral placeholders only.
+
+| Build | Result |
+|---|---|
+| English-only (Phase 1) | 72/72 automated checks passed, on two runs |
+| With Hindi enabled (Phase 2) | 86/86 automated checks passed, on two runs |
+
+- **Tested:** Chromium only, on desktop and on an emulated iPhone 13.
+- **Outstanding:**
+  - Safari and Firefox testing, including on a real iPhone.
+  - Real screen-reader testing (VoiceOver, TalkBack, NVDA).
+- **Hindi search trade-off:** Pagefind runs with `exactDiacritics` enabled. Without it, Hindi vowel
+  signs are ignored and searches over-match (for example, "सैर" also matched "सारी"). With it,
+  results are precise, but inflected forms no longer match: "पुस्तकें" does not find "पुस्तकों".
+  This must be reviewed with real Hindi content in Phase 2.

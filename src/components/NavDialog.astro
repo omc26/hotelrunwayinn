@@ -1,0 +1,48 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const links = [
+  { href: getRelativeLocaleUrl(lang, ''), label: s.home, key: '', tone: 'a' },
+  { href: getRelativeLocaleUrl(lang, 'sample/'), label: s.sample, key: 'sample/', tone: 'b' },
+];
+---
+<dialog id="site-nav" class="nav-dialog" aria-label={s.menu} data-pagefind-ignore>
+  <div class="nav-inner">
+    <div class="nav-top">
+      <button class="nav-close" type="button" autofocus commandfor="site-nav" command="close">{s.close}</button>
+    </div>
+
+    <div class="nav-preview" aria-hidden="true">
+      <div class="nav-preview-frame" data-tone="a"><span>{s.preview}</span></div>
+    </div>
+
+    <div class="nav-body">
+      <nav aria-label={s.menu}>
+        <ul class="nav-links" role="list">
+          {links.map((l) => (
+            <li>
+              <a href={l.href} data-tone={l.tone} aria-current={l.key === path ? 'page' : undefined}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <form class="nav-search" role="search" data-base={base} data-lang={lang}
+        data-hint={s.searchHint} data-searching={s.searching} data-none={s.noResults}>
+        <label for="nav-search-input">{s.search}</label>
+        <input id="nav-search-input" type="search" name="q" autocomplete="off" aria-describedby="nav-search-status" />
+        <p id="nav-search-status" class="nav-search-status" role="status" aria-live="polite"></p>
+        <ul class="nav-search-results" role="list"></ul>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/search';
+</script>

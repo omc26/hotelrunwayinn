@@ -1,0 +1,22 @@
+{
+  "name": "hotelrunwayinn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "build:phase2": "PUBLIC_ENABLE_HINDI=true astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "test:poc": "node tests/poc.cjs",
+    "test:poc:phase2": "POC_HINDI=true node tests/poc.cjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

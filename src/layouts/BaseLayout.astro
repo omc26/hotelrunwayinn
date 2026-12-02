@@ -1,0 +1,163 @@
+---
+import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../i18n';
+import NavDialog from '../components/NavDialog.astro';
+import { hindiEnabled } from '../site.config';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Locale-independent path, e.g. '' for home or 'sample/' */
+  path: string;
+}
+
+const { lang, title, description, path } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const canonical = getAbsoluteLocaleUrl(lang, path);
+const alternates = {
+  en: getAbsoluteLocaleUrl('en', path),
+  hi: getAbsoluteLocaleUrl('hi', path),
+};
+const homeUrl = getRelativeLocaleUrl(lang, '');
+const otherLangs: Lang[] = ['en', 'hi'];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- POC only: placeholder pages must never be indexed. Real staging pages follow PROJECT_BRIEF.md §9. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    {hindiEnabled && (
+      <>
+        <link rel="alternate" hreflang="en" href={alternates.en} />
+        <link rel="alternate" hreflang="hi" href={alternates.hi} />
+        <link rel="alternate" hreflang="x-default" href={alternates.en} />
+      </>
+    )}
+    <link rel="icon" href={`${base}brand/placeholder-logo.svg`} type="image/svg+xml" />
+    <!--
+      Loader bootstrap (inline, runs before first paint).
+      - Without JavaScript this never runs, so no overlay is ever shown (fallback rule 3).
+      - The overlay never intercepts input (pointer-events: none), and any user input skips it.
+      - A failsafe removes the loading state even if loader.ts never arrives (rule 4).
+    -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var seen = false;
+        try { seen = sessionStorage.getItem('poc-loader-seen') === '1'; } catch (e) {}
+        if (seen) return;
+        d.classList.add('js-loading');
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+        function bail() {
+          if (window.__pocLoaderActive) return; // loader.ts has taken over and finishes the sequence itself
+          d.classList.remove('js-loading', 'logo-staged');
+          d.classList.add('loader-done');
+          var logo = document.querySelector('.site-logo');
+          if (logo) logo.style.transform = '';
+        }
+        window.__pocLoaderBail = bail;
+        setTimeout(bail, 4000);
+        ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
+          addEventListener(ev, bail, { once: true, passive: true, capture: true });
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{s.skip}</a>
+
+    <div class="loader" aria-hidden="true">
+      <svg class="loader-ring" viewBox="0 0 100 100" focusable="false">
+        <circle class="loader-track" cx="50" cy="50" r="46" />
+        <circle class="loader-progress" cx="50" cy="50" r="46" pathLength="100" />
+      </svg>
+    </div>
+
+    <header class="site-header">
+      <a class="site-logo" href={homeUrl} aria-label={s.logoLabel}>
+        <img src={`${base}brand/placeholder-logo.svg`} alt="" width="200" height="225" />
+      </a>
+      <div class="header-actions">
+        {/* Phase 2: the dropdown button shows the current language: ENG or हिन्दी. */}
+        {hindiEnabled ? (
+          <button class="lang-button" type="button" popovertarget="lang-menu" aria-label={`${s.language}: ${s.langName}`}>
+            {s.langShort}
+          </button>
+        ) : (
+          /* Phase 1: English only. Static text, not a control, so no dead selector is exposed. */
+          <span class="lang-indicator" lang="en">
+            <span aria-hidden="true">{t.en.langShort}</span>
+            <span class="visually-hidden">{t.en.language}: {t.en.langName}</span>
+          </span>
+        )}
+        {hindiEnabled && <div id="lang-menu" class="lang-menu" popover>
+          <ul role="list">
+            {otherLangs.map((l) => (
+              <li>
+                <a
+                  href={getRelativeLocaleUrl(l, path)}
+                  hreflang={l}
+                  lang={l}
+                  aria-current={l === lang ? 'true' : undefined}
+                >{t[l].langName}</a>
+              </li>
+            ))}
+          </ul>
+        </div>}
+        <!-- Icon-only trigger: accessible name "Open menu"/"Close menu" follows the dialog state; keyboard and focus are native to <button>. -->
+        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-nav" commandfor="site-nav" command="show-modal"
+          aria-label={s.openMenu} data-open-label={s.openMenu} data-close-label={s.close}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stage the single logo element at the loader centre before first paint (no duplicate logo is ever created). -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        if (!d.classList.contains('js-loading')) return;
+        var logo = document.querySelector('.site-logo');
+        var vw = innerWidth, vh = innerHeight;
+        var ring = Math.min(vw, vh) * 0.7;
+        if (ring > 360) ring = 360;
+        d.style.setProperty('--ring', ring + 'px');
+        if (d.classList.contains('rm') || !logo || !logo.animate) { d.classList.add('logo-staged'); return; }
+        var r = logo.getBoundingClientRect();
+        if (!r.width || !r.height) { d.classList.add('logo-staged'); return; }
+        var scale = (ring * 0.5) / r.height;
+        var dx = vw / 2 - (r.left + r.width / 2);
+        var dy = vh / 2 - (r.top + r.height / 2);
+        logo.style.transformOrigin = '50% 50%';
+        logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+        window.__pocStage = { dx: dx, dy: dy, scale: scale };
+        d.classList.add('logo-staged');
+      })();
+    </script>
+
+    <main id="main" data-pagefind-body>
+      <slot />
+    </main>
+
+    <NavDialog lang={lang} path={path} />
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <p>Proof of concept · placeholder content only</p>
+    </footer>
+
+    <script>
+      import '../scripts/loader';
+      import '../scripts/nav';
+      import '../scripts/video';
+    </script>
+  </body>
+</html>

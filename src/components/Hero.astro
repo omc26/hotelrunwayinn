@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import hero from '../assets/placeholder-hero.jpg';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; heading: string; lede: string }
+const { lang, heading, lede } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<section class="hero">
+  <div class="hero-media">
+    <Picture
+      src={hero}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1920, 2400]}
+      sizes="100vw"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <!-- No src until after load + decode of the priority image: the video can never compete with it. -->
+    <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
+      data-src={`${base}media/placeholder-hero.mp4`}></video>
+    <!-- Icon-only control: the accessible name comes from aria-label, updated with the state. No title, so no tooltip text. -->
+    <button class="video-toggle" type="button" hidden data-pause={s.pauseVideo} data-play={s.playVideo}
+      aria-label={s.playVideo}>
+      <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+  </div>
+  <div class="hero-copy">
+    <h1>{heading}</h1>
+    <p>{lede}</p>
+  </div>
+</section>

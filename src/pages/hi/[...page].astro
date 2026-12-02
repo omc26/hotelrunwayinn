@@ -1,0 +1,15 @@
+---
+// Hindi routes (/hi/, /hi/sample/). Generated only when Hindi is enabled (Phase 2), so Phase 1
+// builds contain no Hindi pages at all.
+import { hindiEnabled } from '../../site.config';
+import HomeHi from '../../components/hi/HomeHi.astro';
+import SampleHi from '../../components/hi/SampleHi.astro';
+
+export function getStaticPaths() {
+  if (!hindiEnabled) return [];
+  return [{ params: { page: undefined } }, { params: { page: 'sample' } }];
+}
+
+const { page } = Astro.params;
+---
+{page === 'sample' ? <SampleHi /> : <HomeHi />}

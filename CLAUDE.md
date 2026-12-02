@@ -10,7 +10,9 @@ brief only when whole-project context is needed.
 
 - **Architecture: APPROVED, with conditions** (`PROJECT_BRIEF.md` §15, architecture decision).
   - Astro with static generation.
-  - English at `/` and Hindi at `/hi/` (`defaultLocale: en`, `prefixDefaultLocale: false`).
+  - **Language rollout: English first, Hindi second.** Phase 1 is English-only at `/`. Phase 2 adds
+    complete Hindi at `/hi/` (`defaultLocale: en`, `prefixDefaultLocale: false`). Incomplete Hindi
+    content, pages or a Hindi selector are never published in Phase 1 (brief §4).
   - Deployed to GitHub Pages through GitHub Actions, with correct `/hotelrunwayinn` base-path
     handling.
   - No UI framework by default: semantic native HTML and lightweight JavaScript.
@@ -20,13 +22,17 @@ brief only when whole-project context is needed.
     separately and never blocks usability.
 - **No React, Base UI, GSAP or additional animation libraries** without a demonstrated need and
   the owner's approval.
-- **Still to be tested before choosing:**
-  - Pagefind's Hindi indexing and search quality.
-  - The gallery lightbox: PhotoSwipe compared against a custom native-dialog lightbox.
-  - Full accessibility of native popovers and dialogs. Never assume native APIs alone meet
-    every interaction requirement.
-- **Implementation has NOT started.** Do not install dependencies, scaffold or create website code
-  until the owner explicitly says to begin.
+- **Validation status** (brief §17):
+  - Hindi search: partially tested in Chromium, using Pagefind's `exactDiacritics`. Final Hindi
+    search quality stays unverified until Phase 2 testing with real content.
+  - Native menu, dialog and dropdown keyboard interactions passed Chromium testing.
+  - Outstanding: Safari, Firefox and real screen-reader accessibility testing. Never assume native
+    APIs alone meet every interaction requirement.
+  - Still to be tested before choosing: the gallery lightbox, PhotoSwipe compared against a custom
+    native-dialog lightbox.
+- **Production implementation has NOT started.** Only the owner-approved technical proof of concept
+  exists, on branch `claude/ri-astro-poc`, with neutral placeholders. Do not add dependencies, build
+  real pages or add real content until the owner explicitly says to begin.
 - Using `/pick-ui-library` or `/oil-ui` produces advice only. It is never a stack decision.
 - WebMCP/OpenAPI agent actions are **Phase 2 only**, and only after a real booking backend exists
   (brief §14).
@@ -72,7 +78,8 @@ tracking, leading and hierarchy rules to Montserrat instead.
   controls exist. Enquiry forms, personal information and free-text searches are always masked or
   excluded from recordings and analytics.
 - **Accessibility:** WCAG 2.2 AA, with reduced-motion support and hover on mouse/trackpad only.
-- **Hindi:** keeps every fact from the English.
+- **Hindi:** Phase 2 only. Never publish incomplete Hindi content. Once published, Hindi keeps every
+  fact from the English.
 - **Hosting:** GitHub Pages project sub-path handling is mandatory. Staging stays indexable until
   the production migration.
 - **Crawlers:** AI search crawlers are allowed and AI training crawlers are blocked. Never claim
