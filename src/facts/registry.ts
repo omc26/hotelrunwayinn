@@ -68,8 +68,9 @@ export const facts = {
   'room.businessClass.area': { status: 'verify', label: 'Business Class approximate area', value: '~210–240 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
   'room.juniorFamilySuite.name': { status: 'verify', label: 'Junior Family Suite category name', value: 'Junior Family Suite', source: 'PROJECT_BRIEF.md §6 Rooms & Suites, §16.6' },
   'room.juniorFamilySuite.area': { status: 'verify', label: 'Junior Family Suite approximate area', value: '~144–288 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
-  'room.maharajaSuite.name': { status: 'confirmed', label: 'Room category', value: 'Maharaja Luxury Family Suite', source: 'PROJECT_BRIEF.md §6 Rooms & Suites' },
-  'room.maharajaSuite.area': { status: 'verify', label: 'Maharaja Luxury Family Suite approximate area', value: '~431–518 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
+  // Withdrawn (owner, 2026-12-02). Kept as an audit record; it can never be rendered (types.ts `withdrawn`).
+  'room.maharajaSuite.name': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-02: there is currently no Maharaja Luxury Family Suite at Hotel Runway Inn; removed from the website (PROJECT_BRIEF.md §15). Historical record only.', label: 'Room category', value: 'Maharaja Luxury Family Suite', source: 'PROJECT_BRIEF.md §15 (2026-12-02, historical record)' },
+  'room.maharajaSuite.area': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-02: there is currently no Maharaja Luxury Family Suite at Hotel Runway Inn; removed from the website (PROJECT_BRIEF.md §15). Historical record only.', label: 'Maharaja Luxury Family Suite approximate area', value: '~431–518 sq ft', source: 'PROJECT_BRIEF.md §15 (2026-12-02, historical record)', note: 'Derived from several platforms.' },
   'rooms.occupancy': { status: 'tbc', label: 'Room occupancy', source: 'PROJECT_BRIEF.md §6, §16.15' },
   'rooms.bedConfigurations': { status: 'tbc', label: 'Bed configurations', source: 'PROJECT_BRIEF.md §6, §16.15' },
   'rooms.amenities': { status: 'tbc', label: 'Room amenities and inclusions', source: 'PROJECT_BRIEF.md §6, §16.16' },

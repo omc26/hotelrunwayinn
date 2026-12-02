@@ -121,7 +121,7 @@
   .page-opening .media-frame { max-height: 78vh; max-height: 78svh; width: 100%; }
   .page-opening + .page-intro { padding-block-start: var(--space-2xl); }
 
-  /* Rooms & Suites: an index of four rooms; one open at a time. */
+  /* Rooms & Suites: an index of three rooms; one open at a time. */
   .room-list details { border-top: var(--line-width) solid var(--color-line); }
   .room-list details:last-child { border-bottom: var(--line-width) solid var(--color-line); }
   .room-list summary {

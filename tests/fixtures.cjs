@@ -24,17 +24,24 @@ module.exports = {
   /** Facts each finished page must render through <Fact> (checked by tests/site.cjs). Extend as pages grow. */
   pageFacts: {
     'rooms/': ['room.premiumEconomy.name', 'room.premiumEconomy.area', 'room.businessClass.name', 'room.businessClass.area',
-      'room.juniorFamilySuite.name', 'room.juniorFamilySuite.area', 'room.maharajaSuite.name', 'room.maharajaSuite.area',
+      'room.juniorFamilySuite.name', 'room.juniorFamilySuite.area',
       'rooms.occupancy', 'rooms.bedConfigurations', 'rooms.amenities', 'booking.makeMyTrip', 'booking.bookingCom'],
     'dine/': ['dine.simplyBenares.name', 'dine.simplyBenares.cuisine', 'dine.simplyBenares.hours', 'dine.satvikBhoj.name',
       'dine.satvikBhoj.diet', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menus'],
     'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryFields'],
-    '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.maharajaSuite.name', 'room.businessClass.name',
+    '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name',
       'aqua.spaces', 'dine.simplyBenares.name', 'dine.satvikBhoj.name', 'travelZone.relationship'],
     'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],
     'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.airportWalkDistance', 'contact.mobile', 'contact.whatsapp',
       'contact.managerOperations', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'aqua.airportTransfer', 'location.airportTransferEnquiry'],
   },
+  /** Current room categories in brief order (owner, 2026-12-02: three; the Maharaja Luxury Family Suite was removed). */
+  rooms: ['Premium Economy', 'Business Class', 'Junior Family Suite'],
+  /** Homepage featured rooms, in order (reversible default; docs/owner-decision-register.md). */
+  featuredRooms: ['Business Class', 'Premium Economy'],
+  /** Facts withdrawn by the owner: never rendered, never in metadata, structured data, llms.txt or the search index. */
+  withdrawnFacts: ['room.maharajaSuite.name', 'room.maharajaSuite.area'],
+  withdrawnText: [/maharaja/i, /431\s*[–-]\s*518/],
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
   overlayHeaderPages: [''],
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */
@@ -64,6 +71,7 @@ module.exports = {
       ['en', 'Satvik', { first: '/hotelrunwayinn/dine/' }],
       ['en', 'darshans', ['/hotelrunwayinn/about/']], // Travel Zone services: About only
       ['en', 'Manager', ['/hotelrunwayinn/location/']], // Manager Operations: Location & Contact only
+      ['en', 'Maharaja', []], // withdrawn room category (owner, 2026-12-02): in no page and not in the index
       ['en', 'TBC', []], // [TBC: …] markers stay out of the search index
       ['en', 'बगीचा', []], // Hindi term must not leak into the English index
       ['hi', 'बगीचा', ['/hotelrunwayinn/hi/']],

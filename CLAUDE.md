@@ -27,13 +27,17 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results (Step 4 + footer booking links): unit 27/27; static site audit 131/131 (English-only) and
-    151/151 (Phase 2); prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 187/187 (English-only)
-    and 201/201 (Phase 2, including map, menu, lightbox, replay, footer booking and page checks). Chromium only.
+  - Latest results (Step 4, footer booking links, three room categories): unit 28/28; static site audit 133/133
+    (English-only) and 153/153 (Phase 2); prototype checks 110/110 (English-only) and 124/124 (Phase 2); QA suite
+    188/188 (English-only) and 202/202 (Phase 2, including map, menu, lightbox, replay, footer booking, rooms and
+    featured-room checks). Chromium only.
+  - **Rooms:** three categories only (Premium Economy, Business Class, Junior Family Suite). The Maharaja Luxury Family
+    Suite was removed by the owner (2026-12-02): its facts are `withdrawn` (audit record, never rendered). Never list it,
+    count it, or describe it as sold out, unavailable or coming soon.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
   - Step 4 outstanding inputs and blockers: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and
-    owner steps: `docs/basin-form-setup.md`; not built until the endpoint and owner decisions exist.
+    owner steps: `docs/basin-form-setup.md`. **On hold (owner):** not built; no Basin plan or live form without approval.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and

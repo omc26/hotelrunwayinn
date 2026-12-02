@@ -1,6 +1,7 @@
 # Aqua Lounge party enquiry form: Basin setup requirements
 
-Status: **not built.** The page keeps showing the confirmed direct contacts until the owner decisions and the form
+Status: **not built, on hold by owner decision (2026-12-02).** No Basin plan is purchased and no live form is
+created without the owner's explicit approval. The page keeps showing the confirmed direct contacts until the owner decisions and the form
 endpoint below are available (brief §8, §16.18).
 
 Source: Basin's official documentation, read on 2026-12-02. Every Basin statement below is from one of these pages.

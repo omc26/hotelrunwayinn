@@ -53,6 +53,10 @@ label and a source:
 - **Confirmed:** owner-approved; publish as written.
 - **Verify:** from a source; may be shown on staging, and must be checked before launch.
 - **TBC:** unresolved. **It has no value field at all**, so a guess cannot be stored.
+- **Withdrawn:** removed from the website by an owner decision; the old value stays as an audit record with the
+  decision and date (`withdrawn` field). `present()` throws in every stage and `confirmedFact()` returns nothing, so it
+  can never reach a page, metadata, structured data or the search index. Current example: the Maharaja Luxury Family
+  Suite (owner, 2026-12-02: RI has three room categories). `tests/site.cjs` checks that no built text file mentions it.
 
 The registry currently holds the facts recorded in `PROJECT_BRIEF.md`, with the brief's statuses. Run
 `npm run check:facts -- --list` for the current Verify and TBC lists.

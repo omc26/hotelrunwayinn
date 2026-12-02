@@ -11,17 +11,17 @@ import { requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
-// Brief order (§6 Rooms & Suites table). Photo ids stay null until the owner approves photographs.
+// Brief order (§6 Rooms & Suites table): the three current categories. The Maharaja Luxury Family Suite was removed
+// by the owner (2026-12-02); it does not exist and must never be listed. Photo ids stay null until the owner approves photographs.
 const rooms: { key: string; name: FactId; area: FactId; photo: string | null }[] = [
   { key: 'premium-economy', name: 'room.premiumEconomy.name', area: 'room.premiumEconomy.area', photo: null },
   { key: 'business-class', name: 'room.businessClass.name', area: 'room.businessClass.area', photo: null },
   { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name', area: 'room.juniorFamilySuite.area', photo: null },
-  { key: 'maharaja-suite', name: 'room.maharajaSuite.name', area: 'room.maharajaSuite.area', photo: null },
 ];
 ---
 <BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: approximate sizes and booking through MakeMyTrip and Booking.com.`}>
   <PageIntro eyebrow="Stay" title="Rooms & Suites">
-    <Draft>Four ways to stay, from <Fact id="room.premiumEconomy.name" /> to the <Fact id="room.maharajaSuite.name" />. Open a room to see what is confirmed so far.</Draft>
+    <Draft>Three ways to stay. Open a room to see what is confirmed so far.</Draft>
   </PageIntro>
 
   <section class="section container" aria-labelledby="rooms-heading">

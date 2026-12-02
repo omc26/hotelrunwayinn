@@ -31,6 +31,7 @@ owner gave one. Claude's own design opinions are never attributed to the owner.
 | The homepage introduction is a prominent statement (about 56–76px desktop, 36–46px phones) with readable supporting copy (≥18px) and one "Explore the rooms" link; content and draft labels unchanged. | Homepage refinement | `--text-statement-*` token, `tests/qa.cjs` (8c: sizes, CTA by mouse, keyboard, touch, reduced motion) |
 | Hero video control sits bottom-right (the bottom-left is kept for the hotel name and its content). | Homepage refinement (supersedes brief §5 "bottom-left") | `tests/poc.cjs` (4), `tests/qa.cjs` (8d) |
 | Additional booking platforms ("Booking platforms": Agoda, Goibibo, Trip.com, Hotels.com, ixigo, Bag2Bag; "Price comparison": Trivago, Skyscanner, Google Hotels) appear **only** in the footer's "More booking options": never in the hero, room cards or pages, Book a Stay, any button, call to action, menu or page content; no badges or prices. They open in a new tab; MakeMyTrip and Booking.com stay the only primary options, in the same tab. No Expedia link without a verified listing. | Footer booking links instruction (2026-12-02) | `src/site/booking.ts`, `tests/site.cjs` (8: More booking options, every page), `tests/qa.cjs` (7e) |
+| Three room categories only: Premium Economy, Business Class, Junior Family Suite. The Maharaja Luxury Family Suite does not exist and never appears (no "sold out", "unavailable" or "coming soon"); its facts are `withdrawn` (audit record only); no photograph is associated with it; no replacement or rename. | Owner correction (2026-12-02) | `withdrawn` status in `src/facts/types.ts` (throws in every stage), `tests/unit/facts.test.mjs`, `tests/site.cjs` (10: withdrawn facts in no built file; exactly three rooms), `tests/qa.cjs` (8: rooms, featured rooms), search case "Maharaja" → no results |
 | Drafted copy must be clearly distinguished from verified facts. | Step 3 instruction | `<Draft>` (visible "Draft copy"), release gate, `tests/site.cjs` (9), `tests/qa.cjs` (8) |
 
 ## 2. Reversible defaults chosen by Claude (Step 3)
@@ -39,7 +40,7 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 
 | Choice | Where | Why (Claude's reasoning, not an owner preference) |
 |---|---|---|
-| Homepage features **Maharaja Luxury Family Suite** and **Business Class**. | `src/pages/index.astro` `featured` | The brief says "two featured rooms" without naming them; these two have Confirmed names (Junior Family Suite's name is still Verify). |
+| Homepage features **Business Class** and **Premium Economy** (from 2026-12-02; previously Maharaja Luxury Family Suite and Business Class, until the owner removed that suite). | `src/pages/index.astro` `featured` | The brief says "two featured rooms" without naming them. Of the three remaining categories, these two have Confirmed names; Junior Family Suite's name is still Verify. Business Class stays the lead card, as before. |
 | Rooms accordion opens with the first room expanded. | `src/pages/rooms.astro` | Shows the common path first (apple-design §16). |
 | Aqua Lounge party enquiry shows direct contacts (mobile, WhatsApp, general email) until the form exists. | `src/pages/aqua-lounge.astro` | Avoids a form that cannot be sent. The form's fields and Basin endpoint are TBC. |
 | Gallery lightbox: native `<dialog>` adopted over PhotoSwipe after the required comparison (Step 4). | `Lightbox.astro`, `docs/lightbox-evaluation.md` | Both meet brief §6. Native has true modal semantics, honours reduced motion, is ~1/20 of the size and adds no dependency. PhotoSwipe's zoom is not required; it remains the fallback if zoom is wanted. |
@@ -62,7 +63,7 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 | Simply Benares hours verified | Dine | §16.8 |
 | Room details: occupancy, beds, amenities and inclusions; Junior Family Suite name; area verification | Rooms & Suites | §16.6, §16.15, §16.16 |
 | Check-in and check-out times | Rooms & Suites | §16.17 |
-| Aqua Lounge form: Basin plan and form endpoint, fields, spam method, consent wording, response time (blockers B1–B5 in `docs/step4-owner-inputs.md`; Basin steps in `docs/basin-form-setup.md`) | Party enquiry form | §8, §16.18 |
+| Aqua Lounge form (**on hold**, owner 2026-12-02; no plan purchase or live form without approval): Basin plan and form endpoint, fields, spam method, consent wording, response time (blockers B1–B5 in `docs/step4-owner-inputs.md`; Basin steps in `docs/basin-form-setup.md`) | Party enquiry form | §8, §16.18 |
 | Airport transfer enquiry contact; airport walking distance and route | Location & Contact | §6, §16.7 |
 | Legal entity; legal page content; the Indian lawyer's review | Privacy, Cookie and Terms pages; copyright line | §16.2, §16.14 |
 | Remaining colour decisions (17 provisional tokens) | Production colour gate | §16.5 |

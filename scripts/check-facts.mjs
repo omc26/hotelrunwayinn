@@ -5,11 +5,11 @@ import { facts } from '../src/facts/registry.ts';
 import { validateRegistry } from '../src/facts/types.ts';
 
 const problems = validateRegistry(facts);
-const byStatus = { confirmed: [], verify: [], tbc: [] };
+const byStatus = { confirmed: [], verify: [], tbc: [], withdrawn: [] };
 for (const [id, f] of Object.entries(facts)) byStatus[f.status].push(id);
 
 const verbose = process.argv.includes('--list');
-console.log(`[facts] ${Object.keys(facts).length} facts: ${byStatus.confirmed.length} Confirmed, ${byStatus.verify.length} Verify, ${byStatus.tbc.length} TBC`);
+console.log(`[facts] ${Object.keys(facts).length} facts: ${byStatus.confirmed.length} Confirmed, ${byStatus.verify.length} Verify, ${byStatus.tbc.length} TBC, ${byStatus.withdrawn.length} withdrawn (never published)`);
 if (verbose) {
   for (const s of ['verify', 'tbc']) {
     console.log(`\n${s.toUpperCase()} (cannot appear in a production build):`);

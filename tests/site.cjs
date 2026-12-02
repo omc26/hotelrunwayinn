@@ -196,6 +196,22 @@ for (const f of pages) {
   check('8 Shared structure', `${tag} More booking options: footer only, ${wantMore.length} links, new tab, no prices`, mIssues.length === 0, mIssues.join('; ') || 'ok');
 }
 
+// ---------- 10b. Withdrawn facts (owner, 2026-12-02: the Maharaja Luxury Family Suite does not exist) ----------
+// Nothing withdrawn may reach any built text file: pages, metadata, JSON-LD, llms.txt, sitemap, robots.
+{
+  const textFiles = files.filter((f) => /\.(html|txt|xml|json|webmanifest)$/.test(f) && !f.startsWith('pagefind/'));
+  const hits = [];
+  for (const f of textFiles) {
+    const t = read(f);
+    for (const id of FX.withdrawnFacts) if (t.includes(`data-fact="${id}"`)) hits.push(`${f}: ${id}`);
+    for (const re of FX.withdrawnText) if (re.test(t)) hits.push(`${f}: ${re}`);
+  }
+  check('10 Page content', `withdrawn facts appear in none of ${textFiles.length} built text files (pages, metadata, structured data, llms.txt)`, hits.length === 0, hits.join('; ') || 'ok');
+  const roomsHtml = files.includes('rooms/index.html') ? read('rooms/index.html') : '';
+  const roomCount = (roomsHtml.match(/<details name="rooms"/g) ?? []).length;
+  check('10 Page content', `Rooms & Suites lists exactly ${FX.rooms.length} room categories`, roomCount === FX.rooms.length, `${roomCount} rooms`);
+}
+
 // ---------- 11. Search and AI-crawler readiness (brief §9) ----------
 {
   const indexable = pages.filter((f) => { const h = read(f); return f !== '404.html' && !noindex(h); }).map((f) => SITE + urlOf(f)).sort();

@@ -176,7 +176,7 @@ assets.** RI's brand rules (§2) always apply.
    element that must not compete with the visual. The figures are *Verify*, taken from the live
    Google Business Profile.
 2. A short editorial introduction.
-3. A rooms showcase: two featured rooms, with links to all four. This is the **current preferred
+3. A rooms showcase: two featured rooms, with links to all three (owner correction 2026-12-02, §15). This is the **current preferred
    direction** (owner: "B prob"), not permanently locked.
 4. Aqua Lounge, placed immediately after rooms.
 5. Dining: Simply Benares featured prominently, Satvik Bhoj secondary.
@@ -211,7 +211,9 @@ assets.** RI's brand rules (§2) always apply.
 | Premium Economy | ~150–215 sq ft |
 | Business Class | ~210–240 sq ft |
 | Junior Family Suite *(category name: Verify)* | ~144–288 sq ft |
-| Maharaja Luxury Family Suite | ~431–518 sq ft |
+
+- **Three room categories** (owner correction 2026-12-02, §15). There is no Maharaja Luxury Family Suite; it is not
+  listed anywhere on the website and is never described as sold out, unavailable or coming soon.
 
 - **No accommodation tariffs, room rates, starting prices or discounts** on the initial website.
 - Occupancy, bed configurations, amenities and inclusions are TBC (§16).
@@ -536,6 +538,17 @@ Format: date — decision.
   Claude's check. Agoda, Goibibo, Hotels.com and Skyscanner blocked automated checks; the owner then confirmed in a
   browser (2026-12-02) that all four are property-specific Hotel Runway Inn listings in Babatpur, Varanasi. All nine
   are Confirmed. This confirms the listing identity, not availability in every country.
+
+- **2026-12-02** — **Maharaja Luxury Family Suite removed** (owner correction to this brief). There is currently no
+  Maharaja Luxury Family Suite at Hotel Runway Inn. RI has **three** room categories: Premium Economy, Business
+  Class and Junior Family Suite (category name still *Verify*). The suite is removed from the Rooms & Suites
+  accordion, the homepage featured rooms, every room count ("four" → "three"), English and Hindi content, structured
+  data, metadata, llms.txt and the search index, and no photograph may be associated with it. It is not described as
+  sold out, temporarily unavailable or coming soon: it simply does not appear. No replacement category is invented
+  and no existing category is renamed. Historical record (audit only, never published): the brief previously listed
+  "Maharaja Luxury Family Suite" with an approximate area of "~431–518 sq ft" (*Verify*); the registry keeps both as
+  `withdrawn` facts, which cannot be rendered in any stage. Homepage featured rooms: Business Class and Premium
+  Economy, the two categories with Confirmed names (reversible default, `docs/owner-decision-register.md`).
 
 ## 16. Unresolved items (TBC)
 

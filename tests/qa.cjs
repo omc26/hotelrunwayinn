@@ -672,10 +672,19 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await p.waitForTimeout(300);
       const afterKey = await state();
       const names = await p.$$eval('.room-list summary .room-title .fact', (e) => e.map((x) => x.childNodes[0].textContent.trim()));
-      check('8 Pages', 'Rooms & Suites: four rooms in brief order; first open; opening one closes the previous (mouse and keyboard)',
-        JSON.stringify(names) === JSON.stringify(['Premium Economy', 'Business Class', 'Junior Family Suite', 'Maharaja Luxury Family Suite'])
-        && JSON.stringify(initial) === '[true,false,false,false]' && JSON.stringify(afterClick) === '[false,false,true,false]' && JSON.stringify(afterKey) === '[false,true,false,false]',
+      check('8 Pages', 'Rooms & Suites: the three current rooms in brief order; first open; opening one closes the previous (mouse and keyboard)',
+        JSON.stringify(names) === JSON.stringify(FX.rooms)
+        && JSON.stringify(initial) === '[true,false,false]' && JSON.stringify(afterClick) === '[false,false,true]' && JSON.stringify(afterKey) === '[false,true,false]',
         JSON.stringify({ names, initial, afterClick, afterKey }));
+      await p.goto(BASE, { waitUntil: 'load' });
+      const feat = await p.evaluate(() => ({
+        names: [...document.querySelectorAll('#featured-rooms .feature-card h3 .fact')].map((x) => x.childNodes[0].textContent.trim()),
+        links: [...document.querySelectorAll('#featured-rooms .feature-link')].map((a) => new URL(a.href).hash),
+        onward: document.querySelector('#featured-rooms .onward')?.textContent.trim(),
+      }));
+      check('8 Pages', 'Homepage featured rooms: Business Class and Premium Economy, linked to their rooms; "All three rooms and suites"',
+        JSON.stringify(feat.names) === JSON.stringify(FX.featuredRooms) && JSON.stringify(feat.links) === '["#business-class","#premium-economy"]' && feat.onward === 'All three rooms and suites', JSON.stringify(feat));
+      await p.goto(BASE + 'rooms/', { waitUntil: 'load' });
       const openBody = await p.$eval('.room-list details[open] .room-body', (b) => { const r = b.getBoundingClientRect(); return r.height > 100; });
       check('8 Pages', 'Rooms & Suites: the open room shows its details (accordion content visible after the transition)', openBody);
       await p.goto(BASE + 'dine/', { waitUntil: 'load' });

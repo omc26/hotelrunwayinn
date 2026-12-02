@@ -24,8 +24,8 @@ Verify marker disappears. Photographs and PDFs can also be shared as a folder li
 | 1.10 | Optional downloadable **menu PDF** | PDF, under ~2 MB | `dine.menuPdf` | Download link on Dine | §16.12 |
 | 1.11 | **Simply Benares hours**: confirm or correct "Breakfast 7–11 AM · Lunch 12–2 PM · Dinner from 6:30 PM · Last order 10 PM" | "Correct" or the corrected text | `dine.simplyBenares.hours` (Verify → Confirmed) | Dine | §16.8 |
 | 1.12 | **Satvik Bhoj hours** | Same style as above | `dine.satvikBhoj.hours` | Dine | §16.12 |
-| 1.13 | **Room details** per category: occupancy (adults/children), bed configuration, amenities and inclusions | A table, one row per category | `rooms.*` | Rooms & Suites | §16.15, §16.16 |
-| 1.14 | **Room names and areas**: confirm "Junior Family Suite" and the four area ranges (~150–215, ~210–240, ~144–288, ~431–518 sq ft) | "Correct" or corrections | `room.*.area`, `room.juniorFamilySuite.name` | Rooms & Suites | §16.6 |
+| 1.13 | **Room details** for each of the three categories: occupancy (adults/children), bed configuration, amenities and inclusions | A table, one row per category | `rooms.*` | Rooms & Suites | §16.15, §16.16 |
+| 1.14 | **Room names and areas**: confirm "Junior Family Suite" and the three area ranges (~150–215, ~210–240, ~144–288 sq ft) | "Correct" or corrections | `room.*.area`, `room.juniorFamilySuite.name` | Rooms & Suites | §16.6 |
 | 1.15 | **Check-in and check-out times** | e.g. "Check-in 12:00 PM, check-out 11:00 AM" | `hotel.checkInTime`, `hotel.checkOutTime` | Rooms & Suites, structured data | §16.17 |
 | 1.16 | **Approval of drafted copy**: every passage marked "Draft copy" on staging (list: `grep -rn "<Draft" src/pages`) | "Approved", or edits, per page | The page files | Production copy gate | Step 3 |
 
@@ -40,7 +40,10 @@ Verify marker disappears. Photographs and PDFs can also be shared as a folder li
 
 ## 3. Features needing information, external services or configuration
 
-### 3.1 Aqua Lounge party enquiry form (Basin): **blocked**
+### 3.1 Aqua Lounge party enquiry form (Basin): **on hold (owner, 2026-12-02)**
+
+The owner will return to this later. Nothing is purchased or created in Basin without the owner's approval. The full
+setup requirements, the owner's Basin steps and the recommended minimal form are recorded in `docs/basin-form-setup.md`.
 
 Confirmed requirements (brief §8, not re-asked): Basin backend; notifies both info@hotelrunwayinn.com and
 bookings.runwayinn@gmail.com; states it is an enquiry, not a confirmed reservation; consent checkbox; privacy

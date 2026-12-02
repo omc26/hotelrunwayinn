@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { facts } from '../../src/facts/registry.ts';
-import { present, confirmedValue, validateRegistry, FactGateError } from '../../src/facts/types.ts';
+import { present, confirmedValue, validateRegistry, FactGateError, WithdrawnFactError } from '../../src/facts/types.ts';
 
 test('registry is valid', () => {
   assert.deepEqual(validateRegistry(facts), []);
@@ -60,4 +60,14 @@ test('validator rejects guesses, bad links and missing provenance', () => {
   };
   const problems = validateRegistry(bad).join('\n');
   for (const id of ['a.guess', 'a.tel', 'a.http', 'a.nosource', 'a.empty', 'BadId']) assert.match(problems, new RegExp(`"${id.replace('.', '\\.')}"`));
+});
+
+test('withdrawn facts: kept for history, never presented or published, in any stage', () => {
+  const w = { status: 'withdrawn', label: 'L', source: 'S', value: 'x', withdrawn: 'Owner decision 2026-12-02' };
+  assert.throws(() => present('a.b', w, 'staging'), WithdrawnFactError);
+  assert.throws(() => present('a.b', w, 'production'), WithdrawnFactError);
+  assert.equal(confirmedValue(w), undefined);
+  assert.match(validateRegistry({ 'a.b': { ...w, withdrawn: '' } }).join(), /owner decision and date/);
+  assert.equal(facts['room.maharajaSuite.name'].status, 'withdrawn');
+  assert.equal(facts['room.maharajaSuite.area'].status, 'withdrawn');
 });

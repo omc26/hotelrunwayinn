@@ -1,6 +1,6 @@
 ---
 // Homepage (brief §6, in this order): full-screen hero with one understated Google trust element; a short
-// editorial introduction; rooms showcase (two featured rooms, links to all four); Aqua Lounge; dining (Simply
+// editorial introduction; rooms showcase (two featured rooms, links to all three); Aqua Lounge; dining (Simply
 // Benares prominent, Satvik Bhoj secondary); Explore Varanasi with subtle parallax (Purvanchal secondary, Travel
 // Zone introduced within the section); then the normal footer.
 // Reference-informed (adapted, never copied): Casa Momo (hero imagery opening out as the logo settles, in
@@ -18,11 +18,12 @@ import { requireConfirmed, type FactId } from '../facts';
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-// Two featured rooms (brief: "two featured rooms, with links to all four"; current preferred direction). Which two
-// is a reversible presentation choice, recorded in docs/owner-decision-register.md.
+// Two featured rooms (brief: "two featured rooms, with links to all three"). Which two is a reversible presentation
+// choice, recorded in docs/owner-decision-register.md: the two categories whose names are Confirmed (Junior Family
+// Suite's name is still Verify). The Maharaja Luxury Family Suite was removed by the owner (2026-12-02).
 const featured: { key: string; name: FactId; area: FactId }[] = [
-  { key: 'maharaja-suite', name: 'room.maharajaSuite.name', area: 'room.maharajaSuite.area' },
   { key: 'business-class', name: 'room.businessClass.name', area: 'room.businessClass.area' },
+  { key: 'premium-economy', name: 'room.premiumEconomy.name', area: 'room.premiumEconomy.area' },
 ];
 ---
 <BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
@@ -37,7 +38,7 @@ const featured: { key: string; name: FactId; area: FactId }[] = [
     <p class="eyebrow home-intro-eyebrow">Welcome</p>
     <h2 id="intro-heading" class="home-statement"><Draft as="span"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></Draft></h2>
     <div class="home-intro-aside">
-      <Draft class="home-intro-lead">Four room categories, two restaurants and a rooftop Aqua Lounge, all under one roof.</Draft>
+      <Draft class="home-intro-lead">Three room categories, two restaurants and a rooftop Aqua Lounge, all under one roof.</Draft>
       <p class="home-intro-fact"><Fact id="location.airportWalkable" /></p>
       <a class="explore-cta" href="#featured-rooms" data-smooth-scroll>
         <span class="explore-cta-label">Explore the rooms</span>
@@ -62,7 +63,7 @@ const featured: { key: string; name: FactId; area: FactId }[] = [
         </li>
       ))}
     </ul>
-    <p><a class="onward" href={`${base}rooms/`}>All four rooms and suites</a></p>
+    <p><a class="onward" href={`${base}rooms/`}>All three rooms and suites</a></p>
   </section>
 
   <section class="section home-aqua" aria-labelledby="aqua-heading">
