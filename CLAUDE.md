@@ -27,13 +27,19 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results (Step 4, footer booking links, three room categories): unit 28/28; static site audit 133/133
-    (English-only) and 153/153 (Phase 2); prototype checks 110/110 (English-only) and 124/124 (Phase 2); QA suite
-    188/188 (English-only) and 202/202 (Phase 2, including map, menu, lightbox, replay, footer booking, rooms and
-    featured-room checks). Chromium only.
+  - Latest results (owner content package integration, 2026-12-03): unit 35/35; static site audit 134/134
+    (English-only) and 154/154 (Phase 2); prototype checks 111/111 (English-only) and 125/125 (Phase 2); QA suite
+    188/188 (English-only) and 202/202 (Phase 2). `npm run build:production` still refuses (Verify/TBC/Draft gates).
+    Chromium only.
+  - **Owner content package (2026-12-03)** is the latest source of truth: unchanged copy in `docs/owner-package/`,
+    reconciliation and open conflicts in `docs/owner-package-audit.md`. Its photographs are owner-approved (94 distinct,
+    registered in `manifest.json`); **no video** (homepage hero is a photograph; the placeholder clip is fixture-only).
+    Both menus are transcribed exactly in `src/menus/index.ts`; never transfer prices or notes between them, never
+    correct their spelling.
   - **Rooms:** three categories only (Premium Economy, Business Class, Junior Family Suite). The Maharaja Luxury Family
     Suite was removed by the owner (2026-12-02): its facts are `withdrawn` (audit record, never rendered). Never list it,
-    count it, or describe it as sold out, unavailable or coming soon.
+    count it, or describe it as sold out, unavailable or coming soon. Room areas, rates and the airport walking
+    distance/time are not published (owner, 2026-12-03). Homepage featured room: Business Class only.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
   - Step 4 outstanding inputs and blockers: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and

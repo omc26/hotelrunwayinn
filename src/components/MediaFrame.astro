@@ -17,11 +17,13 @@ interface Props {
   sizes?: string;
   priority?: boolean;
   class?: string;
+  /** "contain" for artwork that must never be cropped (e.g. a brand banner); photographs fill the frame. */
+  fit?: 'cover' | 'contain';
 }
-const { photo = null, section, need, ratio = '3 / 2', sizes = '100vw', priority = false, class: className } = Astro.props;
+const { photo = null, section, need, ratio = '3 / 2', sizes = '100vw', priority = false, class: className, fit = 'cover' } = Astro.props;
 const shot = photo ? await getPhoto(photo, section) : null;
 ---
-<figure class:list={['media-frame', !shot && 'is-placeholder', className]} style={`--ratio: ${ratio}`}>
+<figure class:list={['media-frame', !shot && 'is-placeholder', fit === 'contain' && 'is-contain', className]} style={`--ratio: ${ratio}`}>
   {shot ? (
     <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600, 2400]} sizes={sizes}
       loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />

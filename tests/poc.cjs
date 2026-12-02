@@ -9,7 +9,8 @@ const HINDI = process.env.POC_HINDI === 'true';
 const PORT = 4329;
 const ORIGIN = `http://localhost:${PORT}`;
 const BASE = `${ORIGIN}/hotelrunwayinn/`;
-const HERO = BASE + FX.routes.hero; // page with the hero image and video (loader readiness is measured there)
+const HERO = BASE + FX.routes.hero; // page with the hero image (loader readiness is measured there)
+const VIDEO = BASE + FX.routes.heroVideo; // test fixture whose hero keeps the placeholder clip (no real page has video)
 const results = [];
 const check = (area, name, ok, detail = '') => results.push({ area, name, ok: !!ok, detail });
 
@@ -247,6 +248,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       check('3 Loader & logo', '[reduced motion] logo stays in header position', tf.every((x) => x.b.top < 20 && x.b.left < 40));
       check('3 Loader & logo', '[reduced motion] one visible logo throughout', tf.every((x) => x.n === 1));
       await page.waitForLoadState('load');
+      await page.goto(VIDEO, { waitUntil: 'load' });
       await page.waitForTimeout(2500);
       const btn = await page.$eval('.video-toggle', (b) => ({ hidden: b.hidden, label: b.getAttribute('aria-label'), title: b.title, state: b.dataset.state }));
       check('4 Image & video', '[reduced motion] video not requested, still frame kept', mp4.length === 0, `mp4 requests: ${mp4.length}`);
@@ -341,18 +343,25 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
     {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
+      const homeMp4 = [];
+      page.on('request', (r) => { if (r.url().endsWith('.mp4')) homeMp4.push(r.url()); });
+      await page.goto(HERO, { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const prio = await page.$eval('.hero-media img', (i) => ({ fp: i.getAttribute('fetchpriority'), loading: i.loading, chosen: i.currentSrc.split('/').pop(), alt: i.alt, natural: i.naturalWidth }));
+      check('4 Image & video', 'homepage hero: the approved exterior photograph, fetchpriority=high, eager, modern format, with alt text', FX.heroImageName.test(prio.chosen) && prio.fp === 'high' && prio.loading === 'eager' && /\.avif$/.test(prio.chosen) && prio.alt.length > 10 && prio.natural > 0, JSON.stringify(prio));
+      const homeVideo = await page.evaluate(() => ({ video: document.querySelectorAll('.hero video').length, control: document.querySelectorAll('.video-toggle').length }));
+      check('4 Image & video', 'homepage hero has no video and no video control (owner: no footage supplied), and requests no video', homeVideo.video === 0 && homeVideo.control === 0 && homeMp4.length === 0, JSON.stringify({ ...homeVideo, mp4: homeMp4.length }));
+      // Deferred-video mechanism, on the test fixture (placeholder graphic and clip, noindex).
       const log = [];
-      page.on('request', (r) => { if (FX.heroImageName.test(r.url())) log.push({ t: Date.now(), kind: r.url().endsWith('.mp4') ? 'video-req' : 'img-req', u: r.url().split('/').pop() }); });
-      page.on('requestfinished', (r) => { if (FX.heroImageOptimised.test(r.url())) log.push({ t: Date.now(), kind: 'img-done' }); });
+      page.on('request', (r) => { if (FX.videoHeroImageName.test(r.url())) log.push({ t: Date.now(), kind: r.url().endsWith('.mp4') ? 'video-req' : 'img-req', u: r.url().split('/').pop() }); });
+      page.on('requestfinished', (r) => { if (FX.videoHeroImageOptimised.test(r.url())) log.push({ t: Date.now(), kind: 'img-done' }); });
       let loadAt = 0;
       page.on('load', () => { loadAt = Date.now(); });
-      await page.goto(HERO, { waitUntil: 'load' });
+      await page.goto(VIDEO, { waitUntil: 'load' });
       await page.waitForTimeout(3000);
       const imgDone = log.find((x) => x.kind === 'img-done')?.t;
       const vid = log.find((x) => x.kind === 'video-req');
       const imgReq = log.find((x) => x.kind === 'img-req');
-      const prio = await page.$eval('.hero-media img', (i) => ({ fp: i.getAttribute('fetchpriority'), loading: i.loading, chosen: i.currentSrc.split('/').pop() }));
-      check('4 Image & video', 'hero image: fetchpriority=high, eager, modern format chosen', prio.fp === 'high' && prio.loading === 'eager' && /\.avif$/.test(prio.chosen), JSON.stringify(prio));
       check('4 Image & video', 'video requested only after image finished and after load event', vid && imgDone && vid.t >= imgDone && vid.t >= loadAt, vid ? `image req→done ${imgDone - imgReq.t}ms; video req ${vid.t - imgDone}ms after image, ${vid.t - loadAt}ms after load` : 'no video request');
       const v = await page.$eval('.hero-media video', (v) => ({ muted: v.muted, paused: v.paused, err: v.error && v.error.code, rs: v.readyState, canMp4: v.canPlayType('video/mp4; codecs="avc1.42E01E"') }));
       check('4 Image & video', 'video is muted', v.muted, JSON.stringify(v));

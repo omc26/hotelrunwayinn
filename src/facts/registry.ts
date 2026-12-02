@@ -12,13 +12,12 @@ export const facts = {
   // ---------- Identity (brief §1) ----------
   'hotel.name': { status: 'confirmed', label: 'Hotel name', value: 'Hotel Runway Inn', source: 'PROJECT_BRIEF.md §1' },
   'hotel.locality': { status: 'confirmed', label: 'Locality', value: 'Babatpur, Varanasi, India', source: 'PROJECT_BRIEF.md §1' },
-  'hotel.streetAddress': {
-    status: 'tbc', label: 'Street address', source: 'PROJECT_BRIEF.md §7, §16.13',
-    note: 'Check against the existing official website and the Google Business Profile; if they conflict, flag it and do not guess. One address for footer, contact page and structured data.',
-  },
-  'hotel.checkInTime': { status: 'tbc', label: 'Check-in time', source: 'PROJECT_BRIEF.md §16.17' },
-  'hotel.checkOutTime': { status: 'tbc', label: 'Check-out time', source: 'PROJECT_BRIEF.md §16.17' },
-  'legal.entityName': { status: 'tbc', label: 'Registered legal entity and data fiduciary', source: 'PROJECT_BRIEF.md §16.2' },
+  'hotel.streetAddress': { status: 'confirmed', label: 'Street address', value: '16 GHA, Lal Bahadur Shastri International Airport, Babatpur, Varanasi, Uttar Pradesh 221006, India', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Owner-confirmed 16 GHA (the old official website shows "16 GH", a typo).' },
+  'hotel.checkInTime': { status: 'confirmed', label: 'Check-in time', value: '2:00 PM', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'hotel.earlyCheckIn': { status: 'confirmed', label: 'Early check-in', value: 'Early check-in is subject to availability.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'hotel.checkOutTime': { status: 'confirmed', label: 'Check-out time', value: '12:00 PM', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Google Travel showed 11:00 AM on 2026-12-03; the owner-confirmed 12:00 PM is the website value.' },
+  'hotel.earlyCheckOut': { status: 'confirmed', label: 'Early check-out', value: 'Early check-out is subject to availability.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'legal.entityName': { status: 'confirmed', label: 'Registered legal name', value: 'Hotel Runway Inn', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Owner: the exact name on the business registration documents; no company suffix or legal form.' },
 
   // ---------- Google trust element in the hero (brief §6) ----------
   'google.rating': { status: 'tbc', label: 'Google rating', source: 'PROJECT_BRIEF.md §6, §16.9', note: 'Take from the live Google Business Profile; then Verify.' },
@@ -47,50 +46,49 @@ export const facts = {
 
   // ---------- Location (brief §6 Location & Contact) ----------
   'location.airportWalkable': { status: 'confirmed', label: 'Airport proximity', value: 'The airport is within walking distance.', source: 'PROJECT_BRIEF.md §6 Location & Contact' },
-  'location.airportWalkDistance': { status: 'tbc', label: 'Walking distance and route to the airport', source: 'PROJECT_BRIEF.md §6, §16.7' },
   'location.map': {
     status: 'tbc', label: 'Interactive map location', source: 'PROJECT_BRIEF.md §6 Location & Contact, §11, §16.13',
     note: 'One large map, loaded only after the visitor asks for it (no data sent before). Needs the verified address or Google Business Profile place.',
   },
-  'location.airportTransferEnquiry': {
-    status: 'tbc', label: 'Airport transfer enquiry contact', source: 'PROJECT_BRIEF.md §6 Aqua Lounge, Location & Contact',
-    note: 'Transfer enquiries are kept separate from other enquiries; which channel handles them is not recorded.',
-  },
   'location.mapsDirections': {
-    status: 'tbc', label: 'Google Maps directions', source: 'PROJECT_BRIEF.md §4 Footer, §7, §16.13',
-    note: 'Needs the verified address or the official Google Business Profile place link. A plain link only: no map embed in the footer (§11).',
+    status: 'verify', label: 'Google Maps directions', value: { text: 'Get directions', href: 'https://maps.app.goo.gl/ChyxZyH474ueMqEE8' }, source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)',
+    note: 'Owner-provided short link. Open it on a device before launch and confirm it resolves to Hotel Runway Inn at 16 GHA, Babatpur, Varanasi 221006; then mark Confirmed.',
   },
 
   // ---------- Rooms & Suites (brief §6; areas are approximate ranges only, never length × width) ----------
   'room.premiumEconomy.name': { status: 'confirmed', label: 'Room category', value: 'Premium Economy', source: 'PROJECT_BRIEF.md §6 Rooms & Suites' },
-  'room.premiumEconomy.area': { status: 'verify', label: 'Premium Economy approximate area', value: '~150–215 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
+  'room.premiumEconomy.area': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-03: do not publish room areas; no owner-confirmed area figures exist (PROJECT_BRIEF.md §15). Historical record only.', label: 'Premium Economy approximate area', value: '~150–215 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
   'room.businessClass.name': { status: 'confirmed', label: 'Room category', value: 'Business Class', source: 'PROJECT_BRIEF.md §6 Rooms & Suites' },
-  'room.businessClass.area': { status: 'verify', label: 'Business Class approximate area', value: '~210–240 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
-  'room.juniorFamilySuite.name': { status: 'verify', label: 'Junior Family Suite category name', value: 'Junior Family Suite', source: 'PROJECT_BRIEF.md §6 Rooms & Suites, §16.6' },
-  'room.juniorFamilySuite.area': { status: 'verify', label: 'Junior Family Suite approximate area', value: '~144–288 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
+  'room.businessClass.area': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-03: do not publish room areas; no owner-confirmed area figures exist (PROJECT_BRIEF.md §15). Historical record only.', label: 'Business Class approximate area', value: '~210–240 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
+  'room.juniorFamilySuite.name': { status: 'confirmed', label: 'Room category', value: 'Junior Family Suite', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'room.juniorFamilySuite.area': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-03: do not publish room areas; no owner-confirmed area figures exist (PROJECT_BRIEF.md §15). Historical record only.', label: 'Junior Family Suite approximate area', value: '~144–288 sq ft', source: 'PROJECT_BRIEF.md §6 Rooms & Suites', note: 'Derived from several platforms.' },
   // Withdrawn (owner, 2026-12-02). Kept as an audit record; it can never be rendered (types.ts `withdrawn`).
   'room.maharajaSuite.name': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-02: there is currently no Maharaja Luxury Family Suite at Hotel Runway Inn; removed from the website (PROJECT_BRIEF.md §15). Historical record only.', label: 'Room category', value: 'Maharaja Luxury Family Suite', source: 'PROJECT_BRIEF.md §15 (2026-12-02, historical record)' },
   'room.maharajaSuite.area': { status: 'withdrawn', withdrawn: 'Owner decision 2026-12-02: there is currently no Maharaja Luxury Family Suite at Hotel Runway Inn; removed from the website (PROJECT_BRIEF.md §15). Historical record only.', label: 'Maharaja Luxury Family Suite approximate area', value: '~431–518 sq ft', source: 'PROJECT_BRIEF.md §15 (2026-12-02, historical record)', note: 'Derived from several platforms.' },
-  'rooms.occupancy': { status: 'tbc', label: 'Room occupancy', source: 'PROJECT_BRIEF.md §6, §16.15' },
-  'rooms.bedConfigurations': { status: 'tbc', label: 'Bed configurations', source: 'PROJECT_BRIEF.md §6, §16.15' },
-  'rooms.amenities': { status: 'tbc', label: 'Room amenities and inclusions', source: 'PROJECT_BRIEF.md §6, §16.16' },
+  // Identical for all three categories (owner: no category-specific differences).
+  'rooms.occupancy': { status: 'confirmed', label: 'Maximum occupancy', value: '2–3 guests', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'rooms.bedConfigurations': { status: 'confirmed', label: 'Beds', value: 'King-size and queen-size beds are available. Configurations vary by room and are subject to availability.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'No bed dimensions are published; never guarantee a configuration.' },
+  'rooms.amenities': {
+    status: 'confirmed', label: 'Room amenities',
+    value: ['Air conditioning', 'Free Wi-Fi', 'Television', 'Wardrobe', 'Attached bathroom', 'Hot and cold water', 'Room service', 'Electric kettle', 'Daily housekeeping', 'Swimming pool access'],
+    source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)',
+  },
+  'rooms.breakfast': { status: 'confirmed', label: 'Breakfast', value: 'Complimentary breakfast is not included with every room booking. Guests can purchase breakfast separately; the price varies.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
 
   // ---------- Dine (brief §6 Dine) ----------
   'dine.simplyBenares.name': { status: 'confirmed', label: 'Main restaurant', value: 'Simply Benares', source: 'PROJECT_BRIEF.md §6 Dine' },
   'dine.simplyBenares.cuisine': { status: 'confirmed', label: 'Simply Benares cuisine', value: 'Multicuisine', source: 'PROJECT_BRIEF.md §6 Dine' },
-  'dine.simplyBenares.hours': {
-    status: 'verify', label: 'Simply Benares hours',
-    value: ['Breakfast 7–11 AM', 'Lunch 12–2 PM', 'Dinner from 6:30 PM', 'Last order 10 PM'],
-    source: 'PROJECT_BRIEF.md §6 Dine, §16.8', note: 'Check against current official information.',
-  },
+  'dine.simplyBenares.hours': { status: 'confirmed', label: 'Simply Benares hours', value: ['Breakfast 7:00 AM–11:00 AM', 'Lunch 12:00 PM–2:00 PM', 'Dinner from 6:30 PM', 'Last order 10:00 PM'], source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
   'dine.satvikBhoj.name': { status: 'confirmed', label: 'Vegetarian restaurant', value: 'Satvik Bhoj', source: 'PROJECT_BRIEF.md §6 Dine' },
-  'dine.satvikBhoj.hours': { status: 'tbc', label: 'Satvik Bhoj hours', source: 'PROJECT_BRIEF.md §6 Dine' },
+  'dine.satvikBhoj.hours': { status: 'confirmed', label: 'Satvik Bhoj hours', value: ['Breakfast 7:00 AM–11:00 AM', 'Lunch 12:00 PM–2:00 PM', 'Dinner from 6:30 PM', 'Last order 10:00 PM'], source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'dine.openDays': { status: 'confirmed', label: 'Opening days (both restaurants)', value: 'Open every day, including public holidays.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
   'dine.satvikBhoj.diet': { status: 'confirmed', label: 'Satvik Bhoj diet', value: 'Fully vegetarian', source: 'PROJECT_BRIEF.md §6 Dine' },
   // Simply Benares is listed on the platforms as "Hotel Runway Inn"; the links carry that label (no delivery claims).
   'dine.zomato': { status: 'confirmed', label: 'Zomato listing (Simply Benares)', value: { text: 'Hotel Runway Inn', href: 'https://www.zomato.com/varanasi/hotel-runway-inn-babatpur/order' }, source: 'PROJECT_BRIEF.md §6 Dine' },
   'dine.swiggy': { status: 'confirmed', label: 'Swiggy listing (Simply Benares)', value: { text: 'Hotel Runway Inn', href: 'https://www.swiggy.com/city/varanasi/hotel-runway-inn-sagunha-babatpur-rest1111969' }, source: 'PROJECT_BRIEF.md §6 Dine' },
+  'dine.menuDisclaimer': { status: 'confirmed', label: 'Menu disclaimer (both restaurants)', value: 'Menu items, prices and dish availability are subject to change. Please contact the restaurant to confirm the latest rates, any new additions and the availability of dishes before ordering.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
   'dine.menuPdf': { status: 'tbc', label: 'Downloadable menu (PDF, optional)', source: 'PROJECT_BRIEF.md §6 Dine, §16.12' },
-  'dine.menus': { status: 'tbc', label: 'Simply Benares and Satvik Bhoj menus', source: 'PROJECT_BRIEF.md §6 Dine, §16.12', note: 'Copy items, prices and dietary markers exactly from the current approved menus.' },
+  'dine.menus': { status: 'tbc', label: 'Simply Benares and Satvik Bhoj menus', source: 'PROJECT_BRIEF.md §6 Dine, §16.12', note: 'Shown only for a restaurant without an approved menu record (src/menus/index.ts). Both menus were approved 2026-12-03, so this placeholder is currently not rendered.' },
 
   // ---------- Aqua Lounge (brief §6; restrictions published exactly as approved) ----------
   'aqua.poolAccess': {
@@ -100,9 +98,13 @@ export const facts = {
   },
   'aqua.airportTransfer': {
     status: 'confirmed', label: 'Airport transfer restriction',
-    value: 'Airport pickup/drop is available only after prior enquiry and confirmation.',
-    source: 'PROJECT_BRIEF.md §6 Aqua Lounge',
+    value: 'Chargeable airport pickup and drop-off can be arranged after prior enquiry and confirmation by the hotel. Please contact the hotel to confirm the applicable transfer charge.',
+    source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)',
   },
+  'aqua.poolIncluded': { status: 'confirmed', label: 'Pool access for room guests', value: 'Swimming pool access is complimentary with a room booking.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'aqua.poolHours': { status: 'confirmed', label: 'Pool hours', value: 'The swimming pool is open 24 hours a day.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'aqua.poolLifeguard': { status: 'confirmed', label: 'Lifeguard', value: 'No lifeguard is on duty.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Must stay explicit wherever pool information appears (owner).' },
+  'aqua.poolChildren': { status: 'confirmed', label: 'Children at the pool', value: 'There is no age restriction. Children must be accompanied and supervised by an adult.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
   'aqua.spaces': {
     status: 'confirmed', label: 'Aqua Lounge spaces',
     value: ['Rooftop', 'Swimming pool', 'Dining', 'Parties and celebrations'],
@@ -110,8 +112,8 @@ export const facts = {
   },
   'aqua.enquiryNotBooking': { status: 'confirmed', label: 'Enquiry status', value: 'Submitting it is an enquiry, not a booking.', source: 'PROJECT_BRIEF.md §6 Aqua Lounge, §8' },
   'aqua.enquiryEndpoint': { status: 'tbc', label: 'Party enquiry form (Basin form endpoint)', source: 'PROJECT_BRIEF.md §8', note: 'Notifies info@ and bookings.runwayinn@ (§8). Needs the Basin form set up by the owner.' },
-  'aqua.enquiryFields': { status: 'tbc', label: 'Aqua Lounge enquiry form fields', source: 'PROJECT_BRIEF.md §8, §16.18' },
-  'aqua.enquiryResponseTime': { status: 'tbc', label: 'Enquiry response time', source: 'PROJECT_BRIEF.md §8, §16.18', note: 'Never state a response time until one is approved.' },
+  'aqua.enquiryFields': { status: 'confirmed', label: 'Aqua Lounge enquiry form fields', value: ['Name', 'Phone number', 'Email address', 'Event date', 'Event type', 'Number of guests', 'Special requests'], source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'For the Basin form (on hold, owner). Do not add fields without approval.' },
+  'aqua.enquiryResponseTime': { status: 'confirmed', label: 'Enquiry response time', value: 'The hotel will respond to Aqua Lounge enquiries on the same day.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
 
   // ---------- Travel Zone (brief §6 About RI; direct contact only, never its website, no numerical claims) ----------
   'travelZone.relationship': {

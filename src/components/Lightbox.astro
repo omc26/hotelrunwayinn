@@ -12,7 +12,7 @@ interface Props { items: LightboxItem[]; label: string; id?: string }
 const { items, label, id = 'lightbox' } = Astro.props;
 const prepared = await Promise.all(items.map(async (it) => {
   const full = await getImage({ src: it.image, width: Math.min(it.image.width, 2400), format: 'webp' });
-  const thumb = await getImage({ src: it.image, width: 800, format: 'webp' });
+  const thumb = await getImage({ src: it.image, width: Math.min(it.image.width, 800), format: 'webp' });
   return { ...it, full: full.src, thumb: thumb.src, w: it.image.width, h: it.image.height };
 }));
 ---

@@ -1,8 +1,9 @@
 ---
 // Aqua Lounge (brief §6): opens with a full-bleed photograph of the rooftop/swimming pool; covers the rooftop,
 // swimming pool, dining, and parties and celebrations. Restrictions published exactly as approved. One party
-// enquiry form (§8: Basin; fields TBC; an enquiry, never a booking). Until the form's fields and endpoint are
-// approved, the page offers the confirmed direct contacts instead of a form that could not be sent.
+// enquiry form (§8: Basin; an enquiry, never a booking). The form is on hold by owner decision (2026-12-02): no Basin
+// plan or live form until approved (docs/basin-form-setup.md), so the page offers the confirmed direct contacts.
+// Pool rules (owner, 2026-12-03) always state explicitly that no lifeguard is on duty.
 // The header turns transparent over the opening photograph only once that photograph exists (owner decision).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -13,8 +14,16 @@ import { presentFact, requireConfirmed } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
-/** Approved photograph of the rooftop/swimming pool (photo library id); null until the owner approves one. */
-const opening: string | null = null;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+/** Approved photograph of the rooftop swimming pool (owner package 2026-12-03); turns the header transparent over it. */
+const opening: string | null = 'aqua-lounge-04-swimming-pool-and-seating-area-day';
+/** One approved photograph per confirmed space (docs/owner-package-audit.md §2). A venue photograph, never an event. */
+const spacePhotos: Record<string, string> = {
+  Rooftop: 'aqua-lounge-05-rooftop-seating-under-shade-day',
+  'Swimming pool': 'aqua-lounge-03-swimming-pool-under-colourful-canopy-day',
+  Dining: 'aqua-lounge-01-rooftop-dining-area-colourful-canopy-night',
+  'Parties and celebrations': 'aqua-lounge-02-rooftop-dining-area-wide-night-view',
+};
 const spacesFact = presentFact('aqua.spaces');
 const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
@@ -32,7 +41,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <ul class="space-grid" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
       {spaces.map((space) => (
         <li class="space-card">
-          <MediaFrame section="aqua-lounge" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 900px) 25vw, (min-width: 640px) 50vw, 100vw" />
+          <MediaFrame photo={spacePhotos[space] ?? null} section="aqua-lounge" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 900px) 25vw, (min-width: 640px) 50vw, 100vw" />
           <h3>{space}</h3>
         </li>
       ))}
@@ -45,9 +54,16 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         <p class="eyebrow">Before you visit</p>
         <h2 id="know-heading">Good to know</h2>
       </div>
-      <div>
-        <p class="notice"><Fact id="aqua.poolAccess" /></p>
-        <p class="notice"><Fact id="aqua.airportTransfer" /></p>
+      <div class="stack">
+        <h3 id="pool-heading" class="text-label">Swimming pool</h3>
+        <dl class="details" aria-labelledby="pool-heading">
+          <div><dt>Hours</dt><dd><Fact id="aqua.poolHours" /></dd></div>
+          <div><dt>Hotel guests</dt><dd><Fact id="aqua.poolIncluded" /></dd></div>
+          <div><dt>Visitors</dt><dd><Fact id="aqua.poolAccess" /></dd></div>
+          <div><dt>Lifeguard</dt><dd><strong><Fact id="aqua.poolLifeguard" /></strong></dd></div>
+          <div><dt>Children</dt><dd><Fact id="aqua.poolChildren" /></dd></div>
+        </dl>
+        <p class="notice"><Fact id="aqua.airportTransfer" /> <a href={`${base}location/#airport-transfers`}>Transfer contacts</a></p>
       </div>
     </div>
   </section>
@@ -60,10 +76,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         <p><Fact id="aqua.enquiryNotBooking" /></p>
       </div>
       <div class="stack">
-        <dl class="details">
-          <div><dt>Enquiry form</dt><dd><Fact id="aqua.enquiryEndpoint" /></dd></div>
-          <div><dt>Form fields</dt><dd><Fact id="aqua.enquiryFields" /></dd></div>
-        </dl>
+        <p><Fact id="aqua.enquiryResponseTime" /></p>
         <h3 class="text-label">Enquire directly</h3>
         <ul class="plain-list" role="list">
           <li>Call <Fact id="contact.mobile" /></li>

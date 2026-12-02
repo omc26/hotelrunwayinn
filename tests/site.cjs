@@ -121,6 +121,20 @@ for (const f of pages) {
   const approvedMenus = (html.match(/data-menu-approved="(approved|fixture)"/g) ?? []).length;
   if (menuPriceSlots && !approvedMenus) rIssues.push('menu prices outside an approved menu');
   if (stage(html) === 'production' && /data-menu-approved="fixture"/.test(html)) rIssues.push('fixture menu in production');
+  // Dine: both owner-approved menus (2026-12-03), each with only its own printed notes; the approved disclaimer with
+  // each; Satvik Bhoj's printed ratings only with the qualifier, and never on Simply Benares.
+  if (f === 'dine/index.html') {
+    const book = (r) => (html.match(new RegExp(`<section class="menu-book[^"]*"[^>]*data-menu-restaurant="${r}"[\\s\\S]*?</footer>`)) ?? [''])[0];
+    const sb = book('simply-benares'), sv = book('satvik-bhoj'); const m = [];
+    if (!sb || !sv) m.push('both approved menus');
+    if (!/\*WE LEVY 5% SERVICE CHARGE \(OPTIONAL\)/.test(sb) || /SERVICE CHARGE/.test(sv)) m.push('service charge note on Simply Benares only');
+    if (!/\*\*GOVT TAX APPLICABLE ON ALL ITEMS/.test(sv) || /GOVT TAX/.test(sb)) m.push('each menu keeps its own tax note');
+    for (const [n, b] of [['Simply Benares', sb], ['Satvik Bhoj', sv]]) if (!/data-fact="dine\.menuDisclaimer"[^>]*>Menu items, prices and dish availability are subject to change\./.test(b)) m.push(`disclaimer with ${n}`);
+    if (/data-menu-ratings/.test(sb) || !/Tripadvisor<\/span> 4\.8/.test(sv) || !/data-menu-ratings-qualifier>Ratings are subject to change\.</.test(sv)) m.push('ratings on Satvik Bhoj only, with the qualifier');
+    if (/Non-veg/.test(sv)) m.push('no non-veg marker on the vegetarian menu');
+    if (/data-menu-pending/.test(html)) m.push('no menu TBC once both are approved');
+    check('9 Content rules', `${tag} menus: each outlet's own notes, disclaimer, ratings with qualifier`, m.length === 0, m.join('; ') || `${menuPriceSlots} printed prices`);
+  }
   const visibleNoMenuPrices = html.replace(/<span class="menu-price" data-menu-price>[^<]*<\/span>/g, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visibleNoMenuPrices)) rIssues.push('price or rate wording');
   // No delivery disclaimer and no promise of delivery (Dine decision).
@@ -166,12 +180,13 @@ for (const f of pages) {
   const previews = (menu.match(/class="nav-preview-item"/g) ?? []).length;
   if (previews !== 7) sIssues.push(`${previews} menu preview frames`);
   // Footer: approved contacts and booking links via the registry; Manager Operations not in the footer; legal
-  // links; no copyright line until the legal entity is verified.
+  // links; the copyright line names the owner-confirmed legal entity from the registry (owner, 2026-12-03).
   for (const id of ['contact.mobile', 'contact.whatsapp', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'booking.makeMyTrip', 'booking.bookingCom', 'hotel.streetAddress', 'hotel.locality', 'location.mapsDirections']) {
     if (!footer.includes(`data-fact="${id}"`)) sIssues.push(`footer is missing ${id}`);
   }
   if (footer.includes('contact.managerOperations')) sIssues.push('Manager Operations belongs on Location & Contact, not the footer');
-  if (/©|&copy;|copyright/i.test(footer)) sIssues.push('copyright line present (legal entity unverified)');
+  const copyright = section(/<p class="footer-copyright[\s\S]*?<\/p>/);
+  if (!/^<p[^>]*>© \d{4} <span(?=[^>]*data-fact="legal\.entityName")(?=[^>]*data-fact-status="confirmed")[^>]*>Hotel Runway Inn<\/span><\/p>$/.test(copyright)) sIssues.push(`copyright line ${JSON.stringify(copyright)}`);
   const footerHrefs = hrefs(footer);
   for (const r of [...FX.mainPages, ...FX.legalPages]) if (lang === 'en' && !footerHrefs.includes(pageUrl(r))) sIssues.push(`footer has no link to /${r}`);
   if (!/<footer[^>]*>[\s\S]*<img class="footer-logo"[^>]*alt="Hotel Runway Inn"/.test(footer)) sIssues.push('footer logo missing or without its name');
@@ -205,6 +220,7 @@ for (const f of pages) {
     const t = read(f);
     for (const id of FX.withdrawnFacts) if (t.includes(`data-fact="${id}"`)) hits.push(`${f}: ${id}`);
     for (const re of FX.withdrawnText) if (re.test(t)) hits.push(`${f}: ${re}`);
+    for (const id of FX.removedFactIds) if (t.includes(`data-fact="${id}"`)) hits.push(`${f}: removed ${id}`);
   }
   check('10 Page content', `withdrawn facts appear in none of ${textFiles.length} built text files (pages, metadata, structured data, llms.txt)`, hits.length === 0, hits.join('; ') || 'ok');
   const roomsHtml = files.includes('rooms/index.html') ? read('rooms/index.html') : '';
@@ -232,13 +248,13 @@ for (const f of pages) {
   for (const [f, raw] of ld) {
     let data; try { data = JSON.parse(raw); } catch { ldIssues.push(`${f}: invalid JSON`); continue; }
     const flat = JSON.stringify(data);
-    for (const k of ['address', 'openingHours', 'openingHoursSpecification', 'priceRange', 'aggregateRating', 'review', 'checkinTime', 'checkoutTime', 'geo', 'starRating', 'amenityFeature']) if (flat.includes(`"${k}"`)) ldIssues.push(`${f}: unverified property ${k}`);
+    for (const k of ['openingHours', 'openingHoursSpecification', 'priceRange', 'aggregateRating', 'review', 'checkinTime', 'checkoutTime', 'geo', 'starRating', 'amenityFeature']) if (flat.includes(`"${k}"`)) ldIssues.push(`${f}: unverified property ${k}`);
     if (/\[TBC|Verify|Draft/i.test(flat)) ldIssues.push(`${f}: unresolved text`);
     if (data['@type'] !== 'Hotel' || data.name !== 'Hotel Runway Inn' || data.url !== SITE + BASE) ldIssues.push(`${f}: type/name/url`);
   }
   const registry = fs.readFileSync('src/facts/registry.ts', 'utf8');
-  for (const [, raw] of ld) { try { const d = JSON.parse(raw); for (const v of [d.name, d.telephone, d.email, ...(d.containsPlace || []).flatMap((r) => [r.name, r.servesCuisine])].filter(Boolean)) if (!registry.includes(v)) ldIssues.push(`value not in registry: ${v}`); } catch {} }
-  check('11 Search & crawlers', 'structured data: one Hotel block on the homepage, Confirmed registry values only, no address/hours/price/rating until verified', ldIssues.length === 0, ldIssues.join('; ') || ld.map((x) => x[1]).join(''));
+  for (const [, raw] of ld) { try { const d = JSON.parse(raw); for (const v of [d.name, d.telephone, d.email, d.address, ...(d.containsPlace || []).flatMap((r) => [r.name, r.servesCuisine])].filter(Boolean)) if (!registry.includes(v)) ldIssues.push(`value not in registry: ${v}`); } catch {} }
+  check('11 Search & crawlers', 'structured data: one Hotel block on the homepage, Confirmed registry values only (address as confirmed), no hours/price/rating until verified', ldIssues.length === 0, ldIssues.join('; ') || ld.map((x) => x[1]).join(''));
   const ogMissing = pages.filter((f) => { const h = read(f); return f !== '404.html' && !noindex(h) && !['og:title', 'og:description', 'og:url', 'og:site_name'].every((k) => h.includes(`property="${k}"`)); });
   check('11 Search & crawlers', 'Open Graph title, description, URL and site name on every indexable page (no og:image until an approved photograph)', ogMissing.length === 0 && !pages.some((f) => read(f).includes('og:image')), ogMissing.join(', ') || 'ok');
   const llms = fs.existsSync(path.join(DIST, 'llms.txt')) ? read('llms.txt') : '';

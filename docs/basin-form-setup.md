@@ -115,22 +115,28 @@ warnings. The two pages differ.
 7. **Send Claude the endpoint URL** from the form's Setup page. It is not secret (it is visible in the page source),
    so it can go in the conversation.
 
-## 3. Recommended minimal form (for owner approval: B2)
+## 3. Form fields (owner-confirmed, content package 2026-12-03)
 
-| Field | Name | Required | Why |
+The owner's field list (brief §15, 2026-12-03) replaces the earlier recommendation. Field labels are the owner's;
+helper text and error wording are draft copy for approval. The form stays **on hold**: nothing is built until the
+owner approves the Basin plan and form (B1–B5).
+
+| Field (owner’s label) | Name | Required (proposed) | Notes |
 |---|---|---|---|
-| Your name | `name` | yes | To address the reply |
-| Phone or WhatsApp number | `phone` | yes | The hotel's main contact channel |
-| Email | `email` | no | Lets the team reply by email |
-| Preferred date | `date` | yes | Availability is the first question |
-| Approximate number of guests | `guests` | yes | Whether the venue suits the party |
-| Anything else we should know | `message` | no | Occasion and requests, in the guest's words |
-| Consent checkbox | `consent` | yes | Brief §8; wording from the lawyer |
-| Honeypot (hidden) | `_gotcha` | — | Spam, no third party |
+| Name | `name` | yes | |
+| Phone number | `phone` | yes | |
+| Email address | `email` | yes | Needed for the same-day reply; the owner listed it among the fields |
+| Event date | `date` | yes | Native date input |
+| Event type | `event_type` | yes | Free text: no list of occasions is recorded, so none is invented |
+| Number of guests | `guests` | yes | No maximum: Aqua Lounge capacity is not a recorded fact |
+| Special requests | `message` | no | |
+| Consent checkbox | `consent` | yes | Brief §8; links to the Privacy Policy; wording from the lawyer |
+| Honeypot (hidden) | `_gotcha` | n/a | Spam, no third party |
 
-Left out deliberately: the type of occasion (put in the message, to avoid inventing a list of occasions), a time
-slot, budget, address and anything about health or diet. There is no maximum on guest numbers, because Aqua
-Lounge's capacity is not a recorded fact.
+Confirmed with the form: notifications to info@hotelrunwayinn.com and bookings.runwayinn@gmail.com; "The hotel will
+respond to Aqua Lounge enquiries on the same day." (fact `aqua.enquiryResponseTime`); the submission is an enquiry,
+never a confirmed booking. Airport-transfer enquiries stay separate (Location page, by phone). Which team handles
+the enquiries is not named (not needed for the build).
 
 Spam: Basin's always-on checking, the honeypot and Allowed Domains need no third-party script and nothing extra in
 the Privacy or Cookie policies. Add Turnstile or hCaptcha only if spam gets through after launch.

@@ -30,6 +30,13 @@ document.querySelectorAll<HTMLElement>('.menu-book').forEach((book) => {
     mark(index);
   };
   links.forEach((a, i) => a.addEventListener('click', () => { pinned = i; mark(i); }));
+  // A keyboard-focused category link partly outside the bar is scrolled fully into the bar (WCAG 2.4.11); browsers
+  // leave a partly visible link where it is. Sideways only: the page itself is not moved.
+  if (bar) links.forEach((a) => a.addEventListener('focus', () => {
+    const b = bar.getBoundingClientRect(), r = a.getBoundingClientRect();
+    if (r.left < b.left) bar.scrollLeft -= b.left - r.left;
+    else if (r.right > b.right) bar.scrollLeft += r.right - b.right;
+  }));
   ['wheel', 'touchmove', 'keydown'].forEach((ev) => addEventListener(ev, (e) => {
     if (e.type === 'keydown' && (e as KeyboardEvent).key === 'Enter') return; // the Enter that followed a link
     pinned = null;

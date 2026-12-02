@@ -20,7 +20,9 @@ if (form && input && status && list) {
   const load = () =>
     (pf ??= import(/* @vite-ignore */ `${base}pagefind/pagefind.js`).then(async (m: Pagefind) => {
       // exactDiacritics: Pagefind otherwise folds Devanagari vowel signs (e.g. सैर also matched सारी).
-      await m.options({ baseUrl: base, excerptLength: 18, exactDiacritics: true });
+      // ranking.pageLength (default 0.75) lowered so the long Dine page, which carries both full menus, is not
+      // outranked for its own restaurant names by short pages that only mention them.
+      await m.options({ baseUrl: base, excerptLength: 18, exactDiacritics: true, ranking: { pageLength: 0.2 } });
       await m.init();
       return m;
     }));

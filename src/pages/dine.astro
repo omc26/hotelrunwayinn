@@ -2,7 +2,8 @@
 // Dine (brief §6): one page. Simply Benares (main, multicuisine) featured; Satvik Bhoj (fully vegetarian)
 // secondary. RI's site has no ordering system: only external Zomato/Swiggy links for Simply Benares, labelled
 // "Hotel Runway Inn" as on the platforms, with no delivery disclaimer and no delivery promise. Calls and
-// WhatsApp use the RI mobile. Menus (continuous layout with category navigation) wait for the approved menus.
+// WhatsApp use the RI mobile. Menus (continuous layout with category navigation) are the owner's approved menus,
+// transcribed exactly (src/menus/index.ts, 2026-12-03); a restaurant without an approved record keeps its visible TBC.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
@@ -29,12 +30,13 @@ const menuSets = [
 
   <section class="section container" id="simply-benares" aria-labelledby="sb-heading">
     <div class="split is-media-wide">
-      <MediaFrame section="dine" need="Photograph of Simply Benares" ratio="4 / 3" sizes="(min-width: 900px) 55vw, 100vw" />
+      <MediaFrame photo="simply-benares-11-full-restaurant-interior-and-service-area" section="dine" need="Photograph of Simply Benares" ratio="3 / 2" sizes="(min-width: 900px) 55vw, 100vw" />
       <div class="stack">
         <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
-        <h2 id="sb-heading" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h2>
+        <h2 id="sb-heading" class="text-title-1" data-pagefind-weight="10"><Fact id="dine.simplyBenares.name" /></h2>
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.simplyBenares.hours" class="hours" />
+        <p class="text-muted"><Fact id="dine.openDays" /></p>
         <h3 class="text-label">Call or message</h3>
         <ul class="plain-list" role="list">
           <li>Call <Fact id="contact.mobile" /></li>
@@ -52,12 +54,13 @@ const menuSets = [
 
   <section class="section container" id="satvik-bhoj" aria-labelledby="satvik-heading">
     <div class="split is-reversed">
-      <MediaFrame section="dine" need="Photograph of Satvik Bhoj" ratio="4 / 3" sizes="(min-width: 900px) 45vw, 100vw" />
+      <MediaFrame photo="satvik-bhoj-brand-banner" section="dine" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 900px) 45vw, 100vw" />
       <div class="stack">
         <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
-        <h2 id="satvik-heading"><Fact id="dine.satvikBhoj.name" /></h2>
+        <h2 id="satvik-heading" data-pagefind-weight="10"><Fact id="dine.satvikBhoj.name" /></h2>
         <h3 class="text-label">Hours</h3>
-        <p><Fact id="dine.satvikBhoj.hours" /></p>
+        <Fact id="dine.satvikBhoj.hours" class="hours" />
+        <p class="text-muted"><Fact id="dine.openDays" /></p>
       </div>
     </div>
   </section>
@@ -67,7 +70,7 @@ const menuSets = [
       <div class="section-head">
         <p class="eyebrow">Menus</p>
         <h2 id="menus-heading">Browse the menus</h2>
-        <Draft>The full menus for both restaurants will appear here, with a category for every part of the menu.</Draft>
+        <Draft>The full menus of both restaurants, as printed. Choose a category to jump to it.</Draft>
       </div>
       {menuSets.map(({ id, name, menu }) => (
         <div class="menu-restaurant">

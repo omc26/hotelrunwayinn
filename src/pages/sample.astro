@@ -1,11 +1,13 @@
 ---
-// Temporary test fixture (not a site page): search, routing and accordion tests. noindex; refused in
-// production. Removed once real pages carry these tests (tests/fixtures.cjs).
+// Temporary test fixture (not a site page): search, routing, accordion and hero-video tests. noindex; refused in
+// production. The hero here uses the neutral placeholder graphic and clip, so the deferred-video mechanism stays
+// tested while no real page has approved footage (owner, 2026-12-03: no videos).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ClickToLoadMap from '../components/ClickToLoadMap.astro';
 import MenuBook from '../components/MenuBook.astro';
 import type { Menu } from '../menus/rules.ts';
 import Lightbox from '../components/Lightbox.astro';
+import Hero from '../components/Hero.astro';
 import placeholder from '../assets/placeholder-hero.jpg';
 
 // The neutral placeholder graphic (not a photograph) as lightbox test slides.
@@ -17,13 +19,13 @@ const fixtureMenu: Menu = {
   restaurant: 'simply-benares', source: 'tests (fixture)', approval: { status: 'approved', by: 'test fixture', date: '2026-01-01' },
   categories: ['one', 'two', 'three', 'four'].map((n) => ({
     id: `category-${n}`, title: `Test category ${n}`,
-    items: [1, 2, 3, 4, 5].map((k) => ({ name: `Test item ${n}-${k}`, description: 'Placeholder description for layout testing.', price: k * 10, markers: ['Test marker'] })),
+    items: [1, 2, 3, 4, 5].map((k) => ({ name: `Test item ${n}-${k}`, description: 'Placeholder description for layout testing.', price: k * 10, markers: ['Veg'] })),
   })),
 };
 ---
 <BaseLayout lang="en" path="sample/" kind="fixture" title="POC sample page (placeholder)" description="Test fixture for routing, search and accordion tests.">
+  <Hero lang="en" heading="Sample page" fixture video="media/placeholder-hero.mp4" />
   <div class="content">
-    <h1>Sample page</h1>
     <p>Placeholder text about a river, a bridge and a morning walk. Used only to test search across pages.</p>
     <p>This paragraph exists only to test search. It mentions a quiet garden, a lantern and a library with many books.</p>
     <h2>Map and menu fixtures</h2>

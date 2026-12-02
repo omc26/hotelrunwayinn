@@ -1,14 +1,36 @@
 ---
 // A continuous menu with category navigation (brief §6 Dine). The category bar stays in view while the menu
 // scrolls and marks the category being read (src/scripts/menu-nav.ts); every category is an ordinary in-page link,
-// so it works without JavaScript. Items, prices and markers are rendered exactly as in the approved record.
-import { formatPrice, type Menu } from '../menus/rules.ts';
+// so it works without JavaScript. Everything printed on the approved menu is rendered exactly as recorded
+// (src/menus/index.ts): items, prices, descriptions, dietary markers (as text, never colour alone), the printed
+// symbols, each menu's own tax/service notes and statements, and Satvik Bhoj's printed ratings with the required
+// qualifier. The approved disclaimer follows every real menu.
+import { formatPrice, groupsOf, RATINGS_QUALIFIER, type Menu, type MenuItem } from '../menus/rules.ts';
+import Fact from './Fact.astro';
+import Draft from './Draft.astro';
 
 interface Props { menu: Menu; title: string; fixture?: boolean }
 const { menu, title, fixture = false } = Astro.props;
 const prefix = `menu-${menu.restaurant}`;
+const price = (i: MenuItem) => i.priceText ?? (i.price !== undefined ? formatPrice(i.price) : undefined);
+const used = new Set(menu.categories.flatMap((c) => groupsOf(c).flatMap((g) => g.items.flatMap((i) => i.symbols ?? []))));
 ---
-<section class="menu-book" aria-label={`${title} menu`} data-menu-approved={fixture ? 'fixture' : 'approved'} data-menu-source={menu.source}>
+<section class:list={['menu-book', { 'is-capitals': menu.capitals }]} aria-label={`${title} menu`} data-menu-approved={fixture ? 'fixture' : 'approved'} data-menu-source={menu.source} data-menu-restaurant={menu.restaurant}>
+  {!!(menu.markers?.length || menu.statements?.length || menu.ratings?.length) && (
+    <div class="menu-intro">
+      {!!menu.markers?.length && <p class="menu-badge" data-menu-marker>{menu.markers.join(' · ')}</p>}
+      {menu.statements?.map((s) => <p class="menu-statement" data-menu-statement>{s}</p>)}
+      {!!menu.ratings?.length && (
+        <div class="menu-ratings" data-menu-ratings>
+          <p class="text-label">Restaurant ratings printed on the menu</p>
+          <ul class="plain-list" role="list">
+            {menu.ratings.map((r) => <li><span class="menu-rating-source">{r.source}</span> {r.rating} · {r.detail}</li>)}
+          </ul>
+          <p class="menu-qualifier" data-menu-ratings-qualifier>{RATINGS_QUALIFIER}</p>
+        </div>
+      )}
+    </div>
+  )}
   <nav class="menu-nav" aria-label={`${title} menu categories`}>
     <ul role="list">
       {menu.categories.map((c) => <li><a href={`#${prefix}-${c.id}`}>{c.title}</a></li>)}
@@ -16,22 +38,44 @@ const prefix = `menu-${menu.restaurant}`;
   </nav>
   {menu.categories.map((c) => (
     <section class="menu-category" id={`${prefix}-${c.id}`} aria-labelledby={`${prefix}-${c.id}-h`}>
-      <h4 id={`${prefix}-${c.id}-h`} class="text-title-3">{c.title}</h4>
-      <ul class="menu-items" role="list">
-        {c.items.map((i) => (
-          <li class="menu-item">
-            <div class="menu-item-head">
-              <span class="menu-item-name">{i.name}</span>
-              {i.price !== undefined && <span class="menu-price" data-menu-price>{formatPrice(i.price)}</span>}
-            </div>
-            {i.description && <p class="menu-item-desc">{i.description}</p>}
-            {i.markers && i.markers.length > 0 && <p class="menu-item-markers">{i.markers.join(' · ')}</p>}
-          </li>
-        ))}
-      </ul>
+      <h4 id={`${prefix}-${c.id}-h`} class="text-title-3 menu-category-title">{c.title}{!!c.markers?.length && <span class="menu-marker-tag" data-menu-marker>{c.markers.join(' · ')}</span>}</h4>
+      {groupsOf(c).map((g) => (
+        <>
+          {g.title && <h5 class="menu-group-title text-label">{g.title}{!!g.markers?.length && <span class="visually-hidden"> ({g.markers.join(', ')})</span>}</h5>}
+          <ul class="menu-items" role="list">
+            {g.items.map((i) => (
+              <li class="menu-item">
+                <div class="menu-item-head">
+                  <span class="menu-item-name">
+                    {i.name}
+                    {i.symbols?.includes('star') && <span class="menu-symbol" role="img" aria-label="star symbol" data-menu-symbol="star">☆</span>}
+                    {i.symbols?.includes('chef-hat') && (
+                      <span class="menu-symbol" role="img" aria-label="chef’s hat symbol" data-menu-symbol="chef-hat">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 19h10v-4.2a4 4 0 1 0-2.1-7.4 3.5 3.5 0 0 0-5.8 0A4 4 0 1 0 7 14.8Z M7 16.5h10" /></svg>
+                      </span>
+                    )}
+                    {i.symbols?.includes('best-seller') && <span class="menu-tag" data-menu-symbol="best-seller">Best seller</span>}
+                  </span>
+                  {price(i) && <span class="menu-price" data-menu-price>{price(i)}</span>}
+                </div>
+                {i.description && <p class="menu-item-desc">{i.description}</p>}
+                {i.markers && i.markers.length > 0 && <p class="menu-item-markers" data-menu-marker>{i.markers.join(' · ')}</p>}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      {c.notes?.map((n) => <p class="menu-note" data-menu-note>{n}</p>)}
     </section>
   ))}
-  {menu.pdf && <p><a class="onward" href={menu.pdf}>Download the menu (PDF)</a></p>}
+  <footer class="menu-footer">
+    {menu.notes?.map((n) => <p class="menu-note" data-menu-note>{n}</p>)}
+    {!fixture && <p class="menu-disclaimer" data-menu-disclaimer><Fact id="dine.menuDisclaimer" /></p>}
+    {!fixture && (used.has('star') || used.has('chef-hat')) && (
+      <Draft class="menu-legend">The {used.has('star') && used.has('chef-hat') ? 'star and chef’s hat symbols are' : used.has('star') ? 'star symbol is' : 'chef’s hat symbol is'} reproduced from the printed menu, which does not explain {used.has('star') && used.has('chef-hat') ? 'them' : 'it'}.</Draft>
+    )}
+    {menu.pdf && <p><a class="onward" href={menu.pdf}>Download the menu (PDF)</a></p>}
+  </footer>
 </section>
 
 <script>

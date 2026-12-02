@@ -8,6 +8,14 @@ for again.
 Claude enters it in the place named in the "Lands in" column, changes the fact's status, and the matching TBC or
 Verify marker disappears. Photographs and PDFs can also be shared as a folder link if they are too large to upload.
 
+## Status after the owner content package (2026-12-03)
+
+The package resolved 1.1 (photographs, all approved), 1.2 (no video: owner), 1.5 (address), 1.6b (directions link,
+still *Verify* until opened on a device), 1.7 (not published: owner), 1.8, 1.9 (both menus), 1.11, 1.12, 1.13, 1.14
+(areas not published: owner), 1.15, 4.1 (legal name, for the copyright line) and B2/B5 of the Basin form (which
+stays on hold). Still open: 1.3 (optional), 1.4, 1.6a (embed URL), 1.10 (optional), 1.16, and the launch-stage items
+in §3–4. Current list: `docs/owner-decision-register.md` §3; reconciliation: `docs/owner-package-audit.md`.
+
 ## 1. Owner content and assets
 
 | # | Needed | Preferred format | Lands in | Unblocks | Brief |

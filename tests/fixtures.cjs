@@ -10,8 +10,10 @@ module.exports = {
   // Routes relative to /hotelrunwayinn/, with a trailing slash ('' = homepage).
   routes: {
     home: '',
-    /** A page with the full-screen hero image and deferred video. */
+    /** A page with the full-screen hero image (an owner-approved photograph; no video: owner, 2026-12-03). */
     hero: '',
+    /** The noindex test fixture whose hero keeps the placeholder graphic and clip, so the deferred-video mechanism stays tested. */
+    heroVideo: 'sample/',
     /** A second, nested page (routing, skip link, session behaviour, fallbacks). */
     secondary: 'sample/',
     /** A page with an exclusive <details name> accordion (Rooms & Suites in production). */
@@ -23,27 +25,31 @@ module.exports = {
   legalPages: ['privacy/', 'cookies/', 'terms/'],
   /** Facts each finished page must render through <Fact> (checked by tests/site.cjs). Extend as pages grow. */
   pageFacts: {
-    'rooms/': ['room.premiumEconomy.name', 'room.premiumEconomy.area', 'room.businessClass.name', 'room.businessClass.area',
-      'room.juniorFamilySuite.name', 'room.juniorFamilySuite.area',
-      'rooms.occupancy', 'rooms.bedConfigurations', 'rooms.amenities', 'booking.makeMyTrip', 'booking.bookingCom'],
+    'rooms/': ['room.premiumEconomy.name', 'room.businessClass.name', 'room.juniorFamilySuite.name',
+      'rooms.occupancy', 'rooms.bedConfigurations', 'rooms.amenities', 'rooms.breakfast', 'aqua.poolIncluded', 'aqua.poolLifeguard',
+      'hotel.checkInTime', 'hotel.earlyCheckIn', 'hotel.checkOutTime', 'hotel.earlyCheckOut', 'booking.makeMyTrip', 'booking.bookingCom'],
     'dine/': ['dine.simplyBenares.name', 'dine.simplyBenares.cuisine', 'dine.simplyBenares.hours', 'dine.satvikBhoj.name',
-      'dine.satvikBhoj.diet', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menus'],
-    'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryFields'],
-    '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name',
+      'dine.satvikBhoj.diet', 'dine.satvikBhoj.hours', 'dine.openDays', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menuDisclaimer'],
+    'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.poolIncluded', 'aqua.poolHours', 'aqua.poolLifeguard', 'aqua.poolChildren',
+      'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryResponseTime', 'contact.mobile', 'contact.whatsapp', 'contact.emailGeneral'],
+    '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name', 'room.juniorFamilySuite.name',
       'aqua.spaces', 'dine.simplyBenares.name', 'dine.satvikBhoj.name', 'travelZone.relationship'],
     'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],
-    'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.airportWalkDistance', 'contact.mobile', 'contact.whatsapp',
-      'contact.managerOperations', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'aqua.airportTransfer', 'location.airportTransferEnquiry'],
+    'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.mapsDirections', 'contact.mobile', 'contact.whatsapp',
+      'contact.managerOperations', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'aqua.airportTransfer'],
   },
   /** Current room categories in brief order (owner, 2026-12-02: three; the Maharaja Luxury Family Suite was removed). */
   rooms: ['Premium Economy', 'Business Class', 'Junior Family Suite'],
-  /** Homepage featured rooms, in order (reversible default; docs/owner-decision-register.md). */
-  featuredRooms: ['Business Class', 'Premium Economy'],
+  /** Homepage featured room (owner decision, content package 2026-12-03); the other two are linked beneath it. */
+  featuredRooms: ['Business Class'],
+  otherRooms: ['Premium Economy', 'Junior Family Suite'],
   /** Facts withdrawn by the owner: never rendered, never in metadata, structured data, llms.txt or the search index. */
-  withdrawnFacts: ['room.maharajaSuite.name', 'room.maharajaSuite.area'],
-  withdrawnText: [/maharaja/i, /431\s*[–-]\s*518/],
+  withdrawnFacts: ['room.maharajaSuite.name', 'room.maharajaSuite.area', 'room.premiumEconomy.area', 'room.businessClass.area', 'room.juniorFamilySuite.area'],
+  withdrawnText: [/maharaja/i, /431\s*[–-]\s*518/, /150\s*[–-]\s*215/, /210\s*[–-]\s*240/, /144\s*[–-]\s*288/, /sq\.?\s*ft|square f(ee|oo)t/i],
+  /** Removed by the owner (2026-12-03): never published (no airport walking distance or time). */
+  removedFactIds: ['location.airportWalkDistance', 'location.airportTransferEnquiry'],
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
-  overlayHeaderPages: [''],
+  overlayHeaderPages: ['', 'aqua-lounge/'], // Aqua Lounge: full-bleed opening photo since 2026-12-03
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */
   expectedPages: {
     '': 'en', 'rooms/': 'en', 'dine/': 'en', 'aqua-lounge/': 'en', 'gallery/': 'en', 'about/': 'en', 'location/': 'en',
@@ -56,9 +62,12 @@ module.exports = {
   /** Hindi pages that must NOT exist in Phase 1. */
   hindiPages: ['hi/', 'hi/sample/'],
   /** The hero's priority image, as requested (any optimised format) and as a finished optimised file. */
-  heroImage: /placeholder-hero.*\.(avif|webp|jpg)$/,
-  heroImageOptimised: /placeholder-hero\.[^.]+_.*\.(avif|webp|jpg)$/,
-  heroImageName: /placeholder-hero/,
+  heroImage: /exterior-01-main-facade-daylight.*\.(avif|webp|jpg)$/,
+  heroImageOptimised: /exterior-01-main-facade-daylight\.[^.]+_.*\.(avif|webp|jpg)$/,
+  heroImageName: /exterior-01-main-facade-daylight/,
+  /** Hero image and clip on the video fixture page (heroVideo). */
+  videoHeroImageName: /placeholder-hero/,
+  videoHeroImageOptimised: /placeholder-hero\.[^.]+_.*\.(avif|webp|jpg)$/,
   /** Name of the first link in the navigation menu, and where it goes. */
   firstNavLink: { route: '' },
   search: {

@@ -63,6 +63,7 @@
   --color-scrim-header: var(--provisional-scrim-header);
   --color-scrim-control: var(--provisional-scrim-control);
   --color-scrim-media: var(--provisional-scrim-media);
+  --color-media-mat: var(--ri-white);         /* mat behind contained artwork (the Satvik Bhoj banner has a white ground) */
   --color-preview-a: var(--provisional-preview-a);
   /* Never use gold as text or a fill behind text on white: 1.96:1 fails WCAG AA. */
 

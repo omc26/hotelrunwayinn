@@ -13,6 +13,7 @@ const PORT = 4329;
 const ORIGIN = `http://localhost:${PORT}`;
 const BASE = `${ORIGIN}/hotelrunwayinn/`;
 const HERO = BASE + FX.routes.hero;
+const VIDEO = BASE + FX.routes.heroVideo; // test fixture: the only hero with a (placeholder) video
 const SECONDARY = BASE + FX.routes.secondary;
 const SHOTS = process.env.QA_SHOTS || '';
 const results = [];
@@ -179,8 +180,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.keyboard.press('Escape');
       const e2 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, focus: document.activeElement.className }));
       check('2 Keyboard', `[${label}] Escape in search: 1st clears text, 2nd closes menu, focus returns`, (e1.open && e1.value === '' && !e2.open && e2.focus === 'menu-button') || (!e1.open && e2.focus === 'menu-button'), `${JSON.stringify(e1)} → ${JSON.stringify(e2)}`);
-      // Video control by keyboard.
-      await page.goto(HERO, { waitUntil: 'load' });
+      // Video control by keyboard (test fixture: no real page has a video).
+      await page.goto(VIDEO, { waitUntil: 'load' });
       await page.waitForSelector('.video-toggle:not([hidden])', { timeout: 6000 }).catch(() => {});
       const vt = await page.$('.video-toggle:not([hidden])');
       if (vt) {
@@ -231,8 +232,10 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const dlg = await page.$eval('#site-nav', (d) => ({ open: d.open, transform: getComputedStyle(d).transform }));
       check('3 Reduced motion', 'menu opens without scale/slide', dlg.open && dlg.transform === 'none', JSON.stringify(dlg));
       await page.keyboard.press('Escape');
+      await page.goto(VIDEO, { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
       const vid = await page.$eval('.hero-media video', (v) => ({ paused: v.paused, src: !!v.currentSrc }));
-      check('3 Reduced motion', 'hero video does not autoplay (still frame)', vid.paused && !vid.src, JSON.stringify(vid));
+      check('3 Reduced motion', 'hero video (test fixture) does not autoplay (still frame)', vid.paused && !vid.src, JSON.stringify(vid));
       // Cross-page transitions: follow a link and confirm no view transition starts.
       await page.evaluate(() => { window.__vt = false; addEventListener('pageswap', (e) => { window.__vt = !!e.viewTransition; }); });
       await page.goto(SECONDARY, { waitUntil: 'load' });
@@ -493,7 +496,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         const st = await surface(page);
         if (st.opacity !== '1' || st.bg !== CHARCOAL) solid.push(`/${r}: ${JSON.stringify(st)}`);
       }
-      check('7 Shared structure', 'every other page starts with the charcoal header (Aqua Lounge until its opening photograph exists)', solid.length === 0, solid.join('; ') || `${FX.mainPages.length - FX.overlayHeaderPages.length} pages charcoal`);
+      check('7 Shared structure', 'every other page starts with the charcoal header (only Home and Aqua Lounge open on a photograph)', solid.length === 0, solid.join('; ') || `${FX.mainPages.length - FX.overlayHeaderPages.length} pages charcoal`);
       const gutters = [];
       for (const [w, g] of [[375, 16], [800, 24], [1440, 32]]) {
         await page.setViewportSize({ width: w, height: 900 });
@@ -608,6 +611,9 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
             wa: [...ft.querySelectorAll('a[href^="https://wa.me/"]')].map((a) => a.getAttribute('href')),
             legal: [...ft.querySelectorAll('.footer-legal a')].map((a) => new URL(a.href).pathname),
             tbc: [...ft.querySelectorAll('[data-fact-status="tbc"]')].map((e) => e.textContent.trim()),
+            address: ft.querySelector('[data-fact="hotel.streetAddress"]')?.textContent.trim(),
+            directions: ft.querySelector('[data-fact="location.mapsDirections"]')?.getAttribute('data-fact-status'),
+            copyright: ft.querySelector('.footer-copyright')?.textContent.trim(),
             booking: !!document.querySelector('#booking a[href*="makemytrip"]') && !!document.querySelector('#booking a[href*="booking.com"]'),
             landmarks: { banner: document.querySelectorAll('body > header').length, contentinfo: document.querySelectorAll('body > footer').length, navs: [...document.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label') || n.getAttribute('aria-labelledby')) },
           };
@@ -617,7 +623,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           && JSON.stringify(f.mail) === JSON.stringify([reg('contact.emailGeneral'), reg('contact.emailReservations')])
           && JSON.stringify(f.wa) === JSON.stringify([reg('contact.whatsapp')]) && !f.tel.includes(reg('contact.managerOperations'));
         check('7 Shared structure', 'footer contacts: main mobile, WhatsApp, both landlines, both emails, from the registry (no Manager Operations)', ok, JSON.stringify(f));
-        check('7 Shared structure', 'footer: booking links at #booking, legal links, unresolved address and directions visibly TBC', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.includes('[TBC: Street address]') && f.tbc.includes('[TBC: Google Maps directions]'), JSON.stringify(f));
+        check('7 Shared structure', 'footer: booking links at #booking, legal links, confirmed address, directions visibly flagged Verify, copyright from the registry', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.length === 0 && f.address === facts['hotel.streetAddress'].value && f.directions === 'verify' && f.copyright === `© ${new Date().getFullYear()} ${facts['legal.entityName'].value}`, JSON.stringify(f));
         check('7 Shared structure', 'landmarks: one banner, one contentinfo, distinctly named navigation regions', f.landmarks.banner === 1 && f.landmarks.contentinfo === 1 && new Set(f.landmarks.navs).size === f.landmarks.navs.length && f.landmarks.navs.every(Boolean), JSON.stringify(f.landmarks));
         await c.close();
       }
@@ -680,10 +686,14 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const feat = await p.evaluate(() => ({
         names: [...document.querySelectorAll('#featured-rooms .feature-card h3 .fact')].map((x) => x.childNodes[0].textContent.trim()),
         links: [...document.querySelectorAll('#featured-rooms .feature-link')].map((a) => new URL(a.href).hash),
-        onward: document.querySelector('#featured-rooms .onward')?.textContent.trim(),
+        others: [...document.querySelectorAll('#featured-rooms .feature-others a')].map((a) => [a.textContent.trim(), new URL(a.href).hash]),
+        onward: document.querySelector('#featured-rooms > p > .onward')?.textContent.trim(),
+        areas: /sq\.?\s*ft/i.test(document.body.textContent),
       }));
-      check('8 Pages', 'Homepage featured rooms: Business Class and Premium Economy, linked to their rooms; "All three rooms and suites"',
-        JSON.stringify(feat.names) === JSON.stringify(FX.featuredRooms) && JSON.stringify(feat.links) === '["#business-class","#premium-economy"]' && feat.onward === 'All three rooms and suites', JSON.stringify(feat));
+      check('8 Pages', 'Homepage featured room: Business Class only (owner), the other two linked; "All three rooms and suites"; no room areas',
+        JSON.stringify(feat.names) === JSON.stringify(FX.featuredRooms) && JSON.stringify(feat.links) === '["#business-class"]'
+        && JSON.stringify(feat.others) === JSON.stringify([[FX.otherRooms[0], '#premium-economy'], [FX.otherRooms[1], '#junior-family-suite']])
+        && feat.onward === 'All three rooms and suites' && !feat.areas, JSON.stringify(feat));
       await p.goto(BASE + 'rooms/', { waitUntil: 'load' });
       const openBody = await p.$eval('.room-list details[open] .room-body', (b) => { const r = b.getBoundingClientRect(); return r.height > 100; });
       check('8 Pages', 'Rooms & Suites: the open room shows its details (accordion content visible after the transition)', openBody);
@@ -841,7 +851,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       for (const [w, h, mob] of [[320, 568, true], [390, 844, true], [844, 390, true], [768, 1024, true], [1440, 900, false]]) {
         const vc = await browser.newContext({ viewport: { width: w, height: h }, ...(mob ? { isMobile: true, hasTouch: true } : {}) });
         const vp = await vc.newPage();
-        await vp.goto(BASE, { waitUntil: 'load' }); await seen(vp); await vp.reload({ waitUntil: 'load' });
+        await vp.goto(VIDEO, { waitUntil: 'load' }); await seen(vp); await vp.reload({ waitUntil: 'load' });
         await vp.waitForSelector('.video-toggle:not([hidden])', { timeout: 6000 });
         const m = await vp.evaluate(() => {
           const b = document.querySelector('.video-toggle').getBoundingClientRect(); const hero = document.querySelector('.hero').getBoundingClientRect();
@@ -859,7 +869,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         const ok = m.onRight && m.right >= 16 && m.bottom >= 16 && m.w >= 44 && !m.overlapsCopy && before !== after && after !== again;
         out.push(`${w}×${h}: ${ok ? 'ok' : 'FAIL'} ${JSON.stringify({ ...m, toggles: [before, after, again] })}`);
       }
-      check('8 Pages', 'hero video control bottom-right at every size: inside the safe inset, clear of the hero copy, pauses and resumes', out.every((x) => x.includes(': ok')), out.join(' | '));
+      check('8 Pages', 'hero video control (test fixture) bottom-right at every size: inside the safe inset, clear of the hero copy, pauses and resumes', out.every((x) => x.includes(': ok')), out.join(' | '));
     }
 
     // ---------- 8c. Logo replays the homepage opening; introduction statement and CTA ----------

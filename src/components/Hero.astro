@@ -1,18 +1,38 @@
 ---
+// Full-screen hero (brief §6). The priority image is an owner-approved photograph from the photo library
+// (getPhoto). Video is optional: the owner has supplied no hero footage and low-resolution footage is never used
+// (owner, 2026-12-03), so real pages pass no `video`. The deferred-video mechanism (src/scripts/video.ts) stays for
+// future footage and is exercised only on the noindex test fixture with the placeholder graphic and clip.
 import { Picture } from 'astro:assets';
-import hero from '../assets/placeholder-hero.jpg';
+import type { ImageMetadata } from 'astro';
+import placeholder from '../assets/placeholder-hero.jpg';
+import { getPhoto } from '../photos';
 import { t, type Lang } from '../i18n';
 
-interface Props { lang: Lang; heading: string; lede?: string }
-const { lang, heading, lede } = Astro.props;
+interface Props {
+  lang: Lang; heading: string; lede?: string;
+  /** Owner-approved photo id for the hero image. */
+  photo?: string;
+  /** Test fixture only: the neutral placeholder graphic instead of a photograph. */
+  fixture?: boolean;
+  /** Path under the site base of an approved hero video; omitted on real pages (no approved footage). */
+  video?: string;
+  /** CSS object-position keeping the subject in view when the photograph is cropped (e.g. on phones). */
+  focus?: string;
+}
+const { lang, heading, lede, photo, fixture = false, video, focus } = Astro.props;
+if (!photo && !fixture) throw new Error('Hero needs an owner-approved photo id');
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const shot = photo ? await getPhoto(photo, 'home') : null;
+const hero: ImageMetadata = shot ? shot.image : placeholder;
+const alt = shot ? shot.alt : '';
 ---
-<section class="hero">
+<section class="hero" style={focus ? `--hero-focus: ${focus}` : undefined}>
   <div class="hero-media">
     <Picture
       src={hero}
-      alt=""
+      alt={alt}
       formats={['avif', 'webp']}
       widths={[640, 960, 1280, 1920, 2400]}
       sizes="100vw"
@@ -20,15 +40,17 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       decoding="async"
       fetchpriority="high"
     />
+    {video && (<>
     <!-- No src until after load + decode of the priority image: the video can never compete with it. -->
     <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"
-      data-src={`${base}media/placeholder-hero.mp4`}></video>
+      data-src={`${base}${video}`}></video>
     <!-- Icon-only control: the accessible name comes from aria-label, updated with the state. No title, so no tooltip text. -->
     <button class="video-toggle" type="button" hidden data-pause={s.pauseVideo} data-play={s.playVideo}
       aria-label={s.playVideo}>
       <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
       <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
     </button>
+    </>)}
   </div>
   <div class="hero-copy">
     <h1>{heading}</h1>

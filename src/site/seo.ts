@@ -1,6 +1,6 @@
 // Search and AI-crawler outputs (PROJECT_BRIEF.md §9), built only from Confirmed facts and the page structure.
-// Never add a property the registry cannot back with a Confirmed value: no address, opening hours, price range,
-// rating or check-in times until those facts are Confirmed (they are Verify or TBC today).
+// Never add a property the registry cannot back with a Confirmed value. The owner-confirmed street address is
+// included as recorded (2026-12-03); no opening hours, price range, rating, geo or check-in times.
 import { confirmedFact, factText, type FactId, type FactLink } from '../facts';
 import { allPages } from './navigation';
 
@@ -14,6 +14,7 @@ const linkHref = (id: FactId) => { const v = confirmedFact(id) as FactLink | und
 export function hotelStructuredData(homeUrl: string, logoUrl: string) {
   const tel = linkHref('contact.mobile')?.replace(/^tel:/, '');
   const email = linkHref('contact.emailGeneral')?.replace(/^mailto:/, '');
+  const address = text('hotel.streetAddress'); // one line exactly as confirmed; never split into guessed parts
   const restaurants = [
     { name: text('dine.simplyBenares.name'), servesCuisine: text('dine.simplyBenares.cuisine') },
     { name: text('dine.satvikBhoj.name') },
@@ -26,6 +27,7 @@ export function hotelStructuredData(homeUrl: string, logoUrl: string) {
     logo: logoUrl,
     ...(tel ? { telephone: tel } : {}),
     ...(email ? { email } : {}),
+    ...(address ? { address } : {}),
     ...(restaurants.length ? { containsPlace: restaurants } : {}),
   };
 }

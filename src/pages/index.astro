@@ -1,12 +1,13 @@
 ---
 // Homepage (brief §6, in this order): full-screen hero with one understated Google trust element; a short
-// editorial introduction; rooms showcase (two featured rooms, links to all three); Aqua Lounge; dining (Simply
+// editorial introduction; rooms showcase (one featured room, Business Class, with links to all three); Aqua Lounge; dining (Simply
 // Benares prominent, Satvik Bhoj secondary); Explore Varanasi with subtle parallax (Purvanchal secondary, Travel
 // Zone introduced within the section); then the normal footer.
 // Reference-informed (adapted, never copied): Casa Momo (hero imagery opening out as the logo settles, in
 // src/scripts/loader.ts), Red Dot Tours (editorial pacing: full-bleed moments, quiet centred text, large type over
 // imagery), Story Hero (the trust line's restrained placement, src/components/GoogleTrust.astro).
-// Hero media: the neutral placeholder until the owner approves the hero footage or exterior photograph (§16.10).
+// Hero media: the strongest exterior photograph (owner package 2026-12-03); no video (owner: none supplied, and
+// low-resolution footage is never used). Photographs: docs/owner-package-audit.md §2.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import GoogleTrust from '../components/GoogleTrust.astro';
@@ -18,16 +19,16 @@ import { requireConfirmed, type FactId } from '../facts';
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-// Two featured rooms (brief: "two featured rooms, with links to all three"). Which two is a reversible presentation
-// choice, recorded in docs/owner-decision-register.md: the two categories whose names are Confirmed (Junior Family
-// Suite's name is still Verify). The Maharaja Luxury Family Suite was removed by the owner (2026-12-02).
-const featured: { key: string; name: FactId; area: FactId }[] = [
-  { key: 'business-class', name: 'room.businessClass.name', area: 'room.businessClass.area' },
-  { key: 'premium-economy', name: 'room.premiumEconomy.name', area: 'room.premiumEconomy.area' },
+// Featured room: Business Class (owner decision, content package 2026-12-03). The other two categories are linked
+// beneath it. No room areas are published (owner, 2026-12-03).
+const featured: { key: string; name: FactId } = { key: 'business-class', name: 'room.businessClass.name' };
+const others: { key: string; name: FactId }[] = [
+  { key: 'premium-economy', name: 'room.premiumEconomy.name' },
+  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name' },
 ];
 ---
 <BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
-  <Hero lang="en" heading={name}>
+  <Hero lang="en" heading={name} photo="exterior-01-main-facade-daylight" focus="20% 50%">
     <p class="hero-place"><Fact id="hotel.locality" /></p>
     <GoogleTrust />
   </Hero>
@@ -52,22 +53,23 @@ const featured: { key: string; name: FactId; area: FactId }[] = [
       <p class="eyebrow">Stay</p>
       <h2 id="rooms-heading">Rooms &amp; Suites</h2>
     </div>
-    <ul class="feature-grid" role="list">
-      {featured.map((room, i) => (
-        <li class:list={['feature-card', i === 0 && 'is-lead']}>
-          <a class="feature-link" href={`${base}rooms/#${room.key}`}>
-            <MediaFrame section="home" need="Room photograph" ratio={i === 0 ? '4 / 3' : '4 / 5'} sizes="(min-width: 900px) 50vw, 100vw" class="reveal" />
-            <h3><Fact id={room.name} /></h3>
-          </a>
-          <p class="text-footnote text-muted"><Fact id={room.area} /></p>
-        </li>
+    <div class="feature-single">
+      <a class="feature-link feature-card is-lead" href={`${base}rooms/#${featured.key}`}>
+        <MediaFrame photo="business-class-01-primary-room-overview-daylight" section="home" need="Room photograph" ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 100vw" class="reveal" />
+        <h3><Fact id={featured.name} /></h3>
+      </a>
+      <p class="text-footnote text-muted"><Fact id="rooms.occupancy" /></p>
+    </div>
+    <ul class="feature-others" role="list">
+      {others.map((room) => (
+        <li><a class="onward" href={`${base}rooms/#${room.key}`}><Fact id={room.name} plain /></a></li>
       ))}
     </ul>
     <p><a class="onward" href={`${base}rooms/`}>All three rooms and suites</a></p>
   </section>
 
   <section class="section home-aqua" aria-labelledby="aqua-heading">
-    <MediaFrame section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed reveal" sizes="100vw" />
+    <MediaFrame photo="aqua-lounge-04-swimming-pool-and-seating-area-day" section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed reveal" sizes="100vw" />
     <div class="container home-aqua-copy">
       <p class="eyebrow">Rooftop</p>
       <h2 id="aqua-heading" class="text-display">Aqua Lounge</h2>
@@ -83,12 +85,12 @@ const featured: { key: string; name: FactId; area: FactId }[] = [
     </div>
     <div class="dine-grid">
       <article class="dine-lead" aria-labelledby="home-sb">
-        <MediaFrame section="home" need="Photograph of Simply Benares" ratio="3 / 2" sizes="(min-width: 900px) 62vw, 100vw" class="reveal" />
+        <MediaFrame photo="simply-benares-11-full-restaurant-interior-and-service-area" section="home" need="Photograph of Simply Benares" ratio="3 / 2" sizes="(min-width: 900px) 62vw, 100vw" class="reveal" />
         <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
         <h3 id="home-sb" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h3>
       </article>
       <article class="dine-second" aria-labelledby="home-satvik">
-        <MediaFrame section="home" need="Photograph of Satvik Bhoj" ratio="4 / 5" sizes="(min-width: 900px) 30vw, 100vw" class="reveal" />
+        <MediaFrame photo="satvik-bhoj-brand-banner" section="home" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 900px) 30vw, 100vw" class="reveal" />
         <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
         <h3 id="home-satvik"><Fact id="dine.satvikBhoj.name" /></h3>
       </article>

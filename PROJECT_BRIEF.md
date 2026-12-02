@@ -176,8 +176,8 @@ assets.** RI's brand rules (§2) always apply.
    element that must not compete with the visual. The figures are *Verify*, taken from the live
    Google Business Profile.
 2. A short editorial introduction.
-3. A rooms showcase: two featured rooms, with links to all three (owner correction 2026-12-02, §15). This is the **current preferred
-   direction** (owner: "B prob"), not permanently locked.
+3. A rooms showcase: **Business Class** as the featured room (owner, 2026-12-03, §15), with a link to all three
+   rooms. Supersedes the earlier "two featured rooms" direction.
 4. Aqua Lounge, placed immediately after rooms.
 5. Dining: Simply Benares featured prominently, Satvik Bhoj secondary.
 6. Explore Varanasi with subtle parallax. Purvanchal is secondary. Travel Zone is introduced within
@@ -202,21 +202,20 @@ assets.** RI's brand rules (§2) always apply.
 
 ### Rooms & Suites
 - One page with an accordion. Opening one room closes the one previously open.
-- Show **approximate area ranges only**. Never show length × width.
-- All area ranges are approximate and *Verify*. They are derived from several platforms and must be
-  verified before the public launch.
+- **Room areas are not published** (owner, 2026-12-03, §15): no owner-confirmed area figures exist. Never show
+  length × width either. The former platform-derived ranges are kept in §15 as history only.
 
-| Room | Approx. area (*Verify*) |
+| Room | Maximum occupancy |
 |---|---|
-| Premium Economy | ~150–215 sq ft |
-| Business Class | ~210–240 sq ft |
-| Junior Family Suite *(category name: Verify)* | ~144–288 sq ft |
+| Premium Economy | 2–3 guests |
+| Business Class | 2–3 guests |
+| Junior Family Suite | 2–3 guests |
 
 - **Three room categories** (owner correction 2026-12-02, §15). There is no Maharaja Luxury Family Suite; it is not
   listed anywhere on the website and is never described as sold out, unavailable or coming soon.
 
 - **No accommodation tariffs, room rates, starting prices or discounts** on the initial website.
-- Occupancy, bed configurations, amenities and inclusions are TBC (§16).
+- Occupancy, beds, amenities, breakfast and check-in/out: owner-confirmed 2026-12-03 (§15).
 
 ### Dine
 - One combined page with a continuous menu layout and category navigation. The full menu is
@@ -550,33 +549,76 @@ Format: date — decision.
   `withdrawn` facts, which cannot be rendered in any stage. Homepage featured rooms: Business Class and Premium
   Economy, the two categories with Confirmed names (reversible default, `docs/owner-decision-register.md`).
 
+- **2026-12-03** — **Owner content package** (`Hotel-Runway-Inn-Website-Content-FILLED1.zip`, owner decisions dated
+  3 December 2026). Where it differs from earlier sections of this brief, it wins (newer owner decisions).
+  - **Address:** "16 GHA, Lal Bahadur Shastri International Airport, Babatpur, Varanasi, Uttar Pradesh 221006, India"
+    (owner-confirmed 16 GHA; the old official website's "16 GH" is a typo). The locality wording "Babatpur, Varanasi,
+    India" is unchanged.
+  - **Directions link** (owner-provided): https://maps.app.goo.gl/ChyxZyH474ueMqEE8, shown as "Get directions". *Verify*:
+    open it on a device before launch and confirm it resolves to the hotel at 16 GHA.
+  - **Airport:** "The airport is within walking distance." stays. No walking distance, time or route is published
+    (owner); the TBC for them is removed. Airport transfers (approved wording): "Chargeable airport pickup and
+    drop-off can be arranged after prior enquiry and confirmation by the hotel. Please contact the hotel to confirm
+    the applicable transfer charge." Guests use the existing hotel numbers.
+  - **Check-in** "2:00 PM"; "Early check-in is subject to availability." **Check-out** "12:00 PM"; "Early check-out
+    is subject to availability." (Google Travel showed 11:00 AM; the owner's 12:00 PM applies.)
+  - **Registered legal name:** "Hotel Runway Inn", exactly, with no suffix or legal form. A footer copyright line
+    may now use it (supersedes the Step 2 "no copyright line" rule). Privacy contact: info@hotelrunwayinn.com.
+  - **Rooms:** "Junior Family Suite" is the confirmed public name. All three categories: maximum occupancy
+    "2–3 guests"; "King-size and queen-size beds are available. Configurations vary by room and are subject to
+    availability." (no bed dimensions; never guarantee a configuration); identical amenities: "Air conditioning",
+    "Free Wi-Fi", "Television", "Wardrobe", "Attached bathroom", "Hot and cold water", "Room service", "Electric
+    kettle", "Daily housekeeping", "Swimming pool access". "Complimentary breakfast is not included with every room
+    booking. Guests can purchase breakfast separately; the price varies." **Room areas are not published**; the
+    former ranges (Premium Economy "~150–215 sq ft", Business Class "~210–240 sq ft", Junior Family Suite
+    "~144–288 sq ft") are withdrawn and kept as history only. **Homepage featured room: Business Class.**
+  - **Pool:** "Swimming pool access is complimentary with a room booking." "The swimming pool is open 24 hours a
+    day." "No lifeguard is on duty." (must stay explicit) "There is no age restriction. Children must be accompanied
+    and supervised by an adult." Non-resident access still needs prior arrangement and hotel confirmation.
+  - **Restaurants:** both Simply Benares and Satvik Bhoj: "Breakfast 7:00 AM–11:00 AM", "Lunch 12:00 PM–2:00 PM",
+    "Dinner from 6:30 PM", "Last order 10:00 PM"; "Open every day, including public holidays." Menus:
+    `SIMPLY-BENARES-MENU-FINAL.pdf` (Simply Benares) and `VEG-MENU-FINAL-2.pdf` (Satvik Bhoj, despite its Simply
+    Benares logo artwork). Prices are published exactly as printed in each outlet's own menu, never transferred
+    between outlets, with each menu's tax/service-charge notes and the disclaimer: "Menu items, prices and dish
+    availability are subject to change. Please contact the restaurant to confirm the latest rates, any new additions
+    and the availability of dishes before ordering." Satvik Bhoj's printed restaurant ratings may be shown only as
+    restaurant ratings, with "Ratings are subject to change". Room rates stay unpublished.
+  - **Aqua Lounge enquiries:** form fields "Name", "Phone number", "Email address", "Event date", "Event type",
+    "Number of guests", "Special requests"; "The hotel will respond to Aqua Lounge enquiries on the same day." The
+    Basin form itself stays on hold (owner, 2026-12-02).
+  - **Photography:** 103 owner-supplied photographs in seven categories (exterior, three rooms, both restaurants,
+    Aqua Lounge); originals preserved. Exact duplicates are flagged, not deleted. No video is approved (the
+    available footage is low resolution).
+  - **Still open in the package:** the hotel's live Google rating and review count (a provisional indexed 4.1 /
+    1,476 is not used); the Google Business Profile short link check; whether the site is English-only or English
+    and Hindi (the package says this is undecided; Phase 2 Hindi stays gated off, so nothing changes now).
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
    be tested: Pagefind's Hindi quality and native popover/dialog accessibility with real screen readers.
    Gallery lightbox: compared in Chromium and the native dialog adopted (`docs/lightbox-evaluation.md`).
-2. **Registered legal entity and data fiduciary identity.**
+2. ~~Registered legal entity.~~ **Resolved 2026-12-03:** "Hotel Runway Inn" (§15). Data fiduciary wording for the lawyer.
 3. **Production domain** and the redirect method for production migration. The GitHub Pages
    build method is resolved: GitHub Actions (§15).
 4. **Devanagari companion font** (Phase 2). Chosen after visual testing.
 5. **Remaining colour tokens.** Charcoal `#2B2A28` and champagne gold `#D7B56D` are approved (§2), as is
    black `#000000` for the menu overlay only.
    Red and any other tokens are still to be confirmed, ideally from a vector original of the logo.
-6. **Junior Family Suite category name.**
-7. **Airport walking distance and route.**
-8. **Simply Benares hours.** Check against current official information.
+6. ~~Junior Family Suite category name.~~ **Resolved 2026-12-03** (§15).
+7. ~~Airport walking distance and route.~~ **Resolved 2026-12-03:** not published (§15).
+8. ~~Simply Benares hours.~~ **Resolved 2026-12-03** (§15).
 9. **Google rating and review count** shown in the hero.
 10. **Approved media set** from the Google Business Profile, and whether the hero footage is good
     enough for a cinematic sequence.
 11. **Which major sections get cinematic transitions.**
-12. **Menu source files** for Simply Benares and Satvik Bhoj.
-13. **Street address**, verified against the official website and Google Business Profile, and any
-    other contact details kept from the existing website.
+12. ~~Menu source files.~~ **Received 2026-12-03** (§15).
+13. ~~Street address.~~ **Resolved 2026-12-03:** 16 GHA (§15). Directions link to be checked on a device.
 14. **Legal page content and the Indian lawyer's review.**
-15. **Room occupancy and bed configurations.**
-16. **Verified room amenities and inclusions.**
-17. **Hotel check-in and check-out times.**
-18. **Exact Aqua Lounge enquiry form fields**, and any response-time commitment.
+15. ~~Room occupancy and bed configurations.~~ **Resolved 2026-12-03** (§15).
+16. ~~Room amenities and inclusions.~~ **Resolved 2026-12-03** (§15).
+17. ~~Check-in and check-out times.~~ **Resolved 2026-12-03** (§15).
+18. ~~Aqua Lounge enquiry form fields and response time.~~ **Resolved 2026-12-03** (§15); the form is on hold.
 19. **Phase 2 Hindi timing**, and who translates and approves the Hindi content.
 20. ~~Explore Varanasi imagery source and licensing.~~ **Resolved 2026-12-02:** properly licensed
     external photography permitted, under the Explore Varanasi imagery policy (§6, §15).

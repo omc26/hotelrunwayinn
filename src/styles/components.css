@@ -113,7 +113,9 @@
   /* ---------- Hero ---------- */
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; }
   .hero-media, .hero-media picture, .hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-media img, .hero-media video { object-fit: cover; }
+  .hero-media img, .hero-media video { object-fit: cover; object-position: var(--hero-focus, 50% 50%); }
+  /* Legibility scrim under the hero copy: a daylight photograph needs it (same provisional scrim token as the header). */
+  .hero-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--color-scrim-header) 0%, var(--color-scrim-header) 22%, transparent 62%); }
   .hero-media video { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
   .hero-media.video-on video { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .hero-media video { transition: none; } }
@@ -285,6 +287,7 @@
   .footer-more-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); list-style: none; margin: 0; padding: 0; }
   .footer-legal { padding-block: var(--space-m) var(--space-xl); border-top: var(--line-width) solid var(--color-line-faint); }
   .footer-legal-links { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); }
+  .footer-copyright { margin-block-start: var(--space-s); color: var(--color-text-muted); }
   .site-footer .fact-tbc { color: var(--color-accent); }
 
   @media (hover: hover) and (pointer: fine) {

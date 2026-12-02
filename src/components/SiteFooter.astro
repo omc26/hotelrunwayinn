@@ -3,7 +3,8 @@
 // directions, MakeMyTrip, Booking.com, the footer-only "More booking options" (owner, 2026-12-02; src/site/booking.ts)
 // and legal links. Owner decisions (Step 2): footer contacts are the main
 // mobile, WhatsApp, both landlines and both emails (Manager Operations stays on Location & Contact); no
-// copyright line until the legal entity is verified (§16.2). No booking banner or closing section.
+// copyright line from the owner-confirmed legal name `legal.entityName` (owner package, 2026-12-03; was withheld until
+// then, §16.2). No booking banner or closing section.
 // Every factual detail comes from the fact registry: Verify/TBC items stay visibly marked on staging and
 // block a production build.
 import Fact from './Fact.astro';
@@ -82,5 +83,6 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
         {legalPages.map(link).map((p) => <li><a href={p.href} lang={p.lang} aria-current={p.current ? 'page' : undefined}>{p.label}</a></li>)}
       </ul>
     </nav>
+    <p class="footer-copyright text-footnote">© {new Date().getFullYear()} <Fact id="legal.entityName" /></p>
   </div>
 </footer>

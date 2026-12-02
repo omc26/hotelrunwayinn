@@ -1,7 +1,7 @@
 ---
 // Rooms & Suites (brief §6): one page, an exclusive accordion (opening one room closes the previous one).
-// Approximate area ranges only (Verify), never length × width; no tariffs, rates or discounts. Occupancy, beds,
-// amenities and inclusions are TBC. Booking only through the approved channels (MakeMyTrip, Booking.com).
+// No room areas (owner, 2026-12-03: none confirmed) and no tariffs, rates or discounts. Occupancy, beds and amenities
+// are the same for all three categories (owner). Booking only through the approved channels (MakeMyTrip, Booking.com).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
@@ -11,15 +11,16 @@ import { requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 // Brief order (§6 Rooms & Suites table): the three current categories. The Maharaja Luxury Family Suite was removed
 // by the owner (2026-12-02); it does not exist and must never be listed. Photo ids stay null until the owner approves photographs.
-const rooms: { key: string; name: FactId; area: FactId; photo: string | null }[] = [
-  { key: 'premium-economy', name: 'room.premiumEconomy.name', area: 'room.premiumEconomy.area', photo: null },
-  { key: 'business-class', name: 'room.businessClass.name', area: 'room.businessClass.area', photo: null },
-  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name', area: 'room.juniorFamilySuite.area', photo: null },
+const rooms: { key: string; name: FactId; photo: string | null }[] = [
+  { key: 'premium-economy', name: 'room.premiumEconomy.name', photo: 'premium-economy-04-bedroom-window-and-bed-view' },
+  { key: 'business-class', name: 'room.businessClass.name', photo: 'business-class-01-primary-room-overview-daylight' },
+  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name', photo: 'junior-family-suite-02-two-bed-room-overview' },
 ];
 ---
-<BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: approximate sizes and booking through MakeMyTrip and Booking.com.`}>
+<BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: three room categories for up to three guests, booked through MakeMyTrip and Booking.com.`}>
   <PageIntro eyebrow="Stay" title="Rooms & Suites">
     <Draft>Three ways to stay. Open a room to see what is confirmed so far.</Draft>
   </PageIntro>
@@ -32,17 +33,16 @@ const rooms: { key: string; name: FactId; area: FactId; photo: string | null }[]
           <summary>
             <span class="room-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span class="room-title"><Fact id={room.name} /></span>
-            <span class="room-area"><Fact id={room.area} /></span>
+            <span class="room-area"><Fact id="rooms.occupancy" /></span>
             <svg class="room-chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
           </summary>
           <div class="room-body split is-media-wide">
             <MediaFrame photo={room.photo} section="rooms" need="Room photograph" ratio="4 / 3" sizes="(min-width: 900px) 55vw, 100vw" />
             <div class="stack">
               <dl class="details">
-                <div><dt>Approximate area</dt><dd><Fact id={room.area} /></dd></div>
-                <div><dt>Occupancy</dt><dd><Fact id="rooms.occupancy" /></dd></div>
+                <div><dt>Maximum occupancy</dt><dd><Fact id="rooms.occupancy" /></dd></div>
                 <div><dt>Beds</dt><dd><Fact id="rooms.bedConfigurations" /></dd></div>
-                <div><dt>Amenities and inclusions</dt><dd><Fact id="rooms.amenities" /></dd></div>
+                <div><dt>Amenities</dt><dd><Fact id="rooms.amenities" class="amenity-list" /></dd></div>
               </dl>
               <div class="actions">
                 <Fact id="booking.makeMyTrip" linkClass="button" />
@@ -53,7 +53,10 @@ const rooms: { key: string; name: FactId; area: FactId; photo: string | null }[]
         </details>
       ))}
     </div>
-    <p class="room-note text-footnote text-muted">Room sizes are approximate ranges.</p>
+    <div class="room-notes">
+      <p class="notice"><Fact id="rooms.breakfast" /></p>
+      <p class="notice"><Fact id="aqua.poolIncluded" /> <Fact id="aqua.poolLifeguard" /> <a href={`${base}aqua-lounge/#pool-heading`}>Pool details</a></p>
+    </div>
   </section>
 
   <section class="section container" aria-labelledby="stay-heading">
@@ -63,8 +66,8 @@ const rooms: { key: string; name: FactId; area: FactId; photo: string | null }[]
         <h2 id="stay-heading">Arriving and departing</h2>
       </div>
       <dl class="details">
-        <div><dt>Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd></div>
-        <div><dt>Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd></div>
+        <div><dt>Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd><dd class="text-muted"><Fact id="hotel.earlyCheckIn" /></dd></div>
+        <div><dt>Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd><dd class="text-muted"><Fact id="hotel.earlyCheckOut" /></dd></div>
         <div><dt>Questions before you book</dt><dd><Fact id="contact.mobile" /></dd></div>
         <div><dt>Reservations email</dt><dd><Fact id="contact.emailReservations" /></dd></div>
       </dl>

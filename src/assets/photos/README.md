@@ -4,9 +4,11 @@ The only place hotel and destination photographs live. Policy: `PROJECT_BRIEF.md
 and §6 (Explore Varanasi imagery policy). `scripts/check-photos.mjs` enforces the rules below before
 every build (`npm run check:photos`).
 
-**No photograph is used without owner approval**, on staging or in production. The approved media set
-is still TBC (brief §16.10), so the library is currently empty. The hero is not chosen yet: the proof-of-
-concept placeholder (`src/assets/placeholder-hero.jpg`) stays until the owner approves real media.
+**No photograph is used without owner approval**, on staging or in production. The library holds the 94 distinct,
+usable photographs of the owner content package (2026-12-03), all owner-approved, as byte-identical copies of the
+package files (the package itself is unchanged; mapping and duplicates: `docs/owner-package-audit.md` §2). The
+homepage hero is `exterior-01-main-facade-daylight`. The placeholder (`src/assets/placeholder-hero.jpg`) remains
+only for test fixtures.
 
 ## Folders
 

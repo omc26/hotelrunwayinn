@@ -1,6 +1,1699 @@
 {
   "$comment": "Photo register. Schema and rules: src/assets/photos/README.md. Checked by scripts/check-photos.mjs before every build.",
-  "originals": [],
+  "originals": [
+    {
+      "id": "exterior-03-main-building-night",
+      "file": "originals/exterior-03-main-building-night.jpg",
+      "sha256": "3c43a3d53462cad73a30e29d74828bd0802de3b65e45fd28bf1f2fd1f0a0baca",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/2023-04-01.jpg (labelled copy: exterior-03-main-building-night.jpg)",
+      "originalFilename": "2023-04-01.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Full hotel façade at night, with the illuminated Hotel Runway Inn rooftop sign and entrance canopy",
+      "alt": {
+        "en": "Full hotel façade at night, with the illuminated Hotel Runway Inn rooftop sign and entrance canopy."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-08-entrance-canopy-flags-and-reception",
+      "file": "originals/exterior-08-entrance-canopy-flags-and-reception.webp",
+      "sha256": "f767f28db93af9ab0c9a738c90c6981fcfb45f37cdbf79210861a64633b26460",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/34534543.webp (labelled copy: exterior-08-entrance-canopy-flags-and-reception.webp)",
+      "originalFilename": "34534543.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Night-time view beneath the entrance canopy, showing decorative flags, lighting and the reception/door area",
+      "alt": {
+        "en": "Beneath the entrance canopy, with decorative flags, lighting and the reception door area, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-04-daytime-facade-aqua-lounge-signage",
+      "file": "originals/exterior-04-daytime-facade-aqua-lounge-signage.webp",
+      "sha256": "f6c5b68b8856f9b5e4e825fd5d1b3007ffceb0c6f9899903e72e7b9ce0799f0c",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/55433535.webp (labelled copy: exterior-04-daytime-facade-aqua-lounge-signage.webp)",
+      "originalFilename": "55433535.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Daylight angled façade view with Hotel Runway Inn and Aqua Lounge rooftop signage",
+      "alt": {
+        "en": "Daylight view of the façade with Hotel Runway Inn and Aqua Lounge rooftop signage."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-05-entrance-wayfinding-and-bench",
+      "file": "originals/exterior-05-entrance-wayfinding-and-bench.webp",
+      "sha256": "b869bd83d99705c90a7273e6e9c0e80b217a9950b04be6c112bd9f957a03fa84",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/6546865.webp (labelled copy: exterior-05-entrance-wayfinding-and-bench.webp)",
+      "originalFilename": "6546865.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Daylight view of the exterior wayfinding sign, planted frontage, bench and adjacent wall mural",
+      "alt": {
+        "en": "Hotel Runway Inn wayfinding sign, planted frontage, a bench and a wall mural, in daylight."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-01-main-facade-daylight",
+      "file": "originals/exterior-01-main-facade-daylight.webp",
+      "sha256": "b384e694ab56eace3904ada13fdc29fe17e774aec6e2eb7426fc3f741bde3c05",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/65765648.webp (labelled copy: exterior-01-main-facade-daylight.webp)",
+      "originalFilename": "65765648.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Wide, near-frontal daylight view of the full hotel façade, entrance canopy, frontage and road",
+      "alt": {
+        "en": "Daylight view of the full hotel façade, entrance canopy, frontage and road, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-07-entrance-signature-structure",
+      "file": "originals/exterior-07-entrance-signature-structure.webp",
+      "sha256": "e4fc64cbde4a514f9179c71dc00bd518a70b903d25394b547fd58d357ca80808",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/67575876.webp (labelled copy: exterior-07-entrance-signature-structure.webp)",
+      "originalFilename": "67575876.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Portrait view of the large illuminated RI entrance structure with the hotel's façade behind it",
+      "alt": {
+        "en": "Large illuminated “RI” entrance sculpture with the hotel's façade behind it, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-06-wayfinding-sign-portrait",
+      "file": "originals/exterior-06-wayfinding-sign-portrait.webp",
+      "sha256": "068adc46f860393f194ba284f377dedb4646f7dbc2a3a1ddff17a569d89035b0",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/6956759.webp (labelled copy: exterior-06-wayfinding-sign-portrait.webp)",
+      "originalFilename": "6956759.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Portrait close-up of the Hotel Runway Inn wayfinding sign listing Rooms, Restaurant, Swimming Pool, Banquet and Lounge",
+      "alt": {
+        "en": "Hotel Runway Inn wayfinding sign beside planting, in daylight."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-02-front-facade-dusk-event-context",
+      "file": "originals/exterior-02-front-facade-dusk-event-context.webp",
+      "sha256": "198d843099905dd4266518ba23ee9f7622332c38f1bd855d7c019fb17dc2e0ee",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/7484749.webp (labelled copy: exterior-02-front-facade-dusk-event-context.webp)",
+      "originalFilename": "7484749.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Wide angled view of the illuminated hotel façade and main canopy at dusk, with international flags and G20 event display visible",
+      "alt": {
+        "en": "The illuminated hotel façade and main canopy at dusk, with international flags and G20 event display, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-11-canopy-flags-and-lighting-detail",
+      "file": "originals/exterior-11-canopy-flags-and-lighting-detail.webp",
+      "sha256": "a684f5efa343514af0d128537db839e61b10e0f04628287c70e393cd03614fa9",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/76957795.webp (labelled copy: exterior-11-canopy-flags-and-lighting-detail.webp)",
+      "originalFilename": "76957795.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Close-up of the canopy edge, decorative international flags and warm exterior lighting",
+      "alt": {
+        "en": "Close-up of the canopy edge, decorative international flags and warm exterior lighting, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-09-entrance-canopy-detail",
+      "file": "originals/exterior-09-entrance-canopy-detail.webp",
+      "sha256": "662c76bed1469d99a1282e469d67e3c4169665470f4c3c54a71925d46b637ec3",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/7857957.webp (labelled copy: exterior-09-entrance-canopy-detail.webp)",
+      "originalFilename": "7857957.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Low-angle portrait detail of the curved entrance canopy, lighting, chandelier and façade",
+      "alt": {
+        "en": "The curved entrance canopy, lighting, chandelier and façade, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-10-wayfinding-sign-g20-event-context",
+      "file": "originals/exterior-10-wayfinding-sign-g20-event-context.webp",
+      "sha256": "2b039b18340293956a3c573cbb1b5bd467ac761599375073badb61fe709bb4a2",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/01-Hotel-Exterior/original-uploads/8675975.webp (labelled copy: exterior-10-wayfinding-sign-g20-event-context.webp)",
+      "originalFilename": "8675975.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: Portrait view of an illuminated roadside Hotel Runway Inn sign; a G20 graphic is visible at the bottom",
+      "alt": {
+        "en": "Illuminated Hotel Runway Inn roadside sign at dusk, with a G20 graphic at its base."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-07-bathroom-vanity-and-shower",
+      "file": "originals/premium-economy-07-bathroom-vanity-and-shower.webp",
+      "sha256": "64f5835a1d01c5d1818766c8b5f97fc1596044edb80227da8191ee49c62395c5",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/67476466(1).webp (labelled copy: premium-economy-07-bathroom-vanity-and-shower.webp)",
+      "originalFilename": "67476466(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Portrait bathroom view showing a countertop washbasin, mirror, toilet and glass-partitioned shower area",
+      "alt": {
+        "en": "Bathroom with a countertop washbasin, mirror, toilet and glass-partitioned shower area, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-01-room-entry-desk-and-bed-view",
+      "file": "originals/premium-economy-01-room-entry-desk-and-bed-view.webp",
+      "sha256": "9efbc322a658952b20a7826f5d95bf207bcc15d3f38fc1123eeb2b946c7acf36",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/76796(1).webp (labelled copy: premium-economy-01-room-entry-desk-and-bed-view.webp)",
+      "originalFilename": "76796(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Wide room view showing the bed edge in the foreground, entry door, full-length mirror, desk chair, work surface and kettle station",
+      "alt": {
+        "en": "Room with the bed edge in the foreground, entry door, full-length mirror, desk chair, work surface and kettle station, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-02-bedroom-full-bed-view",
+      "file": "originals/premium-economy-02-bedroom-full-bed-view.webp",
+      "sha256": "2a8475d6b617df4aee9745d6c83965abb252f96d2397822beaf04a626a3fd971",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/86786(1).webp (labelled copy: premium-economy-02-bedroom-full-bed-view.webp)",
+      "originalFilename": "86786(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Portrait view of a double bed with dark upholstered headboard, bedside table, decorative wall panel and open wardrobe",
+      "alt": {
+        "en": "Bed with dark upholstered headboard, bedside table, decorative wall panel and open wardrobe, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-04-bedroom-window-and-bed-view",
+      "file": "originals/premium-economy-04-bedroom-window-and-bed-view.jpg",
+      "sha256": "ed54656088ef93dce3fba17b021e9d5f54ec275be842e9267de1317c668b83e9",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/8769879(1).jpg (labelled copy: premium-economy-04-bedroom-window-and-bed-view.jpg)",
+      "originalFilename": "8769879(1).jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Wide bedroom view with tan upholstered headboard, double bed, large curtained window and wall-mounted television",
+      "alt": {
+        "en": "Bedroom with tan upholstered headboard, bed, large curtained window and wall-mounted television, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-05-in-room-kettle-tea-and-water-station",
+      "file": "originals/premium-economy-05-in-room-kettle-tea-and-water-station.webp",
+      "sha256": "5ca7d14259d20091ee40d21146df2ded1aeb45c0b3c3632fda4c709e7d9e0228",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/8769896(1).webp (labelled copy: premium-economy-05-in-room-kettle-tea-and-water-station.webp)",
+      "originalFilename": "8769896(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Close-up of an in-room hospitality tray with electric kettle, cups, tea/coffee sachets and bottled water",
+      "alt": {
+        "en": "Close-up of an in-room hospitality tray with electric kettle, cups, tea and coffee sachets and bottled water, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-08-bed-and-headboard-detail",
+      "file": "originals/premium-economy-08-bed-and-headboard-detail.webp",
+      "sha256": "ef8cc488456b09060f86454002f62c6478c739abda1295f00718a547679ddb7e",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/89797987(1).webp (labelled copy: premium-economy-08-bed-and-headboard-detail.webp)",
+      "originalFilename": "89797987(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Portrait close view of a bed with dark brown upholstered headboard, blue decorative cushions and matching bed runner",
+      "alt": {
+        "en": "Bed with dark brown upholstered headboard, blue decorative cushions and matching bed runner, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-06-bedroom-window-side-layout",
+      "file": "originals/premium-economy-06-bedroom-window-side-layout.jpg",
+      "sha256": "ca5fabfa9021e2067c23ebb388d0f545aa4fe26b459ec8fb3b7db49ff935e080",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/9769868(1).jpg (labelled copy: premium-economy-06-bedroom-window-side-layout.jpg)",
+      "originalFilename": "9769868(1).jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Wide-angle room view showing a bed, large window, television, wooden console and open wardrobe",
+      "alt": {
+        "en": "Room with a bed, large window, television, wooden console and open wardrobe, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-03-bathroom-white-tile-shower",
+      "file": "originals/premium-economy-03-bathroom-white-tile-shower.webp",
+      "sha256": "21e3b30f8462835d21e9c0e6573bc527faf0c2896fd9e4e2579adbcceb693614",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/97898(1).webp (labelled copy: premium-economy-03-bathroom-white-tile-shower.webp)",
+      "originalFilename": "97898(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Compact bathroom view showing white tiled walls, washbasin, mirror, towel rail and shower fittings with hot/cold indicators",
+      "alt": {
+        "en": "Compact bathroom with white tiled walls, washbasin, mirror, towel rail and shower fittings with hot and cold indicators, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-09-bedroom-tv-and-work-desk-view",
+      "file": "originals/premium-economy-09-bedroom-tv-and-work-desk-view.webp",
+      "sha256": "d08b1d5271198dfd63dcdf6ef0a4dd50f58131a027c391d85c017ea63b6010fd",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/97987987(1).webp (labelled copy: premium-economy-09-bedroom-tv-and-work-desk-view.webp)",
+      "originalFilename": "97987987(1).webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Wide bedroom view showing the bed, television, work desk, chair, bedside arrangement and decorative wall art",
+      "alt": {
+        "en": "Bedroom with the bed, television, work desk, chair, bedside arrangement and decorative wall art, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-10-wardrobe-tv-and-entry-side-view",
+      "file": "originals/premium-economy-10-wardrobe-tv-and-entry-side-view.jpg",
+      "sha256": "7bf9d68f912c9d48b64f4632033069dfd7be98b331331e83245696fcf0bfaa72",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/02-Premium-Economy/original-uploads/98679869(1).jpg (labelled copy: premium-economy-10-wardrobe-tv-and-entry-side-view.jpg)",
+      "originalFilename": "98679869(1).jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Premium Economy room: Wide interior view showing open wardrobe shelving, wall-mounted television, console and the bathroom/entry-side doorway",
+      "alt": {
+        "en": "Open wardrobe shelving, wall-mounted television, console and the bathroom and entry doorway, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-11-bedroom-wide-angle-entry-and-bed",
+      "file": "originals/business-class-11-bedroom-wide-angle-entry-and-bed.jpg",
+      "sha256": "9ae4ff937d6269a3ca32686439842ea7bf320fdf4acb3ab65c72e62820c649b1",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/34535.jpg (labelled copy: business-class-11-bedroom-wide-angle-entry-and-bed.jpg)",
+      "originalFilename": "34535.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Wide bedroom angle showing bed, wardrobe, entry-side area, television edge and seating",
+      "alt": {
+        "en": "Bedroom with bed, wardrobe, entry-side area, television edge and seating, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-20-wardrobe-safe-and-ironing-facilities",
+      "file": "originals/business-class-20-wardrobe-safe-and-ironing-facilities.jpg",
+      "sha256": "557b413753b397f22f51080485994e3110b73b49108d085e5549169e100b6548",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/345353543.jpg (labelled copy: business-class-10-wardrobe-safe-and-ironing-facilities.jpg)",
+      "originalFilename": "345353543.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Wardrobe/storage detail showing safe, hangers, ironing board and iron",
+      "alt": {
+        "en": "Open wooden wardrobe and storage unit in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-09-bedroom-and-sitting-area-overview",
+      "file": "originals/business-class-09-bedroom-and-sitting-area-overview.webp",
+      "sha256": "cd927cfd244da61519141aa990a6e2aa6857f60ee85dc2f836128e21843cdd67",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/3453544.webp (labelled copy: business-class-09-bedroom-and-sitting-area-overview.webp)",
+      "originalFilename": "3453544.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Room overview showing bed, sitting area, window and television",
+      "alt": {
+        "en": "Room with bed, sitting area, window and television, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-04-bed-and-patterned-feature-wall",
+      "file": "originals/business-class-04-bed-and-patterned-feature-wall.jpg",
+      "sha256": "ce411c5d8df3e26b9da73866c5b8f67622bdcb451db6616208a59146d5432464",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/345435.jpg (labelled copy: business-class-04-bed-and-patterned-feature-wall.jpg)",
+      "originalFilename": "345435.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Bed and upholstered headboard against a patterned feature wall, with sofa and coffee table",
+      "alt": {
+        "en": "Bed and upholstered headboard against a patterned feature wall, with sofa and coffee table, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-02-window-side-bedroom-and-workspace",
+      "file": "originals/business-class-02-window-side-bedroom-and-workspace.jpg",
+      "sha256": "3c19da26ef0b04175c7323aa3d9a617200a0eba39fe9228dbc36ce23205d39b6",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/3454353.jpg (labelled copy: business-class-02-window-side-bedroom-and-workspace.jpg)",
+      "originalFilename": "3454353.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Daylit bedroom angle showing bed, window, television and work desk",
+      "alt": {
+        "en": "Daylit bedroom with bed, window, television and work desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-17-entry-side-tv-and-workspace-alternate",
+      "file": "originals/business-class-17-entry-side-tv-and-workspace-alternate.jpg",
+      "sha256": "53b764c183674efe58ee0caa64116280de3d6b73d31783c2474fa4bcf6f77792",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/345435434.jpg (labelled copy: business-class-17-entry-side-tv-and-workspace-alternate.jpg)",
+      "originalFilename": "345435434.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Alternate angle showing entry, mirror, television, desk and seating",
+      "alt": {
+        "en": "Entry, mirror, television, desk and seating, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-08-bathroom-vanity-shower-and-toilet",
+      "file": "originals/business-class-08-bathroom-vanity-shower-and-toilet.jpg",
+      "sha256": "5f53ed3d4bb38328eedd4fa1c9be233006855caabb0239e6b53f2036c70bc7bc",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/353453.jpg (labelled copy: business-class-08-bathroom-vanity-shower-and-toilet.jpg)",
+      "originalFilename": "353453.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Bathroom view showing washbasin, mirror, glass shower partition and toilet",
+      "alt": {
+        "en": "Bathroom with washbasin, mirror, glass shower partition and toilet, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-05-blue-floral-feature-wall-room",
+      "file": "originals/business-class-05-blue-floral-feature-wall-room.jpg",
+      "sha256": "20d6e6fc59c9506b552d8e2f8113c5fe9cac903d8a98b48d72e2b412fc27b80b",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/354345.jpg (labelled copy: business-class-05-blue-floral-feature-wall-room.jpg)",
+      "originalFilename": "354345.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Room view with blue floral accent wall, bed, television and work chair",
+      "alt": {
+        "en": "Room with blue floral accent wall, bed, television and work chair, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-06-workspace-tv-and-window-view",
+      "file": "originals/business-class-06-workspace-tv-and-window-view.jpg",
+      "sha256": "a6eedf116bc78b07a35569f66b7d53699e827a3e04d3f23fb6618cff9525725e",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/35435.jpg (labelled copy: business-class-06-workspace-tv-and-window-view.jpg)",
+      "originalFilename": "35435.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Television, desk/work surface, chair, window and in-room tray",
+      "alt": {
+        "en": "Television, work desk, chair and window in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-12-window-side-workspace-and-bed-detail",
+      "file": "originals/business-class-12-window-side-workspace-and-bed-detail.jpg",
+      "sha256": "a39f15a119ff5856a979f0164dd332940b3a35b4d92f99ea701cb316f6a27c4d",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/354353(1).jpg (labelled copy: business-class-12-window-side-workspace-and-bed-detail.jpg)",
+      "originalFilename": "354353(1).jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Window, work surface, kettle tray and bed edge",
+      "alt": {
+        "en": "Window-side work desk with a kettle tray, beside the bed, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-13-pattern-wall-bedroom-and-sofa-alternate",
+      "file": "originals/business-class-13-pattern-wall-bedroom-and-sofa-alternate.jpg",
+      "sha256": "690b225f2d2fe549655e6e2075115b2b440214b565e9e45b1ce008cf2c66b116",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/354353.jpg (labelled copy: business-class-13-pattern-wall-bedroom-and-sofa-alternate.jpg)",
+      "originalFilename": "354353.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Alternate view of bed and sofa against a patterned wall",
+      "alt": {
+        "en": "Bed and sofa against a patterned wall, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-18-bed-and-blue-rug-sitting-area-alternate",
+      "file": "originals/business-class-18-bed-and-blue-rug-sitting-area-alternate.jpg",
+      "sha256": "0df69c17d5af3b065941de1bc5d958a868222838b64da7a7a6399f267e46a453",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/354353354.jpg (labelled copy: business-class-18-bed-and-blue-rug-sitting-area-alternate.jpg)",
+      "originalFilename": "354353354.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Portrait room angle with bed, seating and blue patterned rug",
+      "alt": {
+        "en": "Room with bed, seating and blue patterned rug, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-03-full-room-bed-sofa-and-workspace",
+      "file": "originals/business-class-03-full-room-bed-sofa-and-workspace.jpg",
+      "sha256": "fb602c04a55b49a87edf348a4442e677915a97020f0431783d605e587d0bd949",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/354353443.jpg (labelled copy: business-class-03-full-room-bed-sofa-and-workspace.jpg)",
+      "originalFilename": "354353443.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Wide room view showing bed, sofa, television, desk and circulation",
+      "alt": {
+        "en": "Room with bed, sofa, television and desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-16-room-layout-tv-and-seating-alternate",
+      "file": "originals/business-class-16-room-layout-tv-and-seating-alternate.jpg",
+      "sha256": "6cf3a75945ee5f47dd1d94c87291f8cb92d487eb8bfc9e087021f11117fe8fc2",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/35435435.jpg (labelled copy: business-class-16-room-layout-tv-and-seating-alternate.jpg)",
+      "originalFilename": "35435435.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Alternate room layout with seating, television, desk, entry and bed edge",
+      "alt": {
+        "en": "Room with seating, television, desk, entry and bed edge, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-14-bed-and-headboard-close-view",
+      "file": "originals/business-class-14-bed-and-headboard-close-view.jpg",
+      "sha256": "292da7c1819b2cdad35b6efbb1a3fd373290ae1dda48c552ab4a9c9f00753b59",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/354435.jpg (labelled copy: business-class-14-bed-and-headboard-close-view.jpg)",
+      "originalFilename": "354435.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Closer bedroom view focused on the bed and upholstered headboard",
+      "alt": {
+        "en": "The bed and upholstered headboard, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-10-patterned-rug-room-and-sitting-area",
+      "file": "originals/business-class-10-patterned-rug-room-and-sitting-area.jpg",
+      "sha256": "5b3d57c62af3b70622fbca37982d817fd355fc7012e7f4fffadffbc0dec592e1",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/35443543.jpg (labelled copy: business-class-10-patterned-rug-room-and-sitting-area.webp.jpg)",
+      "originalFilename": "35443543.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Room view showing bed, sofa, patterned rug and work desk",
+      "alt": {
+        "en": "Room with bed, sofa, patterned rug and work desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-19-tea-station-alternate",
+      "file": "originals/business-class-19-tea-station-alternate.webp",
+      "sha256": "1d1f0d115b90de755f48cc12e75ab73975998fe2dd716c00d6647c209a9fdf2a",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/435345435.webp (labelled copy: business-class-19-tea-station-alternate.webp)",
+      "originalFilename": "435345435.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Alternate close-up of the in-room kettle and beverage tray",
+      "alt": {
+        "en": "Close-up of the in-room kettle and beverage tray, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-01-primary-room-overview-daylight",
+      "file": "originals/business-class-01-primary-room-overview-daylight.jpg",
+      "sha256": "d1a410786a980241263d1c81d2dc17048cd5a9f89cd765d6172015070af3743e",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/4535344543.jpg (labelled copy: business-class-01-primary-room-overview-daylight.jpg)",
+      "originalFilename": "4535344543.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Wide room view showing bed, window, television, desk and overall layout",
+      "alt": {
+        "en": "Room with bed, window, television and desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-15-portrait-bedroom-and-sitting-area",
+      "file": "originals/business-class-15-portrait-bedroom-and-sitting-area.webp",
+      "sha256": "349affd333ed5c66b159907b78b4f9d79bf7cc73087489dddb83d9aab55c6edb",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/5345353.webp (labelled copy: business-class-15-portrait-bedroom-and-sitting-area.webp)",
+      "originalFilename": "5345353.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Portrait-format view of a bedroom and adjacent sitting area",
+      "alt": {
+        "en": "Bedroom and adjacent sitting area, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-07-in-room-kettle-tea-and-water-station",
+      "file": "originals/business-class-07-in-room-kettle-tea-and-water-station.jpg",
+      "sha256": "543f0ca8054472644c7dbe9787013b74b4510713a1a7dba7f6afa9ab7ebc5fa3",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/03-Business-Class/original-uploads/5345435.jpg (labelled copy: business-class-07-in-room-kettle-tea-and-water-station.jpg)",
+      "originalFilename": "5345435.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Business Class room: Close-up of electric kettle, cups, tea/coffee sachets and bottled water",
+      "alt": {
+        "en": "Close-up of electric kettle, cups, tea and coffee sachets and bottled water, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-10-double-bed-orange-headboard-and-floral-wall",
+      "file": "originals/junior-family-suite-10-double-bed-orange-headboard-and-floral-wall.webp",
+      "sha256": "1fe462a2ec90bc404983ff4fca979c863ed479e2e79d352c0f3ce635bf7a6231",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/234543534.webp (labelled copy: junior-family-suite-10-double-bed-orange-headboard-and-floral-wall.webp)",
+      "originalFilename": "234543534.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bedroom view of a double bed with orange/brown upholstered headboard and blue floral wall panels",
+      "alt": {
+        "en": "A bed with orange-brown upholstered headboard and blue floral wall panels, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-11-bathroom-stone-tile-vanity-and-shower",
+      "file": "originals/junior-family-suite-11-bathroom-stone-tile-vanity-and-shower.webp",
+      "sha256": "9de6e33e53821c36382829b9cc0e91b053af77a05d3b63d44eb46e44bea84ee3",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/235435435.webp (labelled copy: junior-family-suite-11-bathroom-stone-tile-vanity-and-shower.webp)",
+      "originalFilename": "235435435.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bathroom angle showing stone-patterned wall tiles, glass shower partition, vanity and toilet",
+      "alt": {
+        "en": "Bathroom with stone-patterned wall tiles, glass shower partition, vanity and toilet, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-01-two-bed-room-wide-angle",
+      "file": "originals/junior-family-suite-01-two-bed-room-wide-angle.webp",
+      "sha256": "1de4613f78552f79624c696cdf00e3ab9262552e344299f43f557d84c84e8813",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/324534.webp (labelled copy: junior-family-suite-01-two-bed-room-wide-angle.webp)",
+      "originalFilename": "324534.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Wide room view showing two beds, upholstered headboard, seating, television and entry/wardrobe area",
+      "alt": {
+        "en": "Room with two beds, upholstered headboard, seating, television and entry and wardrobe area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-14-bathroom-shower-and-vanity-wide-view",
+      "file": "originals/junior-family-suite-14-bathroom-shower-and-vanity-wide-view.webp",
+      "sha256": "1d6668231e1425d575684673c57e532c4ed8e8671d3f5082b86c5fb1556ccf89",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/3245345435.webp (labelled copy: junior-family-suite-14-bathroom-shower-and-vanity-wide-view.webp)",
+      "originalFilename": "3245345435.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Wide bathroom view showing shower enclosure, tiled walls, basin and toilet",
+      "alt": {
+        "en": "Bathroom with shower enclosure, tiled walls, basin and toilet, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-02-two-bed-room-overview",
+      "file": "originals/junior-family-suite-02-two-bed-room-overview.jpg",
+      "sha256": "4ce60d3bbd791bc2c7c315d4bb11a7c668fdc533a5030d2f62675c67790b2b2b",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/3245353.jpg (labelled copy: junior-family-suite-02-two-bed-room-overview.jpg)",
+      "originalFilename": "3245353.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Wide view of a room with two separate beds, sofa seating, television, wardrobe and entry area",
+      "alt": {
+        "en": "Room with two separate beds, sofa seating, television, wardrobe and entry area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-15-two-bed-room-wide-window-view",
+      "file": "originals/junior-family-suite-15-two-bed-room-wide-window-view.jpg",
+      "sha256": "b049073b259bb6be0c9b0cd99bdd8c88ac6699d8e3f896fd4d1badda7be3d4b2",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/3245525432.jpg (labelled copy: junior-family-suite-15-two-bed-room-wide-window-view.jpg)",
+      "originalFilename": "3245525432.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Wide room view showing two beds, window, wall panelling and sitting area",
+      "alt": {
+        "en": "Room with two beds, window, wall panelling and sitting area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-06-two-bed-room-window-and-seating",
+      "file": "originals/junior-family-suite-06-two-bed-room-window-and-seating.jpg",
+      "sha256": "89a52b3167d8593b885997b643076a2d5ec3278997285e4543db3df3db9ded8e",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/32543245.jpg (labelled copy: junior-family-suite-06-two-bed-room-window-and-seating.jpg)",
+      "originalFilename": "32543245.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Wide room view with two separate beds, a sofa, window and shared headboard wall",
+      "alt": {
+        "en": "Room with two separate beds, a sofa, window and shared headboard wall, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror",
+      "file": "originals/junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror.jpg",
+      "sha256": "870f3d21db701cb4e83b4ec1d5aa825fbe2584584656d44a83a99d86e115bb56",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/34524534.jpg (labelled copy: junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror.jpg)",
+      "originalFilename": "34524534.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bathroom view showing beige patterned wall tiles, turquoise-framed mirror, vanity basin and shower fittings",
+      "alt": {
+        "en": "Bathroom with beige patterned wall tiles, turquoise-framed mirror, vanity basin and shower fittings, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle",
+      "file": "originals/junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle.jpg",
+      "sha256": "0e9781e552543c3f97f75c02eddc0148d292ff85f9c315b8784eebf6492777a6",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/34535234.jpg (labelled copy: junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle.jpg)",
+      "originalFilename": "34535234.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bedroom angle showing a bed, blue floral wall, window-side sitting area and desk/chair",
+      "alt": {
+        "en": "Bedroom with a bed, blue floral wall, window-side sitting area and desk and chair, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-16-double-bed-and-sitting-area",
+      "file": "originals/junior-family-suite-16-double-bed-and-sitting-area.webp",
+      "sha256": "2d69a88a72506a4411bd3e17d83e17f3dc94c59a54112a5e2f0aab35bcf8cfe5",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/3453542343.webp (labelled copy: junior-family-suite-16-double-bed-and-sitting-area.webp)",
+      "originalFilename": "3453542343.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bedroom view showing a double bed, sofa seating and blue floral wall treatment",
+      "alt": {
+        "en": "Bedroom with a bed, sofa seating and blue floral wall treatment, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-03-double-bed-blue-floral-feature-wall",
+      "file": "originals/junior-family-suite-03-double-bed-blue-floral-feature-wall.webp",
+      "sha256": "e48319d5b7b33c769a9b5e7c13d4a33ed0e3ca01c5f013940439d0f9f6a5748a",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/3524532.webp (labelled copy: junior-family-suite-03-double-bed-blue-floral-feature-wall.webp)",
+      "originalFilename": "3524532.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bedroom view focused on a double bed with orange upholstered headboard, blue floral feature wall and wood-finish furniture",
+      "alt": {
+        "en": "A bed with orange upholstered headboard, blue floral feature wall and wood-finish furniture, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-17-bathroom-shower-and-toilet-detail",
+      "file": "originals/junior-family-suite-17-bathroom-shower-and-toilet-detail.webp",
+      "sha256": "0586e7767313c2a9535dca0ae429729a4961e12ada9278fc3ba588dfa623d3f8",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/5324532334.webp (labelled copy: junior-family-suite-17-bathroom-shower-and-toilet-detail.webp)",
+      "originalFilename": "5324532334.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Bathroom view focused on the glass shower enclosure, shower fittings and toilet",
+      "alt": {
+        "en": "Bathroom with the glass shower enclosure, shower fittings and toilet, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-04-two-bed-layout-and-sitting-area",
+      "file": "originals/junior-family-suite-04-two-bed-layout-and-sitting-area.jpg",
+      "sha256": "9b5af013a9955639485a522c0e95b6c1cdfa7a381287bebc69b3b084a9983a36",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/5643543.jpg (labelled copy: junior-family-suite-04-two-bed-layout-and-sitting-area.jpg)",
+      "originalFilename": "5643543.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Wide room view showing two beds, a sitting area and a large window",
+      "alt": {
+        "en": "Room with two beds, a sitting area and a large window, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-12-window-side-sofa-and-workspace",
+      "file": "originals/junior-family-suite-12-window-side-sofa-and-workspace.webp",
+      "sha256": "c6285c4a22e7d4114d20b381b73b24168411aa9916bc98fd4285a2457278d599",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/642525353.webp (labelled copy: junior-family-suite-12-window-side-sofa-and-workspace.webp)",
+      "originalFilename": "642525353.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Window-side view with sofa, desk/work chair, table and decorative wall art",
+      "alt": {
+        "en": "Window-side sofa, desk, work chair, table and decorative wall art, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-13-bedroom-tv-window-and-sitting-area",
+      "file": "originals/junior-family-suite-13-bedroom-tv-window-and-sitting-area.webp",
+      "sha256": "2c82f7d56286e037f0bf2e0c5fe123a962275441dab1d27cebb1e2d8bfce6b57",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/04-Junior-Family-Suite/original-uploads/642545345.webp (labelled copy: junior-family-suite-13-bedroom-tv-window-and-sitting-area.webp)",
+      "originalFilename": "642545345.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Junior Family Suite: Room angle showing bed, television, window and nearby sitting/work area",
+      "alt": {
+        "en": "Room with bed, television, window and nearby sitting and work area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-24-food-lounge-entrance-and-branding",
+      "file": "originals/simply-benares-24-food-lounge-entrance-and-branding.webp",
+      "sha256": "56b6f539285053e4f33c6996a712a9cf0ce52093cb4805f60524cbfaff2fa553",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/3464356436.webp (labelled copy: simply-benares-24-food-lounge-entrance-and-branding.webp)",
+      "originalFilename": "3464356436.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Restaurant frontage with Food Lounge wording and a visible Simply Benares logo",
+      "alt": {
+        "en": "Restaurant frontage with Food Lounge wording and a visible Simply Benares logo."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-01-chicken-sizzler-food-photograph",
+      "file": "originals/simply-benares-01-chicken-sizzler-food-photograph.webp",
+      "sha256": "b532384516b79d7624935db2394b327a42e0103c6cf405e61e5581d2007e5ebd",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/34645.webp (labelled copy: simply-benares-01-chicken-sizzler-food-photograph.webp)",
+      "originalFilename": "34645.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Food photograph carrying the visible caption “CHICKEN SIZZLER” and Simply Benares branding",
+      "alt": {
+        "en": "Plated dish photographed at Simply Benares, with the restaurant’s branding printed on the image."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-29-colour-lit-dining-area-wide-view",
+      "file": "originals/simply-benares-29-colour-lit-dining-area-wide-view.webp",
+      "sha256": "69849d0318d37a5eb743f2130c89f7e2cf653ceb1df566224b4275f7b363d654",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/34645345324532.webp (labelled copy: simply-benares-29-colour-lit-dining-area-wide-view.webp)",
+      "originalFilename": "34645345324532.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Dining area with colourful accent lighting, tables, chairs and booth seating",
+      "alt": {
+        "en": "Dining area with colourful accent lighting, tables, chairs and booth seating, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-18-shared-food-and-drinks-table",
+      "file": "originals/simply-benares-18-shared-food-and-drinks-table.webp",
+      "sha256": "7cc992f6c9132e8d5dbcc74ed0e334c4f6287311947574e40ccca5975df81db1",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/35445643.webp (labelled copy: simply-benares-18-shared-food-and-drinks-table.webp)",
+      "originalFilename": "35445643.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Tabletop view of several plated dishes and blue beverages arranged for a group",
+      "alt": {
+        "en": "Several plated dishes and blue beverages arranged for a group, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-04-red-drink-in-mason-jar",
+      "file": "originals/simply-benares-04-red-drink-in-mason-jar.webp",
+      "sha256": "1f40526096a1cb15eb9701c7e54d189567408963da2bded914be88cd2e2406b1",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/364564.webp (labelled copy: simply-benares-04-red-drink-in-mason-jar.webp)",
+      "originalFilename": "364564.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Close-up of a red beverage served in a handled glass jar with a striped straw",
+      "alt": {
+        "en": "Close-up of a red beverage served in a handled glass jar with a striped straw, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-26-chef-working-at-kitchen-station",
+      "file": "originals/simply-benares-26-chef-working-at-kitchen-station.webp",
+      "sha256": "a8f50f278e1eea479a762735887210e3b9c5d2261e77b2e445cd3ff1ad9bd1fb",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/4364564453.webp (labelled copy: simply-benares-26-chef-working-at-kitchen-station.webp)",
+      "originalFilename": "4364564453.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Kitchen photograph showing a chef working at a cooking station with a pan over an active flame",
+      "alt": {
+        "en": "A chef working at a cooking station with a pan over an active flame, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-10-partitioned-dining-booth",
+      "file": "originals/simply-benares-10-partitioned-dining-booth.webp",
+      "sha256": "12c81bbe2301489707855f52068874a831cb0e1c1d2a525266f592bb391af0ef",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/4536334.webp (labelled copy: simply-benares-10-partitioned-dining-booth.webp)",
+      "originalFilename": "4536334.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Portrait view along a partitioned dining area with table, chairs and restaurant sign",
+      "alt": {
+        "en": "Partitioned dining area with table, chairs and restaurant sign, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-05-warm-lit-restaurant-interior",
+      "file": "originals/simply-benares-05-warm-lit-restaurant-interior.webp",
+      "sha256": "08c79b7d62f44142c03dd23554d8fd147b589552423a438bd6c6560e8c084317",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/456456.webp (labelled copy: simply-benares-05-warm-lit-restaurant-interior.webp)",
+      "originalFilename": "456456.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Interior detail showing warm pendant lights, brick-style walls, decorative fixtures and the counter area",
+      "alt": {
+        "en": "Warm pendant lights, brick-style walls, decorative fixtures and the counter area, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-28-decorative-lantern-closeup",
+      "file": "originals/simply-benares-28-decorative-lantern-closeup.webp",
+      "sha256": "802caeec83c1339e32a9dd58ae7349198608e2dcda42c747598674e060f8b7ae",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/46436345643.webp (labelled copy: simply-benares-28-decorative-lantern-closeup.webp)",
+      "originalFilename": "46436345643.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Close-up of a decorative hanging lantern with warm illuminated bulbs",
+      "alt": {
+        "en": "Close-up of a decorative hanging lantern with warm illuminated bulbs, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-02-daylight-dining-interior-wide",
+      "file": "originals/simply-benares-02-daylight-dining-interior-wide.webp",
+      "sha256": "012243d1c6ad8d5533520039e7830f4d70f265f084d48e5b77e443a569cc3756",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/46543.webp (labelled copy: simply-benares-02-daylight-dining-interior-wide.webp)",
+      "originalFilename": "46543.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Wide daylight view of restaurant tables, seating, windows, pendant lighting and interior partitions",
+      "alt": {
+        "en": "Daylight view of restaurant tables, seating, windows, pendant lighting and interior partitions, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-06-simply-benares-wall-sign-and-table",
+      "file": "originals/simply-benares-06-simply-benares-wall-sign-and-table.webp",
+      "sha256": "2526db5072b91d25b873ee14f567431043379391e1909c315741310f7ce0d211",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/465433.webp (labelled copy: simply-benares-06-simply-benares-wall-sign-and-table.webp)",
+      "originalFilename": "465433.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Restaurant logo/sign on a light wall above a prepared dining table",
+      "alt": {
+        "en": "Simply Benares logo on a light wall above a prepared dining table."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-27-wall-certificates-and-interior-display",
+      "file": "originals/simply-benares-27-wall-certificates-and-interior-display.webp",
+      "sha256": "d116931f7414f46e07e8e95b2daa06e59361e2b06ed86ec5ce2f94d33f342910",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/5365354646.webp (labelled copy: simply-benares-27-wall-certificates-and-interior-display.webp)",
+      "originalFilename": "5365354646.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Restaurant wall detail showing framed certificates, decorative objects and a display/counter area",
+      "alt": {
+        "en": "Simply Benares wall with framed documents, decorative objects and a display counter."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-07-decorative-wall-clock-and-motorcycle-art",
+      "file": "originals/simply-benares-07-decorative-wall-clock-and-motorcycle-art.webp",
+      "sha256": "d9e1b001e1316dbf05b99a5b3670248c4d1650da4b0492e975e213d2ebb36e97",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/536536.webp (labelled copy: simply-benares-07-decorative-wall-clock-and-motorcycle-art.webp)",
+      "originalFilename": "536536.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Close-up of decorative motorcycle artwork and a Route 66 sign on a brick-style wall",
+      "alt": {
+        "en": "Close-up of decorative motorcycle artwork and a Route 66 sign on a brick-style wall, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-11-full-restaurant-interior-and-service-area",
+      "file": "originals/simply-benares-11-full-restaurant-interior-and-service-area.webp",
+      "sha256": "4639e9e17900065c4cb6269f319f2fd5270b3871f386b41055a10c657ad9e650",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/5365454.webp (labelled copy: simply-benares-11-full-restaurant-interior-and-service-area.webp)",
+      "originalFilename": "5365454.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Wide view across the restaurant interior showing seating, decorative lighting and service activity",
+      "alt": {
+        "en": "Restaurant interior with seating, decorative lighting and service activity, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-12-plated-assorted-starters",
+      "file": "originals/simply-benares-12-plated-assorted-starters.webp",
+      "sha256": "1c66d9f0dd4033f3a9ea6165effd1e928a4419b476f64384ee437156f1ad92fd",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/5367353.webp (labelled copy: simply-benares-12-plated-assorted-starters.webp)",
+      "originalFilename": "5367353.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Photograph of a plated assortment of prepared starters with onion rings and garnishes",
+      "alt": {
+        "en": "Plated assortment of prepared starters with onion rings and garnishes, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-13-colourful-drinks-in-stemmed-glasses",
+      "file": "originals/simply-benares-13-colourful-drinks-in-stemmed-glasses.webp",
+      "sha256": "9e77273d217c613185d3bd61d8609f6d5c72507585baea918650018a85a1b3db",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/5453543.webp (labelled copy: simply-benares-13-colourful-drinks-in-stemmed-glasses.webp)",
+      "originalFilename": "5453543.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Two colourful drinks presented in stemmed glasses with citrus garnish",
+      "alt": {
+        "en": "Two colourful drinks presented in stemmed glasses with citrus garnish, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-14-plated-food-selection-on-counter",
+      "file": "originals/simply-benares-14-plated-food-selection-on-counter.webp",
+      "sha256": "290b9187f3597b4a5137c5a306e56db94b0f7bb2103dc9f65cb13e031cc8cde7",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/5463543.webp (labelled copy: simply-benares-14-plated-food-selection-on-counter.webp)",
+      "originalFilename": "5463543.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: A selection of prepared dishes presented on serving plates over a counter",
+      "alt": {
+        "en": "A selection of prepared dishes presented on serving plates over a counter, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-08-simply-benares-sign-and-booth-seating",
+      "file": "originals/simply-benares-08-simply-benares-sign-and-booth-seating.webp",
+      "sha256": "02a1aa3cba87b9fc1b9a1ca1ca9a6c913915f1bd6a83fc69f6b237bc30ac522e",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/546435.webp (labelled copy: simply-benares-08-simply-benares-sign-and-booth-seating.webp)",
+      "originalFilename": "546435.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Simply Benares logo on a wall above a booth-style dining area",
+      "alt": {
+        "en": "Simply Benares logo on a wall above a booth-style dining area."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-19-orange-citrus-drink",
+      "file": "originals/simply-benares-19-orange-citrus-drink.webp",
+      "sha256": "b9b1646a9c1cf5d81d2fd5399e6eae2be39a0a0c2318b3138eab12b6b4240eef",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/56363546.webp (labelled copy: simply-benares-19-orange-citrus-drink.webp)",
+      "originalFilename": "56363546.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Close-up of an orange-coloured drink in a short glass, with citrus garnish and a straw",
+      "alt": {
+        "en": "Close-up of an orange-coloured drink in a short glass, with citrus garnish and a straw, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-09-logo-wall-and-table-setting-closeup",
+      "file": "originals/simply-benares-09-logo-wall-and-table-setting-closeup.webp",
+      "sha256": "a86a92a36ef2c9bcab2d38532d7328deb658414987cd444c75cdccfc16859821",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/643564.webp (labelled copy: simply-benares-09-logo-wall-and-table-setting-closeup.webp)",
+      "originalFilename": "643564.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Close view of the Simply Benares sign with cups, plates and table setting in the foreground",
+      "alt": {
+        "en": "Close view of the Simply Benares sign with cups, plates and table setting in the foreground."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-15-colourful-bar-and-dining-interior",
+      "file": "originals/simply-benares-15-colourful-bar-and-dining-interior.webp",
+      "sha256": "751cb0b962b9614eadeb4914cfad29de5863e99c8ac6c3efba673a568a2d4be9",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/6435646.webp (labelled copy: simply-benares-15-colourful-bar-and-dining-interior.webp)",
+      "originalFilename": "6435646.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Portrait view of colourful accent lighting, bar/service counter and dining tables",
+      "alt": {
+        "en": "Colourful accent lighting, bar counter and dining tables, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-20-plated-food-assortment",
+      "file": "originals/simply-benares-20-plated-food-assortment.webp",
+      "sha256": "1d03ae7762763eb72b3d86bff34c307b47e46596951cdeaf6fe3027b31d64eae",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/64542455.webp (labelled copy: simply-benares-20-plated-food-assortment.webp)",
+      "originalFilename": "64542455.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Several prepared food items arranged on separate serving platters over a dining table",
+      "alt": {
+        "en": "Several prepared food items arranged on separate serving platters over a dining table, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-21-restaurant-entrance-and-display-shelf",
+      "file": "originals/simply-benares-21-restaurant-entrance-and-display-shelf.webp",
+      "sha256": "a71d607ab69c3ed7dd6ecbf027b8e489b03a3f488d631514286be5433278f889",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/64564355.webp (labelled copy: simply-benares-21-restaurant-entrance-and-display-shelf.webp)",
+      "originalFilename": "64564355.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Restaurant entrance with visible Simply Benares branding and a display shelf beside the doorway",
+      "alt": {
+        "en": "Restaurant entrance with visible Simply Benares branding and a display shelf beside the doorway."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-22-red-ceiling-dining-room-interior",
+      "file": "originals/simply-benares-22-red-ceiling-dining-room-interior.webp",
+      "sha256": "0d7246c6c8b090a63771aec92c10fc1fc1df2cc24e75f74a7285bd78fd4022cf",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/65436545.webp (labelled copy: simply-benares-22-red-ceiling-dining-room-interior.webp)",
+      "originalFilename": "65436545.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Dining-room interior with red ceiling, pendant lights, booth seating and prepared tables",
+      "alt": {
+        "en": "Dining room with red ceiling, pendant lights, booth seating and prepared tables, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-16-dining-table-and-booth-seating",
+      "file": "originals/simply-benares-16-dining-table-and-booth-seating.webp",
+      "sha256": "1c3cac2aecf3c9ea1bab32c81a8b319eeb68aa18caa6f3b706f866458e8d618b",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/6754356.webp (labelled copy: simply-benares-16-dining-table-and-booth-seating.webp)",
+      "originalFilename": "6754356.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Dining table arranged with plates and glasses, booth seating and surrounding restaurant interior",
+      "alt": {
+        "en": "Dining table arranged with plates and glasses, booth seating and surrounding restaurant interior, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-23-decorative-pendant-lighting-detail",
+      "file": "originals/simply-benares-23-decorative-pendant-lighting-detail.webp",
+      "sha256": "1ea71bfebdd18b48bad687c84f8608a1514a4fb2ff7f95bb3fa2de33f84a75f9",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/743645645.webp (labelled copy: simply-benares-23-decorative-pendant-lighting-detail.webp)",
+      "originalFilename": "743645645.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Close-up of decorative pendant lighting beneath the restaurant ceiling",
+      "alt": {
+        "en": "Close-up of decorative pendant lighting beneath the restaurant ceiling, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-17-colour-lit-dining-area",
+      "file": "originals/simply-benares-17-colour-lit-dining-area.webp",
+      "sha256": "ec315b18bfb83aeebae59775a50336d20c460f6430806e73f522a3d966c2bc5c",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/05-Simply-Benares/original-uploads/7536364.webp (labelled copy: simply-benares-17-colour-lit-dining-area.webp)",
+      "originalFilename": "7536364.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Simply Benares: Portrait view of the dining area with colourful lighting, tables and patterned seating",
+      "alt": {
+        "en": "Dining area with colourful lighting, tables and patterned seating, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "satvik-bhoj-restaurant-and-food-promotional-poster",
+      "file": "originals/satvik-bhoj-restaurant-and-food-promotional-poster.jpg",
+      "sha256": "7460f7a1910554814ff80cb769c16155ff268de4b73d4ea2af30d6e7439c9ade",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/06-Satvik-Bhoj/original-uploads/bb5e2e06-031f-4bdc-a3ac-7c2234f519a6.JPG (labelled copy: satvik-bhoj-restaurant-and-food-promotional-poster.JPG)",
+      "originalFilename": "bb5e2e06-031f-4bdc-a3ac-7c2234f519a6.JPG",
+      "receivedOn": "2026-12-03",
+      "subject": "Satvik Bhoj: Satvik Bhoj promotional poster with food and dining-area collage",
+      "alt": {
+        "en": "Promotional poster with the Hotel Runway Inn logo, “Satvik Bhojan” artwork, photographs of vegetarian thalis and dining areas, and advance-booking phone numbers."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "satvik-bhoj-brand-banner",
+      "file": "originals/satvik-bhoj-brand-banner.jpg",
+      "sha256": "dedb85365861fb6822a6941111f06487c48984dde9709a97d2757cb19f0c7de6",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/06-Satvik-Bhoj/original-uploads/fe9cee35-a82b-4f4d-8947-f1b3d08da959.jpg (labelled copy: satvik-bhoj-brand-banner.jpg)",
+      "originalFilename": "fe9cee35-a82b-4f4d-8947-f1b3d08da959.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Satvik Bhoj: Satvik Bhoj logo/brand banner",
+      "alt": {
+        "en": "Satvik Bhoj brand banner; its artwork reads “Satvik Bhojan”."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-01-rooftop-dining-area-colourful-canopy-night",
+      "file": "originals/aqua-lounge-01-rooftop-dining-area-colourful-canopy-night.jpg",
+      "sha256": "2dcf7dda2aa8fdae37abbbcccbca247648f7a5408f260c36fde58225e7b55cf5",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/01-807080.jpg (labelled copy: aqua-lounge-01-rooftop-dining-area-colourful-canopy-night.jpg)",
+      "originalFilename": "01-807080.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Rooftop dining area at night with colourful canopy and table seating",
+      "alt": {
+        "en": "Rooftop dining area at night with colourful canopy and table seating, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-02-rooftop-dining-area-wide-night-view",
+      "file": "originals/aqua-lounge-02-rooftop-dining-area-wide-night-view.jpg",
+      "sha256": "b4a39679c087fcdaaa67c6ce3c93a88704172b7ead25832e85be84aa3e707fb6",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/02-897680760.jpg (labelled copy: aqua-lounge-02-rooftop-dining-area-wide-night-view.jpg)",
+      "originalFilename": "02-897680760.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Wide rooftop dining-area view at night with canopy and seating",
+      "alt": {
+        "en": "Rooftop dining area at night with canopy and seating, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-03-swimming-pool-under-colourful-canopy-day",
+      "file": "originals/aqua-lounge-03-swimming-pool-under-colourful-canopy-day.webp",
+      "sha256": "27953308cb71cde8a735aad0542f488dda8827703d4eb77867b83e52b2c302eb",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/03-087608970.webp (labelled copy: aqua-lounge-03-swimming-pool-under-colourful-canopy-day.webp)",
+      "originalFilename": "03-087608970.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Swimming pool beneath a colourful canopy in daylight",
+      "alt": {
+        "en": "Swimming pool beneath a colourful canopy in daylight, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-04-swimming-pool-and-seating-area-day",
+      "file": "originals/aqua-lounge-04-swimming-pool-and-seating-area-day.avif",
+      "sha256": "464a6cad3be8c235e2b0c462940ab724f0e783f0a2731bcfef671ab65a1fb81f",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/04-0987098.avif (labelled copy: aqua-lounge-04-swimming-pool-and-seating-area-day.avif)",
+      "originalFilename": "04-0987098.avif",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Swimming pool with surrounding seating area in daylight",
+      "alt": {
+        "en": "Swimming pool with surrounding seating area in daylight, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-05-rooftop-seating-under-shade-day",
+      "file": "originals/aqua-lounge-05-rooftop-seating-under-shade-day.webp",
+      "sha256": "2f92f33aba8849b04657392962f58a49d1b76185242164e7962e3a46d4730737",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/05-876067.webp (labelled copy: aqua-lounge-05-rooftop-seating-under-shade-day.webp)",
+      "originalFilename": "05-876067.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Outdoor rooftop table seating beneath shade",
+      "alt": {
+        "en": "Outdoor rooftop table seating beneath shade, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-08-rooftop-bar-and-dining-area-night",
+      "file": "originals/aqua-lounge-08-rooftop-bar-and-dining-area-night.webp",
+      "sha256": "a15d78d47320fa3d201c20d7629ad671c4309bd2078b1d80662cf56945930609",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/08-9876896.webp (labelled copy: aqua-lounge-08-rooftop-bar-and-dining-area-night.webp)",
+      "originalFilename": "08-9876896.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Rooftop bar and dining area at night",
+      "alt": {
+        "en": "Rooftop bar and dining area at night, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-09-rooftop-dining-area-canopy-night-alternate",
+      "file": "originals/aqua-lounge-09-rooftop-dining-area-canopy-night-alternate.jpg",
+      "sha256": "84478f675e8d118283124f0dc8e3724475d17ad9085197012f19598538681850",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/09-09879087.jpg (labelled copy: aqua-lounge-09-rooftop-dining-area-canopy-night-alternate.jpg)",
+      "originalFilename": "09-09879087.jpg",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Alternate view of rooftop dining area under canopy at night",
+      "alt": {
+        "en": "Rooftop dining area under canopy at night, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-10-rooftop-lounge-and-pool-night",
+      "file": "originals/aqua-lounge-10-rooftop-lounge-and-pool-night.webp",
+      "sha256": "f7b73b41721b1044719010a507c4ca5eb32a1e1cc8b5444f4457dad7182f6bdc",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/10-08760876.webp (labelled copy: aqua-lounge-10-rooftop-lounge-and-pool-night.webp)",
+      "originalFilename": "10-08760876.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Night view of rooftop lounge and swimming pool",
+      "alt": {
+        "en": "Rooftop lounge and swimming pool, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-12-swimming-pool-garden-edge-day",
+      "file": "originals/aqua-lounge-12-swimming-pool-garden-edge-day.webp",
+      "sha256": "d473967f62165f0e0f4a617cf0350c3157c12689074cf30e6ea941a7ab2bad94",
+      "source": "Owner content package 2026-12-03 (Hotel-Runway-Inn-Website-Content-FILLED1.zip)",
+      "sourceRef": "08-Approved-Photography/07-Aqua-Lounge/original-uploads/12-897659786.webp (labelled copy: aqua-lounge-12-swimming-pool-garden-edge-day.webp)",
+      "originalFilename": "12-897659786.webp",
+      "receivedOn": "2026-12-03",
+      "subject": "Aqua Lounge: Swimming pool with tiled deck, planted edge and foreground foliage",
+      "alt": {
+        "en": "Swimming pool with tiled deck, planted edge and foreground foliage, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
+        "date": "2026-12-03"
+      }
+    }
+  ],
   "derivatives": [],
   "external": []
 }
