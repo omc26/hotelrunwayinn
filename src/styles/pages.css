@@ -238,3 +238,69 @@
   /* Placeholder frames stay legible on any background (e.g. the charcoal band): a faint dashed outline. */
   .media-frame.is-placeholder { outline: var(--line-width) dashed var(--color-line-strong); outline-offset: -1px; }
 }
+
+/* ---------- Homepage introduction (owner refinement): an editorial statement with presence ---------- */
+@layer components {
+  .home-intro {
+    display: grid; align-items: end; gap: var(--space-l) var(--space-2xl);
+    padding-block: clamp(6rem, 3.5rem + 9vw, 11rem);
+  }
+  .home-intro-eyebrow { margin: 0; }
+  /* ~36px at 320px to ~72px at 1440px (--text-statement-*): weight, leading and tracking set together. */
+  .home-statement {
+    font-size: var(--text-statement-size); line-height: var(--text-statement-leading); letter-spacing: var(--text-statement-tracking);
+    font-weight: var(--weight-heading); text-wrap: balance; max-width: 14ch;
+  }
+  /* Deliberate line breaks once there is room; natural, balanced wrapping on phones. */
+  @media (min-width: 640px) { .home-statement .line { display: block; } }
+  .home-intro-aside { display: grid; gap: var(--space-s); justify-items: start; max-width: 34rem; }
+  .home-intro-lead, .home-intro-fact { font-size: var(--text-lead-size); line-height: var(--text-lead-leading); letter-spacing: var(--text-lead-tracking); }
+  .home-intro-fact { color: var(--color-text-muted); }
+  @media (min-width: 1024px) {
+    .home-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .home-intro-eyebrow { grid-column: 1 / -1; }
+    .home-intro-aside { padding-block-end: .6em; } /* sits on the statement's last line, not its descender */
+  }
+
+  /* "Explore the rooms": typographic, not a button. Gold underline extends and the arrow nudges toward the
+     destination on hover / keyboard focus (fine pointers only for hover); press gives the recipe's 0.97 feedback. */
+  .explore-cta {
+    display: inline-flex; align-items: center; gap: var(--space-s); min-height: var(--target-min); margin-block-start: var(--space-s);
+    color: var(--color-text); text-decoration: none; font-weight: var(--weight-semibold);
+    font-size: var(--text-body-size); letter-spacing: .01em;
+    transition: transform var(--dur-instant) var(--ease-out);
+  }
+  .explore-cta-label { position: relative; padding-block: var(--space-3xs); }
+  .explore-cta-label::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 2px; background: var(--color-accent);
+    transform: scaleX(.3); transform-origin: left; transition: transform var(--dur-short) var(--ease-out);
+  }
+  .explore-cta-icon {
+    display: grid; place-items: center; width: var(--target-min); height: var(--target-min); flex: none;
+    border: var(--line-width) solid var(--color-line-control); border-radius: var(--radius-pill);
+  }
+  .explore-cta-icon svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
+  .explore-cta:active { transform: scale(0.97); }
+  .explore-cta:focus-visible .explore-cta-label::after { transform: scaleX(1); }
+  .explore-cta:focus-visible .explore-cta-icon svg { transform: translateY(3px); }
+  @media (hover: hover) and (pointer: fine) {
+    .explore-cta:hover .explore-cta-label::after { transform: scaleX(1); }
+    .explore-cta:hover .explore-cta-icon svg { transform: translateY(3px); }
+    .explore-cta:hover .explore-cta-icon { border-color: var(--color-accent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .explore-cta, .explore-cta-label::after, .explore-cta-icon svg { transition: none; }
+    .explore-cta:active { transform: none; }
+    .explore-cta-label::after { transform: none; }
+    .explore-cta:hover .explore-cta-icon svg, .explore-cta:focus-visible .explore-cta-icon svg { transform: none; }
+  }
+}
+@layer components {
+  /* Visual review: keep the draft label beside the last line, and hold statement and aside together as one
+     composition on wide screens rather than at opposite edges. */
+  @media (min-width: 640px) { .home-statement .line:nth-last-child(2) { display: inline; } } /* the last line (the draft label follows it) */
+  @media (min-width: 1024px) {
+    .home-intro { max-width: calc(70rem + 2 * var(--gutter)); grid-template-columns: max-content minmax(18rem, 30rem); justify-content: space-between; }
+    .home-statement { max-width: none; }
+  }
+}

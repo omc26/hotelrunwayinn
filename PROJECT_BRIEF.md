@@ -141,6 +141,10 @@ assets.** RI's brand rules (§2) always apply.
 - **Page transitions:** subtle for ordinary navigation. Cinematic transitions are only for selected
   major sections, which are TBC.
 - **Scrolling:** smooth, with no forced scroll lock and no aggressive snapping.
+- **Logo replay (owner, 2026-12-02):** clicking the RI logo replays the complete opening (loader, the same logo
+  travelling to the header, the hero opening out) on the homepage, both from other pages and on the homepage itself.
+  Ordinary navigation, including the menu's Home link, never replays it. Reduced motion gets the simplified (fade)
+  version; without JavaScript the logo is an ordinary link home.
 - **Reduced motion:** honour `prefers-reduced-motion` everywhere. The loader, transitions and
   parallax fall back to gentle fades or static states.
 - **Hover:** hover effects apply only to mouse/trackpad devices
@@ -499,6 +503,12 @@ Format: date — decision.
   Draft editorial copy is allowed when grounded in confirmed information and clearly distinguished from
   verified facts. Story Hero's URL supplied: https://www.story-hero.com/ (placement principle only; Google
   figures must be authentic and verified, otherwise left pending).
+
+- **2026-12-02** — **Homepage refinements (owner):** (1) the RI logo replays the complete homepage opening when
+  clicked, from any page, including the homepage itself (§5); ordinary navigation does not. (2) The introduction
+  below the hero becomes a prominent editorial statement (about 56–76px on desktop, 36–46px on phones) with
+  readable supporting copy and one purposeful "Explore the rooms" link to the featured rooms; content and draft
+  labels unchanged.
 
 ## 16. Unresolved items (TBC)
 

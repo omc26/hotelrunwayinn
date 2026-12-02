@@ -96,6 +96,8 @@
   --text-title-2-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);   --text-title-2-leading: 1.15; --text-title-2-tracking: -.015em;
   --text-title-1-size: clamp(1.75rem, 1.2rem + 2.75vw, 3.25rem);  --text-title-1-leading: 1.1;  --text-title-1-tracking: -.02em;
   --text-display-size: clamp(2rem, 1.1rem + 4.5vw, 4.5rem);       --text-display-leading: 1.04; --text-display-tracking: -.025em;
+  /* Editorial statement (homepage introduction): ~36px at 320px, ~72px at 1440px, capped at 76px. */
+  --text-statement-size: clamp(2.25rem, 1.6rem + 3.2vw, 4.75rem);  --text-statement-leading: 1.06; --text-statement-tracking: -.03em;
   --text-nav-size: clamp(1.75rem, 1.2rem + 2.75vw, 3rem);         --text-nav-leading: 1.2;      --text-nav-tracking: -.015em;
   --measure: 65ch;        /* comfortable line length for running text */
   --measure-narrow: 45ch; /* captions, intros */

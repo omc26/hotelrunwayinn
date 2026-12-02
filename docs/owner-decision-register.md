@@ -27,6 +27,8 @@ owner gave one. Claude's own design opinions are never attributed to the owner.
 | Keep "Babatpur, Varanasi, India" and "the airport is within walking distance"; exact distance, time and route TBC. | Step 1 review | Registry (`hotel.locality`, `location.airportWalkable`, `location.airportWalkDistance` TBC), verbatim test |
 | Zomato/Swiggy links labelled "Hotel Runway Inn"; no delivery disclaimer or promise; no ordering system. | Brief §15 Dine decision | `tests/site.cjs` (9 Content rules: no delivery/guarantee wording), `tests/qa.cjs` (8) |
 | Story Hero: borrow only the restrained placement of one trust line inside the hero; no Trustpilot branding, rating, count or wording; Google figures pending verification, never invented. | Step 3 instruction | `GoogleTrust.astro`, `tests/qa.cjs` (8b) |
+| Clicking the RI logo replays the complete homepage opening (from any page and on the homepage); ordinary navigation and the menu's Home link never do; reduced motion gets the simplified version; no JavaScript = an ordinary link. | Homepage refinement | `tests/qa.cjs` (8c: replay paths, one logo, modified clicks, reduced motion, no JS) |
+| The homepage introduction is a prominent statement (about 56–76px desktop, 36–46px phones) with readable supporting copy (≥18px) and one "Explore the rooms" link; content and draft labels unchanged. | Homepage refinement | `--text-statement-*` token, `tests/qa.cjs` (8c: sizes, CTA by mouse, keyboard, touch, reduced motion) |
 | Drafted copy must be clearly distinguished from verified facts. | Step 3 instruction | `<Draft>` (visible "Draft copy"), release gate, `tests/site.cjs` (9), `tests/qa.cjs` (8) |
 
 ## 2. Reversible defaults chosen by Claude (Step 3)
@@ -42,6 +44,9 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 | Menu close control is icon-only, in the menu button's position. Menu links get a 30ms staggered entrance. | `NavDialog.astro`, `pages.css` | Spatial consistency (Hotel 6000-informed); no motion under reduced motion. |
 | Easing tokens changed to the `animate` skill's sanctioned curves. | `tokens.css` | The skill's rule: no hand-rolled curves. The Step 1 values were hand-picked. |
 | Loader logo travel keeps its approved timing (900ms `ease-in-out`); the hero reveal matches it. | `loader.ts` | The loader is owner-approved and tested; the reveal joins it rather than changing it. |
+| Logo replay runs through a fresh page load (a one-time flag consumed before first paint), not by re-animating a rendered page. | `SiteHeader.astro`, `BaseLayout.astro` | Reuses the tested first-visit path exactly; no flash of an unanimated homepage, no duplicate loaders, top of page. The browser's cross-document view transition carries the same logo from the header to the loader centre. |
+| "Explore the rooms" leads to the featured rooms on the homepage (smooth scroll, focus moved to the section heading), not to the Rooms page. | `index.astro`, `smooth-anchor.ts` | Keeps the visitor in the homepage story; the featured rooms then lead to the full page. |
+| Statement line breaks: "A calm stay / at the edge / of Varanasi" from 640px; natural balanced wrapping on phones. | `pages.css` | Deliberate editorial breaks where the measure allows; no forced breaks on narrow screens. |
 
 ## 3. Pending owner inputs (block a production launch)
 

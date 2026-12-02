@@ -699,6 +699,102 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await nj.close();
     }
 
+    // ---------- 8c. Logo replays the homepage opening; introduction statement and CTA ----------
+    {
+      const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const p = await c.newPage();
+      const visibleLogos = () => [...document.querySelectorAll('img[src*="/brand/"]')].filter((el) => { const r = el.getBoundingClientRect(); let n = el, op = 1; while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; op *= +cs.opacity; n = n.parentElement; } return r.width > 0 && op > 0.01 && r.bottom > 0 && r.top < innerHeight; }).length;
+      const snap = () => p.evaluate(() => ({ path: location.pathname, loading: document.documentElement.classList.contains('js-loading'), starts: (window.__pocLoaderEvents || []).filter((e) => e.endsWith(':start')).length }));
+      const settle = () => p.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 8000 });
+      await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+      const first = await snap(); await settle();
+      await p.goto(BASE + 'rooms/', { waitUntil: 'domcontentloaded' });
+      const ordinary = await snap();
+      await p.click('.site-logo');
+      await p.waitForURL(BASE);
+      const fromRooms = await snap();
+      let maxLogos = 0;
+      for (let i = 0; i < 25 && (await p.evaluate(() => document.documentElement.classList.contains('js-loading'))); i++) { maxLogos = Math.max(maxLogos, await p.evaluate(visibleLogos)); await p.waitForTimeout(80); }
+      await settle();
+      const settled = await p.evaluate(() => { const r = document.querySelector('.site-logo').getBoundingClientRect(); return { top: Math.round(r.top), transform: getComputedStyle(document.querySelector('.site-logo')).transform, heroClip: getComputedStyle(document.querySelector('.hero-media')).clipPath }; });
+      await p.evaluate(() => scrollTo(0, 1200));
+      await p.click('.site-logo');
+      await p.waitForLoadState('domcontentloaded');
+      const onHome = await snap();
+      const scrollTop = await p.evaluate(() => scrollY);
+      await settle();
+      await p.click('.menu-button'); await p.waitForTimeout(300);
+      await p.click('.nav-links a[data-key="home"]'); await p.waitForLoadState('domcontentloaded');
+      const menuHome = await snap();
+      check('8 Pages', 'logo replay: first visit plays; logo click from another page and on the homepage replays (once each); ordinary navigation and the menu Home link do not',
+        first.loading && first.starts === 1 && !ordinary.loading && ordinary.starts === 0 && fromRooms.loading && fromRooms.starts === 1 && onHome.loading && onHome.starts === 1 && !menuHome.loading && menuHome.starts === 0,
+        JSON.stringify({ first, ordinary, fromRooms, onHome, menuHome }));
+      check('8 Pages', 'logo replay: one visible logo throughout, ends untransformed in the header with the hero full-bleed, page starts at the top',
+        maxLogos <= 1 && settled.top < 20 && settled.transform === 'none' && settled.heroClip === 'none' && scrollTop === 0, JSON.stringify({ maxLogos, settled, scrollTop }));
+      const flags = await p.evaluate(() => {
+        const logo = document.querySelector('.site-logo'); const stop = (e) => e.preventDefault();
+        document.addEventListener('click', stop);
+        sessionStorage.removeItem('ri-replay-opening');
+        logo.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+        const modified = sessionStorage.getItem('ri-replay-opening');
+        logo.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        const plain = sessionStorage.getItem('ri-replay-opening');
+        document.removeEventListener('click', stop); sessionStorage.removeItem('ri-replay-opening');
+        return { modified, plain };
+      });
+      check('8 Pages', 'logo replay: only a plain click asks for it (new-tab / modified clicks do not)', flags.modified === null && flags.plain === '1', JSON.stringify(flags));
+      await c.close();
+
+      const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+      const r = await rm.newPage();
+      await r.goto(BASE + 'dine/', { waitUntil: 'load' }); await r.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
+      await r.click('.site-logo'); await r.waitForLoadState('domcontentloaded');
+      const rmState = await r.evaluate(() => ({ loading: document.documentElement.classList.contains('js-loading'), rm: document.documentElement.classList.contains('rm') }));
+      const rmTransforms = new Set();
+      for (let i = 0; i < 12; i++) { rmTransforms.add(await r.$eval('.site-logo', (e) => getComputedStyle(e).transform)); await r.waitForTimeout(80); }
+      await r.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 8000 });
+      check('8 Pages', '[reduced motion] logo replay is simplified: the loader fades, the logo never moves', rmState.loading && rmState.rm && [...rmTransforms].every((t) => t === 'none'), JSON.stringify({ ...rmState, transforms: [...rmTransforms] }));
+      await rm.close();
+      const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+      const n = await nj.newPage();
+      await n.goto(BASE + 'rooms/', { waitUntil: 'load' });
+      const href = await n.$eval('.site-logo', (a) => a.getAttribute('href'));
+      await n.click('.site-logo'); await n.waitForURL(BASE);
+      const njOverlay = await n.$eval('.loader', (e) => getComputedStyle(e).display);
+      check('8 Pages', '[no JavaScript] the logo is an ordinary link home; no loader', href === '/hotelrunwayinn/' && njOverlay === 'none', `${href}, overlay ${njOverlay}`);
+      await nj.close();
+
+      // Introduction: a prominent statement, readable supporting copy, and the "Explore the rooms" link.
+      const sizes = [];
+      for (const [w, h, lo, hi] of [[1440, 900, 56, 76], [1024, 768, 50, 76], [390, 844, 36, 46], [320, 640, 34, 46]]) {
+        const sc = await browser.newContext({ viewport: { width: w, height: h } });
+        const sp = await sc.newPage();
+        await sp.goto(BASE, { waitUntil: 'load' }); await seen(sp); await sp.reload({ waitUntil: 'load' });
+        const m = await sp.evaluate(() => ({ statement: parseFloat(getComputedStyle(document.querySelector('.home-statement')).fontSize), lead: parseFloat(getComputedStyle(document.querySelector('.home-intro-lead')).fontSize), overflow: document.documentElement.scrollWidth > innerWidth }));
+        sizes.push({ w, ...m, ok: m.statement >= lo && m.statement <= hi && m.lead >= 18 && !m.overflow });
+        await sc.close();
+      }
+      check('8 Pages', 'introduction statement 56–76px on desktop and 36–46px on phones (34+ at 320px); supporting copy ≥18px; no overflow', sizes.every((x) => x.ok), JSON.stringify(sizes));
+      for (const [name, opts] of [['mouse', { viewport: { width: 1440, height: 900 } }], ['keyboard', { viewport: { width: 1440, height: 900 } }], ['touch', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ['reduced motion', { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }]]) {
+        const cc = await browser.newContext(opts);
+        const cp = await cc.newPage();
+        await cp.goto(BASE, { waitUntil: 'load' }); await seen(cp); await cp.reload({ waitUntil: 'load' });
+        const name0 = await cp.locator('.explore-cta').ariaSnapshot();
+        await cp.$eval('.explore-cta', (e) => e.scrollIntoView({ block: 'center' }));
+        let hoverShift = null;
+        if (name === 'mouse') { await cp.hover('.explore-cta'); await cp.waitForTimeout(400); hoverShift = await cp.$eval('.explore-cta-icon svg', (s) => getComputedStyle(s).transform); }
+        if (name === 'keyboard') { await cp.focus('.explore-cta'); await cp.keyboard.press('Enter'); }
+        else if (name === 'touch') await cp.tap('.explore-cta');
+        else await cp.click('.explore-cta');
+        await cp.waitForTimeout(name === 'reduced motion' ? 150 : 1200);
+        const land = await cp.evaluate(() => { const h = document.querySelector('#rooms-heading'); const r = h.getBoundingClientRect(); return { focused: document.activeElement === h, top: Math.round(r.top), inView: r.top >= 0 && r.bottom <= innerHeight, hash: location.hash, header: document.querySelector('.site-header').getBoundingClientRect().bottom }; });
+        const ok = /link "Explore the rooms"/.test(name0) && land.focused && land.inView && land.top >= land.header - 1 && land.hash === '#featured-rooms'
+          && (name !== 'mouse' || hoverShift === 'matrix(1, 0, 0, 1, 0, 3)');
+        check('8 Pages', `"Explore the rooms" [${name}]: reaches the featured rooms below the header, moves focus there${name === 'mouse' ? ', arrow nudges on hover' : ''}`, ok, JSON.stringify({ name0, hoverShift, ...land }));
+        await cc.close();
+      }
+    }
+
     await browser.close();
   } finally {
     server.kill();

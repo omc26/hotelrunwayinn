@@ -88,6 +88,7 @@ visitor's text size and zoom.
 
 | Step | Size (320px → 1440px+) | Leading | Tracking | Default for | Class |
 |---|---|---|---|---|---|
+| statement | 36 → 76px | 1.06 | −0.03em | homepage introduction statement | `.home-statement` |
 | display | 32 → 72px | 1.04 | −0.025em | hero headline | `.text-display` |
 | title-1 | 28 → 52px | 1.1 | −0.02em | `h1` | `.text-title-1` |
 | nav | 28 → 48px | 1.2 | −0.015em | menu links | — |
@@ -238,7 +239,9 @@ three legal pages, with their permanent URLs).
 | Menu link entrance | Menu | Spatial cue | `@starting-style`, 8px lift and opacity, 30ms stagger | None |
 | Preview cross-fade | Menu | Preventing a jarring change | Opacity, `--dur-short` | Instant |
 | Header surface | Overlay header | State indication | Opacity layer, `--dur-short`; off until the first state is known | Instant |
-| Hero opening | Homepage, first visit | Spatial continuity (Casa Momo-informed) | WAAPI clip-path, same 900ms curve as the logo | None |
+| Hero opening | Homepage, first visit and logo replay | Spatial continuity (Casa Momo-informed) | WAAPI clip-path, same 900ms curve as the logo | None |
+| Logo replay hand-off | Any page → homepage via the logo | Spatial continuity | Cross-document view transition of the one logo (header → loader centre), then the loader | Plain page load |
+| "Explore the rooms" | Homepage introduction | Feedback, direction | Underline `scaleX` + arrow `translateY(3px)`, `--dur-short`; press `scale(0.97)`; smooth scroll | No movement; instant jump |
 | Scroll reveal | Homepage media | Preventing a jarring change (marketing surface) | clip-path, `--dur-long`, `--ease-in-out`, once | Visible |
 | Parallax | Explore Varanasi | Depth (brief §6) | Scroll-driven `translate` ±5%, 12% vertical overscan | Static |
 

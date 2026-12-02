@@ -27,9 +27,10 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results (Step 3): unit 22/22; static site audit 114/114 (English-only) and 132/132 (Phase 2);
-    prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 163/163 (English-only) and
-    177/177 (Phase 2, including typography, shared-structure and page checks). Chromium only.
+  - Latest results (Step 3 + homepage refinements): unit 22/22; static site audit 114/114 (English-only) and
+    132/132 (Phase 2); prototype checks 109/109 (English-only) and 123/123 (Phase 2); QA suite 173/173
+    (English-only) and 187/187 (Phase 2, including typography, shared-structure, page and replay checks).
+    Chromium only.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and

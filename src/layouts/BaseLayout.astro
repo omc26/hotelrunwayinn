@@ -42,7 +42,7 @@ const logoSrcset = logo.files.map((f) => `${base}brand/derived/${f.name} ${f.wid
 const logoSizes = 'min(31.3vmin, 161px)';
 ---
 <!doctype html>
-<html lang={lang} data-stage={siteStage} data-no-loader={loader ? undefined : ''}>
+<html lang={lang} data-stage={siteStage} data-no-loader={loader ? undefined : ''} data-home={path === '' ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -85,10 +85,15 @@ const logoSizes = 'min(31.3vmin, 161px)';
         d.classList.add('js');
         // Header overlay state (src/scripts/header.ts) is decided before first paint, so it never flashes.
         if ('IntersectionObserver' in window) d.classList.add('header-live');
+        // Logo replay (owner request): a plain click on the RI logo sets a one-time flag (SiteHeader.astro). It is
+        // consumed on every page, so it can never fire later, and replays the opening only on the homepage.
+        var replay = false;
+        try { replay = sessionStorage.getItem('ri-replay-opening') === '1'; sessionStorage.removeItem('ri-replay-opening'); } catch (e) {}
         if (d.hasAttribute('data-no-loader')) return;
         var seen = false;
         try { seen = sessionStorage.getItem('poc-loader-seen') === '1'; } catch (e) {}
-        if (seen) return;
+        if (seen && !(replay && d.hasAttribute('data-home'))) return;
+        if (seen) d.classList.add('replay');
         d.classList.add('js-loading');
         if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
         function clear() {
@@ -153,6 +158,7 @@ const logoSizes = 'min(31.3vmin, 161px)';
       import '../scripts/loader';
       import '../scripts/header';
       import '../scripts/reveal';
+      import '../scripts/smooth-anchor';
       import '../scripts/nav';
       import '../scripts/video';
       import '../scripts/accordion';
