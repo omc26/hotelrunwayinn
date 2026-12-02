@@ -38,6 +38,14 @@ export const facts = {
   // ---------- Location (brief §6 Location & Contact) ----------
   'location.airportWalkable': { status: 'confirmed', label: 'Airport proximity', value: 'The airport is within walking distance.', source: 'PROJECT_BRIEF.md §6 Location & Contact' },
   'location.airportWalkDistance': { status: 'tbc', label: 'Walking distance and route to the airport', source: 'PROJECT_BRIEF.md §6, §16.7' },
+  'location.map': {
+    status: 'tbc', label: 'Interactive map location', source: 'PROJECT_BRIEF.md §6 Location & Contact, §11, §16.13',
+    note: 'One large map, loaded only after the visitor asks for it (no data sent before). Needs the verified address or Google Business Profile place.',
+  },
+  'location.airportTransferEnquiry': {
+    status: 'tbc', label: 'Airport transfer enquiry contact', source: 'PROJECT_BRIEF.md §6 Aqua Lounge, Location & Contact',
+    note: 'Transfer enquiries are kept separate from other enquiries; which channel handles them is not recorded.',
+  },
   'location.mapsDirections': {
     status: 'tbc', label: 'Google Maps directions', source: 'PROJECT_BRIEF.md §4 Footer, §7, §16.13',
     note: 'Needs the verified address or the official Google Business Profile place link. A plain link only: no map embed in the footer (§11).',
@@ -69,6 +77,7 @@ export const facts = {
   // Simply Benares is listed on the platforms as "Hotel Runway Inn"; the links carry that label (no delivery claims).
   'dine.zomato': { status: 'confirmed', label: 'Zomato listing (Simply Benares)', value: { text: 'Hotel Runway Inn', href: 'https://www.zomato.com/varanasi/hotel-runway-inn-babatpur/order' }, source: 'PROJECT_BRIEF.md §6 Dine' },
   'dine.swiggy': { status: 'confirmed', label: 'Swiggy listing (Simply Benares)', value: { text: 'Hotel Runway Inn', href: 'https://www.swiggy.com/city/varanasi/hotel-runway-inn-sagunha-babatpur-rest1111969' }, source: 'PROJECT_BRIEF.md §6 Dine' },
+  'dine.menuPdf': { status: 'tbc', label: 'Downloadable menu (PDF, optional)', source: 'PROJECT_BRIEF.md §6 Dine, §16.12' },
   'dine.menus': { status: 'tbc', label: 'Simply Benares and Satvik Bhoj menus', source: 'PROJECT_BRIEF.md §6 Dine, §16.12', note: 'Copy items, prices and dietary markers exactly from the current approved menus.' },
 
   // ---------- Aqua Lounge (brief §6; restrictions published exactly as approved) ----------
@@ -82,10 +91,22 @@ export const facts = {
     value: 'Airport pickup/drop is available only after prior enquiry and confirmation.',
     source: 'PROJECT_BRIEF.md §6 Aqua Lounge',
   },
+  'aqua.spaces': {
+    status: 'confirmed', label: 'Aqua Lounge spaces',
+    value: ['Rooftop', 'Swimming pool', 'Dining', 'Parties and celebrations'],
+    source: 'PROJECT_BRIEF.md §6 Aqua Lounge',
+  },
+  'aqua.enquiryNotBooking': { status: 'confirmed', label: 'Enquiry status', value: 'Submitting it is an enquiry, not a booking.', source: 'PROJECT_BRIEF.md §6 Aqua Lounge, §8' },
+  'aqua.enquiryEndpoint': { status: 'tbc', label: 'Party enquiry form (Basin form endpoint)', source: 'PROJECT_BRIEF.md §8', note: 'Notifies info@ and bookings.runwayinn@ (§8). Needs the Basin form set up by the owner.' },
   'aqua.enquiryFields': { status: 'tbc', label: 'Aqua Lounge enquiry form fields', source: 'PROJECT_BRIEF.md §8, §16.18' },
   'aqua.enquiryResponseTime': { status: 'tbc', label: 'Enquiry response time', source: 'PROJECT_BRIEF.md §8, §16.18', note: 'Never state a response time until one is approved.' },
 
   // ---------- Travel Zone (brief §6 About RI; direct contact only, never its website, no numerical claims) ----------
+  'travelZone.relationship': {
+    status: 'confirmed', label: 'Travel Zone and Hotel Runway Inn',
+    value: 'The same owners run both businesses, and Travel Zone was their first venture.',
+    source: 'PROJECT_BRIEF.md §6 About RI',
+  },
   'travelZone.services': {
     status: 'confirmed', label: 'Travel Zone services',
     value: [

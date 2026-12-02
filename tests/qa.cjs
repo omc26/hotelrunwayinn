@@ -448,7 +448,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           loaded: faces.filter((f) => f.status === 'loaded').map((f) => `${f.style}/${f.unicodeRange.slice(0, 11)}`),
           rupeeInMontserrat: w('monospace') === w('serif'),
           body: cs('body').fontWeight, h1: cs('h1').fontWeight, h1Tracking: parseFloat(cs('h1').letterSpacing),
-          nav: nav.fontWeight, button: cs('.nav-close').fontWeight,
+          nav: nav.fontWeight, button: cs('.book-button').fontWeight,
           navFamily: nav.fontFamily.split(',')[0].replace(/"/g, ''),
         };
         document.querySelector('#site-nav').close();

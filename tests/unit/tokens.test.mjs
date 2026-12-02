@@ -62,7 +62,7 @@ test('components use semantic tokens only (never --ri-* or --provisional-* direc
 });
 
 test('every token referenced in src/ is defined', () => {
-  const generated = new Set(['--font-montserrat', '--ring', '--flow-space', '--cluster-space', '--grid-gap', '--grid-min']); // set by Astro, inline script or per-use
+  const generated = new Set(['--font-montserrat', '--ring', '--flow-space', '--cluster-space', '--grid-gap', '--grid-min', '--ratio']); // set by Astro, inline script or per-use
   const missing = [];
   for (const f of [...srcFiles, TOKENS]) for (const m of cssOf(f).matchAll(/var\((--[a-z0-9-]+)/g)) if (!(m[1] in defs) && !generated.has(m[1])) missing.push(`${f}: ${m[1]}`);
   assert.deepEqual([...new Set(missing)], []);

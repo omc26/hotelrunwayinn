@@ -1,0 +1,14 @@
+---
+// Draft editorial copy: written from confirmed facts, not yet approved by the owner. It is visibly marked on
+// staging ("Draft copy"), excluded from nothing else, and a build error in production, so draft wording can
+// never pass for approved content. To approve: the owner signs off, then the <Draft> wrapper is removed.
+// Never put a fact inside draft prose by retyping it: use <Fact> inside the draft.
+import { siteStage } from '../site.config';
+
+interface Props { as?: 'p' | 'div' | 'span'; class?: string }
+const { as: Tag = 'p', class: className } = Astro.props;
+if (siteStage === 'production') {
+  throw new Error(`Draft copy on ${Astro.url.pathname}: production builds may only contain owner-approved copy.`);
+}
+---
+<Tag class:list={['draft', className]} data-copy-status="draft"><slot /> <span class="draft-flag" data-pagefind-ignore>Draft copy</span></Tag>

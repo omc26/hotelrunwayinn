@@ -1,0 +1,32 @@
+---
+// A photograph slot. With an owner-approved photo id it renders the optimised image (src/photos, getPhoto); without
+// one it renders a neutral placeholder frame naming the photograph still needed, as a visible TBC. Never stock,
+// never AI imagery (CLAUDE.md §3). Licensed external photographs carry their required credit.
+import { Picture } from 'astro:assets';
+import Tbc from './Tbc.astro';
+import { getPhoto, type Section } from '../photos';
+
+interface Props {
+  /** Registered, owner-approved photo id, or null while the photograph is TBC. */
+  photo?: string | null;
+  section: Section;
+  /** What the photograph will show (used for the TBC marker). */
+  need: string;
+  /** CSS aspect ratio, e.g. "3 / 2". */
+  ratio?: string;
+  sizes?: string;
+  priority?: boolean;
+  class?: string;
+}
+const { photo = null, section, need, ratio = '3 / 2', sizes = '100vw', priority = false, class: className } = Astro.props;
+const shot = photo ? await getPhoto(photo, section) : null;
+---
+<figure class:list={['media-frame', !shot && 'is-placeholder', className]} style={`--ratio: ${ratio}`}>
+  {shot ? (
+    <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600, 2400]} sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+  ) : (
+    <Tbc label={need} />
+  )}
+  {shot?.credit && <figcaption class="media-credit">{shot.credit}</figcaption>}
+</figure>

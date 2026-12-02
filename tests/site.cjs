@@ -111,6 +111,24 @@ for (const f of pages) {
   // ---------- Privacy: analytics stay disabled (brief §11) ----------
   check('7 Privacy', `${tag} no analytics or session recording loaded`, !/googletagmanager\.com|google-analytics\.com|clarity\.ms|gtag\(/.test(html));
 
+  // ---------- Content rules (CLAUDE.md §3), checked on the visible text of every page ----------
+  const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+  const rIssues = [];
+  // No accommodation tariffs, rates, starting prices or discounts (menu prices only once approved menus exist).
+  if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visible)) rIssues.push('price or rate wording');
+  // No delivery disclaimer and no promise of delivery (Dine decision).
+  if (/deliver|guarantee/i.test(visible)) rIssues.push('delivery or guarantee wording');
+  // Room sizes as approximate ranges only, never length × width.
+  if (/\d+\s*(?:ft|feet|m)?\s*[x×]\s*\d+/i.test(visible)) rIssues.push('length × width dimensions');
+  // Travel Zone: direct contact only, never a link to its website.
+  if ([...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].some((m) => /^https?:\/\/(?!wa\.me)[^/]*travel/i.test(m[1]))) rIssues.push('link to a Travel Zone website');
+  // Draft copy is always visibly labelled.
+  const drafts = (html.match(/data-copy-status="draft"/g) ?? []).length;
+  const draftFlags = (html.match(/class="draft-flag"/g) ?? []).length;
+  if (drafts !== draftFlags) rIssues.push(`${drafts} draft blocks but ${draftFlags} visible "Draft copy" labels`);
+  if (stage(html) === 'production' && drafts) rIssues.push('draft copy in a production build');
+  check('9 Content rules', `${tag} no prices, delivery claims, room dimensions or Travel Zone website link; drafts labelled (${drafts})`, rIssues.length === 0, rIssues.join('; ') || 'ok');
+
   // ---------- Shared structure (Step 2): header, Book a Stay, menu, footer ----------
   const section = (re) => html.match(re)?.[0] ?? '';
   const header = section(/<header class="site-header"[\s\S]*?<\/header>/);

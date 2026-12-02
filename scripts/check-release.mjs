@@ -25,6 +25,7 @@ for (const f of html) {
     [/data-fact-status="(verify|tbc)"/g, 'unresolved fact marker'],
     [/class="[^"]*\bfact-flag\b/g, '"Verify" flag'],
     [/\[\s*TBC\b/gi, '[TBC …] placeholder text'],
+    [/data-copy-status="draft"/g, 'draft copy awaiting owner approval'],
   ]) {
     const n = doc.match(re)?.length ?? 0;
     if (n) fail('facts', `${page} contains ${n} × ${what}`);

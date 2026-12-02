@@ -139,8 +139,9 @@
      to the initial `ease` because the var() is invalid at computed time, so nothing breaks. */
   --ease-spring: linear(0, .1145 6.25%, .3209 12.5%, .5166 18.75%, .6712 25%, .7832 31.25%, .8602 37.5%, .9114 43.75%, .9445 50%, .9657 56.25%, .9789 62.5%, .9872 68.75%, .9922 75%, .9953 81.25%, .9972 87.5%, .9983 93.75%, 1);
   --dur-spring: 590ms;
-  --ease-out: cubic-bezier(.22, 1, .36, 1);   /* entering, fading in: fast start, gentle settle */
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1); /* moving between two resting places */
+  /* Curves from the `animate` skill (.claude/skills/animate/SKILL.md): never hand-rolled. Never ease-in on UI. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* entering, exiting, press feedback: strong ease-out */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* moving or revealing on screen */
   --dur-instant: 100ms;  /* press feedback */
   --dur-short: 250ms;    /* menus, small state changes */
   --dur-medium: 450ms;   /* overlay fades */

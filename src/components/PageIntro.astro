@@ -1,0 +1,10 @@
+---
+// Opening of a page without full-bleed imagery: an eyebrow, the page's single h1 and an optional lead (slot).
+interface Props { eyebrow?: string; title: string; id?: string }
+const { eyebrow, title, id } = Astro.props;
+---
+<header class="page-intro container" id={id}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h1 class="text-display">{title}</h1>
+  {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
+</header>

@@ -148,13 +148,16 @@
   .nav-inner {
     min-height: 100%; display: grid; gap: var(--space-m);
     grid-template: "top" auto "preview" auto "body" 1fr / 1fr; /* mobile: image above links */
-    padding: 16px;
+    padding: 0 max(var(--gutter), env(safe-area-inset-right)) var(--space-l) max(var(--gutter), env(safe-area-inset-left));
   }
-  .nav-top { grid-area: top; display: flex; justify-content: flex-end; }
+  /* The close control sits exactly where the menu button was (same row height and gutter), so opening and
+     closing read as one control changing state (spatial consistency; Hotel 6000-informed). */
+  .nav-top { grid-area: top; display: flex; justify-content: flex-end; align-items: center; height: var(--header-h); }
   .nav-close, .nav-close-link {
-    min-height: var(--target-min); padding: 0 1rem; font-weight: var(--weight-button);
+    display: grid; place-items: center; width: var(--target-min); height: var(--target-min); padding: 0;
     color: var(--color-overlay-text); background: none; border: var(--line-width) solid var(--color-line-control); border-radius: var(--radius-pill); cursor: pointer;
   }
+  .nav-close svg, .nav-close-link svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   /* Contextual preview: one frame per page, stacked; the active one cross-fades in (instant under reduced
      motion). Approved RI photographs only; until then a neutral placeholder frame with the page name. */
   .nav-preview {
@@ -195,7 +198,7 @@
   @media (min-width: 900px) {
     .nav-inner {
       grid-template: "top top" auto "body preview" 1fr / 1fr 1fr; /* desktop: contextual preview on the right */
-      padding: 24px 48px;
+      column-gap: var(--space-2xl);
     }
     .nav-preview { aspect-ratio: auto; height: 100%; min-height: 60vh; max-height: none; }
   }
