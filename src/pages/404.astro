@@ -1,0 +1,16 @@
+---
+// Custom 404 (GitHub Pages serves dist/404.html for any unknown URL under /hotelrunwayinn/).
+// It can be shown at any depth, so every link and asset is base-absolute (never relative).
+// No loader, no canonical/hreflang, not in the search index.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+const home = getRelativeLocaleUrl('en', '');
+---
+<BaseLayout lang="en" path={null} loader={false} title="Page not found · Hotel Runway Inn" description="This page isn't available.">
+  <section class="not-found" aria-labelledby="nf-title">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 id="nf-title">This page isn’t available</h1>
+    <p>The link may be out of date, or the address may have been typed incorrectly.</p>
+    <p><a class="not-found-home" href={home}>Go to the homepage</a></p>
+  </section>
+</BaseLayout>

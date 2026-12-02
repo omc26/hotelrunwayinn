@@ -15,7 +15,7 @@ const log = (e: string) => (window.__pocLoaderEvents ??= []).push(`${Math.round(
 function finishStatic() {
   const logo = document.querySelector<HTMLElement>('.site-logo');
   if (logo) {
-    logo.getAnimations().forEach((a) => a.cancel());
+    try { logo.getAnimations().forEach((a) => a.cancel()); } catch { /* animation API unavailable */ }
     logo.style.transform = '';
   }
   root.classList.remove('js-loading', 'logo-staged');
@@ -44,25 +44,38 @@ function run() {
   setProgress(0);
   tasks.forEach((p) => p.then(() => { done++; setProgress(done / tasks.length); }));
 
+  // Rule 6: any failure in the animation path falls back to the static header immediately.
+  const animate = (el: Element | null, kf: Keyframe[], opts: KeyframeAnimationOptions): Animation | null => {
+    if (!el || typeof el.animate !== 'function') return null;
+    try { return el.animate(kf, opts); } catch { return null; }
+  };
   let exiting = false;
   const exit = () => {
     if (exiting) return;
     exiting = true;
     log('exit');
-    const overlay = document.querySelector<HTMLElement>('.loader');
-    const fade = overlay?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 300 : 450, easing: 'ease-out', fill: 'forwards' });
-
-    const stage = window.__pocStage;
-    const canMove = !reduced && logo && stage && typeof logo.animate === 'function';
-    if (!canMove) { (fade?.finished ?? Promise.resolve()).then(finishStatic, finishStatic); return; }
-
-    const from = `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})`;
-    const move = logo.animate([{ transform: from }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' });
-    logo.style.transform = '';
-    // Rule 6: if geometry becomes unreliable (resize/rotation) mid-flight, snap to the static header.
-    const onResize = () => { log('resize-snap'); move.cancel(); finishStatic(); };
-    addEventListener('resize', onResize, { once: true });
-    Promise.all([move.finished, fade?.finished]).then(() => { removeEventListener('resize', onResize); finishStatic(); }, finishStatic);
+    try {
+      const fadeMs = reduced ? 300 : 450;
+      const fade = animate(document.querySelector('.loader'), [{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, easing: 'ease-out', fill: 'forwards' });
+      const stage = window.__pocStage;
+      const move = !reduced && stage
+        ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'none' }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' })
+        : null;
+      if (!move) { // reduced motion, no staging, or the animation could not start: static header
+        if (logo) logo.style.transform = '';
+        if (!fade) return finishStatic();
+      } else if (logo) logo.style.transform = '';
+      // Resize/rotation mid-flight makes the geometry unreliable: snap to the static header.
+      const onResize = () => { log('resize-snap'); finishStatic(); };
+      addEventListener('resize', onResize, { once: true });
+      // Animations that stall (paused timeline, throttled tab) must not hold the overlay: cap at duration + 500ms.
+      const cap = new Promise((r) => setTimeout(r, (move ? 900 : fadeMs) + 500));
+      Promise.race([Promise.all([move?.finished, fade?.finished]), cap])
+        .then(() => { removeEventListener('resize', onResize); finishStatic(); }, () => { log('anim-failed'); finishStatic(); });
+    } catch {
+      log('anim-failed');
+      finishStatic();
+    }
   };
 
   // User intent wins: any input jumps straight to the final state (interaction is never held back).
@@ -70,7 +83,7 @@ function run() {
   ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach((ev) =>
     addEventListener(ev, () => { if (root.classList.contains('js-loading')) { log('skip'); finishStatic(); } }, { once: true, passive: true, capture: true }));
 
-  // Let the ring visibly complete (~250ms) once assets are actually ready; hard cap stays in the inline failsafe.
+  // Let the ring visibly complete (~250ms) once assets are actually ready. Inline failsafe caps everything at 6s.
   Promise.all(tasks).then(() => setTimeout(exit, 250));
   setTimeout(exit, 3500);
 }

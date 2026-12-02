@@ -2,7 +2,7 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../i18n';
 
-interface Props { lang: Lang; path: string }
+interface Props { lang: Lang; path: string | null }
 const { lang, path } = Astro.props;
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -15,6 +15,7 @@ const links = [
   <div class="nav-inner">
     <div class="nav-top">
       <button class="nav-close" type="button" autofocus commandfor="site-nav" command="close">{s.close}</button>
+      <a class="nav-close-link" href="#main">{s.close}</a>
     </div>
 
     <div class="nav-preview" aria-hidden="true">

@@ -17,7 +17,7 @@ export const t = {
     searching: 'Searching…',
     noResults: 'No results.',
     results: (n: number) => `${n} result${n === 1 ? '' : 's'}.`,
-    logoLabel: 'Placeholder logo, home',
+    logoLabel: 'Hotel Runway Inn, home',
     pauseVideo: 'Pause background video',
     playVideo: 'Play background video',
     preview: 'Preview',
@@ -37,7 +37,7 @@ export const t = {
     searching: 'खोज जारी है…',
     noResults: 'कोई परिणाम नहीं।',
     results: (n: number) => `${n} परिणाम।`,
-    logoLabel: 'प्लेसहोल्डर लोगो, मुख्य पृष्ठ',
+    logoLabel: 'Hotel Runway Inn, मुख्य पृष्ठ', // Hindi name form TBC (Phase 2)
     pauseVideo: 'पृष्ठभूमि वीडियो रोकें',
     playVideo: 'पृष्ठभूमि वीडियो चलाएँ',
     preview: 'पूर्वावलोकन',

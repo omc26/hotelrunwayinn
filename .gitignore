@@ -2,3 +2,6 @@ node_modules/
 dist/
 .astro/
 test-results/
+# generated from the logo master by scripts/logo-derivatives.mjs
+public/brand/derived/
+src/assets/brand/logo-derivatives.json

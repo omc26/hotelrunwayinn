@@ -4,10 +4,12 @@
   --surface: #1c1c1c;
   --text: #f2f2f2;
   --muted: #b5b5b5;
-  --accent: #c8c8c8; /* placeholder for the sampled champagne-gold token */
+  --accent: #D7B56D; /* approved champagne gold (sampled from the logo): active navigation underline */
   --focus: #ffffff;
-  --header-h: 72px;
-  --logo-h: 56px;
+  --header-h: 88px;   /* mobile; larger tiers below */
+  --logo-h: 72px;
+  --loader-bg: #2B2A28;   /* sampled from the RI logo background */
+  --loader-gold: #D7B56D; /* sampled champagne gold, loading indicator only */
   --ring: 300px;
   color-scheme: dark;
 }
@@ -39,7 +41,9 @@ a { color: inherit; }
   background: linear-gradient(rgb(0 0 0 / .55), transparent);
 }
 .site-logo { display: block; height: var(--logo-h); view-transition-name: site-logo; }
-.site-logo img { height: 100%; width: auto; }
+.site-logo img { height: 100%; width: auto; } /* whole logo, native proportions, never cropped */
+@media (min-width: 640px) { :root { --header-h: 104px; --logo-h: 88px; } }
+@media (min-width: 1024px) { :root { --header-h: 120px; --logo-h: 104px; } }
 .header-actions { display: flex; gap: .5rem; align-items: center; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
@@ -51,14 +55,14 @@ a { color: inherit; }
   font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
   color: var(--text); opacity: .8; cursor: default; user-select: none;
 }
-.header-actions button {
+.header-actions button, .header-actions .menu-link {
   min-height: 44px; min-width: 44px; padding: 0 1rem;
   font: inherit; font-weight: 600; color: var(--text);
   background: rgb(0 0 0 / .35); border: 1px solid rgb(255 255 255 / .35); border-radius: 999px;
 }
 .header-actions button { cursor: pointer; }
-.header-actions .menu-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; } /* 44×44 target */
-.menu-button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.header-actions .menu-button, .header-actions .menu-link { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; } /* 44×44 target */
+.menu-button svg, .menu-link svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
 /* Language popover (native popover: light dismiss + Escape). Positioned without anchor positioning for broad support. */
 .lang-menu {
@@ -76,14 +80,14 @@ a { color: inherit; }
 .js-loading .loader {
   display: grid; place-items: center;
   position: fixed; inset: 0; z-index: 20;
-  background: #000;
+  background: var(--loader-bg); /* matches the logo's own background so it blends seamlessly */
   pointer-events: none; /* never intercepts input */
 }
 .loader-ring { width: var(--ring); height: var(--ring); transform: rotate(-90deg); }
-.loader-ring circle { fill: none; stroke-width: 1.5; }
-.loader-track { stroke: rgb(255 255 255 / .12); }
+.loader-ring circle { fill: none; stroke-width: 1; } /* restrained: secondary to the logo */
+.loader-track { stroke: rgb(215 181 109 / .14); }
 .loader-progress {
-  stroke: var(--accent); stroke-linecap: round;
+  stroke: var(--loader-gold); stroke-linecap: round;
   stroke-dasharray: 100; stroke-dashoffset: 100;
   transition: stroke-dashoffset 300ms ease-out;
 }
@@ -99,7 +103,7 @@ a { color: inherit; }
 }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; height: 100svh; min-height: 420px; overflow: hidden; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; }
 .hero-media, .hero-media picture, .hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-media img, .hero-media video { object-fit: cover; }
 .hero-media video { opacity: 0; transition: opacity 600ms ease-out; }
@@ -139,7 +143,7 @@ a { color: inherit; }
   padding: 16px;
 }
 .nav-top { grid-area: top; display: flex; justify-content: flex-end; }
-.nav-close {
+.nav-close, .nav-close-link {
   min-height: 44px; padding: 0 1rem; font: inherit; font-weight: 600;
   color: #fff; background: none; border: 1px solid rgb(255 255 255 / .4); border-radius: 999px; cursor: pointer;
 }
@@ -148,6 +152,7 @@ a { color: inherit; }
   aspect-ratio: 16 / 9; border-radius: 12px; display: grid; place-items: center;
   color: var(--muted); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase;
   transition: background-color 250ms ease;
+  max-height: 35vh; max-height: 35svh; /* mobile: on short (landscape) screens the photo must not push the links out of view */
 }
 /* Devanagari: letter-spacing breaks conjuncts and matras, and case transforms do not apply. */
 :lang(hi) .nav-preview-frame { letter-spacing: normal; text-transform: none; }
@@ -175,7 +180,7 @@ html:not(.js) .nav-search { display: none; } /* search needs JavaScript; hide it
     grid-template: "top top" auto "body preview" 1fr / 1fr 1fr; /* desktop: contextual preview on the right */
     padding: 24px 48px;
   }
-  .nav-preview-frame { aspect-ratio: auto; height: 100%; min-height: 60vh; }
+  .nav-preview-frame { aspect-ratio: auto; height: 100%; min-height: 60vh; max-height: none; }
 }
 
 /* Dialog open transition: CSS only; opacity only under reduced motion. */
@@ -187,10 +192,42 @@ html:not(.js) .nav-search { display: none; } /* search needs JavaScript; hide it
   @starting-style { .nav-dialog[open] { transform: none; } }
 }
 
+/* Menu fallbacks (progressive enhancement).
+   - Browsers without <dialog> would show its content inline: keep it hidden unless open.
+   - :target = no JavaScript (link to #site-nav) or a browser where the menu script could not run.
+   - .is-fallback = JavaScript available but no showModal(): shown as a non-modal full-screen layer. */
+dialog:not([open]) { display: none; }
+.menu-link, .nav-close-link { display: none; text-decoration: none; align-items: center; }
+.nav-dialog:target, .nav-dialog.is-fallback {
+  display: block; position: fixed; inset: 0; z-index: 50; opacity: 1; overflow: auto;
+}
+
+/* Phase 2 language dropdown without Popover API support (before Chrome 114, Firefox 125, Safari 17):
+   show the two language links inline in the header instead of a dead dropdown button. */
+@supports not selector(:popover-open) {
+  .lang-button { display: none; }
+  .lang-menu { position: static; inset: auto; padding: 0; min-width: 0; background: none; border: 0; }
+  .lang-menu ul { display: flex; gap: .25rem; }
+}
+
 /* Cross-document page transitions: progressive enhancement only. The logo keeps its own name, so it stays put. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
+
+/* 404: charcoal and champagne gold from the approved palette; one clear way out. */
+.not-found {
+  min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: .5rem;
+  padding: calc(var(--header-h) + 2rem) 16px 4rem; max-width: 44rem; margin: 0 auto;
+}
+.not-found .not-found-code { margin: 0; color: var(--accent); font-size: .85rem; font-weight: 600; letter-spacing: .2em; }
+.not-found h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.01em; }
+.not-found p { margin: 0; color: var(--muted); }
+.not-found-home {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 1rem; padding: 0 1.25rem;
+  color: var(--loader-bg); background: var(--accent); border-radius: 999px; font-weight: 600; text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) { .not-found-home:hover { text-decoration: underline; text-underline-offset: .2em; } }
 
 .site-footer { padding: 2rem 16px; color: var(--muted); font-size: .85rem; border-top: 1px solid rgb(255 255 255 / .15); }
 

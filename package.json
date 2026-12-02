@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
-    "build:phase2": "PUBLIC_ENABLE_HINDI=true astro build && pagefind --site dist",
+    "logo": "node scripts/logo-derivatives.mjs",
+    "dev": "node scripts/logo-derivatives.mjs && astro dev",
+    "build": "node scripts/logo-derivatives.mjs && astro build && pagefind --site dist",
+    "build:phase2": "node scripts/logo-derivatives.mjs && PUBLIC_ENABLE_HINDI=true astro build && pagefind --site dist",
     "preview": "astro preview",
     "test:poc": "node tests/poc.cjs",
-    "test:poc:phase2": "POC_HINDI=true node tests/poc.cjs"
+    "test:poc:phase2": "POC_HINDI=true node tests/poc.cjs",
+    "test:qa": "node tests/qa.cjs"
   },
   "engines": {
     "node": ">=22.23.4"

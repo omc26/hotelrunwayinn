@@ -3,29 +3,35 @@ import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../i18n';
 import NavDialog from '../components/NavDialog.astro';
 import { hindiEnabled } from '../site.config';
+import logo from '../assets/brand/logo-derivatives.json';
 import '../styles/global.css';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
-  /** Locale-independent path, e.g. '' for home or 'sample/' */
-  path: string;
+  /** Locale-independent path, e.g. '' for home or 'sample/'. null for pages without a fixed URL (404). */
+  path: string | null;
+  /** false: no loading screen (e.g. the 404 page gets the visitor straight to the way out). */
+  loader?: boolean;
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, loader = true } = Astro.props;
+const indexable = path !== null; // 404: no canonical, no hreflang, not in the search index
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const canonical = getAbsoluteLocaleUrl(lang, path);
-const alternates = {
-  en: getAbsoluteLocaleUrl('en', path),
-  hi: getAbsoluteLocaleUrl('hi', path),
-};
+const canonical = indexable ? getAbsoluteLocaleUrl(lang, path) : null;
+const alternates = indexable ? { en: getAbsoluteLocaleUrl('en', path), hi: getAbsoluteLocaleUrl('hi', path) } : null;
 const homeUrl = getRelativeLocaleUrl(lang, '');
+// Faithful display copies of the unmodified master (scripts/logo-derivatives.mjs).
+// sizes = the logo's largest on-screen width, at the loader centre: min(70vmin, 360px) × 0.5 × (1789/2000).
+const logoSrcset = logo.files.map((f) => `${base}brand/derived/${f.name} ${f.width}w`).join(', ');
+const logoSizes = 'min(31.3vmin, 161px)';
+const logoFallback = `${base}brand/derived/${logo.files[2].name}`;
 const otherLangs: Lang[] = ['en', 'hi'];
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-no-loader={loader ? undefined : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,15 +39,27 @@ const otherLangs: Lang[] = ['en', 'hi'];
     <meta name="description" content={description} />
     <!-- POC only: placeholder pages must never be indexed. Real staging pages follow PROJECT_BRIEF.md §9. -->
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href={canonical} />
-    {hindiEnabled && (
+    {canonical && <link rel="canonical" href={canonical} />}
+    {hindiEnabled && alternates && (
       <>
         <link rel="alternate" hreflang="en" href={alternates.en} />
         <link rel="alternate" hreflang="hi" href={alternates.hi} />
         <link rel="alternate" hreflang="x-default" href={alternates.en} />
       </>
     )}
-    <link rel="icon" href={`${base}brand/placeholder-logo.svg`} type="image/svg+xml" />
+    <!-- Favicons generated from the unmodified logo master (whole logo, uncropped). -->
+    <link rel="icon" href={`${base}brand/derived/favicon.ico`} sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={`${base}brand/derived/favicon-32.png`} type="image/png" sizes="32x32" />
+    <link rel="icon" href={`${base}brand/derived/favicon-192.png`} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={`${base}brand/derived/apple-touch-icon.png`} sizes="180x180" />
+    <!-- No JavaScript: swap the menu button for a plain link that opens the menu with CSS :target. -->
+    <noscript><style>
+      .menu-button, .nav-close { display: none !important; }
+      .menu-link { display: grid !important; }
+      .nav-close-link { display: inline-flex !important; }
+    </style></noscript>
+    <!-- RI logo: faithful downscaled copies of the unmodified master. Preloaded: it is the first thing the loader shows. -->
+    <link rel="preload" as="image" imagesrcset={logoSrcset} imagesizes={logoSizes} fetchpriority="high" />
     <!--
       Loader bootstrap (inline, runs before first paint).
       - Without JavaScript this never runs, so no overlay is ever shown (fallback rule 3).
@@ -52,20 +70,29 @@ const otherLangs: Lang[] = ['en', 'hi'];
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
+        if (d.hasAttribute('data-no-loader')) return;
         var seen = false;
         try { seen = sessionStorage.getItem('poc-loader-seen') === '1'; } catch (e) {}
         if (seen) return;
         d.classList.add('js-loading');
         if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
-        function bail() {
-          if (window.__pocLoaderActive) return; // loader.ts has taken over and finishes the sequence itself
+        function clear() {
           d.classList.remove('js-loading', 'logo-staged');
           d.classList.add('loader-done');
           var logo = document.querySelector('.site-logo');
-          if (logo) logo.style.transform = '';
+          if (logo) {
+            logo.style.transform = '';
+            try { logo.getAnimations().forEach(function (a) { a.cancel(); }); } catch (e) {}
+          }
+        }
+        function bail() {
+          if (window.__pocLoaderActive) return; // loader.ts has taken over and finishes the sequence itself
+          clear();
         }
         window.__pocLoaderBail = bail;
         setTimeout(bail, 4000);
+        // Absolute ceiling: even if loader.ts took over and then failed or stalled, never keep the overlay.
+        setTimeout(function () { if (d.classList.contains('js-loading')) clear(); }, 6000);
         ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
           addEventListener(ev, bail, { once: true, passive: true, capture: true });
         });
@@ -84,7 +111,7 @@ const otherLangs: Lang[] = ['en', 'hi'];
 
     <header class="site-header">
       <a class="site-logo" href={homeUrl} aria-label={s.logoLabel}>
-        <img src={`${base}brand/placeholder-logo.svg`} alt="" width="200" height="225" />
+        <img src={logoFallback} srcset={logoSrcset} sizes={logoSizes} alt="" width={logo.master.width} height={logo.master.height} fetchpriority="high" />
       </a>
       <div class="header-actions">
         {/* Phase 2: the dropdown button shows the current language: ENG or हिन्दी. */}
@@ -118,6 +145,11 @@ const otherLangs: Lang[] = ['en', 'hi'];
           aria-label={s.openMenu} data-open-label={s.openMenu} data-close-label={s.close}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
+        <noscript>
+          <a class="menu-link" href="#site-nav" aria-label={s.openMenu}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </a>
+        </noscript>
       </div>
     </header>
 
@@ -144,11 +176,26 @@ const otherLangs: Lang[] = ['en', 'hi'];
       })();
     </script>
 
-    <main id="main" data-pagefind-body>
+    <main id="main" data-pagefind-body={indexable ? '' : undefined}>
       <slot />
     </main>
 
     <NavDialog lang={lang} path={path} />
+
+    <!--
+      Menu safety net (plain ES5, runs even where the module scripts below cannot): if the menu
+      script never initialised and the browser has no native `command` support, open/close the
+      menu with the URL fragment (#site-nav), which the CSS :target fallback displays.
+    -->
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('.menu-button');
+        var close = document.querySelector('.nav-close');
+        if (!btn || 'command' in HTMLButtonElement.prototype) return;
+        btn.addEventListener('click', function () { if (!window.__navReady) location.hash = 'site-nav'; });
+        if (close) close.addEventListener('click', function () { if (!window.__navReady) location.hash = 'main'; });
+      })();
+    </script>
 
     <footer class="site-footer" data-pagefind-ignore>
       <p>Proof of concept · placeholder content only</p>
@@ -158,6 +205,7 @@ const otherLangs: Lang[] = ['en', 'hi'];
       import '../scripts/loader';
       import '../scripts/nav';
       import '../scripts/video';
+      import '../scripts/accordion';
     </script>
   </body>
 </html>

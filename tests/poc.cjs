@@ -21,7 +21,7 @@ async function waitForServer(url, ms = 20000) {
 }
 
 // Visible copies of the logo image (opacity/visibility/size aware).
-const visibleLogos = () => [...document.querySelectorAll('img[src*="placeholder-logo"]')].filter((el) => {
+const visibleLogos = () => [...document.querySelectorAll('img[src*="/brand/"]')].filter((el) => {
   const r = el.getBoundingClientRect();
   let n = el, op = 1;
   while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; op *= +cs.opacity; n = n.parentElement; }
@@ -174,7 +174,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const rings = [...new Set(samples.filter((s) => s.loading).map((s) => Math.round(parseFloat(s.ring))))];
       const events = await page.evaluate(() => window.__pocLoaderEvents);
       check('3 Loader & logo', 'logo starts at viewport centre while loading', first && Math.abs(first.b.cx - 720) < 2 && Math.abs(first.b.cy - 450) < 2, first && JSON.stringify(first.b));
-      check('3 Loader & logo', 'logo is scaled up at centre (proportional scale)', first && first.b.h > last.b.h * 2, first && `centre h ${first.b.h.toFixed(0)}px → header h ${last.b.h.toFixed(0)}px`);
+      check('3 Loader & logo', 'logo is larger at centre, scaled proportionally into the header', first && first.b.h > last.b.h * 1.3, first && `centre h ${first.b.h.toFixed(0)}px → header h ${last.b.h.toFixed(0)}px`);
       check('3 Loader & logo', 'logo ends in top-left header slot, untransformed', !last.loading && last.b.top < 20 && last.b.left < 40 && (await page.$eval('.site-logo', (e) => getComputedStyle(e).transform)) === 'none', JSON.stringify(last.b));
       check('3 Loader & logo', 'never more than one visible logo', maxLogos <= 1, `max visible logos ${maxLogos} over ${samples.length} samples`);
       check('3 Loader & logo', 'radial indicator advanced with real image readiness', rings.length >= 2, `dashoffset values seen: ${rings.join(' → ')}`);
@@ -183,6 +183,42 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       check('3 Loader & logo', 'movement is continuous (no single-frame jump > 25% of path)', Math.max(...jumps) < 0.25 * Math.abs(positions[0] - positions[positions.length - 1]), `largest step ${Math.max(...jumps)}px`);
       check('3 Loader & logo', 'loader events', true, (events || []).join(', '));
       await ctx.close();
+    }
+    {
+      // 3a-2. Real logo: complete, uncropped, faithful copy, header size, loader colours, seamless blend.
+      const sharp = require('sharp');
+      for (const [vpName, opts, range] of [
+        ['desktop', { viewport: { width: 1440, height: 900 } }, [110, 120]],
+        ['tablet', { viewport: { width: 800, height: 1000 } }, [100, 110]],
+        ['mobile', { ...devices['iPhone 13'] }, [84, 92]],
+      ]) {
+        const ctx = await browser.newContext(opts);
+        await slowImages(ctx, 2500);
+        const page = await ctx.newPage();
+        await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => { const i = document.querySelector('.site-logo img'); return i.complete && i.naturalWidth > 0; });
+        await page.waitForTimeout(150);
+        const shot = await page.screenshot();
+        const st = await page.evaluate(() => {
+          const img = document.querySelector('.site-logo img'); const r = img.getBoundingClientRect();
+          return { r: { x: r.left, y: r.top, w: r.width, h: r.height }, natural: [img.naturalWidth, img.naturalHeight], src: img.currentSrc.split('/').pop(), fit: getComputedStyle(img).objectFit,
+            bg: getComputedStyle(document.querySelector('.loader')).backgroundColor, ring: getComputedStyle(document.querySelector('.loader-progress')).stroke, loading: document.documentElement.classList.contains('js-loading'), dpr: devicePixelRatio };
+        });
+        // Sample just outside and just inside the logo edge (inside = its own charcoal margin, before the gold frame).
+        const { data, info } = await sharp(shot).raw().toBuffer({ resolveWithObject: true });
+        const px = (x, y) => { const X = Math.round(x * st.dpr), Y = Math.round(y * st.dpr); const i = (Y * info.width + X) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
+        let maxDiff = 0; const { x, y, w, h } = st.r; const m = Math.max(2, w * 0.015);
+        for (const t of [0.25, 0.5, 0.75]) for (const [o, n] of [[[x - 3, y + h * t], [x + m, y + h * t]], [[x + w + 3, y + h * t], [x + w - m, y + h * t]], [[x + w * t, y - 3], [x + w * t, y + m]], [[x + w * t, y + h + 3], [x + w * t, y + h - m]]]) {
+          const a = px(...o), b = px(...n); maxDiff = Math.max(maxDiff, ...a.map((v, k) => Math.abs(v - b[k])));
+        }
+        check('3 Loader & logo', `[${vpName}] loader background #2B2A28, indicator #D7B56D`, st.loading && st.bg === 'rgb(43, 42, 40)' && st.ring === 'rgb(215, 181, 109)', `${st.bg}, ${st.ring}`);
+        check('3 Loader & logo', `[${vpName}] logo background blends into loader (edge difference ≤ 4/255)`, maxDiff <= 4, `max channel difference across logo edge: ${maxDiff}`);
+        check('3 Loader & logo', `[${vpName}] faithful copy in use, proportions exact, not cropped`, /^ri-logo-\d+w\.jpg$/.test(st.src) && st.fit === 'fill' && Math.abs(st.r.w / st.r.h - 1789 / 2000) < 0.01 && Math.abs(st.natural[0] / st.natural[1] - 1789 / 2000) < 0.005, JSON.stringify({ src: st.src, natural: st.natural, rendered: `${st.r.w.toFixed(1)}x${st.r.h.toFixed(1)}` }));
+        await page.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 8000 });
+        const fin = await page.evaluate(() => { const hd = document.querySelector('.site-header').getBoundingClientRect(); const r = document.querySelector('.site-logo img').getBoundingClientRect(); return { header: hd.height, logo: { top: r.top, left: r.left, w: r.width, h: r.height, bottom: r.bottom }, vw: innerWidth }; });
+        check('3 Loader & logo', `[${vpName}] header ${range[0]}–${range[1]}px, whole logo inside it`, fin.header >= range[0] && fin.header <= range[1] && fin.logo.top >= 0 && fin.logo.left >= 0 && fin.logo.bottom <= fin.header, JSON.stringify(fin));
+        await ctx.close();
+      }
     }
     {
       // 3b. Interaction is never held back: click the menu while the loader is still up.
@@ -232,12 +268,13 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       const n = await page.evaluate(visibleLogos);
       check('3 Loader & logo', '[no JS] no loading overlay', overlay === 'none', `display ${overlay}`);
       check('3 Loader & logo', '[no JS] static logo in header, single copy', b.top < 20 && b.left < 40 && n === 1, JSON.stringify(b));
-      await page.click('.menu-button');
-      const open = await page.$eval('#site-nav', (d) => d.open);
+      // No JS: the button is swapped for a link to #site-nav, shown by the CSS :target fallback.
+      await page.click('.menu-link');
+      const open = await page.$eval('#site-nav', (d) => getComputedStyle(d).display !== 'none' && location.hash === '#site-nav');
       const searchHidden = await page.$eval('.nav-search', (f) => getComputedStyle(f).display === 'none');
-      check('5 Navigation & a11y', '[no JS] menu dialog still opens (Invoker Commands)', open);
+      check('5 Navigation & a11y', '[no JS] menu opens through the link fallback (#site-nav)', open);
       check('5 Navigation & a11y', '[no JS] dead search control hidden', searchHidden);
-      await page.keyboard.press('Escape');
+      await page.click('.nav-close-link');
       if (HINDI) {
         await page.click('.lang-button');
         const pop = await page.$eval('#lang-menu', (p) => p.matches(':popover-open'));
@@ -251,7 +288,8 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       await ctx.route(BASE, async (route) => {
         const res = await route.fetch();
         let html = await res.text();
-        html = html.replace(/<script type="module">[^<]*__pocLoaderActive[\s\S]*?<\/script>/, '<!-- loader module removed for test -->');
+        // Remove the bundled module script(s), inline or external: the loader then never arrives.
+        html = html.replace(/<script type="module"[^>]*>[\s\S]*?<\/script>/g, '<!-- loader module removed for test -->');
         route.fulfill({ response: res, body: html });
       });
       const page = await ctx.newPage();
@@ -285,6 +323,22 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       await page.goto(BASE + 'sample/', { waitUntil: 'domcontentloaded' });
       const loading = await page.evaluate(() => document.documentElement.classList.contains('js-loading'));
       check('3 Loader & logo', 'later navigation: no loader, header logo already in place', !loading);
+      await ctx.close();
+    }
+
+    // ---------- 3h. Favicons and active-navigation gold ----------
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      await page.goto(BASE, { waitUntil: 'load' });
+      const links = await page.$$eval('link[rel~="icon"], link[rel="apple-touch-icon"]', (ls) => ls.map((l) => l.href));
+      const res = await Promise.all(links.map(async (h) => { const r = await fetch(h); return `${r.status} ${new URL(h).pathname.split('/').pop()}`; }));
+      check('3 Loader & logo', 'favicons generated from the logo master are declared and served', links.length === 4 && res.every((r) => r.startsWith('200')) && links.every((h) => h.includes('/hotelrunwayinn/brand/derived/')), res.join(', '));
+      await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
+      await page.reload({ waitUntil: 'load' });
+      await page.click('.menu-button');
+      const ul = await page.$eval('.nav-links a[aria-current="page"]', (a) => getComputedStyle(a).textDecorationColor);
+      check('5 Navigation & a11y', 'active navigation underline is champagne gold #D7B56D', ul === 'rgb(215, 181, 109)', ul);
       await ctx.close();
     }
 
@@ -397,7 +451,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       check('5 Navigation & a11y', `${tag} accordion operable by keyboard`, JSON.stringify(kb) === '[false,false,true]', JSON.stringify(kb));
 
       const snap = await page.locator('header').ariaSnapshot();
-      check('5 Navigation & a11y', `${tag} header accessibility tree`, /link "Placeholder logo, home"/.test(snap) && /button "Open menu"/.test(snap) && (HINDI || !/button "Language/.test(snap)), snap.replace(/\n/g, ' ⏎ '));
+      check('5 Navigation & a11y', `${tag} header accessibility tree`, /link "Hotel Runway Inn, home"/.test(snap) && /button "Open menu"/.test(snap) && (HINDI || !/button "Language/.test(snap)), snap.replace(/\n/g, ' ⏎ '));
       await ctx.close();
     }
 

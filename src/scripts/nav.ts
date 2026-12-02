@@ -1,6 +1,9 @@
-// Full-screen navigation: native <dialog> opened by Invoker Commands (works without JavaScript),
-// with a click fallback for browsers without `command` support. JavaScript adds what native
-// dialog does not: aria-expanded and an open/close name on the opener, and explicit focus return.
+// Full-screen navigation, in layers (progressive enhancement):
+// 1. Native: <button command="show-modal"> opens the <dialog> as a modal (also without JavaScript).
+// 2. This script: click fallback to showModal() where `command` is unsupported, plus what native
+//    dialog does not do: aria-expanded and an "Open menu"/"Close menu" name on the opener, focus return.
+// 3. No showModal(): the dialog is shown non-modally (`open` + .is-fallback), Escape closes it.
+// 4. Script never runs: the inline safety net in BaseLayout and the no-JS <noscript> link use #site-nav (:target).
 const dialog = document.querySelector<HTMLDialogElement>('#site-nav');
 const opener = document.querySelector<HTMLButtonElement>('.menu-button');
 const closer = dialog?.querySelector<HTMLButtonElement>('.nav-close');
@@ -8,12 +11,31 @@ const frame = dialog?.querySelector<HTMLElement>('.nav-preview-frame');
 const nativeCommands = 'command' in HTMLButtonElement.prototype;
 
 if (dialog && opener) {
-  opener.setAttribute('aria-expanded', 'false');
-  if (!nativeCommands) {
-    opener.addEventListener('click', () => { if (!dialog.open) dialog.showModal(); });
-    closer?.addEventListener('click', () => dialog.close());
+  (window as Window & { __navReady?: boolean }).__navReady = true;
+  const nativeModal = typeof dialog.showModal === 'function';
+  const open = () => {
+    if (dialog.open) return;
+    if (nativeModal) { dialog.showModal(); return; }
+    dialog.classList.add('is-fallback');
+    dialog.setAttribute('open', '');
+    closer?.focus();
+  };
+  const close = () => {
+    if (nativeModal) { dialog.close(); return; }
+    dialog.removeAttribute('open');
+    dialog.classList.remove('is-fallback');
+    opener.focus();
+  };
+  if (!nativeCommands || !nativeModal) {
+    opener.addEventListener('click', open);
+    closer?.addEventListener('click', close);
   }
+  if (!nativeModal) addEventListener('keydown', (e) => { if (e.key === 'Escape' && dialog.open) close(); });
+  // Arriving with #site-nav in the URL (e.g. from the no-JS fallback): use the proper menu instead.
+  if (location.hash === '#site-nav') { history.replaceState(null, '', location.pathname + location.search); open(); }
+
   // Keep the icon-only trigger's name in step with the dialog: "Open menu" / "Close menu".
+  opener.setAttribute('aria-expanded', 'false');
   const sync = () => {
     const label = dialog.open ? opener.dataset.closeLabel! : opener.dataset.openLabel!;
     opener.setAttribute('aria-expanded', String(dialog.open));
@@ -33,8 +55,9 @@ if (dialog && opener) {
     a.addEventListener('pointerenter', show);
   });
 }
-// Language popover: native popover handles open/close, light dismiss and Escape; Chromium does not
-// expose the expanded state on the invoker, so mirror it explicitly.
+
+// Language popover (Phase 2): native popover handles open/close, light dismiss and Escape; Chromium does
+// not expose the expanded state on the invoker, so mirror it explicitly.
 const langButton = document.querySelector<HTMLButtonElement>('.lang-button');
 const langMenu = document.querySelector<HTMLElement>('#lang-menu');
 if (langButton && langMenu) {

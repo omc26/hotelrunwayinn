@@ -25,13 +25,18 @@ brief only when whole-project context is needed.
 - **Validation status** (brief §17):
   - Hindi search: partially tested in Chromium, using Pagefind's `exactDiacritics`. Final Hindi
     search quality stays unverified until Phase 2 testing with real content.
-  - Native menu, dialog and dropdown keyboard interactions passed Chromium testing.
-  - Outstanding: Safari, Firefox and real screen-reader accessibility testing. Never assume native
-    APIs alone meet every interaction requirement.
+  - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
+    behaviour is still unverified.
+  - Latest results: prototype checks 86/86 (English-only, twice) and 100/100 (Phase 2); QA suite
+    64/64 (English-only, twice) and 78/78 (Phase 2). Chromium only.
+  - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
+    versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
+  - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and
+    live GitHub Pages routing checks. Never assume native APIs alone meet every interaction requirement.
   - Still to be tested before choosing: the gallery lightbox, PhotoSwipe compared against a custom
     native-dialog lightbox.
 - **Production implementation has NOT started.** Only the owner-approved technical proof of concept
-  exists, on branch `claude/ri-astro-poc`, with neutral placeholders. Do not add dependencies, build
+  exists, on branch `claude/ri-astro-poc`, with the real logo and placeholder content. Do not add dependencies, build
   real pages or add real content until the owner explicitly says to begin.
 - Using `/pick-ui-library` or `/oil-ui` produces advice only. It is never a stack decision.
 - WebMCP/OpenAPI agent actions are **Phase 2 only**, and only after a real booking backend exists
@@ -58,10 +63,30 @@ tracking, leading and hierarchy rules to Montserrat instead.
   review counts, hours, menus, amenities, policies, awards, testimonials or imagery. Label each fact
   Confirmed, *Verify* or TBC, and use a visible `[TBC: …]` placeholder for anything unresolved.
   When sources disagree, flag the discrepancy rather than choosing.
-- **Logo:** the original RI logo, completely unchanged.
+- **Logo:** the original RI logo, completely unchanged. The master JPEG is never modified; responsive
+  copies and favicons are scaled from it without cropping, recolouring or distortion. Favicons keep
+  the complete logo, even at 16px.
 - **Type:** Montserrat for Latin script. The Devanagari companion font is TBC.
-- **Colour:** only colours sampled from the logo, plus white. Never invent hex values.
-- **Imagery:** only genuine, owner-approved RI media from the Google Business Profile.
+- **Colour:** only colours sampled from the logo, plus white. Approved: charcoal `#2B2A28`, champagne
+  gold `#D7B56D`; others TBC. Never invent hex values.
+- **Imagery:** only genuine, owner-approved RI media from the Google Business Profile. Full rules:
+  brief §2 Photography policy and §6 Explore Varanasi imagery policy.
+  - **RI photographs:** AI-assisted post-production is allowed (exposure, white balance, colour
+    grading, contrast, noise reduction, sharpening, perspective correction, straightening,
+    cropping, careful upscaling, non-deceptive retouching). Never invent facilities, furniture,
+    views, architectural features, backgrounds or amenities, materially change rooms or venues,
+    or mislead about the guest experience.
+  - **Originals and derivatives:** preserve every original, unedited RI photograph; never
+    overwrite, replace or discard it. Save every AI-assisted or manually edited photograph as a
+    separate derivative, distinguishable by clear filenames or documented references. These rules
+    apply to RI-owned photographs and never replace owner approval.
+  - **Explore Varanasi only:** properly licensed, genuine external photographs of real places,
+    with a per-image record (source URL, creator, licence type, attribution requirements, proof of
+    licence). RI's own photography first; never unlicensed; never AI-generated or AI-reconstructed
+    (including licensed AI stock); ordinary editing only if it does not misrepresent the location;
+    never implying the image depicts RI or its events.
+  - **Other hotels' photographs:** study for composition, lighting, colour and presentation only.
+    Never copy them or imply their facilities belong to RI.
 - **Prices:** no accommodation tariffs, room rates, starting prices or discounts. Approved Simply
   Benares and Satvik Bhoj menu prices may appear when sourced from the current approved menus.
 - **Room sizes:** approximate area ranges only. These are source-derived and must be verified

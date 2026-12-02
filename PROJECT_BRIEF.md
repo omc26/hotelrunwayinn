@@ -21,6 +21,10 @@ everything else.
 
 - **Logo:** the original RI logo, completely unchanged. Do not redraw, recolour, re-typeset, crop,
   distort, add effects to, or approximate it with text or SVG.
+- **Logo files (confirmed):** the supplied JPEG (`src/assets/brand/ri-logo-master.jpg`) is the master
+  and stays byte-for-byte unchanged; the build checks its checksum. Responsive copies and favicons are
+  generated from it by proportional scaling only: no cropping, recolouring or distortion.
+  **Favicons show the complete logo at every size, including 16px.** Never crop to the monogram.
 - **Typography (Latin script): Montserrat throughout.** Headings use SemiBold/Bold, body Regular,
   navigation Medium, buttons SemiBold.
 - **Hindi (Devanagari):** use a compatible Devanagari companion font, chosen after visual testing
@@ -29,8 +33,38 @@ everything else.
   palette is black/charcoal, champagne gold and red. **Do not invent hex values.** Sample them from
   the original file, then record them here as tokens. Every text/background pair must meet
   WCAG 2.2 AA contrast.
+  - **Approved tokens:** charcoal `#2B2A28` and champagne gold `#D7B56D`. Other tokens (e.g. red)
+    remain TBC (§16).
 - **Imagery:** genuine, owner-approved RI photographs and videos from RI's Google Business Profile
-  only. No AI-generated, stock-as-RI or otherwise fabricated hotel imagery.
+  only. No AI-generated, stock-as-RI or otherwise fabricated hotel imagery. **Sole exception:**
+  properly licensed external Varanasi photography in the Explore Varanasi section, under the
+  Explore Varanasi imagery policy (§6). The full photography policy follows.
+
+### Photography policy (confirmed)
+
+1. **Hotel Runway Inn photographs: AI-assisted post-production and professional optimisation are
+   permitted.** The aim is to make genuine hotel photographs look professionally produced while
+   preserving the actual property and its features.
+   - **Permitted:** exposure, white balance, colour grading, contrast, noise reduction, sharpening,
+     perspective correction, straightening, cropping, careful upscaling and non-deceptive
+     retouching.
+   - **Prohibited:** generating or inventing facilities, furniture, views, architectural
+     features, backgrounds or amenities; materially changing the appearance of rooms or venues;
+     or creating a misleading impression of what guests will experience.
+   - **Originals:** preserve every original, unedited RI photograph. Never overwrite, replace or
+     discard the original.
+   - **Derivatives:** save every AI-assisted or manually edited photograph as a separate
+     derivative. Keep the original and the derivative distinguishable, with clear filenames or
+     documented references.
+   - These rules apply to RI-owned photographs. They do not grant permission to use any
+     photograph without owner approval.
+2. **External Varanasi photography:** properly licensed genuine photographs are permitted **only**
+   in Explore Varanasi, under the Explore Varanasi imagery policy (§6), including its source and
+   licence-record requirements. AI-generated or AI-reconstructed destination photographs remain
+   prohibited.
+3. **Visual references:** professional hotel photographs from other properties may be studied for
+   composition, lighting, colour treatment and presentation. **Never copy their photographs or
+   imply that their facilities belong to RI.**
 
 ## 3. Approved design references (confirmed)
 
@@ -66,18 +100,30 @@ assets.** RI's brand rules (§2) always apply.
     accessible label (`aria-label`) changes with the menu state: "Open menu" when closed, "Close menu"
     when open. No visible text label and no tooltip (no `title` attribute). It keeps full keyboard
     support and a visible focus indicator.
+  - **Header and logo size (confirmed):** the whole logo, never cropped.
+
+    | Screen width | Header height | Logo height |
+    |---|---|---|
+    | Desktop (1024px and up) | 120px | 104px |
+    | Tablet (640–1023px) | 104px | 88px |
+    | Mobile (below 640px) | 88px | 72px |
 - **Desktop menu:** full-screen black overlay with white typography, champagne details, and a
-  contextual image preview on the right.
+  contextual image preview on the right. The current page's link is underlined in champagne gold
+  (`#D7B56D`, confirmed).
 - **Mobile menu:** image-led, with a photograph above and subpage links below.
 - **Search:** site-wide search covering rooms, restaurants, menu items, facilities and general
   information, in both English and Hindi. Search is accessible **only inside the navigation menu**.
+- **404 page (confirmed):** a custom page for unknown URLs at any depth under `/hotelrunwayinn/`, with
+  the standard header and menu and one clear "Go to the homepage" link (§17, URL convention).
 - **Footer:** normal and understated. It holds the logo, navigation, contact details, address, Google
   Maps directions, MMT, Booking.com and legal links. **No closing booking banner or section** anywhere.
 
 ## 5. Loading, motion and media (confirmed)
 
-- **Loader:** a black screen with the unchanged RI logo centred. No text, percentage or horizontal
-  bar. A radial champagne-gold indicator reflects **actual** asset readiness, never a fake timer.
+- **Loader:** a charcoal (`#2B2A28`) screen with the unchanged RI logo centred; the charcoal matches
+  the logo's own background so it blends seamlessly. No text, percentage or horizontal bar. A
+  restrained radial champagne-gold (`#D7B56D`) indicator, secondary to the logo, reflects **actual**
+  asset readiness, never a fake timer.
 - The page becomes usable before the animation finishes.
 - **The loading overlay must not block interaction once the page is usable.** While the logo
   transition finishes, the overlay must not intercept pointer, touch, scroll or keyboard input. It
@@ -132,6 +178,22 @@ assets.** RI's brand rules (§2) always apply.
 6. Explore Varanasi with subtle parallax. Purvanchal is secondary. Travel Zone is introduced within
    this section, not as its own homepage section.
 7. Normal footer.
+
+### Explore Varanasi imagery policy (confirmed)
+- **External Varanasi photography is permitted if it is properly licensed.**
+- Keep a record for **every** external image, containing:
+  - Source URL
+  - Creator
+  - Licence type
+  - Attribution requirements
+  - Proof of licence
+- **Prioritise Hotel Runway Inn's own photography** where it is relevant.
+- **Never use unlicensed images.**
+- **Only genuine photographs of real places.** AI-generated and AI-reconstructed photography is
+  prohibited, including commercially licensed AI stock images.
+- Ordinary photographic editing, colour correction and image optimisation are permitted, provided
+  they do not misrepresent the location.
+- **Never imply that an external photograph depicts Hotel Runway Inn or its events.**
 
 ### Rooms & Suites
 - One page with an accordion. Opening one room closes the one previously open.
@@ -361,6 +423,26 @@ Format: date — decision.
   static "ENG" indicator in the header. Phase 2 introduces complete Hindi support, with a single
   dropdown showing ENG or हिन्दी. Incomplete Hindi content is never published. The URL structure
   (`/` and `/hi/`) from the architecture decision is kept for Phase 2.
+- **2026-12-02** — **Brand and header specifications approved:** charcoal `#2B2A28` and champagne gold
+  `#D7B56D` (loader background; loading indicator and active navigation underline); responsive header
+  and logo sizes (§4); logo master unchanged, with copies and complete-logo favicons generated from
+  it (§2).
+- **2026-12-02** — **Explore Varanasi imagery policy:** properly licensed external Varanasi
+  photography is permitted, with a per-image record (source URL, creator, licence type,
+  attribution requirements, proof of licence). RI's own photography takes priority where relevant.
+  Unlicensed images are never used, and external photographs never imply they depict RI or its
+  events (§2, §6).
+- **2026-12-02** — **Photography policy (§2):** AI-assisted post-production and professional
+  optimisation of genuine RI photographs are permitted, provided the actual property and its
+  features are preserved and nothing is invented, materially changed or misleading. External
+  Varanasi photography stays limited to Explore Varanasi, licensed, genuine and non-AI (§6). Other
+  hotels' photographs may be studied as visual references only, never copied or presented as RI.
+- **2026-12-02** — **Photography policy, originals and derivatives (§2):** every original,
+  unedited RI photograph is preserved and never overwritten, replaced or discarded. Every
+  AI-assisted or manually edited photograph is saved as a separate, distinguishable derivative
+  (clear filenames or documented references). These rules apply to RI-owned photographs and do not
+  grant permission to use any photograph without owner approval. The restrictions on misleading
+  edits and invented property features are unchanged.
 
 ## 16. Unresolved items (TBC)
 
@@ -371,7 +453,8 @@ Format: date — decision.
 3. **Production domain** and the redirect method for production migration. The GitHub Pages
    build method is resolved: GitHub Actions (§15).
 4. **Devanagari companion font** (Phase 2). Chosen after visual testing.
-5. **Colour hex tokens.** To be sampled from the original logo file, which must be supplied to the repo.
+5. **Remaining colour tokens.** Charcoal `#2B2A28` and champagne gold `#D7B56D` are approved (§2).
+   Red and any other tokens are still to be confirmed, ideally from a vector original of the logo.
 6. **Junior Family Suite category name.**
 7. **Airport walking distance and route.**
 8. **Simply Benares hours.** Check against current official information.
@@ -388,20 +471,66 @@ Format: date — decision.
 17. **Hotel check-in and check-out times.**
 18. **Exact Aqua Lounge enquiry form fields**, and any response-time commitment.
 19. **Phase 2 Hindi timing**, and who translates and approves the Hindi content.
+20. ~~Explore Varanasi imagery source and licensing.~~ **Resolved 2026-12-02:** properly licensed
+    external photography permitted, under the Explore Varanasi imagery policy (§6, §15).
 
 ## 17. Technical POC validation
 
-The proof of concept is on branch `claude/ri-astro-poc`, with neutral placeholders only.
+The proof of concept is on branch `claude/ri-astro-poc`. It uses the real RI logo; all other
+content is placeholder.
 
-| Build | Result |
-|---|---|
-| English-only (Phase 1) | 72/72 automated checks passed, on two runs |
-| With Hindi enabled (Phase 2) | 86/86 automated checks passed, on two runs |
+| Suite | English-only (Phase 1) | Hindi enabled (Phase 2) |
+|---|---|---|
+| Prototype checks (`npm run test:poc`) | 86/86, on two runs | 100/100 |
+| Quality and accessibility (`npm run test:qa`) | 64/64, on two runs | 78/78 |
 
-- **Tested:** Chromium only, on desktop and on an emulated iPhone 13.
-- **Outstanding:**
-  - Safari and Firefox testing, including on a real iPhone.
-  - Real screen-reader testing (VoiceOver, TalkBack, NVDA).
+- **Covered:** responsive layout (320px–1920px, including landscape phone and tablet), keyboard
+  navigation and focus, reduced motion, loader fallbacks (JavaScript disabled or delayed, slow CPU,
+  failed or stalled animation, loader script failure), menu fallbacks for older browsers (emulated in
+  Chromium), the custom 404 page, the URL convention, and GitHub Pages paths under `/hotelrunwayinn/`.
+- **Fixed and covered by regression tests:** the loader could stay on screen if animation failed or
+  stalled (now an automatic static fallback with a 6-second ceiling); on landscape phones the menu
+  preview pushed every link out of view (preview height now capped); without JavaScript, or where the
+  scripts cannot run, the menu button did nothing in browsers without `command` support (now layered
+  fallbacks, see Browser support).
+- **Tested:** Chromium only, on desktop and emulated phones and tablets.
+- **Outstanding (untested):**
+  - Firefox and Safari/WebKit.
+  - Real devices (iPhone, Android, iPad).
+  - Real screen-reader testing (VoiceOver, TalkBack, NVDA), including the native menu dialog and
+    the Phase 2 language dropdown. Keyboard behaviour passed in Chromium; screen-reader behaviour is
+    unverified.
+  - Live GitHub Pages routing (see URL convention below).
+- **Still to decide before production:** real content (§16), the Montserrat and Devanagari fonts,
+  colour tokens beyond charcoal and gold (the menu, search and preview panels still use prototype
+  greys), and the gallery lightbox (PhotoSwipe or custom).
+
+### Browser support (from MDN browser-compat-data 8.1.11; only Chromium actually tested)
+
+| Feature | Chrome | Firefox | Safari / iOS | Without it |
+|---|---|---|---|---|
+| Built JavaScript (Vite baseline target) | 111 | 114 | 16.4 | Inline safety net opens the menu via `#site-nav`; loader clears itself |
+| `<dialog>` `showModal()` | 37 | 98 | 15.4 | Menu shown as a non-modal full-screen layer; Escape still closes it |
+| Button `command` / `commandfor` | 135 | 144 | 26.2 | Script opens the menu instead; without JavaScript a link opens it (`:target`) |
+| Popover API (Phase 2 language menu) | 114 | 125 | 17 | ENG / हिन्दी links shown inline in the header (CSS fallback, not yet tested in a real older browser) |
+| `<details name>` exclusive accordion | 120 | 130 | 17.2 | Script closes the other items |
+| `svh` units | 108 | 101 | 15.4 | `vh` fallback |
+| `@starting-style`, `transition-behavior` | 117 | 129 | 17.4–17.5 | Menu appears without the fade |
+| Cross-document view transitions | 126 | 162 | 18.2 | Normal page loads |
+
+**Full experience:** Chrome 135, Firefox 144 and Safari 26.2 or later. **Fully usable**, with the
+fallbacks above: Chrome 111, Firefox 114 and Safari 16.4 or later. **Without JavaScript:** content,
+menu (link fallback), accordion and the 404 page all work; search is hidden.
+
+### URL convention
+
+- Every internal link is base-absolute with a trailing slash (`/hotelrunwayinn/…/`). No relative links.
+- Canonical and `hreflang` URLs are absolute: `https://omc26.github.io/hotelrunwayinn/…/`.
+- Custom `404.html` for unknown URLs at any depth, with a link to the homepage. It has no loader, no
+  canonical and is excluded from search.
+- **Needs the live Pages deployment to confirm:** that GitHub serves the custom 404 for the project
+  path, that `/hotelrunwayinn/sample` (no slash) redirects to `/sample/`, and the final canonical
+  host once the production domain is chosen (§16).
 - **Hindi search trade-off:** Pagefind runs with `exactDiacritics` enabled. Without it, Hindi vowel
   signs are ignored and searches over-match (for example, "सैर" also matched "सारी"). With it,
   results are precise, but inflected forms no longer match: "पुस्तकें" does not find "पुस्तकों".
