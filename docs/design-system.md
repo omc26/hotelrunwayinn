@@ -37,7 +37,8 @@ Unlayered CSS (the inline `<noscript>` menu fallback in `BaseLayout.astro`) wins
 | `--ri-charcoal` | `#2B2A28` | **Approved** | Loader background (matches the logo), text on gold |
 | `--ri-gold` | `#D7B56D` | **Approved** | Loading indicator, active navigation underline, accents |
 | `--ri-white` | `#FFFFFF` | **Approved** | Text on charcoal or black, focus ring |
-| `--provisional-*` | the POC greys and alpha values | **Not approved** | Page background, body and secondary text, menu overlay, lines, scrims (see below) |
+| `--ri-black` | `#000000` | **Approved** (owner, Step 2) | Full-screen menu overlay **only** (brief §4), via `--color-overlay` |
+| `--provisional-*` | the POC greys and alpha values | **Not approved** | Page background, body and secondary text, lines, scrims (see below) |
 
 Components use the **semantic** `--color-*` tokens only (for example `--color-text` or `--color-accent`),
 never the primitives. Each semantic token points to an approved primitive where one exists; otherwise it
@@ -53,7 +54,6 @@ because choosing replacements is the owner's decision:
 | `--provisional-text` | `#f2f2f2` | Body text |
 | `--provisional-muted` | `#b5b5b5` | Secondary text |
 | `--provisional-raised` | `#1c1c1c` | Popover surface |
-| `--provisional-black` | `#000` | Menu overlay (brief §4 asks for black; black is not a sampled token) |
 | `--provisional-field` | `#151515` | Search field |
 | `--provisional-preview-a/-b` | `#2b2b2b`, `#474747` | Menu preview placeholders (until real photos) |
 | `--provisional-line-*`, `--provisional-hover` | white at 12–40% | Hairlines, borders, hover wash |
@@ -120,7 +120,7 @@ visitor's text size and zoom.
 - **Full-bleed imagery** sits outside `.container`. Never use `100vw`, which overflows wherever a classic
   scrollbar takes up width.
 - **Header and logo sizes are owner-approved** (brief §4): 88/72px mobile, 104/88px tablet, 120/104px desktop.
-  The header is not yet aligned to `--gutter`: that is part of the Step 2 shared structure.
+  The header, footer and containers all align to `--gutter`.
 
 ## Shape, focus and touch
 
@@ -151,6 +151,59 @@ visitor's text size and zoom.
   does not autoplay.
 - Browsers without `linear()` (before Safari 17.2) fall back to `ease` because the token is invalid at computed
   time. Nothing breaks.
+
+## Shared structure (Step 2)
+
+All pages share one header, menu and footer, driven by `src/site/navigation.ts` (the seven pages and the
+three legal pages, with their permanent URLs).
+
+**Header** (`SiteHeader.astro`, `src/scripts/header.ts`)
+
+- *Overlay* state, only on pages that open with full-bleed imagery (`overlayHeader`; currently the homepage,
+  and Aqua Lounge once its opening photograph exists). At the top of the page the header is transparent,
+  with a legibility scrim (provisional colour). Once the page scrolls it becomes charcoal `#2B2A28`, which
+  joins the logo's own background seamlessly.
+- *Solid* state everywhere else: charcoal from the start.
+- The charcoal surface is a `::before` layer that fades by opacity over `--dur-short`, with no fade under
+  reduced motion. The fade is enabled only after the first state is known, so a page never animates its
+  header on load.
+- **Fallbacks:** the overlay state is decided before first paint, and only where `IntersectionObserver`
+  exists. Without JavaScript, without that API, or with `prefers-reduced-transparency` or
+  `prefers-contrast: more`, the header stays charcoal.
+- `scroll-padding-top` keeps anchors and focused elements clear of the fixed header.
+- Controls, right to left: menu · Book a Stay · ENG.
+
+**Book a Stay** (`BookingMenu.astro`)
+
+- A native popover with the MakeMyTrip and Booking.com links, rendered from the fact registry. They open
+  in the same tab.
+- Below 400px the button reads "Book"; its accessible name stays "Book a Stay" (WCAG 2.5.3: the visible
+  label is part of the name). The target is 44px.
+- Keyboard: Enter/Space opens it, Tab enters it, Escape closes it and returns focus. `aria-expanded` is
+  mirrored on the button. Opening the menu closes it.
+- Browsers without the Popover API get a plain link to the footer's booking links (`#booking`).
+
+**Menu** (`NavDialog.astro`)
+
+- Full-screen black overlay with the seven page links in brief order. The current page is underlined in
+  gold. Site search stays inside the menu.
+- Contextual preview: one frame per page, stacked, cross-fading on keyboard focus and on mouse/trackpad
+  hover only. It swaps instantly under reduced motion.
+- Frames show **owner-approved RI photographs only** (`preview` in `navigation.ts`, through `getPhoto`),
+  loaded lazily when the menu opens. Until a page has one, its frame is a neutral placeholder showing the
+  page name: never stock or AI imagery.
+- Desktop: links left, preview right. Mobile: preview above the links.
+
+**Footer** (`SiteFooter.astro`)
+
+- Normal and understated, holding:
+  - the logo (a faithful copy, hidden only while the loader runs, so two logos are never on screen during
+    the transition);
+  - the address, with the street address and Google Maps directions shown as visible TBC;
+  - contacts: main mobile, WhatsApp, both landlines and both emails, all from the registry. Manager
+    Operations is reserved for Location & Contact;
+  - Explore (the seven pages), Book a Stay (`#booking`) and the legal links.
+- No copyright line until the legal entity is verified, and no booking banner.
 
 ## Component conventions
 

@@ -1,0 +1,73 @@
+---
+// Site footer (brief §4): normal and understated. Logo, navigation, contact details, address, Google Maps
+// directions, MakeMyTrip, Booking.com and legal links. Owner decisions (Step 2): footer contacts are the main
+// mobile, WhatsApp, both landlines and both emails (Manager Operations stays on Location & Contact); no
+// copyright line until the legal entity is verified (§16.2). No booking banner or closing section.
+// Every factual detail comes from the fact registry: Verify/TBC items stay visibly marked on staging and
+// block a production build.
+import Fact from './Fact.astro';
+import { t, type Lang } from '../i18n';
+import { mainPages, legalPages } from '../site/navigation';
+import { pageHref } from '../site/links';
+import { requireConfirmed } from '../facts';
+import logo from '../assets/brand/logo-derivatives.json';
+
+interface Props { lang: Lang; path: string | null }
+const { lang, path } = Astro.props;
+// Footer labels: Hindi wording is TBC (Phase 2), so they stay in English, marked as such.
+const s = t.en;
+const langAttr = lang === 'en' ? undefined : 'en';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+// The two smallest faithful copies of the unmodified logo master (1x and 2x at the footer size).
+const [small, medium] = logo.files;
+const name = requireConfirmed('hotel.name');
+const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang, p.route), current: p.route === path });
+---
+<footer class="site-footer" data-pagefind-ignore lang={langAttr}>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <img class="footer-logo" src={`${base}brand/derived/${small.name}`} srcset={`${base}brand/derived/${small.name} 1x, ${base}brand/derived/${medium.name} 2x`}
+        alt={name} width={small.width} height={small.height} loading="lazy" decoding="async" />
+      <address class="footer-address">
+        <h2 class="footer-heading">{s.address}</h2>
+        <p><Fact id="hotel.streetAddress" /></p>
+        <p><Fact id="hotel.locality" /></p>
+        <p><Fact id="location.mapsDirections" /></p>
+      </address>
+    </div>
+
+    <section class="footer-section" aria-labelledby="footer-contact">
+      <h2 class="footer-heading" id="footer-contact">{s.contact}</h2>
+      <dl class="footer-contacts">
+        <div><dt>{s.mobile}</dt><dd><Fact id="contact.mobile" /></dd></div>
+        <div><dt>{s.whatsapp}</dt><dd><Fact id="contact.whatsapp" /></dd></div>
+        <div><dt>{s.landline}</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
+        <div><dt>{s.email}</dt><dd><Fact id="contact.emailGeneral" /></dd></div>
+        <div><dt>{s.reservations}</dt><dd><Fact id="contact.emailReservations" /></dd></div>
+      </dl>
+    </section>
+
+    <nav class="footer-section" aria-labelledby="footer-explore">
+      <h2 class="footer-heading" id="footer-explore">{s.explore}</h2>
+      <ul class="footer-links" role="list">
+        {mainPages.map(link).map((p) => <li><a href={p.href} lang={p.lang} aria-current={p.current ? 'page' : undefined}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <section class="footer-section" id="booking" aria-labelledby="footer-book">
+      <h2 class="footer-heading" id="footer-book">{s.bookStay}</h2>
+      <ul class="footer-links" role="list">
+        <li><Fact id="booking.makeMyTrip" /></li>
+        <li><Fact id="booking.bookingCom" /></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="container footer-legal">
+    <nav aria-label={s.legalNav}>
+      <ul class="footer-legal-links" role="list">
+        {legalPages.map(link).map((p) => <li><a href={p.href} lang={p.lang} aria-current={p.current ? 'page' : undefined}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>

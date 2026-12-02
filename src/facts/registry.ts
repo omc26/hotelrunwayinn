@@ -38,6 +38,10 @@ export const facts = {
   // ---------- Location (brief §6 Location & Contact) ----------
   'location.airportWalkable': { status: 'confirmed', label: 'Airport proximity', value: 'The airport is within walking distance.', source: 'PROJECT_BRIEF.md §6 Location & Contact' },
   'location.airportWalkDistance': { status: 'tbc', label: 'Walking distance and route to the airport', source: 'PROJECT_BRIEF.md §6, §16.7' },
+  'location.mapsDirections': {
+    status: 'tbc', label: 'Google Maps directions', source: 'PROJECT_BRIEF.md §4 Footer, §7, §16.13',
+    note: 'Needs the verified address or the official Google Business Profile place link. A plain link only: no map embed in the footer (§11).',
+  },
 
   // ---------- Rooms & Suites (brief §6; areas are approximate ranges only, never length × width) ----------
   'room.premiumEconomy.name': { status: 'confirmed', label: 'Room category', value: 'Premium Economy', source: 'PROJECT_BRIEF.md §6 Rooms & Suites' },

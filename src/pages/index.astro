@@ -1,13 +1,18 @@
 ---
+// Homepage shell. Its content (brief §6 Homepage) is Step 3. Until then: the neutral placeholder hero (a
+// labelled graphic, not a photograph; the hero imagery is TBC, §16.10), the confirmed hotel name as the
+// heading, and a visible TBC marker. Indexable on staging; refused by the production release gate.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import Tbc from '../components/Tbc.astro';
+import { requireConfirmed } from '../facts';
+
+const name = requireConfirmed('hotel.name');
+const locality = requireConfirmed('hotel.locality');
 ---
-<BaseLayout lang="en" path="" content="placeholder" title="POC home (placeholder)" description="Placeholder page for the technical proof of concept.">
-  <Hero lang="en" heading="Placeholder heading" lede="Neutral placeholder text for the technical proof of concept." />
-  <div class="content">
-    <h2>Search test content</h2>
-    <p>This paragraph exists only to test search. It mentions a quiet garden, a lantern and a library with many books.</p>
-    <p><a href={getRelativeLocaleUrl('en', 'sample/')}>Go to the sample page</a></p>
+<BaseLayout lang="en" path="" kind="shell" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}.`}>
+  <Hero lang="en" heading={name} />
+  <div class="page-shell-body container">
+    <p><Tbc label="Page content" /></p>
   </div>
 </BaseLayout>

@@ -1,9 +1,12 @@
 ---
-import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../i18n';
 import NavDialog from '../components/NavDialog.astro';
 import SiteFonts from '../components/SiteFonts.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { hindiEnabled, siteStage } from '../site.config';
+import { hindiRoutes } from '../site/navigation';
 import logo from '../assets/brand/logo-derivatives.json';
 import '../styles/global.css';
 
@@ -16,26 +19,27 @@ interface Props {
   /** false: no loading screen (e.g. the 404 page gets the visitor straight to the way out). */
   loader?: boolean;
   /**
-   * 'placeholder' marks a proof-of-concept fixture page with no real RI content: it is kept out of search
-   * engines and can never ship in a production build (scripts/check-release.mjs). Real pages omit this
-   * and are indexable on staging too (brief §9: no noindex just to keep staging out of search engines).
+   * What kind of page this is. Content status and indexing are separate decisions (owner, Step 2):
+   * - 'page' (default): a finished site page.
+   * - 'shell': a real site URL whose content is still TBC. Indexable on staging like every real page
+   *   (brief §9), but a production build refuses it (scripts/check-release.mjs).
+   * - 'fixture': a temporary test page with no RI content (e.g. /sample/). noindex, and refused in production.
    */
-  content?: 'real' | 'placeholder';
+  kind?: 'page' | 'shell' | 'fixture';
+  /** The page opens with full-bleed imagery, so the header starts transparent over it (brief §4). */
+  overlayHeader?: boolean;
 }
 
-const { lang, title, description, path, loader = true, content = 'real' } = Astro.props;
+const { lang, title, description, path, loader = true, kind = 'page', overlayHeader = false } = Astro.props;
 const indexable = path !== null; // 404: no canonical, no hreflang, not in the search index
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const canonical = indexable ? getAbsoluteLocaleUrl(lang, path) : null;
-const alternates = indexable ? { en: getAbsoluteLocaleUrl('en', path), hi: getAbsoluteLocaleUrl('hi', path) } : null;
-const homeUrl = getRelativeLocaleUrl(lang, '');
-// Faithful display copies of the unmodified master (scripts/logo-derivatives.mjs).
-// sizes = the logo's largest on-screen width, at the loader centre: min(70vmin, 360px) × 0.5 × (1789/2000).
+// hreflang only where both language versions exist (Phase 2 test builds; brief §9).
+const alternates = indexable && hindiRoutes.has(path) ? { en: getAbsoluteLocaleUrl('en', path), hi: getAbsoluteLocaleUrl('hi', path) } : null;
+// Same faithful logo copies as the header (preloaded: the loader shows the logo first).
 const logoSrcset = logo.files.map((f) => `${base}brand/derived/${f.name} ${f.width}w`).join(', ');
 const logoSizes = 'min(31.3vmin, 161px)';
-const logoFallback = `${base}brand/derived/${logo.files[2].name}`;
-const otherLangs: Lang[] = ['en', 'hi'];
 ---
 <!doctype html>
 <html lang={lang} data-stage={siteStage} data-no-loader={loader ? undefined : ''}>
@@ -45,9 +49,9 @@ const otherLangs: Lang[] = ['en', 'hi'];
     <title>{title}</title>
     <meta name="description" content={description} />
     <SiteFonts />
-    {/* Indexable by default, staging included (brief §9). Only placeholder fixtures and the 404 page opt out. */}
-    {(content === 'placeholder' || !indexable) && <meta name="robots" content="noindex" />}
-    {content === 'placeholder' && <meta name="ri-content" content="placeholder" />}
+    {/* Indexable on every stage, shells included (brief §9). Only test fixtures and the 404 page opt out. */}
+    {(kind === 'fixture' || !indexable) && <meta name="robots" content="noindex" />}
+    {kind !== 'page' && <meta name="ri-content" content={kind} />}
     {canonical && <link rel="canonical" href={canonical} />}
     {hindiEnabled && alternates && (
       <>
@@ -79,6 +83,8 @@ const otherLangs: Lang[] = ['en', 'hi'];
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
+        // Header overlay state (src/scripts/header.ts) is decided before first paint, so it never flashes.
+        if ('IntersectionObserver' in window) d.classList.add('header-live');
         if (d.hasAttribute('data-no-loader')) return;
         var seen = false;
         try { seen = sessionStorage.getItem('poc-loader-seen') === '1'; } catch (e) {}
@@ -118,72 +124,7 @@ const otherLangs: Lang[] = ['en', 'hi'];
       </svg>
     </div>
 
-    <header class="site-header">
-      <a class="site-logo" href={homeUrl} aria-label={s.logoLabel}>
-        <img src={logoFallback} srcset={logoSrcset} sizes={logoSizes} alt="" width={logo.master.width} height={logo.master.height} fetchpriority="high" />
-      </a>
-      <div class="header-actions">
-        {/* Phase 2: the dropdown button shows the current language: ENG or हिन्दी. */}
-        {hindiEnabled ? (
-          <button class="lang-button" type="button" popovertarget="lang-menu" aria-label={`${s.language}: ${s.langName}`}>
-            {s.langShort}
-          </button>
-        ) : (
-          /* Phase 1: English only. Static text, not a control, so no dead selector is exposed. */
-          <span class="lang-indicator" lang="en">
-            <span aria-hidden="true">{t.en.langShort}</span>
-            <span class="visually-hidden">{t.en.language}: {t.en.langName}</span>
-          </span>
-        )}
-        {hindiEnabled && <div id="lang-menu" class="lang-menu" popover>
-          <ul role="list">
-            {otherLangs.map((l) => (
-              <li>
-                <a
-                  href={getRelativeLocaleUrl(l, path)}
-                  hreflang={l}
-                  lang={l}
-                  aria-current={l === lang ? 'true' : undefined}
-                >{t[l].langName}</a>
-              </li>
-            ))}
-          </ul>
-        </div>}
-        <!-- Icon-only trigger: accessible name "Open menu"/"Close menu" follows the dialog state; keyboard and focus are native to <button>. -->
-        <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-nav" commandfor="site-nav" command="show-modal"
-          aria-label={s.openMenu} data-open-label={s.openMenu} data-close-label={s.close}>
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        </button>
-        <noscript>
-          <a class="menu-link" href="#site-nav" aria-label={s.openMenu}>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-          </a>
-        </noscript>
-      </div>
-    </header>
-
-    <!-- Stage the single logo element at the loader centre before first paint (no duplicate logo is ever created). -->
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        if (!d.classList.contains('js-loading')) return;
-        var logo = document.querySelector('.site-logo');
-        var vw = innerWidth, vh = innerHeight;
-        var ring = Math.min(vw, vh) * 0.7;
-        if (ring > 360) ring = 360;
-        d.style.setProperty('--ring', ring + 'px');
-        if (d.classList.contains('rm') || !logo || !logo.animate) { d.classList.add('logo-staged'); return; }
-        var r = logo.getBoundingClientRect();
-        if (!r.width || !r.height) { d.classList.add('logo-staged'); return; }
-        var scale = (ring * 0.5) / r.height;
-        var dx = vw / 2 - (r.left + r.width / 2);
-        var dy = vh / 2 - (r.top + r.height / 2);
-        logo.style.transformOrigin = '50% 50%';
-        logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
-        window.__pocStage = { dx: dx, dy: dy, scale: scale };
-        d.classList.add('logo-staged');
-      })();
-    </script>
+    <SiteHeader lang={lang} path={path} overlay={overlayHeader} />
 
     <main id="main" data-pagefind-body={indexable ? '' : undefined}>
       <slot />
@@ -206,12 +147,11 @@ const otherLangs: Lang[] = ['en', 'hi'];
       })();
     </script>
 
-    <footer class="site-footer" data-pagefind-ignore>
-      <p>Proof of concept · placeholder content only</p>
-    </footer>
+    <SiteFooter lang={lang} path={path} />
 
     <script>
       import '../scripts/loader';
+      import '../scripts/header';
       import '../scripts/nav';
       import '../scripts/video';
       import '../scripts/accordion';

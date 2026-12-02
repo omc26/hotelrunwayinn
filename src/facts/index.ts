@@ -29,3 +29,11 @@ export function factText(value: FactValue, separator = ', '): string {
   if (Array.isArray(value)) return value.join(separator);
   return (value as { text: string }).text;
 }
+
+/** A Confirmed value as plain text, for places that cannot show a staging flag (<title>, meta, alt text).
+ *  Throws in every stage if the fact is not Confirmed, so unverified facts never appear there unmarked. */
+export function requireConfirmed(id: FactId): string {
+  const value = confirmedFact(id);
+  if (value === undefined) throw new Error(`Fact "${id}" is not Confirmed: it cannot be used in titles, meta tags or alt text`);
+  return factText(value);
+}

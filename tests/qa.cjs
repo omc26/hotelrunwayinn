@@ -135,7 +135,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           if (f.hidden || f.offscreen) obscured.push(f.id);
         }
         const header = order.slice(0, order.indexOf('menu-button') + 1).join(',');
-        check('2 Keyboard', `[${label}] /${r} tab order`, header === 'skip-link,site-logo,menu-button' || header === 'skip-link,site-logo,lang-button,menu-button', order.join(' → ')); // lang-button exists in Phase 2 only
+        check('2 Keyboard', `[${label}] /${r} tab order`, header === 'skip-link,site-logo,book-button,menu-button' || header === 'skip-link,site-logo,lang-button,book-button,menu-button', order.join(' → ')); // lang-button exists in Phase 2 only
         check('2 Keyboard', `[${label}] /${r} every focused element shows a visible focus ring`, noRing.length === 0, noRing.join(', ') || `${order.length} stops`);
         check('2 Keyboard', `[${label}] /${r} focus never hidden behind the fixed header (WCAG 2.4.11)`, obscured.length === 0, obscured.join(', ') || 'none hidden');
       }
@@ -238,7 +238,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
 
     // ---------- 4. Loading and fallbacks ----------
     const header = (page) => page.evaluate(() => {
-      const imgs = [...document.querySelectorAll('img[src*="/brand/"]')].filter((el) => { const r = el.getBoundingClientRect(); let n = el, op = 1; while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; op *= +cs.opacity; n = n.parentElement; } return r.width > 0 && op > 0.01; });
+      const imgs = [...document.querySelectorAll('img[src*="/brand/"]')].filter((el) => { const r = el.getBoundingClientRect(); let n = el, op = 1; while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; op *= +cs.opacity; n = n.parentElement; } return r.width > 0 && op > 0.01 && r.bottom > 0 && r.top < innerHeight; }); // on screen only (footer logo below the fold)
       const r = document.querySelector('.site-logo').getBoundingClientRect();
       return { logos: imgs.length, top: Math.round(r.top), left: Math.round(r.left), loading: document.documentElement.classList.contains('js-loading'), overlay: getComputedStyle(document.querySelector('.loader')).display };
     });
@@ -461,6 +461,160 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const offsite = fontRequests.filter((r) => !r.url.startsWith(`${ORIGIN}/hotelrunwayinn/_astro/fonts/`) || !(r.status < 400)); // 304 = revalidated from cache
       check('6 Typography', 'every font request is self-hosted under the base and succeeds', fontRequests.length > 0 && offsite.length === 0, `${fontRequests.length} font requests${offsite.length ? '; bad: ' + JSON.stringify(offsite) : ''}`);
       await ctx.close();
+    }
+
+    // ---------- 7. Shared structure (Step 2): header states, Book a Stay, menu previews, footer ----------
+    {
+      const { facts } = await import(path.resolve('src/facts/registry.ts'));
+      const CHARCOAL = 'rgb(43, 42, 40)';
+      const surface = (page) => page.evaluate(() => { const cs = getComputedStyle(document.querySelector('.site-header'), '::before'); return { opacity: cs.opacity, bg: cs.backgroundColor, duration: cs.transitionDuration }; });
+      const open = async (ctx, u) => { const p = await ctx.newPage(); await p.goto(BASE + u, { waitUntil: 'load' }); await seen(p); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(150); return p; };
+
+      // 7a. Header states.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      let page = await open(ctx, FX.overlayHeaderPages[0]);
+      const top = await surface(page);
+      await page.mouse.wheel(0, 300);
+      await page.waitForTimeout(500);
+      const scrolled = await surface(page);
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.waitForTimeout(500);
+      const back = await surface(page);
+      check('7 Shared structure', 'overlay header: transparent at the top of the hero, charcoal #2B2A28 after scrolling, transparent again at the top', top.opacity === '0' && scrolled.opacity === '1' && scrolled.bg === CHARCOAL && back.opacity === '0', JSON.stringify({ top, scrolled, back }));
+      const solid = [];
+      for (const r of FX.mainPages.filter((x) => !FX.overlayHeaderPages.includes(x))) {
+        await page.goto(BASE + r, { waitUntil: 'load' });
+        const st = await surface(page);
+        if (st.opacity !== '1' || st.bg !== CHARCOAL) solid.push(`/${r}: ${JSON.stringify(st)}`);
+      }
+      check('7 Shared structure', 'every other page starts with the charcoal header (Aqua Lounge until its opening photograph exists)', solid.length === 0, solid.join('; ') || `${FX.mainPages.length - FX.overlayHeaderPages.length} pages charcoal`);
+      const gutters = [];
+      for (const [w, g] of [[375, 16], [800, 24], [1440, 32]]) {
+        await page.setViewportSize({ width: w, height: 900 });
+        const left = await page.$eval('.site-logo', (e) => Math.round(e.getBoundingClientRect().left));
+        const right = await page.$eval('.menu-button', (e) => Math.round(innerWidth - e.getBoundingClientRect().right));
+        if (left !== g || right !== g) gutters.push(`${w}px: logo ${left}, menu ${right}, expected ${g}`);
+      }
+      check('7 Shared structure', 'header aligned to the page gutter (16 / 24 / 32px)', gutters.length === 0, gutters.join('; ') || 'aligned');
+      await ctx.close();
+      for (const [name, opts, fn] of [
+        ['JavaScript disabled', { javaScriptEnabled: false }, null],
+        ['prefers-contrast: more', {}, (p) => p.emulateMedia({ contrast: 'more' })],
+      ]) {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
+        const p = await c.newPage();
+        if (fn) await fn(p);
+        await p.goto(BASE + FX.overlayHeaderPages[0], { waitUntil: 'load' });
+        await p.waitForTimeout(150);
+        const st = await surface(p);
+        check('7 Shared structure', `[${name}] overlay page falls back to the charcoal header`, st.opacity === '1' && st.bg === CHARCOAL, JSON.stringify(st));
+        await c.close();
+      }
+      {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+        const p = await open(c, FX.overlayHeaderPages[0]);
+        const st = await surface(p);
+        check('7 Shared structure', '[reduced motion] header state changes without a transition', st.duration === '0s', JSON.stringify(st));
+        await c.close();
+      }
+
+      // 7b. Book a Stay: label, keyboard, links from the registry, same tab, light dismiss, menu interplay.
+      for (const [name, opts, visible] of [
+        ['desktop', { viewport: { width: 1440, height: 900 } }, 'Book a Stay'],
+        ['320px phone', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, 'Book'],
+      ]) {
+        const c = await browser.newContext(opts);
+        const p = await open(c, 'rooms/');
+        // Visible text: " a Stay" is clipped (visually hidden) on narrow screens but stays in the accessible name.
+        const btn = await p.$eval('.book-button', (b) => { const r = b.getBoundingClientRect(); const rest = b.querySelector('.book-label-rest'); const hidden = getComputedStyle(rest).clipPath === 'inset(50%)'; return { text: hidden ? b.firstChild.textContent.trim() : b.textContent.trim(), w: r.width, h: r.height }; });
+        const snap = await p.locator('.book-button').ariaSnapshot();
+        check('7 Shared structure', `[${name}] Book a Stay: visible "${visible}", accessible name "Book a Stay", ≥44px`, btn.text === visible && /button "Book a Stay"/.test(snap) && btn.w >= 44 && btn.h >= 44, `${JSON.stringify(btn)} ${snap}`);
+        await p.focus('.book-button');
+        await p.keyboard.press('Enter');
+        await p.waitForFunction(() => document.querySelector('.book-button').getAttribute('aria-expanded') === 'true', null, { timeout: 1000 }).catch(() => {});
+        const opened = await p.evaluate(() => ({ open: document.querySelector('#book-menu').matches(':popover-open'), expanded: document.querySelector('.book-button').getAttribute('aria-expanded') }));
+        await p.keyboard.press('Tab');
+        const inside = await p.evaluate(() => document.activeElement.closest('#book-menu') ? document.activeElement.textContent.trim() : null);
+        const links = await p.$$eval('#book-menu a', (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target') })));
+        await p.keyboard.press('Escape');
+        await p.waitForTimeout(100);
+        const closed = await p.evaluate(() => ({ open: document.querySelector('#book-menu').matches(':popover-open'), focus: document.activeElement.className, expanded: document.querySelector('.book-button').getAttribute('aria-expanded') }));
+        const want = ['booking.makeMyTrip', 'booking.bookingCom'].map((id) => ({ text: facts[id].value.text, href: facts[id].value.href, target: null }));
+        check('7 Shared structure', `[${name}] Book a Stay by keyboard: Enter opens (expanded), Tab enters, Escape closes and returns focus`, opened.open && opened.expanded === 'true' && inside === 'MakeMyTrip' && !closed.open && closed.focus === 'book-button' && closed.expanded === 'false', `${JSON.stringify(opened)} → in: ${inside} → ${JSON.stringify(closed)}`);
+        check('7 Shared structure', `[${name}] booking links match the fact registry and open in the same tab`, JSON.stringify(links) === JSON.stringify(want), JSON.stringify(links));
+        if (opts.hasTouch) {
+          await p.tap('.book-button');
+          await p.touchscreen.tap(160, 600);
+          await p.waitForTimeout(100);
+          check('7 Shared structure', `[${name}] tap outside closes Book a Stay`, !(await p.$eval('#book-menu', (m) => m.matches(':popover-open'))));
+        }
+        await p.click('.book-button');
+        await p.click('.menu-button');
+        await p.waitForTimeout(150);
+        const both = await p.evaluate(() => ({ popover: document.querySelector('#book-menu').matches(':popover-open'), dialog: document.querySelector('#site-nav').open }));
+        check('7 Shared structure', `[${name}] opening the menu closes Book a Stay (never both)`, !both.popover && both.dialog, JSON.stringify(both));
+        await c.close();
+      }
+
+      // 7c. Menu: seven pages in order, current page marked, preview follows focus and mouse hover, not touch.
+      {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        const p = await open(c, 'dine/');
+        await p.click('.menu-button');
+        await p.waitForTimeout(300);
+        const nav = await p.evaluate(() => ({
+          links: [...document.querySelectorAll('.nav-links a')].map((a) => [new URL(a.href).pathname, a.textContent.trim()]),
+          current: document.querySelector('.nav-links a[aria-current="page"]')?.textContent.trim(),
+          active: document.querySelector('.nav-preview-item[data-active]')?.dataset.key,
+          images: document.querySelectorAll('.nav-preview img').length,
+          placeholders: document.querySelectorAll('.nav-preview-placeholder').length,
+        }));
+        const want = FX.mainPages.map((r, i) => [`/hotelrunwayinn/${r}`, FX.mainLabels[i]]);
+        check('7 Shared structure', 'menu: the seven pages in brief order at the approved URLs, current page marked', JSON.stringify(nav.links) === JSON.stringify(want) && nav.current === 'Dine', JSON.stringify(nav));
+        check('7 Shared structure', 'menu previews: neutral placeholder frames only (no approved photographs yet), current page shown first', nav.images === 0 && nav.placeholders === 7 && nav.active === 'dine', JSON.stringify(nav));
+        await p.focus('.nav-links a[data-key="gallery"]');
+        const afterFocus = await p.$eval('.nav-preview-item[data-active]', (e) => e.dataset.key);
+        await p.hover('.nav-links a[data-key="about"]');
+        const afterHover = await p.$eval('.nav-preview-item[data-active]', (e) => e.dataset.key);
+        const single = await p.$$eval('.nav-preview-item[data-active]', (e) => e.length);
+        check('7 Shared structure', 'menu preview follows keyboard focus and mouse hover (one frame at a time)', afterFocus === 'gallery' && afterHover === 'about' && single === 1, `${afterFocus}, ${afterHover}, ${single} active`);
+        await c.close();
+        const t = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        const q = await open(t, 'dine/');
+        await q.tap('.menu-button');
+        await q.waitForTimeout(300);
+        await q.$eval('.nav-links a[data-key="gallery"]', (a) => a.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'touch' })));
+        const touchActive = await q.$eval('.nav-preview-item[data-active]', (e) => e.dataset.key);
+        const layout = await q.evaluate(() => { const pv = document.querySelector('.nav-preview').getBoundingClientRect(); const l = document.querySelector('.nav-links').getBoundingClientRect(); return pv.bottom <= l.top + 1; });
+        check('7 Shared structure', '[touch] preview never depends on hover; image above links on mobile', touchActive === 'dine' && layout, `active ${touchActive}, preview above links ${layout}`);
+        await t.close();
+      }
+
+      // 7d. Footer: registry contacts, booking anchor, legal links, landmarks.
+      {
+        const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        const p = await open(c, 'rooms/');
+        const f = await p.evaluate(() => {
+          const ft = document.querySelector('footer.site-footer');
+          return {
+            tel: [...ft.querySelectorAll('a[href^="tel:"]')].map((a) => a.getAttribute('href')),
+            mail: [...ft.querySelectorAll('a[href^="mailto:"]')].map((a) => a.getAttribute('href')),
+            wa: [...ft.querySelectorAll('a[href^="https://wa.me/"]')].map((a) => a.getAttribute('href')),
+            legal: [...ft.querySelectorAll('.footer-legal a')].map((a) => new URL(a.href).pathname),
+            tbc: [...ft.querySelectorAll('[data-fact-status="tbc"]')].map((e) => e.textContent.trim()),
+            booking: !!document.querySelector('#booking a[href*="makemytrip"]') && !!document.querySelector('#booking a[href*="booking.com"]'),
+            landmarks: { banner: document.querySelectorAll('body > header').length, contentinfo: document.querySelectorAll('body > footer').length, navs: [...document.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label') || n.getAttribute('aria-labelledby')) },
+          };
+        });
+        const reg = (id) => facts[id].value.href;
+        const ok = JSON.stringify(f.tel) === JSON.stringify([reg('contact.mobile'), reg('contact.landline1'), reg('contact.landline2')])
+          && JSON.stringify(f.mail) === JSON.stringify([reg('contact.emailGeneral'), reg('contact.emailReservations')])
+          && JSON.stringify(f.wa) === JSON.stringify([reg('contact.whatsapp')]) && !f.tel.includes(reg('contact.managerOperations'));
+        check('7 Shared structure', 'footer contacts: main mobile, WhatsApp, both landlines, both emails, from the registry (no Manager Operations)', ok, JSON.stringify(f));
+        check('7 Shared structure', 'footer: booking links at #booking, legal links, unresolved address and directions visibly TBC', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.includes('[TBC: Street address]') && f.tbc.includes('[TBC: Google Maps directions]'), JSON.stringify(f));
+        check('7 Shared structure', 'landmarks: one banner, one contentinfo, distinctly named navigation regions', f.landmarks.banner === 1 && f.landmarks.contentinfo === 1 && new Set(f.landmarks.navs).size === f.landmarks.navs.length && f.landmarks.navs.every(Boolean), JSON.stringify(f.landmarks));
+        await c.close();
+      }
     }
 
     await browser.close();

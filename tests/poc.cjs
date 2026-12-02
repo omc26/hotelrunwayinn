@@ -22,12 +22,14 @@ async function waitForServer(url, ms = 20000) {
   throw new Error('preview server did not start');
 }
 
-// Visible copies of the logo image (opacity/visibility/size aware).
+// Visible copies of the logo image on screen (opacity/visibility/size/viewport aware). The footer logo below
+// the fold does not count; it is also hidden while the loader runs.
 const visibleLogos = () => [...document.querySelectorAll('img[src*="/brand/"]')].filter((el) => {
   const r = el.getBoundingClientRect();
   let n = el, op = 1;
   while (n && n.nodeType === 1) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return false; op *= +cs.opacity; n = n.parentElement; }
-  return r.width > 0 && r.height > 0 && op > 0.01;
+  // On screen only: "never two visible logos at the same time" (brief §5) is about what the visitor sees.
+  return r.width > 0 && r.height > 0 && op > 0.01 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
 }).length;
 const logoBox = () => { const r = document.querySelector('.site-logo').getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, h: r.height, top: r.top, left: r.left }; };
 
@@ -53,8 +55,8 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         }));
         const enPath = p.replace(/^hi\//, '');
         check('1 Base path & routing', `/hotelrunwayinn/${p} → 200, lang=${lang}`, res.status() === 200 && info.lang === lang, `status ${res.status()}, lang ${info.lang}`);
-        if (!HINDI) {
-          check('1 Base path & routing', `/hotelrunwayinn/${p} canonical, no hreflang (English only)`,
+        if (!HINDI || !FX.hindiRoutes.includes(enPath)) {
+          check('1 Base path & routing', `/hotelrunwayinn/${p} canonical, no hreflang (${HINDI ? 'no Hindi version yet' : 'English only'})`,
             info.canonical === `https://omc26.github.io/hotelrunwayinn/${p}` && Object.keys(info.alt).length === 0, JSON.stringify(info));
           continue;
         }
@@ -91,7 +93,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         const lang = await page.evaluate(() => ({
           visible: document.querySelector('.lang-indicator [aria-hidden="true"]')?.innerText.trim(),
           hiddenLabel: getComputedStyle(document.querySelector('.lang-indicator .visually-hidden')).clipPath,
-          isControl: !!document.querySelector('.header-actions .lang-button, #lang-menu, [popovertarget]'),
+          isControl: !!document.querySelector('.header-actions .lang-button, #lang-menu, [popovertarget="lang-menu"]'),
           hindiLinks: document.querySelectorAll('a[hreflang="hi"], a[href*="/hi/"]').length,
           style: (() => { const cs = getComputedStyle(document.querySelector('.lang-indicator')); return { bg: cs.backgroundColor, border: cs.borderStyle, radius: cs.borderRadius, size: cs.fontSize, transform: cs.textTransform, pointer: cs.cursor }; })(),
         }));

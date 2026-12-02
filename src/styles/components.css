@@ -9,17 +9,32 @@
   }
   .skip-link:focus { top: 1rem; }
 
-  /* ---------- Header ---------- */
+  /* ---------- Header (src/components/SiteHeader.astro; brief §4) ---------- */
+  /* Aligned to the page gutter (16/24/32px), never inside the safe areas. The charcoal surface is a layer
+     that fades in by opacity (cheap to animate), so the overlay state can sit over imagery. */
   .site-header {
-    position: fixed; inset: 0 0 auto 0; z-index: var(--z-header);
+    position: fixed; inset: 0 0 auto 0; z-index: var(--z-header); isolation: isolate;
     height: var(--header-h);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
-    background: linear-gradient(var(--color-scrim-header), transparent);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-s);
+    padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
   }
+  .site-header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--color-brand); /* approved charcoal: the logo's own background, so the two join seamlessly */
+  }
+  .site-header.header-ready::before { transition: opacity var(--dur-short) var(--ease-out); }
+  /* Overlay state, only while the header script runs: transparent over the opening imagery, with a
+     legibility scrim (provisional colour), until the page scrolls. */
+  .header-live .site-header[data-header="overlay"] { background: linear-gradient(var(--color-scrim-header), transparent); }
+  .header-live .site-header[data-header="overlay"]:not(.is-scrolled)::before { opacity: 0; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .header-live .site-header[data-header="overlay"]:not(.is-scrolled)::before { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .site-header.header-ready::before { transition: none; } }
+  .header-sentinel { position: absolute; top: 0; left: 0; width: 1px; height: 8px; pointer-events: none; visibility: hidden; }
   .site-logo { display: block; height: var(--logo-h); view-transition-name: site-logo; }
   .site-logo img { height: 100%; width: auto; } /* whole logo, native proportions, never cropped */
-  .header-actions { display: flex; gap: var(--space-2xs); align-items: center; }
+  .header-actions { display: flex; gap: var(--space-2xs); align-items: center; flex-shrink: 0; }
   /* Phase 1 language indicator: small, restrained uppercase text; no pill, not interactive. */
   .lang-indicator {
     display: inline-flex; align-items: center; padding: 0 var(--space-3xs);
@@ -34,6 +49,30 @@
   .header-actions button { cursor: pointer; }
   .header-actions .menu-button, .header-actions .menu-link { display: grid; place-items: center; width: var(--target-min); height: var(--target-min); padding: 0; } /* 44×44 target */
   .menu-button svg, .menu-link svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* Book a Stay (src/components/BookingMenu.astro). "Book" alone below 400px; the rest stays readable to
+     assistive technology, so the accessible name is always "Book a Stay". */
+  .header-actions .book-button, .book-fallback { font-size: var(--text-footnote-size); letter-spacing: var(--text-footnote-tracking); }
+  .book-fallback {
+    display: none; align-items: center; min-height: var(--target-min); padding: 0 1rem; text-decoration: none;
+    font-weight: var(--weight-button); color: var(--color-text);
+    background: var(--color-scrim-control); border: var(--line-width) solid var(--color-line-strong); border-radius: var(--radius-pill);
+  }
+  @media (max-width: 399.98px) {
+    .book-label-rest { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+  .book-menu {
+    position: fixed; inset: calc(var(--header-h) - 4px) max(var(--gutter), env(safe-area-inset-right)) auto auto; margin: 0;
+    padding: var(--space-2xs); min-width: 12rem;
+    background: var(--color-brand); color: var(--color-on-brand);
+    border: var(--line-width) solid var(--color-line-medium); border-radius: var(--radius-m);
+  }
+  .book-menu ul { list-style: none; margin: 0; padding: 0; }
+  .book-menu a {
+    display: flex; align-items: center; min-height: var(--target-min); padding: 0 .75rem; border-radius: var(--radius-s);
+    text-decoration: none; font-weight: var(--weight-nav);
+  }
+  @media (hover: hover) and (pointer: fine) { .book-menu a:hover { background: var(--color-hover); } }
 
   /* Language popover (Phase 2; native popover: light dismiss + Escape). Positioned without anchor positioning for broad support. */
   .lang-menu {
@@ -64,6 +103,7 @@
   }
   /* The single logo sits above the overlay while loading; it is hidden only until staged, so it never flashes in the wrong place. */
   .js-loading .site-header { z-index: var(--z-header-loading); background: none; }
+  .js-loading .site-header::before { opacity: 0; transition: none; }
   /* Hidden visually only: still clickable and focusable, and any input ends the loader at once. */
   .js-loading .site-header .header-actions { opacity: 0; }
   .js-loading:not(.logo-staged) .site-logo { opacity: 0; }
@@ -115,15 +155,24 @@
     min-height: var(--target-min); padding: 0 1rem; font-weight: var(--weight-button);
     color: var(--color-overlay-text); background: none; border: var(--line-width) solid var(--color-line-control); border-radius: var(--radius-pill); cursor: pointer;
   }
-  .nav-preview { grid-area: preview; }
-  .nav-preview-frame {
-    aspect-ratio: 16 / 9; border-radius: var(--radius-m); display: grid; place-items: center;
-    color: var(--color-text-muted); font-size: var(--text-label-size); font-weight: var(--weight-nav); letter-spacing: var(--text-label-tracking); text-transform: uppercase;
-    transition: background-color var(--dur-short) ease;
-    max-height: 35vh; max-height: 35svh; /* mobile: on short (landscape) screens the photo must not push the links out of view */
+  /* Contextual preview: one frame per page, stacked; the active one cross-fades in (instant under reduced
+     motion). Approved RI photographs only; until then a neutral placeholder frame with the page name. */
+  .nav-preview {
+    grid-area: preview; display: grid; overflow: hidden; border-radius: var(--radius-m);
+    aspect-ratio: 16 / 9;
+    max-height: 35vh; max-height: 35svh; /* mobile: on short (landscape) screens the preview must not push the links out of view */
   }
-  .nav-preview-frame[data-tone="a"] { background: var(--color-preview-a); }
-  .nav-preview-frame[data-tone="b"] { background: var(--color-preview-b); }
+  .nav-preview-item {
+    grid-area: 1 / 1; margin: 0; display: grid; place-items: center; min-height: 0;
+    background: var(--color-preview-a); opacity: 0; transition: opacity var(--dur-short) var(--ease-out);
+  }
+  .nav-preview-item[data-active] { opacity: 1; }
+  .nav-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+  .nav-preview-placeholder {
+    color: var(--color-text-muted); font-size: var(--text-label-size); font-weight: var(--weight-nav);
+    letter-spacing: var(--text-label-tracking); text-transform: uppercase;
+  }
+  @media (prefers-reduced-motion: reduce) { .nav-preview-item { transition: none; } }
   .nav-body { grid-area: body; display: grid; gap: var(--space-l); align-content: start; }
   .nav-links { list-style: none; margin: 0; padding: 0; }
   .nav-links a {
@@ -148,7 +197,7 @@
       grid-template: "top top" auto "body preview" 1fr / 1fr 1fr; /* desktop: contextual preview on the right */
       padding: 24px 48px;
     }
-    .nav-preview-frame { aspect-ratio: auto; height: 100%; min-height: 60vh; max-height: none; }
+    .nav-preview { aspect-ratio: auto; height: 100%; min-height: 60vh; max-height: none; }
   }
 
   /* Dialog open transition: CSS only; opacity only under reduced motion. */
@@ -173,6 +222,8 @@
   /* Phase 2 language dropdown without Popover API support (before Chrome 114, Firefox 125, Safari 17):
      show the two language links inline in the header instead of a dead dropdown button. */
   @supports not selector(:popover-open) {
+    .book-button, .book-menu { display: none; }
+    .book-fallback { display: inline-flex; }
     .lang-button { display: none; }
     .lang-menu { position: static; inset: auto; padding: 0; min-width: 0; background: none; border: 0; }
     .lang-menu ul { display: flex; gap: var(--space-3xs); }
@@ -191,8 +242,36 @@
   }
   @media (hover: hover) and (pointer: fine) { .not-found-home:hover { text-decoration: underline; text-underline-offset: .2em; } }
 
-  /* ---------- Footer (placeholder until Step 2) ---------- */
-  .site-footer { padding: var(--space-l) 16px; color: var(--color-text-muted); font-size: var(--text-footnote-size); border-top: var(--line-width) solid var(--color-line-faint); }
+  /* ---------- Footer (src/components/SiteFooter.astro; brief §4: normal and understated) ---------- */
+  .site-footer {
+    border-top: var(--line-width) solid var(--color-line-faint);
+    font-size: var(--text-footnote-size); line-height: var(--text-footnote-leading); letter-spacing: var(--text-footnote-tracking);
+    color: var(--color-text-muted);
+  }
+  .footer-main {
+    display: grid; gap: var(--space-xl) var(--space-l); padding-block: var(--space-2xl);
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  }
+  .footer-logo { width: auto; height: 72px; margin-block-end: var(--space-m); } /* whole logo, native proportions */
+  .js-loading .footer-logo { visibility: hidden; } /* never a second visible logo during the loader transition */
+  .footer-heading {
+    margin-block-end: var(--space-xs);
+    font-size: var(--text-label-size); line-height: var(--text-label-leading); letter-spacing: var(--text-label-tracking);
+    font-weight: var(--weight-semibold); text-transform: uppercase; color: var(--color-text);
+  }
+  .footer-address { font-style: normal; }
+  .footer-address p + p { margin-block-start: var(--space-3xs); }
+  .footer-contacts > div + div { margin-block-start: var(--space-xs); }
+  .footer-contacts dt { color: var(--color-text-muted); }
+  .footer-contacts dd { margin: 0; }
+  .footer-links, .footer-legal-links { list-style: none; margin: 0; padding: 0; }
+  /* Links: at least 24px tall (WCAG 2.5.8) with room between them for fingers. */
+  .site-footer a { display: inline-block; padding-block: var(--space-3xs); color: var(--color-text); text-decoration: none; }
+  .site-footer a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+  @media (hover: hover) and (pointer: fine) { .site-footer a:hover { text-decoration: underline; } }
+  .footer-legal { padding-block: var(--space-m) var(--space-xl); border-top: var(--line-width) solid var(--color-line-faint); }
+  .footer-legal-links { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); }
+  .site-footer .fact-tbc { color: var(--color-accent); }
 
   @media (hover: hover) and (pointer: fine) {
     .header-actions button:hover, .nav-close:hover { background: var(--color-hover); }
@@ -212,7 +291,13 @@
     color: var(--color-accent); font-weight: var(--weight-semibold);
   }
 
-  /* ---------- Proof-of-concept fixture pages only (src/pages/index.astro, sample.astro) ---------- */
+  /* ---------- Shell pages (real URLs whose content is TBC; src/layouts/ShellPage.astro) ---------- */
+  /* At least a screen tall, so the footer starts below the fold as it will on finished pages. */
+  .page-shell { min-height: 100vh; min-height: 100svh; padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-3xl); }
+  .page-shell > * + * { margin-block-start: var(--space-m); }
+  .page-shell-body { min-height: 50vh; padding-block: var(--space-2xl) var(--space-3xl); }
+
+  /* ---------- Test fixture page only (src/pages/sample.astro) ---------- */
   .content { max-width: 44rem; margin: 0 auto; padding: calc(var(--header-h) + 2rem) 16px 4rem; }
   .content > * + * { margin-block-start: var(--space-s); }
   .content > * + h2 { margin-block-start: var(--space-xl); }

@@ -29,8 +29,10 @@ for (const f of html) {
     const n = doc.match(re)?.length ?? 0;
     if (n) fail('facts', `${page} contains ${n} × ${what}`);
   }
-  // 3. No proof-of-concept placeholder pages.
-  if (/<meta name="ri-content" content="placeholder"/.test(doc)) fail('placeholder', `${page} is a proof-of-concept placeholder page`);
+  // 3. No unfinished pages: shells (real URLs whose content is TBC) and test fixtures.
+  const kind = doc.match(/<meta name="ri-content" content="([a-z]+)"/)?.[1];
+  if (kind === 'shell') fail('shell', `${page} is a shell page: its content is still TBC`);
+  if (kind === 'fixture') fail('fixture', `${page} is a test fixture, not a site page`);
   // 4. Analytics stay disabled until management approves launch and consent controls exist (brief §11).
   if (/googletagmanager\.com|google-analytics\.com|clarity\.ms/i.test(doc)) fail('analytics', `${page} loads GA4 or Clarity`);
 }

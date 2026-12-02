@@ -1,0 +1,93 @@
+---
+// Site header (brief §4). Two states:
+// - overlay: over a page's full-bleed opening imagery (homepage; Aqua Lounge once its photograph exists).
+//   Transparent with a legibility scrim at the top of the page, charcoal (#2B2A28) once the page scrolls.
+// - solid: charcoal from the start (every other page).
+// The transparent state needs src/scripts/header.ts to be running (it adds .header-live). Without JavaScript,
+// without IntersectionObserver, or with reduced transparency / more contrast, the header is charcoal.
+// Sizes are owner-approved: 88/104/120px header, 72/88/104px logo, whole logo never cropped.
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t, type Lang } from '../i18n';
+import { hindiEnabled } from '../site.config';
+import { hindiRoutes } from '../site/navigation';
+import BookingMenu from './BookingMenu.astro';
+import logo from '../assets/brand/logo-derivatives.json';
+
+interface Props { lang: Lang; path: string | null; overlay: boolean }
+const { lang, path, overlay } = Astro.props;
+const s = t[lang];
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const homeUrl = getRelativeLocaleUrl(lang, '');
+// Faithful display copies of the unmodified master (scripts/logo-derivatives.mjs).
+// sizes = the logo's largest on-screen width, at the loader centre: min(70vmin, 360px) × 0.5 × (1789/2000).
+const logoSrcset = logo.files.map((f) => `${base}brand/derived/${f.name} ${f.width}w`).join(', ');
+const logoSizes = 'min(31.3vmin, 161px)';
+const logoFallback = `${base}brand/derived/${logo.files[2].name}`;
+const otherLangs: Lang[] = ['en', 'hi'];
+// Phase 2: switch to the same page in the other language where it exists, otherwise to that language's home.
+const langHref = (l: Lang) => (path !== null && (l === 'en' || hindiRoutes.has(path)) ? getRelativeLocaleUrl(l, path) : getRelativeLocaleUrl(l, ''));
+---
+<header class="site-header" data-header={overlay ? 'overlay' : 'solid'}>
+  <a class="site-logo" href={homeUrl} aria-label={s.logoLabel}>
+    <img src={logoFallback} srcset={logoSrcset} sizes={logoSizes} alt="" width={logo.master.width} height={logo.master.height} fetchpriority="high" />
+  </a>
+  <div class="header-actions">
+    {/* Phase 2: the dropdown button shows the current language: ENG or हिन्दी. */}
+    {hindiEnabled ? (
+      <button class="lang-button" type="button" popovertarget="lang-menu" aria-label={`${s.language}: ${s.langName}`}>
+        {s.langShort}
+      </button>
+    ) : (
+      /* Phase 1: English only. Static text, not a control, so no dead selector is exposed. */
+      <span class="lang-indicator" lang="en">
+        <span aria-hidden="true">{t.en.langShort}</span>
+        <span class="visually-hidden">{t.en.language}: {t.en.langName}</span>
+      </span>
+    )}
+    {hindiEnabled && <div id="lang-menu" class="lang-menu" popover>
+      <ul role="list">
+        {otherLangs.map((l) => (
+          <li>
+            <a href={langHref(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{t[l].langName}</a>
+          </li>
+        ))}
+      </ul>
+    </div>}
+    <BookingMenu lang={lang} />
+    <!-- Icon-only trigger: accessible name "Open menu"/"Close menu" follows the dialog state; keyboard and focus are native to <button>. -->
+    <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="site-nav" commandfor="site-nav" command="show-modal"
+      aria-label={s.openMenu} data-open-label={s.openMenu} data-close-label={s.close}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+    <noscript>
+      <a class="menu-link" href="#site-nav" aria-label={s.openMenu}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </a>
+    </noscript>
+  </div>
+</header>
+{/* Scroll marker for the overlay state: when it leaves the viewport, the page has scrolled. */}
+{overlay && <div class="header-sentinel" aria-hidden="true"></div>}
+
+<!-- Stage the single logo element at the loader centre before first paint (no duplicate logo is ever created). -->
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    if (!d.classList.contains('js-loading')) return;
+    var logo = document.querySelector('.site-logo');
+    var vw = innerWidth, vh = innerHeight;
+    var ring = Math.min(vw, vh) * 0.7;
+    if (ring > 360) ring = 360;
+    d.style.setProperty('--ring', ring + 'px');
+    if (d.classList.contains('rm') || !logo || !logo.animate) { d.classList.add('logo-staged'); return; }
+    var r = logo.getBoundingClientRect();
+    if (!r.width || !r.height) { d.classList.add('logo-staged'); return; }
+    var scale = (ring * 0.5) / r.height;
+    var dx = vw / 2 - (r.left + r.width / 2);
+    var dy = vh / 2 - (r.top + r.height / 2);
+    logo.style.transformOrigin = '50% 50%';
+    logo.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
+    window.__pocStage = { dx: dx, dy: dy, scale: scale };
+    d.classList.add('logo-staged');
+  })();
+</script>

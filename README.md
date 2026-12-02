@@ -27,6 +27,9 @@ terms) live in `tests/fixtures.cjs`.
 
 | Path | Contents |
 |---|---|
+| `src/site/navigation.ts` | The seven pages and three legal pages, with their permanent URLs |
+| `src/components/` | Site header, Book a Stay, menu, footer, `<Fact>`, `<Tbc>` |
+| `src/layouts/` | `BaseLayout` (every page) and `ShellPage` (real URLs whose content is TBC) |
 | `src/styles/` | Design tokens and layered CSS (`docs/design-system.md`) |
 | `src/facts/` | Fact registry and publishing gate (`docs/content-architecture.md`) |
 | `src/photos/`, `src/assets/photos/` | Photography policy code and the photo library |

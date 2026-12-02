@@ -3,9 +3,10 @@
    Documentation: docs/design-system.md. Primary authority: `apple-design`, with Montserrat mandated in
    place of the system font (CLAUDE.md §2).
 
-   Colour rules (PROJECT_BRIEF.md §2, §16.5):
-   - The approved palette is charcoal #2B2A28 and champagne gold #D7B56D (sampled from the logo) plus white.
-     Only these three hex values may appear in the APPROVED block.
+   Colour rules (PROJECT_BRIEF.md §2, §15, §16.5):
+   - The approved palette is charcoal #2B2A28 and champagne gold #D7B56D (sampled from the logo) plus white,
+     and black #000000 for the full-screen menu overlay only (owner decision, Step 2). Only these four hex
+     values may appear in the APPROVED block.
    - Every other colour still in use is a prototype grey carried over from the proof of concept. Each one
      stays in the PROVISIONAL block with its value unchanged, until the owner approves a replacement
      (red and any further tokens are TBC). Never "fix" a provisional value by guessing a new one.
@@ -17,16 +18,15 @@
   --ri-charcoal: #2B2A28; /* sampled from the logo background */
   --ri-gold: #D7B56D;     /* sampled champagne gold */
   --ri-white: #FFFFFF;
+  --ri-black: #000000;    /* menu overlay only (brief §4 "full-screen black overlay"; owner-approved, Step 2) */
 
   /* ---------- Colour: PROVISIONAL prototype values (NOT approved; owner decision pending, §16.5) ---------- */
   --provisional-canvas: #111;         /* page background */
   --provisional-raised: #1c1c1c;      /* popover surface */
   --provisional-text: #f2f2f2;        /* body text */
   --provisional-muted: #b5b5b5;       /* secondary text */
-  --provisional-black: #000;          /* menu overlay ("full-screen black overlay", brief §4; black hex not sampled) */
   --provisional-field: #151515;       /* search field */
-  --provisional-preview-a: #2b2b2b;   /* menu preview placeholder tone */
-  --provisional-preview-b: #474747;   /* menu preview placeholder tone */
+  --provisional-preview-a: #2b2b2b;   /* menu preview placeholder frame (until approved photographs) */
   --provisional-scrim-header: rgb(0 0 0 / .55); /* header legibility gradient over the hero */
   --provisional-scrim-control: rgb(0 0 0 / .35);
   --provisional-scrim-media: rgb(0 0 0 / .45);  /* video control over imagery */
@@ -44,7 +44,7 @@
   --color-text: var(--provisional-text);
   --color-text-muted: var(--provisional-muted);
   --color-raised: var(--provisional-raised);
-  --color-overlay: var(--provisional-black);
+  --color-overlay: var(--ri-black);          /* full-screen menu and its backdrop: approved black */
   --color-overlay-text: var(--ri-white);
   --color-field: var(--provisional-field);
   --color-brand: var(--ri-charcoal);          /* loader background: matches the logo's own background */
@@ -64,7 +64,6 @@
   --color-scrim-control: var(--provisional-scrim-control);
   --color-scrim-media: var(--provisional-scrim-media);
   --color-preview-a: var(--provisional-preview-a);
-  --color-preview-b: var(--provisional-preview-b);
   /* Never use gold as text or a fill behind text on white: 1.96:1 fails WCAG AA. */
 
   /* ---------- Typography ---------- */

@@ -1,10 +1,13 @@
 ---
+// Temporary test fixture (not a site page): search, routing and accordion tests. noindex; refused in
+// production. Removed once real pages carry these tests (tests/fixtures.cjs).
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout lang="en" path="sample/" content="placeholder" title="POC sample page (placeholder)" description="Second placeholder page for routing, search and accordion tests.">
+<BaseLayout lang="en" path="sample/" kind="fixture" title="POC sample page (placeholder)" description="Test fixture for routing, search and accordion tests.">
   <div class="content">
     <h1>Sample page</h1>
     <p>Placeholder text about a river, a bridge and a morning walk. Used only to test search across pages.</p>
+    <p>This paragraph exists only to test search. It mentions a quiet garden, a lantern and a library with many books.</p>
     <h2>Exclusive accordion test</h2>
     <div class="accordion">
       <details name="poc-accordion"><summary>Item one</summary><div><p>Placeholder detail one.</p></div></details>

@@ -3,6 +3,7 @@
 // Run: npm run build && npm run test:site
 const fs = require('node:fs');
 const path = require('node:path');
+const FX = require('./fixtures.cjs');
 
 const DIST = 'dist';
 const BASE = '/hotelrunwayinn/';
@@ -23,7 +24,8 @@ const exists = (u) => {
 };
 
 const stage = (html) => html.match(/<html\b[^>]*data-stage="([^"]+)"/)?.[1];
-const placeholder = (html) => /<meta name="ri-content" content="placeholder"/.test(html);
+// Page kind (BaseLayout `kind`): 'page' (no meta), 'shell' (real URL, content TBC) or 'fixture' (test page).
+const kindOf = (html) => html.match(/<meta name="ri-content" content="([a-z]+)"/)?.[1] ?? 'page';
 const noindex = (html) => /<meta name="robots" content="[^"]*noindex/.test(html);
 
 for (const f of pages) {
@@ -52,10 +54,11 @@ for (const f of pages) {
   const canonical = tags(html, 'link').find((t) => /rel="canonical"/.test(t));
   if (is404) {
     check('2 Indexing', `${tag} 404: noindex, no canonical`, noindex(html) && !canonical);
-  } else if (placeholder(html)) {
-    check('2 Indexing', `${tag} proof-of-concept placeholder: noindex (fixture, never production)`, noindex(html) && stage(html) !== 'production');
+  } else if (kindOf(html) === 'fixture') {
+    check('2 Indexing', `${tag} test fixture: noindex, never production`, noindex(html) && stage(html) !== 'production');
   } else {
-    check('2 Indexing', `${tag} real page: indexable on every stage, self-canonical`, !noindex(html) && attr(canonical ?? '', 'href') === SITE + urlOf(f), `${noindex(html) ? 'has noindex; ' : ''}canonical ${attr(canonical ?? '', 'href')}`);
+    // Owner decision (Step 2): real pages stay indexable on staging, shells and visible Verify/TBC markers included.
+    check('2 Indexing', `${tag} ${kindOf(html) === 'shell' ? 'shell page (content TBC)' : 'real page'}: indexable on every stage, self-canonical${kindOf(html) === 'shell' ? ', never production' : ''}`, !noindex(html) && attr(canonical ?? '', 'href') === SITE + urlOf(f) && !(kindOf(html) === 'shell' && stage(html) === 'production'), `${noindex(html) ? 'has noindex; ' : ''}canonical ${attr(canonical ?? '', 'href')}`);
   }
 
   // ---------- Links and assets stay on the site and resolve (brief §12) ----------
@@ -101,11 +104,49 @@ for (const f of pages) {
     if (status === 'verify' && !/class="fact-flag"/.test(after)) factIssues.push('Verify fact without a visible flag');
     if (status === 'tbc' && (!/\[TBC: /.test(after) || !/data-pagefind-ignore/.test(m[0]))) factIssues.push('TBC fact without a visible [TBC: …] placeholder or not excluded from search');
   }
-  if (/\[TBC/i.test(html.replace(/<span class="fact fact-tbc"[^>]*>\[TBC: [^<]*<\/span>/g, ''))) factIssues.push('[TBC text outside the <Fact> component');
+  // [TBC …] text may only come from <Fact> or <Tbc>, which mark it, make it visible and keep it out of search.
+  if (/\[TBC/i.test(html.replace(/<span class="(?:fact )?fact-tbc"[^>]*data-fact-status="tbc"[^>]*data-pagefind-ignore[^>]*>\[TBC: [^<]*<\/span>/g, ''))) factIssues.push('[TBC text outside the <Fact> or <Tbc> components');
   check('6 Facts', `${tag} fact status markers consistent (${markers.length} facts)`, factIssues.length === 0, factIssues.join('; ') || 'ok');
 
   // ---------- Privacy: analytics stay disabled (brief §11) ----------
   check('7 Privacy', `${tag} no analytics or session recording loaded`, !/googletagmanager\.com|google-analytics\.com|clarity\.ms|gtag\(/.test(html));
+
+  // ---------- Shared structure (Step 2): header, Book a Stay, menu, footer ----------
+  const section = (re) => html.match(re)?.[0] ?? '';
+  const header = section(/<header class="site-header"[\s\S]*?<\/header>/);
+  const menu = section(/<dialog id="site-nav"[\s\S]*?<\/dialog>/);
+  const footer = section(/<footer class="site-footer"[\s\S]*?<\/footer>/);
+  const hrefs = (h) => [...h.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
+  const pageUrl = (r) => BASE + r;
+  const sIssues = [];
+  // Header: transparent overlay only on pages with full-bleed opening imagery (owner decision).
+  const route = is404 ? null : f.replace(/index\.html$/, '');
+  const expectOverlay = route !== null && FX.overlayHeaderPages.includes(route.replace(/^hi\//, ''));
+  if (attr(tags(header, 'header')[0] ?? '', 'data-header') !== (expectOverlay ? 'overlay' : 'solid')) sIssues.push(`header state ${attr(tags(header, 'header')[0] ?? '', 'data-header')}, expected ${expectOverlay ? 'overlay' : 'solid'}`);
+  // Book a Stay: both booking facts, same tab (no target), accessible name "Book a Stay", fallback to #booking.
+  const book = section(/<div id="book-menu"[\s\S]*?<\/div>/);
+  for (const id of ['booking.makeMyTrip', 'booking.bookingCom']) if (!book.includes(`data-fact="${id}"`)) sIssues.push(`Book a Stay is missing ${id}`);
+  if (/\starget=/.test(book)) sIssues.push('booking links must open in the same tab');
+  if (!/<button class="book-button"[^>]*>Book<span class="book-label-rest"> a Stay<\/span><\/button>/.test(header)) sIssues.push('Book a Stay button text/accessible name');
+  if (!/<a class="book-fallback" href="#booking"/.test(header) || !/id="booking"/.test(footer)) sIssues.push('no-popover fallback link to #booking');
+  // Menu: the seven pages in order, approved URLs.
+  const menuLinks = [...section(/<ul class="nav-links"[\s\S]*?<\/ul>/).matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map((m) => [m[1], m[2].replace(/&amp;/g, '&')]);
+  const wantMenu = FX.mainPages.map((r, i) => [pageUrl(r), FX.mainLabels[i]]);
+  if (lang === 'en' && JSON.stringify(menuLinks) !== JSON.stringify(wantMenu)) sIssues.push(`menu links ${JSON.stringify(menuLinks)}`);
+  if (menuLinks.length !== 7) sIssues.push(`${menuLinks.length} menu links`);
+  const previews = (menu.match(/class="nav-preview-item"/g) ?? []).length;
+  if (previews !== 7) sIssues.push(`${previews} menu preview frames`);
+  // Footer: approved contacts and booking links via the registry; Manager Operations not in the footer; legal
+  // links; no copyright line until the legal entity is verified.
+  for (const id of ['contact.mobile', 'contact.whatsapp', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'booking.makeMyTrip', 'booking.bookingCom', 'hotel.streetAddress', 'hotel.locality', 'location.mapsDirections']) {
+    if (!footer.includes(`data-fact="${id}"`)) sIssues.push(`footer is missing ${id}`);
+  }
+  if (footer.includes('contact.managerOperations')) sIssues.push('Manager Operations belongs on Location & Contact, not the footer');
+  if (/©|&copy;|copyright/i.test(footer)) sIssues.push('copyright line present (legal entity unverified)');
+  const footerHrefs = hrefs(footer);
+  for (const r of [...FX.mainPages, ...FX.legalPages]) if (lang === 'en' && !footerHrefs.includes(pageUrl(r))) sIssues.push(`footer has no link to /${r}`);
+  if (!/<footer[^>]*>[\s\S]*<img class="footer-logo"[^>]*alt="Hotel Runway Inn"/.test(footer)) sIssues.push('footer logo missing or without its name');
+  check('8 Shared structure', `${tag} header state, Book a Stay, seven-page menu, footer contacts and legal links`, sIssues.length === 0, sIssues.join('; ') || 'ok');
 }
 
 let area = '';

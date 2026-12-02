@@ -7,7 +7,7 @@
 const dialog = document.querySelector<HTMLDialogElement>('#site-nav');
 const opener = document.querySelector<HTMLButtonElement>('.menu-button');
 const closer = dialog?.querySelector<HTMLButtonElement>('.nav-close');
-const frame = dialog?.querySelector<HTMLElement>('.nav-preview-frame');
+const previews = [...(dialog?.querySelectorAll<HTMLElement>('.nav-preview-item') ?? [])];
 const nativeCommands = 'command' in HTMLButtonElement.prototype;
 
 if (dialog && opener) {
@@ -48,20 +48,25 @@ if (dialog && opener) {
     const a = document.activeElement;
     if (!a || a === document.body) opener.focus();
   });
-  // Contextual preview: follows hover (fine pointers) and keyboard focus.
+  // Contextual preview: follows keyboard focus, and hover on mouse/trackpad only (brief §5). Touch never
+  // depends on it: tapping a link simply navigates.
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const activate = (key: string | undefined) => {
+    if (!key || !previews.some((p) => p.dataset.key === key)) return;
+    previews.forEach((p) => p.toggleAttribute('data-active', p.dataset.key === key));
+  };
   dialog.querySelectorAll<HTMLAnchorElement>('.nav-links a').forEach((a) => {
-    const show = () => { if (frame) frame.dataset.tone = a.dataset.tone ?? 'a'; };
-    a.addEventListener('focus', show);
-    a.addEventListener('pointerenter', show);
+    a.addEventListener('focus', () => activate(a.dataset.key));
+    a.addEventListener('pointerenter', (e) => { if (finePointer.matches && e.pointerType !== 'touch') activate(a.dataset.key); });
   });
 }
 
-// Language popover (Phase 2): native popover handles open/close, light dismiss and Escape; Chromium does
-// not expose the expanded state on the invoker, so mirror it explicitly.
-const langButton = document.querySelector<HTMLButtonElement>('.lang-button');
-const langMenu = document.querySelector<HTMLElement>('#lang-menu');
-if (langButton && langMenu) {
-  langButton.setAttribute('aria-expanded', 'false');
-  langMenu.addEventListener('toggle', (e) => langButton.setAttribute('aria-expanded', String((e as ToggleEvent).newState === 'open')));
-}
+// Popovers (Book a Stay; Phase 2 language menu): the native popover handles open/close, light dismiss and
+// Escape. Chromium does not expose the expanded state on the invoker, so mirror it explicitly.
+document.querySelectorAll<HTMLButtonElement>('button[popovertarget]').forEach((button) => {
+  const target = document.getElementById(button.getAttribute('popovertarget')!);
+  if (!target) return;
+  button.setAttribute('aria-expanded', 'false');
+  target.addEventListener('toggle', (e) => button.setAttribute('aria-expanded', String((e as ToggleEvent).newState === 'open')));
+});
 export {};

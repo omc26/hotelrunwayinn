@@ -1,0 +1,13 @@
+---
+// A visible [TBC: …] placeholder for unresolved content that is not a single registry fact (for example a
+// shell page's body). Same markup contract as a TBC <Fact>: visible on staging, excluded from site search,
+// and a build error in production (brief: never publish a guess; docs/content-architecture.md).
+import { siteStage } from '../site.config';
+
+interface Props { label: string }
+const { label } = Astro.props;
+if (siteStage === 'production') {
+  throw new Error(`Unresolved content "[TBC: ${label}]" on ${Astro.url.pathname}: production builds may not contain TBC placeholders.`);
+}
+---
+<span class="fact-tbc" data-tbc={label} data-fact-status="tbc" data-pagefind-ignore>[TBC: {label}]</span>

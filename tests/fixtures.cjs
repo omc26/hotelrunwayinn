@@ -17,10 +17,21 @@ module.exports = {
     /** A page with an exclusive <details name> accordion (Rooms & Suites in production). */
     accordion: 'sample/',
   },
+  /** The seven site pages (brief §4) and the three legal pages (§11), with their approved URLs, in order. */
+  mainPages: ['', 'rooms/', 'dine/', 'aqua-lounge/', 'gallery/', 'about/', 'location/'],
+  mainLabels: ['Home', 'Rooms & Suites', 'Dine', 'Aqua Lounge', 'Gallery', 'About RI', 'Location & Contact'],
+  legalPages: ['privacy/', 'cookies/', 'terms/'],
+  /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
+  overlayHeaderPages: [''],
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */
-  expectedPages: HINDI
-    ? { '': 'en', 'sample/': 'en', 'hi/': 'hi', 'hi/sample/': 'hi' }
-    : { '': 'en', 'sample/': 'en' },
+  expectedPages: {
+    '': 'en', 'rooms/': 'en', 'dine/': 'en', 'aqua-lounge/': 'en', 'gallery/': 'en', 'about/': 'en', 'location/': 'en',
+    'privacy/': 'en', 'cookies/': 'en', 'terms/': 'en', 'sample/': 'en',
+    ...(HINDI ? { 'hi/': 'hi', 'hi/sample/': 'hi' } : {}),
+  },
+  /** Routes that have a Hindi version in Phase 2 test builds (src/site/navigation.ts hindiRoutes). Only these
+   *  carry hreflang alternates; English-only pages must not point at a Hindi URL that does not exist. */
+  hindiRoutes: ['', 'sample/'],
   /** Hindi pages that must NOT exist in Phase 1. */
   hindiPages: ['hi/', 'hi/sample/'],
   /** The hero's priority image, as requested (any optimised format) and as a finished optimised file. */
@@ -32,9 +43,11 @@ module.exports = {
   search: {
     // [language, query, expected result paths (null = record behaviour only)]
     cases: [
-      ['en', 'garden', ['/hotelrunwayinn/']],
+      ['en', 'garden', ['/hotelrunwayinn/sample/']],
       ['en', 'river', ['/hotelrunwayinn/sample/']],
-      ['en', 'lant', ['/hotelrunwayinn/']], // prefix match
+      ['en', 'lant', ['/hotelrunwayinn/sample/']], // prefix match
+      ['en', 'aqua', ['/hotelrunwayinn/aqua-lounge/']], // a real page heading (shell)
+      ['en', 'TBC', []], // [TBC: …] markers stay out of the search index
       ['en', 'बगीचा', []], // Hindi term must not leak into the English index
       ['hi', 'बगीचा', ['/hotelrunwayinn/hi/']],
       ['hi', 'नदी', ['/hotelrunwayinn/hi/sample/']],

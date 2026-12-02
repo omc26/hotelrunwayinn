@@ -10,13 +10,34 @@ How the site keeps hotel facts and imagery truthful (CLAUDE.md §3: never invent
 | Confirmed facts | Shown | Shown |
 | *Verify* facts | Shown, with a visible **Verify** flag | **Build fails** |
 | TBC facts | Visible `[TBC: …]` placeholder, excluded from search | **Build fails** |
-| Proof-of-concept placeholder pages | Built, `noindex` | **Release gate fails** |
+| Shell pages (real URL, content TBC) | Built, **indexable**, visible `[TBC: Page content]` | **Build and release gate fail** |
+| Test fixture pages (`/sample/`) | Built, `noindex` | **Release gate fails** |
 | Provisional (unapproved) colours | Used | **Release gate fails** |
 | Search-engine indexing | **Indexable** (brief §9) | Indexable |
 | Photographs | Owner-approved only | Owner-approved only |
 
-Staging stays indexable, including while content is incomplete. The only `noindex` pages are the 404
-page and the proof-of-concept fixture pages, which hold no RI content and are removed in Step 2.
+Staging stays indexable, including while content is incomplete. **Content status and indexing are separate
+decisions** (owner, Step 2): an unfinished page blocks a production build, but it never becomes `noindex`
+on staging. The only `noindex` pages are the 404 page and the temporary test fixture `/sample/`, which
+holds no RI content.
+
+## Page kinds
+
+`BaseLayout` takes `kind`, which `scripts/check-release.mjs` and `tests/site.cjs` read from a
+`<meta name="ri-content">` tag:
+
+| `kind` | Meaning | Staging | Production |
+|---|---|---|---|
+| `page` (default) | A finished site page | Indexable | Allowed |
+| `shell` | A real, permanent URL whose content is TBC (`src/layouts/ShellPage.astro`): the page name as its heading plus a visible `[TBC: Page content]`, and nothing invented | Indexable | Refused |
+| `fixture` | A temporary test page with no RI content | `noindex` | Refused |
+
+The permanent URLs (owner decision, Step 2) are listed in `src/site/navigation.ts`: `/`, `/rooms/`, `/dine/`,
+`/aqua-lounge/`, `/gallery/`, `/about/`, `/location/`, `/privacy/`, `/cookies/` and `/terms/`. Never rename one
+casually: each is a public, indexed URL.
+
+Unresolved content that is not a single registry fact (such as a shell page's body) uses `<Tbc label="…" />`.
+It has the same contract as a TBC `<Fact>`: visible, excluded from site search, and a build error in production.
 
 ## Facts
 
@@ -82,7 +103,7 @@ Library: `src/assets/photos/` (folders, record schemas and workflow in its `READ
 
 1. pages not built in production mode,
 2. unresolved facts (Verify flags, TBC placeholders, `[TBC` text),
-3. proof-of-concept placeholder pages,
+3. shell pages (content TBC) and test fixtures,
 4. GA4 or Clarity scripts (disabled until management approval and consent controls; brief §11),
 5. provisional (unapproved) colour tokens in the CSS.
 

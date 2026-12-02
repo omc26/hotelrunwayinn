@@ -1,0 +1,24 @@
+---
+// "Book a Stay" dropdown (brief §4): links to MakeMyTrip and Booking.com, from the fact registry, opening in
+// the same tab (owner decision). Native popover: light dismiss, Escape, works without JavaScript.
+// - Narrow screens show "Book"; the accessible name stays "Book a Stay" (the hidden words are still read).
+// - Browsers without the Popover API get a plain link to the footer's booking links (#booking) instead of a
+//   dead button (CSS @supports in components.css).
+import Fact from './Fact.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// Hindi wording is TBC (Phase 2): the control stays in English, marked as such.
+const s = t.en;
+const rest = s.bookStay.slice(s.bookShort.length); // " a Stay"
+const langAttr = lang === 'en' ? undefined : 'en';
+---
+<button class="book-button" type="button" popovertarget="book-menu" lang={langAttr}>{s.bookShort}<span class="book-label-rest">{rest}</span></button>
+<a class="book-fallback" href="#booking" lang={langAttr}>{s.bookShort}<span class="book-label-rest">{rest}</span></a>
+<div id="book-menu" class="book-menu" popover lang={langAttr}>
+  <ul role="list">
+    <li><Fact id="booking.makeMyTrip" /></li>
+    <li><Fact id="booking.bookingCom" /></li>
+  </ul>
+</div>

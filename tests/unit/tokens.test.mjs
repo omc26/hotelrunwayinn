@@ -16,11 +16,19 @@ const resolve = (name, seen = []) => {
 };
 const hexes = (s) => [...s.matchAll(/#([0-9a-f]{3}|[0-9a-f]{6})\b/gi)].map((m) => m[1].toUpperCase());
 
-test('approved block holds exactly the owner-approved colours: charcoal, champagne gold, white', () => {
+test('approved block holds exactly the owner-approved colours: charcoal, champagne gold, white, menu-overlay black', () => {
   const block = css.slice(css.indexOf('APPROVED primitives'), css.indexOf('PROVISIONAL prototype values'));
-  assert.deepEqual([...new Set(hexes(block))].sort(), ['2B2A28', 'D7B56D', 'FFFFFF']);
+  assert.deepEqual([...new Set(hexes(block))].sort(), ['000000', '2B2A28', 'D7B56D', 'FFFFFF']);
   assert.equal(resolve('--ri-charcoal'), '#2B2A28');
   assert.equal(resolve('--ri-gold'), '#D7B56D');
+  assert.equal(resolve('--ri-black'), '#000000');
+});
+
+test('approved black is used for the menu overlay only', () => {
+  const users = Object.entries(defs).filter(([, v]) => v.includes('var(--ri-black)')).map(([k]) => k);
+  assert.deepEqual(users, ['--color-overlay']);
+  assert.equal(resolve('--color-overlay'), '#000000');
+  assert.ok(!('--provisional-black' in defs), 'black must not also exist as a provisional token');
 });
 
 test('every colour value outside the approved block is a named provisional token', () => {

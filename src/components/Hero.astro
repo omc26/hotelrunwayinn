@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import hero from '../assets/placeholder-hero.jpg';
 import { t, type Lang } from '../i18n';
 
-interface Props { lang: Lang; heading: string; lede: string }
+interface Props { lang: Lang; heading: string; lede?: string }
 const { lang, heading, lede } = Astro.props;
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -32,6 +32,6 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   </div>
   <div class="hero-copy">
     <h1>{heading}</h1>
-    <p>{lede}</p>
+    {lede && <p>{lede}</p>}
   </div>
 </section>

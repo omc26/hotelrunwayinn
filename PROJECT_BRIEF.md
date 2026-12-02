@@ -33,7 +33,8 @@ everything else.
   palette is black/charcoal, champagne gold and red. **Do not invent hex values.** Sample them from
   the original file, then record them here as tokens. Every text/background pair must meet
   WCAG 2.2 AA contrast.
-  - **Approved tokens:** charcoal `#2B2A28` and champagne gold `#D7B56D`. Other tokens (e.g. red)
+  - **Approved tokens:** charcoal `#2B2A28` and champagne gold `#D7B56D`, plus black `#000000` for the
+    full-screen menu overlay only (owner decision, Step 2, §15). Other tokens (e.g. red)
     remain TBC (§16).
 - **Imagery:** genuine, owner-approved RI photographs and videos from RI's Google Business Profile
   only. No AI-generated, stock-as-RI or otherwise fabricated hotel imagery. **Sole exception:**
@@ -468,6 +469,28 @@ Format: date — decision.
     itself is unaffected (§2).
   - **Steps:** Step 1 (foundations) is authorised and completed. Step 2 (shared website structure) and
     page implementation each require separate, explicit owner authorisation.
+- **2026-12-02** — **Step 2 (shared website structure) authorised**, on `claude/ri-production-build` from
+  the Step 1 commit `1557e10`. Owner decisions:
+  - **Permanent URLs:** Home `/`, Rooms & Suites `/rooms/`, Dine `/dine/`, Aqua Lounge `/aqua-lounge/`,
+    Gallery `/gallery/`, About RI `/about/`, Location & Contact `/location/`, Privacy Policy `/privacy/`,
+    Cookie Policy `/cookies/`, Terms & Conditions `/terms/`. They are not to be renamed casually.
+  - **Shell pages:** every menu and footer link leads to a real page, never a 404. Until its content
+    exists, each shows its heading and a visible `[TBC: Page content]`. Shells are real site pages and
+    stay **indexable** on staging. Placeholder status may block production builds but never adds
+    `noindex` by itself; pages stay indexable once content arrives, even while facts carry visible
+    *Verify*/TBC markers. Only the temporary `/sample/` test page and the 404 page are `noindex`.
+  - **Book a Stay:** MakeMyTrip and Booking.com open in the same tab. Narrow screens may show "Book",
+    keeping the accessible name "Book a Stay" and a 44px target.
+  - **Footer contacts:** main hotel mobile, WhatsApp, both landlines and both email addresses, all from
+    the fact registry. Manager Operations appears on Location & Contact only.
+  - **Copyright:** omitted until the legal entity is verified (§16.2).
+  - **Colours:** the menu overlay stays black as specified (§4). Use approved charcoal, gold and white.
+    No red interface token and no new colour values. Unresolved treatments (such as the header scrim)
+    stay clearly provisional, and the provisional-colour production gate stays.
+  - **Transparent header:** on the homepage and Aqua Lounge where their full-bleed opening imagery is
+    used. Other pages start with the charcoal header.
+  - **Menu previews:** approved RI photographs only. Until they exist, neutral placeholder frames, never
+    stock or AI-generated imagery.
 
 ## 16. Unresolved items (TBC)
 
@@ -478,7 +501,8 @@ Format: date — decision.
 3. **Production domain** and the redirect method for production migration. The GitHub Pages
    build method is resolved: GitHub Actions (§15).
 4. **Devanagari companion font** (Phase 2). Chosen after visual testing.
-5. **Remaining colour tokens.** Charcoal `#2B2A28` and champagne gold `#D7B56D` are approved (§2).
+5. **Remaining colour tokens.** Charcoal `#2B2A28` and champagne gold `#D7B56D` are approved (§2), as is
+   black `#000000` for the menu overlay only.
    Red and any other tokens are still to be confirmed, ideally from a vector original of the logo.
 6. **Junior Family Suite category name.**
 7. **Airport walking distance and route.**

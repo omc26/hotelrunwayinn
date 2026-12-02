@@ -1,7 +1,8 @@
 /* Base layer: reset, document typography and accessibility defaults. Values come from tokens.css only. */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* scroll-padding: in-page targets and focused elements never end up under the fixed header (WCAG 2.4.11). */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--space-s)); }
   body {
     margin: 0;
     background: var(--color-canvas);

@@ -1,15 +1,30 @@
 ---
+// Full-screen navigation (brief §4): the seven pages from src/site/navigation.ts, site search, and a
+// contextual preview. Desktop: black overlay, links left, preview right. Mobile: preview above, links below.
+// Previews show owner-approved RI photographs only (getPhoto, 'navigation'). Until a page has one, its frame
+// is a neutral placeholder: never stock or AI imagery (owner decision, Step 2).
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { Image } from 'astro:assets';
 import { t, type Lang } from '../i18n';
+import { mainPages, hindiRoutes } from '../site/navigation';
+import { getPhoto, type Photo } from '../photos';
 
 interface Props { lang: Lang; path: string | null }
 const { lang, path } = Astro.props;
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const links = [
-  { href: getRelativeLocaleUrl(lang, ''), label: s.home, key: '', tone: 'a' },
-  { href: getRelativeLocaleUrl(lang, 'sample/'), label: s.sample, key: 'sample/', tone: 'b' },
-];
+// Hindi pages (Phase 2 tests only) link to the Hindi version where it exists, otherwise to the English page.
+// Page names stay English there until the Hindi wording is approved (§16.19).
+const links = await Promise.all(mainPages.map(async (p) => {
+  const inHindi = lang === 'hi' && hindiRoutes.has(p.route);
+  return {
+    ...p,
+    href: getRelativeLocaleUrl(inHindi || lang === 'en' ? lang : 'en', p.route),
+    linkLang: lang === 'en' ? undefined : 'en',
+    photo: p.preview ? ((await getPhoto(p.preview, 'navigation')) as Photo) : null,
+  };
+}));
+const current = links.find((l) => l.route === path)?.key ?? 'home';
 ---
 <dialog id="site-nav" class="nav-dialog" aria-label={s.menu} data-pagefind-ignore>
   <div class="nav-inner">
@@ -19,7 +34,15 @@ const links = [
     </div>
 
     <div class="nav-preview" aria-hidden="true">
-      <div class="nav-preview-frame" data-tone="a"><span>{s.preview}</span></div>
+      {links.map((l) => (
+        <figure class="nav-preview-item" data-key={l.key} data-active={l.key === current ? '' : undefined}>
+          {l.photo ? (
+            <Image src={l.photo.image} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" decoding="async" />
+          ) : (
+            <span class="nav-preview-placeholder" lang={l.linkLang}>{l.label}</span>
+          )}
+        </figure>
+      ))}
     </div>
 
     <div class="nav-body">
@@ -27,7 +50,7 @@ const links = [
         <ul class="nav-links" role="list">
           {links.map((l) => (
             <li>
-              <a href={l.href} data-tone={l.tone} aria-current={l.key === path ? 'page' : undefined}>{l.label}</a>
+              <a href={l.href} data-key={l.key} lang={l.linkLang} aria-current={l.route === path ? 'page' : undefined}>{l.label}</a>
             </li>
           ))}
         </ul>
