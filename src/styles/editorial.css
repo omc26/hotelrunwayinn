@@ -673,4 +673,17 @@
   .site-footer { font-size: var(--text-footnote-size); }
   .footer-more-links a { color: var(--color-text-muted); }
   @media (hover: hover) and (pointer: fine) { .footer-more-links a:hover { color: var(--color-text); } }
+
+  /* Chef's specials on phones: a swipeable row (scroll-snap) instead of a long column. */
+  @media (max-width: 639px) {
+    .specials-grid { grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .specials-grid::-webkit-scrollbar { display: none; }
+    .special-card { scroll-snap-align: start; }
+  }
+  .specials-grid:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+  /* Cover text over bright photographs (owner: no scrim): a deeper, wider halo held close around the letters. */
+  .page-cover-copy, .page-cover-copy .kicker, .page-cover-copy .page-intro-lead {
+    text-shadow: 0 0 2px var(--color-text-halo), 0 1px 4px var(--color-text-halo), 0 0 16px var(--color-text-halo), 0 0 32px var(--color-text-halo);
+  }
+  .page-cover-copy .kicker { color: var(--color-text); }
 }

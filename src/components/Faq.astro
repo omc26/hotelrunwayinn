@@ -34,6 +34,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <h3 class="text-label">Getting here</h3>
       <details class="faq-item"><summary>How close is the airport?</summary>
         <div><p><Fact id="location.airportWalkable" /></p><p><Fact id="hotel.streetAddress" /></p></div></details>
+      <details class="faq-item"><summary>Can you arrange an airport pickup?</summary>
+        <div><p><Fact id="aqua.airportTransfer" /></p><p>Call <Fact id="contact.mobile" />.</p></div></details>
       <details class="faq-item"><summary>How do I reach the hotel?</summary>
         <div><p><Fact id="location.mapsDirections" newTab />, or call <Fact id="contact.mobile" /> or message on WhatsApp <Fact id="contact.whatsapp" />.</p></div></details>
     </div>
