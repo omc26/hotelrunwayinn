@@ -62,13 +62,13 @@ test('ratings appear only on Satvik Bhoj, as printed, with the qualifier defined
   ]);
   assert.equal(RATINGS_QUALIFIER, 'Ratings are subject to change.');
 });
-test('prices are each outlet\'s own: dishes on both menus keep their different printed prices', () => {
-  // Spot checks against the printed pages; the same dish is priced differently by each outlet.
-  assert.equal(find(sb, 'CHILLI PANEER').price, 425); assert.equal(find(sv, 'Chilli Paneer').price, 480);
-  assert.equal(find(sb, 'DAL MAKHANI').price, 315);   assert.equal(find(sv, 'Dal Makhani').price, 345);
-  assert.equal(find(sb, 'VEG SIZZLER').price, 450);   assert.equal(find(sv, 'Veg Sizzler').price, 540);
-  assert.equal(find(sb, 'POORI WITH BHAJI').price, 140); assert.equal(find(sv, 'Poori with Bhaji').price, 180);
+test('no dish is listed on both menus (owner, 2026-12-03: shared dishes are removed from Satvik Bhoj)', () => {
+  const norm = (n) => n.trim().replace(/\s+/g, ' ').toUpperCase();
+  const sbNames = new Set(all(sb).map((i) => norm(i.name)));
+  assert.deepEqual(all(sv).filter((i) => sbNames.has(norm(i.name))).map((i) => i.name), []);
+  assert.equal(find(sb, 'CHILLI PANEER').price, 425); assert.equal(find(sb, 'DAL MAKHANI').price, 315);
   assert.equal(find(sb, 'TANDOORI CHICKEN (Half/Full)').priceText, '₹475/₹650');
+  assert.equal(find(sv, 'Paneer Do Pyaza').price, 425); assert.equal(find(sv, 'Saatvik Veg Special Thali').price, 490);
 });
 test('Satvik Bhoj is fully vegetarian: no non-veg marker or group anywhere', () => {
   assert.deepEqual(sv.markers, ['Veg']);
@@ -79,9 +79,7 @@ test('printed symbols are kept per outlet; ambiguous placements carry a source n
   assert.ok(all(sb).every((i) => !(i.symbols ?? []).some((s) => s !== 'chef-hat')), 'Simply Benares prints only chef hats');
   assert.ok(all(sv).every((i) => !(i.symbols ?? []).includes('chef-hat')), 'Satvik Bhoj prints no chef hats');
   assert.equal(all(sb).filter((i) => i.symbols?.includes('chef-hat')).length, 26);
-  assert.equal(all(sv).filter((i) => i.symbols?.includes('star')).length, 21);
-  assert.ok(find(sv, 'Paneer Tikka').sourceNote && find(sv, 'Veg Chinese Sizzler').sourceNote);
-  assert.deepEqual(find(sv, 'Veg Chinese Sizzler').symbols, ['star', 'best-seller']);
+  assert.equal(all(sv).filter((i) => i.symbols?.includes('star')).length, 3); // stars on the dishes that remain
 });
 test('source spellings are preserved, never corrected', () => {
   assert.ok(find(sb, 'Paneer najakat').description.includes('Sepcial'));

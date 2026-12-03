@@ -130,6 +130,17 @@ const structured = path === '' && lang === 'en'
           var age = Date.now() - clickedAt;
           replay = clickedAt > 0 && age >= 0 && age <= 10000;
         } catch (e) {}
+        // Page curtain (src/scripts/page-curtain.ts): arriving from a curtained link, the page starts covered and the
+        // curtain lifts once it is ready. A failsafe lifts it after 2.5s whatever happens.
+        try {
+          var curtainAt = Number(sessionStorage.getItem('ri-curtain'));
+          sessionStorage.removeItem('ri-curtain');
+          if (curtainAt > 0 && Date.now() - curtainAt < 6000 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            d.classList.add('curtain-in');
+            setTimeout(function () { d.classList.remove('curtain-in'); }, 2500);
+            return; // the curtain is the opening for this page: no loader
+          }
+        } catch (e) {}
         if (d.hasAttribute('data-no-loader')) return;
         var seen = false;
         try { seen = sessionStorage.getItem('poc-loader-seen') === '1'; } catch (e) {}
@@ -163,6 +174,7 @@ const structured = path === '' && lang === 'en'
   <body>
     <a class="skip-link" href="#main">{s.skip}</a>
 
+    <div class="page-curtain" popover="manual" aria-hidden="true"></div>
     <div class="loader" aria-hidden="true">
       <span class="loader-line"><span class="loader-progress"></span></span>
     </div>
@@ -197,6 +209,7 @@ const structured = path === '' && lang === 'en'
       import '../scripts/header';
       import '../scripts/smooth-anchor';
       import '../scripts/smooth-scroll';
+      import '../scripts/page-curtain';
       import '../scripts/nav';
       import '../scripts/video';
       import '../scripts/accordion';

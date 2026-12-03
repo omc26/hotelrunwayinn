@@ -150,13 +150,14 @@
   --hp: 0;
   --pill-w: min(640px, 100vw - 2 * var(--gutter));
   --header-pill-h: 76px;
+  --frame: clamp(14px, 2.4vw, 36px); /* hero frame inset (owner, 2026-12-03) */
   --mark: none;       /* a third-party mark's mask image, set per element by BrandIcon.astro */
   --target-min: 44px;        /* minimum touch target (brief §10) */
 
   /* ---------- Shape ---------- */
-  --radius-s: 2px;  /* redesign: editorial imagery and controls are square-edged; a 2px softening only */
-  --radius-m: 2px;
-  --radius-pill: 999px;
+  --radius-s: 0;     /* owner, 2026-12-03: no rounded or circular elements anywhere; sharp rectangles only */
+  --radius-m: 0;
+  --radius-pill: 0;
   --line-width: 1px;
 
   /* ---------- Focus ---------- */

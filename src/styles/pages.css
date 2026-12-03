@@ -339,7 +339,17 @@
 @layer components {
   .menu-restaurant + .menu-restaurant { margin-block-start: var(--space-2xl); }
   .menu-restaurant > h3 { margin-block-end: var(--space-s); color: var(--color-accent); }
-  .menu-nav { position: sticky; top: var(--header-pill-h); z-index: 1; background: var(--color-brand); padding-block: var(--space-2xs); border-bottom: var(--line-width) solid var(--color-line); }
+  .menu-nav { padding-block: var(--space-2xs); border-bottom: var(--line-width) solid var(--color-line); }
+  /* While the menu is being read the bar floats at the bottom of the screen (src/scripts/menu-nav.ts): sharp-cornered
+     liquid glass, centred, scrolling sideways when the categories do not fit (owner, 2026-12-03). */
+  .menu-nav.is-floating { border-bottom-color: transparent; }
+  .menu-nav.is-floating ul {
+    position: fixed; z-index: var(--z-header); left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0;
+    width: max-content; max-width: min(760px, 100vw - 2 * var(--gutter)); padding: 6px;
+    background: var(--color-glass); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    border: var(--line-width) solid var(--color-glass-edge); box-shadow: inset 0 1px 0 var(--color-glass-sheen);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .menu-nav.is-floating ul { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; } }
   .menu-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; }
   .menu-nav a {
     display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 var(--space-s); white-space: nowrap;
@@ -348,7 +358,7 @@
   .menu-nav a[aria-current="true"] { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: .35em; }
   @media (hover: hover) and (pointer: fine) { .menu-nav a:hover { color: var(--color-text); } }
   /* The page's scroll-padding already clears the header; this adds only the sticky category bar. */
-  .menu-category { padding-block: var(--space-l) var(--space-s); scroll-margin-top: 3.5rem; }
+  .menu-category { padding-block: var(--space-l) var(--space-s); scroll-margin-top: var(--space-s); }
   .menu-category h4 { margin-block-end: var(--space-s); }
   .menu-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-2xl); grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
   .menu-item { padding-block: var(--space-s); border-top: var(--line-width) solid var(--color-line); }

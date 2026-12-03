@@ -177,64 +177,41 @@ const satvikBhoj: Menu = {
     { source: 'Google', rating: '4.7', detail: '1,233 reviews' },
   ],
   // Category order as listed in the package's MENU-SOURCE-REVIEW.md (page 1, then page 2).
+  // Owner, 2026-12-03: the 57 dishes that also appear on the Simply Benares menu are removed from this menu (they are
+  // listed once, under Simply Benares). Everything else is exactly as printed.
   categories: [
     { id: 'breakfast', title: 'Breakfast', items: [
-      i('Poori with Bhaji', 180), i('Choice of Paratha', 165), i('Poha', 160), i('Cereals', 155), i('Idli/ Vada', 150),
-      i('Porridge (Daliya)', 125), i('Masala Oats', 125),
-    ] },
+      i('Choice of Paratha', 165), i('Cereals', 155), i('Idli/ Vada', 150),
+      i('Porridge (Daliya)', 125), ] },
     { id: 'soup', title: 'Soup', items: [
       i('Veg. Sweet Corn Soup', 160), i('Veg. Hot & Sour', 165), i('Veg Manchow Soup', 155), i('Veg. Clear Soup', 155),
-      i('Lemon Coriander Soup', 155), i('Choice of Cream Soup', 155),
-    ] },
+      i('Lemon Coriander Soup', 155), i('Choice of Cream Soup', 155), ] },
     { id: 'all-day', title: 'ALL DAY', items: [
-      i('Choice of Sandwich (served with Fries)', 340, star), i('Cheese & Tomato sandwich (served with Fries)', 290),
-      i('Chilli Cheese Toast', 205), i('Assorted Veg Pakoda', 275), i('Paneer Pakoda', 295, star), i('French Fries', 205),
-      i('Potato Wedges', 205),
-    ] },
+      i('Choice of Sandwich (served with Fries)', 340, star), ] },
     { id: 'appetizer', title: 'Appetizer', items: [
-      i('Chilli Paneer', 480, star), i('Crispy Babycorn', 395, star), i('Honey Chilli Potato', 410), i('Chilli mushroom', 390),
-      i('Hara Bhara Kebab', 410),
-      i('Paneer Tikka', 450, { ...star, sourceNote: 'The star is printed between the Hara Bhara Kebab and Paneer Tikka rows; assigned to Paneer Tikka, matching the offset of every other star on the page (owner to confirm).' }),
-      i('Thai Paneer', 450, star), i('Bharva khumb', 445), i('Veg Manchurian', 375, star), i('Veg Salt & Pepper', 350),
-      i('American Corn Salt & Pepper', 390), i('Paneer Hariyali tikka', 425), i('Paneer Dil Khush Kebab', 430), i('Paneer Nazakat', 450),
-    ] },
+      i('Paneer Nazakat', 450), ] },
     { id: 'main-course', title: 'Main Course', items: [
-      i('Dal Makhani', 345, star), i('Dal Tadka/ Fried', 310), i('Seasonal Mix Vegetables', 345), i('Mushroom Matar Masala', 390),
-      i('Paneer Tikka Masala', 460), i('Paneer Do Pyaza', 425, star), i('Kadhai Paneer', 460), i('Paneer Butter Masala', 445, star),
-      i('Kofta Curry', 300), i('Malai Kofta', 440, star), i('Aloo Dum Banarasi', 350, star), i('Corn Palak', 340),
-      i('Palak Paneer', 415, star), i('Aloo jeera', 215), i('Sauté Vegetable', 250),
-    ] },
+      i('Dal Tadka/ Fried', 310), i('Seasonal Mix Vegetables', 345), i('Mushroom Matar Masala', 390),
+      i('Paneer Do Pyaza', 425, star),
+      i('Sauté Vegetable', 250), ] },
     { id: 'rice-and-noodles', title: 'Rice & Noodles', items: [
-      i('Choice of Rice (Steamed/Jeera)', 250), i('Curd rice', 225), i('Pulao', 275), i('Veg fried rice', 265),
-      i('Handi veg biryani', 325, star), i('Veg Hakka noodles', 265), i('Schezwan noodles', 275), i('Chilli garlic noodles', 275),
-    ] },
+      i('Schezwan noodles', 275), ] },
     { id: 'indian-breads', title: 'Indian Breads', items: [
-      { name: 'Tawa Roti (Plain/Butter)', priceText: '₹40/45' }, { name: 'Tandoori Roti (Plain/Butter)', priceText: '₹45/50' },
-      { name: 'Tandoori Naan (Plain/Butter)', priceText: '₹50/55' }, { name: 'Garlic Naan (Plain/Butter)', priceText: '₹65/70' },
-      i('Stuffed Kulcha', 65), i('Missi Roti', 65), i('Laccha Paratha', 70), i('Roti basket (5 Types of Roti)', 250),
-    ] },
-    { id: 'sizzler', title: 'Sizzler', items: [
-      i('Veg Sizzler', 540, star),
-      i('Veg Chinese Sizzler', 590, { symbols: ['star', 'best-seller'], sourceNote: 'The "BEST SELLER" badge is printed directly beneath this item, inside the Sizzler box (owner to confirm it belongs to this item).' }),
-    ] },
+      { name: 'Garlic Naan (Plain/Butter)', priceText: '₹65/70' },
+      i('Stuffed Kulcha', 65), i('Roti basket (5 Types of Roti)', 250), ] },
     { id: 'dessert', title: 'Dessert', items: [
-      i('Gulab Jamun', 125, star), i('Gulab Jamun with Ice Cream', 155), i('Choice of Ice Cream', 125),
-      i('Gajar ka Halwa (Seasonal)', 180, star), i('Moongdal Halwa', 180), i('Shahi Tukda', 155, star), i('Hot Walnut Brownie', 125),
-      i('Sizzling Brownie', 250, star), i('Choco Lava', 155, star),
-    ] },
+      i('Choice of Ice Cream', 125),
+      i('Gajar ka Halwa (Seasonal)', 180, star), ] },
     { id: 'drinks', title: 'Drinks', groups: [
       { items: [i('Tea/Coffee (with cookies)', 60), i('Choice of Milk (hot/cold)', 125), i('Choice of Shakes', 155), i('Choice of Buttermilk', 155)] },
-      { title: 'MOCKTAILS', items: [i('Virgin Mojito', 185), i('Mango & Passion Fruit Fusion', 215), i('Iced Tea (Lemon/ Mint)', 135), i('Virgin Blue Lagoon', 135), i('Lemon Colada', 175)] },
+      { title: 'MOCKTAILS', items: [i('Virgin Mojito', 185), i('Mango & Passion Fruit Fusion', 215), i('Iced Tea (Lemon/ Mint)', 135), ] },
       { title: 'BEVERAGES', items: [
-        i('Packaged Drinking Water', 25), i('Alkaline Water', 80), i('Aerated Drink', 60), i('Canned Juice By Glass', 90), i('Soda', 125),
-        i('Fresh Lime (SODA/WATER)', 125), i('Cold Coffee', 160), i('Energy Drinks', 210),
-      ] },
-    ] },
+        i('Packaged Drinking Water', 25), i('Alkaline Water', 80), i('Aerated Drink', 60), i('Soda', 125),
+        i('Fresh Lime (SODA/WATER)', 125), i('Energy Drinks', 210), ] }, ] },
     { id: 'salad', title: 'Salad', items: [i('Green Salad', 90), i('Kachumber Salad', 90)] },
     { id: 'thali', title: 'Thali', items: [i('Saatvik Veg Special Thali', 490), i('Veg Special Thali', 425)] },
   ],
 };
-
 export const menus: Menu[] = [simplyBenares, satvikBhoj];
 
 export const approvedMenu = (restaurant: Menu['restaurant']) => menus.find((m) => m.restaurant === restaurant && publishable(m));

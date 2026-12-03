@@ -63,20 +63,7 @@ const langHref = (l: Lang) => (path !== null && (l === 'en' || hindiRoutes.has(p
 {/* Scroll marker for the overlay state: when it leaves the viewport, the page has scrolled. */}
 {overlay && <div class="header-sentinel" aria-hidden="true"></div>}
 
-<!-- Logo replay: a plain click (or Enter) on the logo asks the homepage to play its complete opening again. The link
-     itself navigates normally (also on the homepage, as a fresh navigation), so nothing waits on this script, and
-     new-tab or modified clicks are left alone. Without JavaScript it is an ordinary link home. -->
-<script is:inline>
-  (function () {
-    var logo = document.querySelector('.site-logo');
-    if (!logo) return;
-    logo.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      // The time of the click: the homepage honours it only briefly (see the bootstrap in BaseLayout.astro).
-      try { sessionStorage.setItem('ri-replay-opening', String(Date.now())); } catch (err) {}
-    });
-  })();
-</script>
+<!-- The logo is an ordinary link home: like every page link, it plays the page curtain (src/scripts/page-curtain.ts). -->
 
 <!-- Stage the single logo element at the loader centre before first paint (no duplicate logo is ever created). -->
 <script is:inline>

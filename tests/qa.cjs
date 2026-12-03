@@ -791,11 +791,12 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       // Menu: sticky category bar, category links reach their section and are marked current.
       await mp.$eval('.menu-book', (e) => e.scrollIntoView({ block: 'start' }));
       await mp.mouse.wheel(0, 600); await mp.waitForTimeout(500);
-      const sticky = await mp.evaluate(() => ({ navTop: Math.round(document.querySelector('.menu-nav').getBoundingClientRect().top), header: Math.round(document.querySelector('.site-header').getBoundingClientRect().bottom) }));
-      await mp.click('.menu-nav a[href$="category-three"]'); await mp.waitForTimeout(700);
-      const jumped = await mp.evaluate(() => { const h = document.getElementById('menu-simply-benares-category-three'); const nav = document.querySelector('.menu-nav').getBoundingClientRect(); const r = h.getBoundingClientRect(); return { top: Math.round(r.top), navBottom: Math.round(nav.bottom), current: document.querySelector('.menu-nav a[aria-current="true"]')?.textContent }; });
-      check('8 Pages', 'menu: category bar stays under the header; a category link lands below the bar and becomes current',
-        Math.abs(sticky.navTop - sticky.header) <= 2 && jumped.top >= jumped.navBottom - 2 && jumped.top < 600 && jumped.current === 'Test category three', JSON.stringify({ sticky, jumped }));
+      // Owner, 2026-12-03: while the menu is read, its category bar floats at the bottom of the screen (not under the header).
+      const floating = await mp.evaluate(() => { const nav = document.querySelector('.menu-nav'); const ul = nav.querySelector('ul').getBoundingClientRect(); return { floating: nav.classList.contains('is-floating'), bottomGap: Math.round(innerHeight - ul.bottom), centred: Math.abs((ul.left + ul.right) / 2 - innerWidth / 2) < 2 }; });
+      await mp.click('.menu-nav a[href$="category-three"]'); await mp.waitForTimeout(900);
+      const jumped = await mp.evaluate(() => { const h = document.getElementById('menu-simply-benares-category-three'); const header = document.querySelector('.site-header').getBoundingClientRect(); const r = h.getBoundingClientRect(); return { top: Math.round(r.top), headerBottom: Math.round(header.bottom), current: document.querySelector('.menu-nav a[aria-current="true"]')?.textContent }; });
+      check('8 Pages', 'menu: the category bar floats at the bottom while the menu is read; a category link lands below the header and becomes current',
+        floating.floating && floating.bottomGap >= 12 && floating.bottomGap <= 60 && floating.centred && jumped.top >= jumped.headerBottom - 2 && jumped.top < 600 && jumped.current === 'Test category three', JSON.stringify({ floating, jumped }));
       await mc.close();
       const sc = await browser.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
       const sp = await sc.newPage();
@@ -891,7 +892,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       check('8 Pages', 'hero video control (test fixture) bottom-right at every size: inside the safe inset, clear of the hero copy, pauses and resumes', out.every((x) => x.includes(': ok')), out.join(' | '));
     }
 
-    // ---------- 8c. Logo replays the homepage opening; introduction statement and CTA ----------
+    // ---------- 8c. Page curtain (logo and menu links); introduction statement and CTA ----------
     {
       const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const p = await c.newPage();
@@ -900,78 +901,40 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const settle = () => p.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 8000 });
       await p.goto(BASE, { waitUntil: 'domcontentloaded' });
       const first = await snap(); await settle();
-      await p.goto(BASE + 'rooms/', { waitUntil: 'domcontentloaded' });
-      const ordinary = await snap();
+      // Owner, 2026-12-03: the logo and every page link drop the curtain, then the next page lifts it (no loader replay).
+      await p.goto(BASE + 'rooms/', { waitUntil: 'load' });
       await p.click('.site-logo');
+      await p.waitForTimeout(350);
+      const leaving = await p.evaluate(() => { const c = document.querySelector('.page-curtain'); return c ? { open: c.matches(':popover-open'), y: Math.round(c.getBoundingClientRect().top) } : null; }).catch(() => ({ open: 'navigated' }));
       await p.waitForURL(BASE);
-      const fromRooms = await snap();
-      let maxLogos = 0;
-      for (let i = 0; i < 25 && (await p.evaluate(() => document.documentElement.classList.contains('js-loading'))); i++) { maxLogos = Math.max(maxLogos, await p.evaluate(visibleLogos)); await p.waitForTimeout(80); }
-      await settle();
-      const settled = await p.evaluate(() => { const r = document.querySelector('.site-logo').getBoundingClientRect(); return { top: Math.round(r.top), transform: getComputedStyle(document.querySelector('.site-logo')).transform, heroClip: getComputedStyle(document.querySelector('.hero-media')).clipPath }; });
-      await p.evaluate(() => scrollTo(0, 1200));
-      await p.click('.site-logo');
       await p.waitForLoadState('domcontentloaded');
-      const onHome = await snap();
-      const scrollTop = await p.evaluate(() => scrollY);
-      await settle();
-      await p.click('.menu-button'); await p.waitForTimeout(300);
-      await p.click('.nav-links a[data-key="home"]'); await p.waitForLoadState('domcontentloaded');
-      const menuHome = await snap();
-      check('8 Pages', 'logo replay: first visit plays; logo click from another page and on the homepage replays (once each); ordinary navigation and the menu Home link do not',
-        first.loading && first.starts === 1 && !ordinary.loading && ordinary.starts === 0 && fromRooms.loading && fromRooms.starts === 1 && onHome.loading && onHome.starts === 1 && !menuHome.loading && menuHome.starts === 0,
-        JSON.stringify({ first, ordinary, fromRooms, onHome, menuHome }));
-      check('8 Pages', 'logo replay: one visible logo throughout, ends untransformed in the header with the hero full-bleed, page starts at the top',
-        maxLogos <= 1 && settled.top < 20 && settled.transform === 'none' && settled.heroClip === 'none' && scrollTop === 0, JSON.stringify({ maxLogos, settled, scrollTop }));
-      const flags = await p.evaluate(() => {
-        const logo = document.querySelector('.site-logo'); const stop = (e) => e.preventDefault();
-        document.addEventListener('click', stop);
-        sessionStorage.removeItem('ri-replay-opening');
-        logo.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
-        const modified = sessionStorage.getItem('ri-replay-opening');
-        logo.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-        const plain = sessionStorage.getItem('ri-replay-opening');
-        document.removeEventListener('click', stop); sessionStorage.removeItem('ri-replay-opening');
-        return { modified, plain };
-      });
-      check('8 Pages', 'logo replay: only a plain click asks for it (new-tab / modified clicks do not); the flag is the click time',
-        flags.modified === null && Math.abs(Date.now() - Number(flags.plain)) < 5000, JSON.stringify(flags));
-      // Expiry: a cancelled/abandoned logo navigation must not replay on a later, ordinary visit to the homepage.
-      const exp = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      const e = await exp.newPage();
-      const eSnap = () => e.evaluate(() => ({ path: location.pathname, loading: document.documentElement.classList.contains('js-loading'), starts: (window.__pocLoaderEvents || []).filter((x) => x.endsWith(':start')).length, flag: sessionStorage.getItem('ri-replay-opening') }));
-      await e.goto(BASE, { waitUntil: 'load' }); await e.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 8000 });
-      await e.goto(BASE + 'rooms/', { waitUntil: 'load' });
-      await e.evaluate(() => { document.addEventListener('click', (ev) => ev.preventDefault(), { once: true }); document.querySelector('.site-logo').click(); });
-      const abandoned = await e.evaluate(() => sessionStorage.getItem('ri-replay-opening'));
-      await e.waitForTimeout(10600);
-      await e.click('.menu-button'); await e.waitForTimeout(300);
-      await e.click('.nav-links a[data-key="home"]'); await e.waitForURL(BASE);
-      const afterAbandon = await eSnap();
-      for (const bad of [String(Date.now() - 60000), 'yes', String(Date.now() + 60000)]) {
-        await e.evaluate((v) => sessionStorage.setItem('ri-replay-opening', v), bad);
-        await e.reload({ waitUntil: 'domcontentloaded' });
-        const st = await eSnap();
-        if (st.loading || st.starts || st.flag !== null) afterAbandon.badFlag = `${bad} → ${JSON.stringify(st)}`;
-      }
-      await e.goto(BASE + 'dine/', { waitUntil: 'load' });
-      await e.click('.site-logo'); await e.waitForURL(BASE);
-      const success = await eSnap();
-      check('8 Pages', 'logo replay flag expires: an abandoned logo click does not replay a later ordinary homepage visit; stale or malformed flags are ignored and removed; a real logo click still replays',
-        abandoned && !afterAbandon.loading && afterAbandon.starts === 0 && afterAbandon.flag === null && !afterAbandon.badFlag && success.loading && success.starts === 1 && success.flag === null,
-        JSON.stringify({ abandoned: !!abandoned, afterAbandon, success }));
-      await exp.close();
+      const arrived = await snap();
+      const covered = await p.evaluate(() => document.documentElement.classList.contains('curtain-in'));
+      let maxLogos = 0;
+      for (let i = 0; i < 30 && (await p.evaluate(() => document.documentElement.classList.contains('curtain-in'))); i++) { maxLogos = Math.max(maxLogos, await p.evaluate(visibleLogos)); await p.waitForTimeout(80); }
+      await p.waitForFunction(() => !document.documentElement.classList.contains('curtain-in'), null, { timeout: 4000 });
+      const settled = await p.evaluate(() => { const r = document.querySelector('.site-logo').getBoundingClientRect(); return { top: Math.round(r.top), transform: getComputedStyle(document.querySelector('.site-logo')).transform, scrollY }; });
+      check('8 Pages', 'page curtain: a logo click drops the curtain (above everything), the homepage opens covered and lifts it; no loader replay; one logo, untransformed, page at the top',
+        first.loading && first.starts === 1 && leaving && (leaving.open === true || leaving.open === 'navigated') && covered && !arrived.loading && arrived.starts === 0 && maxLogos <= 1 && settled.top < 20 && settled.transform === 'none' && settled.scrollY === 0,
+        JSON.stringify({ first, leaving, covered, arrived, maxLogos, settled }));
+      // A menu link: the curtain must cover the open menu dialog (top layer).
+      await p.click('.menu-button'); await p.waitForTimeout(900);
+      await p.click('.nav-links a[data-key="dine"]'); await p.waitForTimeout(400);
+      const overMenu = await p.evaluate(() => { const c = document.querySelector('.page-curtain'); const menuOpen = document.querySelector('#site-nav').open; const r = c.getBoundingClientRect();
+        // The curtain is a popover opened after the modal menu, so it is later in the top layer (drawn above it); the
+        // modal makes it inert, so it is checked by position rather than hit-testing.
+        return { open: c.matches(':popover-open'), menuOpen, top: c.matches(':popover-open') && r.bottom > 24 && r.width >= innerWidth - 1 }; }).catch(() => ({ open: 'navigated' }));
+      await p.waitForURL(BASE + 'dine/');
+      check('8 Pages', 'page curtain: a menu link drops the curtain over the open menu, then the next page opens', overMenu.open === 'navigated' || (overMenu.open && overMenu.top), JSON.stringify(overMenu));
       await c.close();
 
       const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
       const r = await rm.newPage();
       await r.goto(BASE + 'dine/', { waitUntil: 'load' }); await r.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
-      await r.click('.site-logo'); await r.waitForLoadState('domcontentloaded');
-      const rmState = await r.evaluate(() => ({ loading: document.documentElement.classList.contains('js-loading'), rm: document.documentElement.classList.contains('rm') }));
-      const rmTransforms = new Set();
-      for (let i = 0; i < 12; i++) { rmTransforms.add(await r.$eval('.site-logo', (e) => getComputedStyle(e).transform)); await r.waitForTimeout(80); }
-      await r.waitForFunction(() => !document.documentElement.classList.contains('js-loading'), null, { timeout: 8000 });
-      check('8 Pages', '[reduced motion] logo replay is simplified: the loader fades, the logo never moves', rmState.loading && rmState.rm && [...rmTransforms].every((t) => t === 'none'), JSON.stringify({ ...rmState, transforms: [...rmTransforms] }));
+      const t0 = Date.now();
+      await r.click('.site-logo'); await r.waitForURL(BASE); await r.waitForLoadState('domcontentloaded');
+      const rmState = await r.evaluate(() => ({ loading: document.documentElement.classList.contains('js-loading'), covered: document.documentElement.classList.contains('curtain-in') }));
+      check('8 Pages', '[reduced motion] no curtain and no loader: the logo link navigates at once', !rmState.loading && !rmState.covered && Date.now() - t0 < 3000, JSON.stringify(rmState));
       await rm.close();
       const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
       const n = await nj.newPage();

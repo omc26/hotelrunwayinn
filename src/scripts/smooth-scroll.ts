@@ -15,7 +15,7 @@ let raf = 0;
 let last = 0;
 
 const max = () => root.scrollHeight - innerHeight;
-const TAU = 110; // ms: time constant of the glide (≈ 0.5 s to settle; Casa Momo-like weight without lag)
+const TAU = 170; // ms: time constant of the glide (≈ 0.8 s to settle; a deliberate, Casa Momo-like weight)
 
 function frame(now: number) {
   const dt = Math.min(64, now - (last || now - 16));

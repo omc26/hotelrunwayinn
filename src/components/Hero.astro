@@ -60,4 +60,10 @@ const alt = shot ? shot.alt : '';
     <slot />
   </div>
   {Astro.slots.has('aside') && <div class="hero-aside"><slot name="aside" /></div>}
+  {/* Editorial frame (owner, 2026-12-03: "stylize the hero"): a fine champagne frame inset around the photograph,
+      echoing the gold border of the RI logo, and a scroll cue in its lower right corner. Decorative only. */}
+  {!fixture && (<>
+    <span class="hero-frame" aria-hidden="true"></span>
+    <span class="hero-scroll" aria-hidden="true"><span class="hero-scroll-label">Scroll</span><span class="hero-scroll-line"></span></span>
+  </>)}
 </section>
