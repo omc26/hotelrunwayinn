@@ -1702,7 +1702,7 @@
     {
       "id": "exterior-03-main-building-night--grade-v1",
       "file": "derivatives/exterior-03-main-building-night--grade-v1.webp",
-      "sha256": "6be032965b58bfa90fc2590fcf0e79b5ca573b4fdcf0d9fdcd04d3d262c8d8e3",
+      "sha256": "24d515435844f10a6720e682a9236c3d6e580cc4ac351daab17bd3968902c17b",
       "derivedFrom": "exterior-03-main-building-night",
       "edits": [
         "white-balance",
@@ -1729,7 +1729,7 @@
     {
       "id": "exterior-08-entrance-canopy-flags-and-reception--grade-v1",
       "file": "derivatives/exterior-08-entrance-canopy-flags-and-reception--grade-v1.webp",
-      "sha256": "61e0c8b706e8eacbfbb967e4ff48013a5fa69d05b22da233938f47a7d9bafb85",
+      "sha256": "247eb69f877a5f31eaef42620c7112029645e9ffeb51c9ff16d6761c5ddb6956",
       "derivedFrom": "exterior-08-entrance-canopy-flags-and-reception",
       "edits": [
         "white-balance",
@@ -1756,7 +1756,7 @@
     {
       "id": "exterior-04-daytime-facade-aqua-lounge-signage--grade-v1",
       "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--grade-v1.webp",
-      "sha256": "480f598cefc3f29dfd7241f14396ac1bb154ce4f9658ad8ab75114db3fc3ca9a",
+      "sha256": "07947fdf48095ebf7de259533a6315d48fe3ffadd4460e8deaecf63840e02a1e",
       "derivedFrom": "exterior-04-daytime-facade-aqua-lounge-signage",
       "edits": [
         "white-balance",
@@ -1783,7 +1783,7 @@
     {
       "id": "exterior-05-entrance-wayfinding-and-bench--grade-v1",
       "file": "derivatives/exterior-05-entrance-wayfinding-and-bench--grade-v1.webp",
-      "sha256": "13b2035587b4b33347bce3ebdab469f06fbbc6a1a00fb03917b1b5c064c8c683",
+      "sha256": "bdd9548b5f7ef48ddef0f87e79b4888b5e196c5d5c1eee4967961d69f71ad0cf",
       "derivedFrom": "exterior-05-entrance-wayfinding-and-bench",
       "edits": [
         "white-balance",
@@ -1810,7 +1810,7 @@
     {
       "id": "exterior-01-main-facade-daylight--grade-v1",
       "file": "derivatives/exterior-01-main-facade-daylight--grade-v1.webp",
-      "sha256": "44c184869acd56c3587531a4b6a6e280b50ab526d3ce39ae5cee263d0f8311c7",
+      "sha256": "20f15e846da403f37d52eabea3fea7d55178848be5dfa582e2a86f1c89706a6c",
       "derivedFrom": "exterior-01-main-facade-daylight",
       "edits": [
         "white-balance",
@@ -1837,7 +1837,7 @@
     {
       "id": "exterior-07-entrance-signature-structure--grade-v1",
       "file": "derivatives/exterior-07-entrance-signature-structure--grade-v1.webp",
-      "sha256": "6531774bb650c5cd0b2917534e27613cfa3b0f97be667c66107cb8c7c25987a4",
+      "sha256": "936037ef12e11b7fc9383999e87fed8eeb909ccfe63aa34b7d6da471760e8af7",
       "derivedFrom": "exterior-07-entrance-signature-structure",
       "edits": [
         "white-balance",
@@ -1864,7 +1864,7 @@
     {
       "id": "exterior-06-wayfinding-sign-portrait--grade-v1",
       "file": "derivatives/exterior-06-wayfinding-sign-portrait--grade-v1.webp",
-      "sha256": "5506c7ff9f459cf1aa7dcb3e74985abe38524bd994230742a510b3767a420f42",
+      "sha256": "e5db8e881dba50916a8278af9969194949496398b2618571af25d74f77d14391",
       "derivedFrom": "exterior-06-wayfinding-sign-portrait",
       "edits": [
         "white-balance",
@@ -1891,7 +1891,7 @@
     {
       "id": "exterior-02-front-facade-dusk-event-context--grade-v1",
       "file": "derivatives/exterior-02-front-facade-dusk-event-context--grade-v1.webp",
-      "sha256": "e1c0b6721b2da7dfb97e73f63e85edff43dbe7b9d434ac1ccd88d01a6c617ac2",
+      "sha256": "54504f0503030aab0b316ff5852ed58501a9fe8751ce1a1ec39c0344efaa4789",
       "derivedFrom": "exterior-02-front-facade-dusk-event-context",
       "edits": [
         "white-balance",
@@ -1918,7 +1918,7 @@
     {
       "id": "exterior-11-canopy-flags-and-lighting-detail--grade-v1",
       "file": "derivatives/exterior-11-canopy-flags-and-lighting-detail--grade-v1.webp",
-      "sha256": "5610535d4ca29801c768d58817000ba00aa20d8db8338580307904d9aa498929",
+      "sha256": "7b375d8248281aa0b204d146106e1cb340ea7e95897abc199c34d70346043c43",
       "derivedFrom": "exterior-11-canopy-flags-and-lighting-detail",
       "edits": [
         "white-balance",
@@ -1945,7 +1945,7 @@
     {
       "id": "exterior-09-entrance-canopy-detail--grade-v1",
       "file": "derivatives/exterior-09-entrance-canopy-detail--grade-v1.webp",
-      "sha256": "652179ad485e8d3fd91ec71297c60478e5c6c1ca98d87da6525a138dd29f14f9",
+      "sha256": "5562264821f311bfd2088627567f8897c53f7ee85df64f26cfc4cd1f7e783eac",
       "derivedFrom": "exterior-09-entrance-canopy-detail",
       "edits": [
         "white-balance",
@@ -1972,7 +1972,7 @@
     {
       "id": "exterior-10-wayfinding-sign-g20-event-context--grade-v1",
       "file": "derivatives/exterior-10-wayfinding-sign-g20-event-context--grade-v1.webp",
-      "sha256": "d9f6f69458085830dc7d428f5c0127af309f6eac4e32a70f5117f881bf89af9e",
+      "sha256": "ce60b7a9336dda75a009115c8d7f6b4f856d12544a8f15995f458b00b1e8909c",
       "derivedFrom": "exterior-10-wayfinding-sign-g20-event-context",
       "edits": [
         "white-balance",
@@ -1999,7 +1999,7 @@
     {
       "id": "premium-economy-07-bathroom-vanity-and-shower--grade-v1",
       "file": "derivatives/premium-economy-07-bathroom-vanity-and-shower--grade-v1.webp",
-      "sha256": "ccb1b2bfcccf5ae40b823fe325b0983d910270408e8edbdd86cb2f15000c3fce",
+      "sha256": "aefa79f251ae1ba22e7e804ab818458c26d300af1929192956af7411b2872aeb",
       "derivedFrom": "premium-economy-07-bathroom-vanity-and-shower",
       "edits": [
         "white-balance",
@@ -2026,7 +2026,7 @@
     {
       "id": "premium-economy-01-room-entry-desk-and-bed-view--grade-v1",
       "file": "derivatives/premium-economy-01-room-entry-desk-and-bed-view--grade-v1.webp",
-      "sha256": "85cecace5550bc37a2eb44368ee3cbefd3f7d3f7aa2f7ee131272d5acbf2dbb8",
+      "sha256": "961327696e0393158ef9b414a956d4ecc433263fab5f76df6dca3091199ffee4",
       "derivedFrom": "premium-economy-01-room-entry-desk-and-bed-view",
       "edits": [
         "white-balance",
@@ -2054,7 +2054,7 @@
     {
       "id": "premium-economy-02-bedroom-full-bed-view--grade-v1",
       "file": "derivatives/premium-economy-02-bedroom-full-bed-view--grade-v1.webp",
-      "sha256": "5aff6e3178b1c8be6ff7e249c782243778face20107da2b34c4cb852dd568b7a",
+      "sha256": "f6ca3a41ad4f70e20526f04cdfa8a79b39c54693674be6706dfe15b9320b59a8",
       "derivedFrom": "premium-economy-02-bedroom-full-bed-view",
       "edits": [
         "white-balance",
@@ -2081,7 +2081,7 @@
     {
       "id": "premium-economy-04-bedroom-window-and-bed-view--grade-v1",
       "file": "derivatives/premium-economy-04-bedroom-window-and-bed-view--grade-v1.webp",
-      "sha256": "7fd3a3915029292dce1ae429b97e877162eab400be78c9ac09245d585c94808e",
+      "sha256": "eb59ce6d0cb8e2ed9493746e728c4d1ed6441e15a8e739662d61ced5aeb16311",
       "derivedFrom": "premium-economy-04-bedroom-window-and-bed-view",
       "edits": [
         "white-balance",
@@ -2108,7 +2108,7 @@
     {
       "id": "premium-economy-05-in-room-kettle-tea-and-water-station--grade-v1",
       "file": "derivatives/premium-economy-05-in-room-kettle-tea-and-water-station--grade-v1.webp",
-      "sha256": "fa97bb37ce91026afd7e683f9e6b10ff47143711639b4a07473d1e96bb4aa403",
+      "sha256": "65e1d7622301602e4076fcffdcfb420457db32a1a34a5ae81d73ab002eb20434",
       "derivedFrom": "premium-economy-05-in-room-kettle-tea-and-water-station",
       "edits": [
         "white-balance",
@@ -2135,7 +2135,7 @@
     {
       "id": "premium-economy-08-bed-and-headboard-detail--grade-v1",
       "file": "derivatives/premium-economy-08-bed-and-headboard-detail--grade-v1.webp",
-      "sha256": "147e18909cc3f67a13048926d981d189fcda8035fcf73fcd67686ddded413557",
+      "sha256": "3898cb655e2b9d459460caf7246da855bf5da5beaaa3bd784b0ee301acb9fb58",
       "derivedFrom": "premium-economy-08-bed-and-headboard-detail",
       "edits": [
         "white-balance",
@@ -2163,7 +2163,7 @@
     {
       "id": "premium-economy-06-bedroom-window-side-layout--grade-v1",
       "file": "derivatives/premium-economy-06-bedroom-window-side-layout--grade-v1.webp",
-      "sha256": "a960d449488c424dfbd59a8c6859a0069ef57a315895ea79203c4d28ff6db942",
+      "sha256": "315544ea3743f294467287fb84bfc64e6202d1ed6c667acf65898afbc2f23d15",
       "derivedFrom": "premium-economy-06-bedroom-window-side-layout",
       "edits": [
         "white-balance",
@@ -2190,7 +2190,7 @@
     {
       "id": "premium-economy-03-bathroom-white-tile-shower--grade-v1",
       "file": "derivatives/premium-economy-03-bathroom-white-tile-shower--grade-v1.webp",
-      "sha256": "c22397ded2aeed5b57005ebc03eed976cc816447bbea825a876027831d241a9c",
+      "sha256": "94d9c4f49dbbdb3b0c0dd4c1226bacd0089a33e42e77d74afc7a0b2b197e2896",
       "derivedFrom": "premium-economy-03-bathroom-white-tile-shower",
       "edits": [
         "white-balance",
@@ -2217,7 +2217,7 @@
     {
       "id": "premium-economy-09-bedroom-tv-and-work-desk-view--grade-v1",
       "file": "derivatives/premium-economy-09-bedroom-tv-and-work-desk-view--grade-v1.webp",
-      "sha256": "6bd6b0373cf158c9e6dce3eda65c7d5237c868da34f63173ae3dcee2c13d8055",
+      "sha256": "59566f02c96ccfb6609d3acb88319128d778fa6c1f30e830bd7319ccff3cc069",
       "derivedFrom": "premium-economy-09-bedroom-tv-and-work-desk-view",
       "edits": [
         "white-balance",
@@ -2245,7 +2245,7 @@
     {
       "id": "premium-economy-10-wardrobe-tv-and-entry-side-view--grade-v1",
       "file": "derivatives/premium-economy-10-wardrobe-tv-and-entry-side-view--grade-v1.webp",
-      "sha256": "c121478f0f7be5591658f06794066349dec128983d67c3d71c0c9dc9a5e427ea",
+      "sha256": "50b97b0928e25601dafacdeed9d8e941071279fd72dafac08fe077a36cc6bee3",
       "derivedFrom": "premium-economy-10-wardrobe-tv-and-entry-side-view",
       "edits": [
         "white-balance",
@@ -2272,7 +2272,7 @@
     {
       "id": "business-class-11-bedroom-wide-angle-entry-and-bed--grade-v1",
       "file": "derivatives/business-class-11-bedroom-wide-angle-entry-and-bed--grade-v1.webp",
-      "sha256": "112b2a50c78f9f0f2ca3c131f5385300df3d3a44015a7bf2daafdcdb6d881059",
+      "sha256": "1e6ee39534b821523deb09d794ad9b64fbb08069053425cce0c613368027122c",
       "derivedFrom": "business-class-11-bedroom-wide-angle-entry-and-bed",
       "edits": [
         "white-balance",
@@ -2299,7 +2299,7 @@
     {
       "id": "business-class-20-wardrobe-safe-and-ironing-facilities--grade-v1",
       "file": "derivatives/business-class-20-wardrobe-safe-and-ironing-facilities--grade-v1.webp",
-      "sha256": "e4899d755f232f29e3439e466f7c2435bfa396e9d5d3cc6c1437bca195168eb1",
+      "sha256": "9d007c063dfe735756e45d68b2137a7b4a159dd4fdac91ad77d48899ee1452d5",
       "derivedFrom": "business-class-20-wardrobe-safe-and-ironing-facilities",
       "edits": [
         "white-balance",
@@ -2327,7 +2327,7 @@
     {
       "id": "business-class-09-bedroom-and-sitting-area-overview--grade-v1",
       "file": "derivatives/business-class-09-bedroom-and-sitting-area-overview--grade-v1.webp",
-      "sha256": "7cb6547823ef6004885189808ed06566d08e88e326ce9f65db5f0fb768fcc9e7",
+      "sha256": "b58f95ef76074ff5f009ac2ee766de52d27b7383fbc4ac3856043ea656fd9472",
       "derivedFrom": "business-class-09-bedroom-and-sitting-area-overview",
       "edits": [
         "white-balance",
@@ -2355,7 +2355,7 @@
     {
       "id": "business-class-04-bed-and-patterned-feature-wall--grade-v1",
       "file": "derivatives/business-class-04-bed-and-patterned-feature-wall--grade-v1.webp",
-      "sha256": "4dd66239f1c1854155ee6648f732b548391c4dc9be22c631bc2dbd3a036f2304",
+      "sha256": "1fff860e704c4d62e759cc99b079a593b76411603bb52704311fb8b08cdd7400",
       "derivedFrom": "business-class-04-bed-and-patterned-feature-wall",
       "edits": [
         "white-balance",
@@ -2382,7 +2382,7 @@
     {
       "id": "business-class-02-window-side-bedroom-and-workspace--grade-v1",
       "file": "derivatives/business-class-02-window-side-bedroom-and-workspace--grade-v1.webp",
-      "sha256": "2bcbf32750578b4ac77cbd3bda48a64b12683339c30c66513997fab1f9f5311b",
+      "sha256": "0d2050d28f1be5d4e60a91c4136c7f1c5132f80ea0fa26e985d71c3522f88243",
       "derivedFrom": "business-class-02-window-side-bedroom-and-workspace",
       "edits": [
         "white-balance",
@@ -2410,7 +2410,7 @@
     {
       "id": "business-class-17-entry-side-tv-and-workspace-alternate--grade-v1",
       "file": "derivatives/business-class-17-entry-side-tv-and-workspace-alternate--grade-v1.webp",
-      "sha256": "084070d714233d63aa98f9a83402f98c95b05a6ee926e422a730c6ca59fc115f",
+      "sha256": "7d0c498be5f8b90eb9978e61913f40f059cef630836d10173dbc8c91bcd66ac0",
       "derivedFrom": "business-class-17-entry-side-tv-and-workspace-alternate",
       "edits": [
         "white-balance",
@@ -2437,7 +2437,7 @@
     {
       "id": "business-class-08-bathroom-vanity-shower-and-toilet--grade-v1",
       "file": "derivatives/business-class-08-bathroom-vanity-shower-and-toilet--grade-v1.webp",
-      "sha256": "df2f0b583b7cd5c5c27632c31a83cd9b1f156a2a7d2145f1e54eff2ea02998a1",
+      "sha256": "cc60f464adb9dec93e88569ef37b5c151a8b4ee735c0e4df8df0333739666f16",
       "derivedFrom": "business-class-08-bathroom-vanity-shower-and-toilet",
       "edits": [
         "white-balance",
@@ -2464,7 +2464,7 @@
     {
       "id": "business-class-05-blue-floral-feature-wall-room--grade-v1",
       "file": "derivatives/business-class-05-blue-floral-feature-wall-room--grade-v1.webp",
-      "sha256": "7135e7e8044dac3e4665572c76a1df7543ba9172f5d6b3591c8afd912be0795c",
+      "sha256": "ca327b4e1a79d8798866078364941068951546fa8f29ffbc1907b00959162dd4",
       "derivedFrom": "business-class-05-blue-floral-feature-wall-room",
       "edits": [
         "white-balance",
@@ -2491,7 +2491,7 @@
     {
       "id": "business-class-06-workspace-tv-and-window-view--grade-v1",
       "file": "derivatives/business-class-06-workspace-tv-and-window-view--grade-v1.webp",
-      "sha256": "8648c63a339bf996dabfe0539346516c82c97ff7c7d8d0cdf086b0d321333da4",
+      "sha256": "ff3f4caf2b787906af94a50b98d730b7fb07b7c5ddf0b77d7f913abb32bad476",
       "derivedFrom": "business-class-06-workspace-tv-and-window-view",
       "edits": [
         "white-balance",
@@ -2518,7 +2518,7 @@
     {
       "id": "business-class-12-window-side-workspace-and-bed-detail--grade-v1",
       "file": "derivatives/business-class-12-window-side-workspace-and-bed-detail--grade-v1.webp",
-      "sha256": "df2c6257e55a4b744ed785ac9b13b3628617e2f49e04d4538f9529a4c26d9f58",
+      "sha256": "45946dee9ba262f5737111087413d4adcf3cc1abdb458e21b8dedb92be3a3082",
       "derivedFrom": "business-class-12-window-side-workspace-and-bed-detail",
       "edits": [
         "white-balance",
@@ -2545,7 +2545,7 @@
     {
       "id": "business-class-13-pattern-wall-bedroom-and-sofa-alternate--grade-v1",
       "file": "derivatives/business-class-13-pattern-wall-bedroom-and-sofa-alternate--grade-v1.webp",
-      "sha256": "17e569ad0cbfdd95d40637f36237abff0b06ed7eef05dfbd444ad495c20251e9",
+      "sha256": "da2ed5ee2f390bb1da1f9968b8bfed2e35c0c478837368d07404b470b0a19003",
       "derivedFrom": "business-class-13-pattern-wall-bedroom-and-sofa-alternate",
       "edits": [
         "white-balance",
@@ -2572,7 +2572,7 @@
     {
       "id": "business-class-18-bed-and-blue-rug-sitting-area-alternate--grade-v1",
       "file": "derivatives/business-class-18-bed-and-blue-rug-sitting-area-alternate--grade-v1.webp",
-      "sha256": "8c11bfaa798869ac6ee049d605572547f02a037e0ed194a4cbe14b5193592b28",
+      "sha256": "19e6762cec61696051062bb0bfa95f32f1e89edf2d013afc836154c978985e53",
       "derivedFrom": "business-class-18-bed-and-blue-rug-sitting-area-alternate",
       "edits": [
         "white-balance",
@@ -2599,7 +2599,7 @@
     {
       "id": "business-class-03-full-room-bed-sofa-and-workspace--grade-v1",
       "file": "derivatives/business-class-03-full-room-bed-sofa-and-workspace--grade-v1.webp",
-      "sha256": "7170e41002ae499a424d44e46b14338e59318870584d327e44efa2759583d0e2",
+      "sha256": "760e50866443d12ba27af529c3cef553b6b28bb9e51fb8ecbf01d33e37a67516",
       "derivedFrom": "business-class-03-full-room-bed-sofa-and-workspace",
       "edits": [
         "white-balance",
@@ -2626,7 +2626,7 @@
     {
       "id": "business-class-16-room-layout-tv-and-seating-alternate--grade-v1",
       "file": "derivatives/business-class-16-room-layout-tv-and-seating-alternate--grade-v1.webp",
-      "sha256": "83174c9261cd484f6e55656dc2921a3994588a26773b000d647085900caa2ca6",
+      "sha256": "454358b94888a328657895e20a83fa17634e0483a629586b0a84b72adcf876a7",
       "derivedFrom": "business-class-16-room-layout-tv-and-seating-alternate",
       "edits": [
         "white-balance",
@@ -2654,7 +2654,7 @@
     {
       "id": "business-class-14-bed-and-headboard-close-view--grade-v1",
       "file": "derivatives/business-class-14-bed-and-headboard-close-view--grade-v1.webp",
-      "sha256": "751445e86538115c2118050d1df3818a06788d7be596745ae74b3ccd3feef75d",
+      "sha256": "6ef52d0fd5bc8a65ab863824962287a1bff64cd035c39a4c2d0bbfc0e8a38550",
       "derivedFrom": "business-class-14-bed-and-headboard-close-view",
       "edits": [
         "white-balance",
@@ -2681,7 +2681,7 @@
     {
       "id": "business-class-10-patterned-rug-room-and-sitting-area--grade-v1",
       "file": "derivatives/business-class-10-patterned-rug-room-and-sitting-area--grade-v1.webp",
-      "sha256": "37eb18f89eacabeb6019c94f61f762ad49cb9d227866a5dff8fbf5006417dab7",
+      "sha256": "f0b382fdfbe2ce5b2e7838cb1a4b144058d98d1879b0f0e1ebbf585ce12a42ff",
       "derivedFrom": "business-class-10-patterned-rug-room-and-sitting-area",
       "edits": [
         "white-balance",
@@ -2708,7 +2708,7 @@
     {
       "id": "business-class-19-tea-station-alternate--grade-v1",
       "file": "derivatives/business-class-19-tea-station-alternate--grade-v1.webp",
-      "sha256": "75eccda66d5241c9d4d9682b6e144a1e3bc5a93cdb52699104276c6a8c35d871",
+      "sha256": "c46f3130a57df97cb5fb6bb8da4d825a071451fc7c576852a2b33f7ccaf1e707",
       "derivedFrom": "business-class-19-tea-station-alternate",
       "edits": [
         "white-balance",
@@ -2735,7 +2735,7 @@
     {
       "id": "business-class-01-primary-room-overview-daylight--grade-v1",
       "file": "derivatives/business-class-01-primary-room-overview-daylight--grade-v1.webp",
-      "sha256": "190a889ad5cb8d4b49354f09687ddc814fa34234e91c97f622ec0a180537e7f2",
+      "sha256": "01e335812ab236327a5af4b2081baac3472a71c93673d608dc8d30f086335780",
       "derivedFrom": "business-class-01-primary-room-overview-daylight",
       "edits": [
         "white-balance",
@@ -2763,7 +2763,7 @@
     {
       "id": "business-class-15-portrait-bedroom-and-sitting-area--grade-v1",
       "file": "derivatives/business-class-15-portrait-bedroom-and-sitting-area--grade-v1.webp",
-      "sha256": "04c52e1c412b5370cbca8cadbad8fe0c56f3ea2ebf391b89c4422d8050e6d772",
+      "sha256": "695f17e791ae44afd722ade6291c17bc3a8e4934aaba02a3668fdcaf175e0cd5",
       "derivedFrom": "business-class-15-portrait-bedroom-and-sitting-area",
       "edits": [
         "white-balance",
@@ -2790,7 +2790,7 @@
     {
       "id": "business-class-07-in-room-kettle-tea-and-water-station--grade-v1",
       "file": "derivatives/business-class-07-in-room-kettle-tea-and-water-station--grade-v1.webp",
-      "sha256": "10e4a83337fb15168b9d1be7f7072bc2ad03f0d37511e623ee9243159831c14e",
+      "sha256": "d5816c26d3a4bfc3137a52581e8fdffc40d54a010545f17306834a210e334c05",
       "derivedFrom": "business-class-07-in-room-kettle-tea-and-water-station",
       "edits": [
         "white-balance",
@@ -2817,7 +2817,7 @@
     {
       "id": "junior-family-suite-10-double-bed-orange-headboard-and-floral-wall--grade-v1",
       "file": "derivatives/junior-family-suite-10-double-bed-orange-headboard-and-floral-wall--grade-v1.webp",
-      "sha256": "d3f5adb095422b7028501bb885498d74e385da22197008ab7c482bf000394a72",
+      "sha256": "984da19f2a8274c969a60f1b2ec59cd6f1aa0624a2e5292682a696a93d6a31e5",
       "derivedFrom": "junior-family-suite-10-double-bed-orange-headboard-and-floral-wall",
       "edits": [
         "white-balance",
@@ -2844,7 +2844,7 @@
     {
       "id": "junior-family-suite-11-bathroom-stone-tile-vanity-and-shower--grade-v1",
       "file": "derivatives/junior-family-suite-11-bathroom-stone-tile-vanity-and-shower--grade-v1.webp",
-      "sha256": "3004a53b96ca74080ae84165906bc8a29a3fbdd8f387fa8ce348beaa8d5b0746",
+      "sha256": "f60ee2b9c306b2bcf0d199b56a6ad27837478cfbd094cc48bead934b652529fc",
       "derivedFrom": "junior-family-suite-11-bathroom-stone-tile-vanity-and-shower",
       "edits": [
         "white-balance",
@@ -2871,7 +2871,7 @@
     {
       "id": "junior-family-suite-01-two-bed-room-wide-angle--grade-v1",
       "file": "derivatives/junior-family-suite-01-two-bed-room-wide-angle--grade-v1.webp",
-      "sha256": "b125da7db1dc1337100fa2c7e3b4a48cb32d7b40d404d93bc17259706f94c48d",
+      "sha256": "a0af7c0b6afdec4402c31d5defa802062f0d4c428276616f78dad4f28cc12d48",
       "derivedFrom": "junior-family-suite-01-two-bed-room-wide-angle",
       "edits": [
         "white-balance",
@@ -2898,7 +2898,7 @@
     {
       "id": "junior-family-suite-14-bathroom-shower-and-vanity-wide-view--grade-v1",
       "file": "derivatives/junior-family-suite-14-bathroom-shower-and-vanity-wide-view--grade-v1.webp",
-      "sha256": "23b66a962df1fb1efa1d4679af96a0b609a59c7e1542775c7a2cb2ee89de9a38",
+      "sha256": "ee1b14b945ba19782d9c241560d23079158d0083c21a41db29c984b9494f04d2",
       "derivedFrom": "junior-family-suite-14-bathroom-shower-and-vanity-wide-view",
       "edits": [
         "white-balance",
@@ -2925,7 +2925,7 @@
     {
       "id": "junior-family-suite-02-two-bed-room-overview--grade-v1",
       "file": "derivatives/junior-family-suite-02-two-bed-room-overview--grade-v1.webp",
-      "sha256": "d108e9871feeb8f6707164feca67c299afceae0d6cf855ec8ed3591ad66570e8",
+      "sha256": "f30e9c8bc653e0de1390b6e3e20e55a7205b276d0e03a6d55aa78fdf82fcdc1d",
       "derivedFrom": "junior-family-suite-02-two-bed-room-overview",
       "edits": [
         "white-balance",
@@ -2953,7 +2953,7 @@
     {
       "id": "junior-family-suite-15-two-bed-room-wide-window-view--grade-v1",
       "file": "derivatives/junior-family-suite-15-two-bed-room-wide-window-view--grade-v1.webp",
-      "sha256": "ac4c26a6b65d5bb2cdceed73fc4a830b558b0e78f6b99de99f3992516a511920",
+      "sha256": "5b54ad9f4b33b966134cef82dd008ca49bc061f544180aa010ed4cd019a5d390",
       "derivedFrom": "junior-family-suite-15-two-bed-room-wide-window-view",
       "edits": [
         "white-balance",
@@ -2981,7 +2981,7 @@
     {
       "id": "junior-family-suite-06-two-bed-room-window-and-seating--grade-v1",
       "file": "derivatives/junior-family-suite-06-two-bed-room-window-and-seating--grade-v1.webp",
-      "sha256": "6cb4c2d09554b4843907c4f815a0c4546710adb42bbfd2719990dc534c1458c1",
+      "sha256": "f707634a38cb70a5b6f9b2dc84d3415bfc4a77f10312c055efa387bc52d2e174",
       "derivedFrom": "junior-family-suite-06-two-bed-room-window-and-seating",
       "edits": [
         "white-balance",
@@ -3009,7 +3009,7 @@
     {
       "id": "junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror--grade-v1",
       "file": "derivatives/junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror--grade-v1.webp",
-      "sha256": "fe5602820e6b2ac8ee787a22090257e1750047323157d924626d9ad35493d9fb",
+      "sha256": "ee864c367c989b7be64f2d433eb0854c6b738311dde4e998c55462f3145bed58",
       "derivedFrom": "junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror",
       "edits": [
         "white-balance",
@@ -3037,7 +3037,7 @@
     {
       "id": "junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle--grade-v1",
       "file": "derivatives/junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle--grade-v1.webp",
-      "sha256": "4e0bfa144d81a61d013e92f303c303233311b369aaa62cdfc7d313444f803410",
+      "sha256": "3946bd4e44113a65e8c12ad7d08b4f2472d780c1652c79cd250d408930427fb4",
       "derivedFrom": "junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle",
       "edits": [
         "white-balance",
@@ -3065,7 +3065,7 @@
     {
       "id": "junior-family-suite-16-double-bed-and-sitting-area--grade-v1",
       "file": "derivatives/junior-family-suite-16-double-bed-and-sitting-area--grade-v1.webp",
-      "sha256": "3aab214deaf585c648e761d937320d34a3aefef9e28986c3d2bf3b929ae2a301",
+      "sha256": "9bfa1a08610f5121dfb218d4462ddc5b59ee3c171f6668589f457b3285eeff77",
       "derivedFrom": "junior-family-suite-16-double-bed-and-sitting-area",
       "edits": [
         "white-balance",
@@ -3092,7 +3092,7 @@
     {
       "id": "junior-family-suite-03-double-bed-blue-floral-feature-wall--grade-v1",
       "file": "derivatives/junior-family-suite-03-double-bed-blue-floral-feature-wall--grade-v1.webp",
-      "sha256": "f1d8f89ab6cbc0c491f09be51d8d6ca963c06fd79b205df39947c44ebc000c7a",
+      "sha256": "3fa02070381cee0abf8176c5c456ab5fe50fdea8bf90b5bd82abb5dba7a57b34",
       "derivedFrom": "junior-family-suite-03-double-bed-blue-floral-feature-wall",
       "edits": [
         "white-balance",
@@ -3119,7 +3119,7 @@
     {
       "id": "junior-family-suite-17-bathroom-shower-and-toilet-detail--grade-v1",
       "file": "derivatives/junior-family-suite-17-bathroom-shower-and-toilet-detail--grade-v1.webp",
-      "sha256": "bcd485744c68ecd04cc1b8f0b96a4fae2c4dfb604d453b162ad971e3f03b8706",
+      "sha256": "644fbeaeccefbae2fad24f7169c101b0fbe6ee6289f0eb279e0353786771af32",
       "derivedFrom": "junior-family-suite-17-bathroom-shower-and-toilet-detail",
       "edits": [
         "white-balance",
@@ -3146,7 +3146,7 @@
     {
       "id": "junior-family-suite-04-two-bed-layout-and-sitting-area--grade-v1",
       "file": "derivatives/junior-family-suite-04-two-bed-layout-and-sitting-area--grade-v1.webp",
-      "sha256": "8fdbe9d457e31037d8ac1ffdf9db4f66d7af8e99bd343650efdb10fe852b3752",
+      "sha256": "a99e8de7b7136b927337d458ee065ae8554d631d4b9cc6830be1dd2d28ed972a",
       "derivedFrom": "junior-family-suite-04-two-bed-layout-and-sitting-area",
       "edits": [
         "white-balance",
@@ -3173,7 +3173,7 @@
     {
       "id": "junior-family-suite-12-window-side-sofa-and-workspace--grade-v1",
       "file": "derivatives/junior-family-suite-12-window-side-sofa-and-workspace--grade-v1.webp",
-      "sha256": "d44692ea441c49c5797f2cf915dc8e0e59819d07f46946b38c02528aaa334dc5",
+      "sha256": "252bffa9b8bf4c718c8f88b3ac77860b2a053e6ccba7136560b4a2bc5f02bee5",
       "derivedFrom": "junior-family-suite-12-window-side-sofa-and-workspace",
       "edits": [
         "white-balance",
@@ -3200,7 +3200,7 @@
     {
       "id": "junior-family-suite-13-bedroom-tv-window-and-sitting-area--grade-v1",
       "file": "derivatives/junior-family-suite-13-bedroom-tv-window-and-sitting-area--grade-v1.webp",
-      "sha256": "5f766999233da6f3e093a20fd6f1f4b1bce91cf77aaa006d0332207d82962391",
+      "sha256": "42b97c0619f6d3eff89b09ece6091c4e5bd11caa4c0035770ef14cf13985ba26",
       "derivedFrom": "junior-family-suite-13-bedroom-tv-window-and-sitting-area",
       "edits": [
         "white-balance",
@@ -3227,7 +3227,7 @@
     {
       "id": "simply-benares-24-food-lounge-entrance-and-branding--grade-v1",
       "file": "derivatives/simply-benares-24-food-lounge-entrance-and-branding--grade-v1.webp",
-      "sha256": "368e70f9800ba17bb35d78ab16c010a746ad038796414b9f22c0aa1c1e1de00c",
+      "sha256": "e288f605a3e59fee5d591a0ffca3fc456c1d2dc235256e21ddd33277177abdb0",
       "derivedFrom": "simply-benares-24-food-lounge-entrance-and-branding",
       "edits": [
         "white-balance",
@@ -3254,7 +3254,7 @@
     {
       "id": "simply-benares-01-chicken-sizzler-food-photograph--grade-v1",
       "file": "derivatives/simply-benares-01-chicken-sizzler-food-photograph--grade-v1.webp",
-      "sha256": "aecb6eab3d27da0c90afc7adbbf8d0507ab85dbbc537edbaa16d43a72bada0b3",
+      "sha256": "f1dec7af4a063b6355a0579161a714211a57fbd6338d53b9796d1f7d32bd2538",
       "derivedFrom": "simply-benares-01-chicken-sizzler-food-photograph",
       "edits": [
         "white-balance",
@@ -3281,7 +3281,7 @@
     {
       "id": "simply-benares-29-colour-lit-dining-area-wide-view--grade-v1",
       "file": "derivatives/simply-benares-29-colour-lit-dining-area-wide-view--grade-v1.webp",
-      "sha256": "8f954a37ad5cfaf4af5b15bad85e742f7504c765146cb6ecd845a3a5bb99250c",
+      "sha256": "7d5b1b69cab0f635ecbd4ee9f9b7e237c25c496e2136b9832362324211da60ba",
       "derivedFrom": "simply-benares-29-colour-lit-dining-area-wide-view",
       "edits": [
         "white-balance",
@@ -3308,7 +3308,7 @@
     {
       "id": "simply-benares-18-shared-food-and-drinks-table--grade-v1",
       "file": "derivatives/simply-benares-18-shared-food-and-drinks-table--grade-v1.webp",
-      "sha256": "95254fb2a60be9ad58a0e23d7623d423e854b03e53b8bda44d881c8d295cc883",
+      "sha256": "42850ec78812b3b2797225953f191cf3b68cbb87043bdfe781d1318c7ed1343a",
       "derivedFrom": "simply-benares-18-shared-food-and-drinks-table",
       "edits": [
         "white-balance",
@@ -3335,7 +3335,7 @@
     {
       "id": "simply-benares-04-red-drink-in-mason-jar--grade-v1",
       "file": "derivatives/simply-benares-04-red-drink-in-mason-jar--grade-v1.webp",
-      "sha256": "78fb95fe65598d78f0222a628561e4323246a3807b6fb2838f921e0d1e5dabc3",
+      "sha256": "812b033c040fe2b6887efa59bfc63ea5a35354224c760710f3383911e90b55d9",
       "derivedFrom": "simply-benares-04-red-drink-in-mason-jar",
       "edits": [
         "white-balance",
@@ -3362,7 +3362,7 @@
     {
       "id": "simply-benares-26-chef-working-at-kitchen-station--grade-v1",
       "file": "derivatives/simply-benares-26-chef-working-at-kitchen-station--grade-v1.webp",
-      "sha256": "d298238051495181f5d93cc362ed3d5dab8c736b46ac3f5f46294d5a99d43af6",
+      "sha256": "fbc934dcd1e85930ee4e89962af24e764f0e56eb46d51e4a28d917b55afec12d",
       "derivedFrom": "simply-benares-26-chef-working-at-kitchen-station",
       "edits": [
         "white-balance",
@@ -3389,7 +3389,7 @@
     {
       "id": "simply-benares-10-partitioned-dining-booth--grade-v1",
       "file": "derivatives/simply-benares-10-partitioned-dining-booth--grade-v1.webp",
-      "sha256": "4b0d833b555b1eb111c7afb87fe8f58b6582cc037e17951b4e2e8df43e9620eb",
+      "sha256": "38cfd644f0b10db0fbd8302150971186f0d43e80398bb0bcbb2fe90d54d76cbc",
       "derivedFrom": "simply-benares-10-partitioned-dining-booth",
       "edits": [
         "white-balance",
@@ -3416,7 +3416,7 @@
     {
       "id": "simply-benares-05-warm-lit-restaurant-interior--grade-v1",
       "file": "derivatives/simply-benares-05-warm-lit-restaurant-interior--grade-v1.webp",
-      "sha256": "7c7ee7e0d7f1ba891a9d349b12ab13ebd978c67fa1990b232df0984a55ddfcf6",
+      "sha256": "a5cd9d244f34b4666546383872dc6843724abb107aa46a0e24d1d155968327c3",
       "derivedFrom": "simply-benares-05-warm-lit-restaurant-interior",
       "edits": [
         "white-balance",
@@ -3443,7 +3443,7 @@
     {
       "id": "simply-benares-28-decorative-lantern-closeup--grade-v1",
       "file": "derivatives/simply-benares-28-decorative-lantern-closeup--grade-v1.webp",
-      "sha256": "0009ae2814d4cf585b19ce579d2e557ea89c1b50cd3a50a50636328549827436",
+      "sha256": "aaba987c20aca974d28673838fc4eb1a7c0b185a162ab944f89e382d60e7b611",
       "derivedFrom": "simply-benares-28-decorative-lantern-closeup",
       "edits": [
         "white-balance",
@@ -3470,7 +3470,7 @@
     {
       "id": "simply-benares-02-daylight-dining-interior-wide--grade-v1",
       "file": "derivatives/simply-benares-02-daylight-dining-interior-wide--grade-v1.webp",
-      "sha256": "7b666dfa768cbc4b884cca41b6eb310f031119cf11587d26fa5f20e6fe529091",
+      "sha256": "2c1cf519f7461afd676ef56e3984d8514f1306d496b69ac027518dea5eddbfa1",
       "derivedFrom": "simply-benares-02-daylight-dining-interior-wide",
       "edits": [
         "white-balance",
@@ -3497,7 +3497,7 @@
     {
       "id": "simply-benares-06-simply-benares-wall-sign-and-table--grade-v1",
       "file": "derivatives/simply-benares-06-simply-benares-wall-sign-and-table--grade-v1.webp",
-      "sha256": "6fcd48dd4988f12ef0d645e061ea793044bda7292930201dea34a1d726fdcf4b",
+      "sha256": "69d44f68cd1fc332459e96410446c6890451621ea94e006ef57305ad8fb7e22d",
       "derivedFrom": "simply-benares-06-simply-benares-wall-sign-and-table",
       "edits": [
         "white-balance",
@@ -3524,7 +3524,7 @@
     {
       "id": "simply-benares-27-wall-certificates-and-interior-display--grade-v1",
       "file": "derivatives/simply-benares-27-wall-certificates-and-interior-display--grade-v1.webp",
-      "sha256": "166a03a9553bc4fc1a5ea85eef166457de3e119eeadc49d9d4ca3a762879f108",
+      "sha256": "27dc2d083ad999308731b4de0d3979a98dca73b09abb81298394c63dc8afb050",
       "derivedFrom": "simply-benares-27-wall-certificates-and-interior-display",
       "edits": [
         "white-balance",
@@ -3551,7 +3551,7 @@
     {
       "id": "simply-benares-07-decorative-wall-clock-and-motorcycle-art--grade-v1",
       "file": "derivatives/simply-benares-07-decorative-wall-clock-and-motorcycle-art--grade-v1.webp",
-      "sha256": "0a4e5cb6f36cd1572cd493bba6c4ec5f52cc782712ca8a5d6b7828ce5d82f097",
+      "sha256": "70d3a9dd41701a798f0fc33d8aaf287f921a2cf85fe269f783ab0aaab5cdc2f2",
       "derivedFrom": "simply-benares-07-decorative-wall-clock-and-motorcycle-art",
       "edits": [
         "white-balance",
@@ -3578,7 +3578,7 @@
     {
       "id": "simply-benares-11-full-restaurant-interior-and-service-area--grade-v1",
       "file": "derivatives/simply-benares-11-full-restaurant-interior-and-service-area--grade-v1.webp",
-      "sha256": "97a5f3e91080fce114eb1244b444b283921552f90da94459880b7f94f1d81d15",
+      "sha256": "24a21c6d235cd253109e668c32fab0982cf59ef917ac8cb00839b1905bce2b83",
       "derivedFrom": "simply-benares-11-full-restaurant-interior-and-service-area",
       "edits": [
         "white-balance",
@@ -3605,7 +3605,7 @@
     {
       "id": "simply-benares-12-plated-assorted-starters--grade-v1",
       "file": "derivatives/simply-benares-12-plated-assorted-starters--grade-v1.webp",
-      "sha256": "d186b32dbaf6a6cb4963c01853f03438e36e8f5567c61ba4fbc5d045c4642b05",
+      "sha256": "7632f98bf697b7f9ea1ddb0ea24d151258b33f2dcd06acb0d3f1de73c2b493bf",
       "derivedFrom": "simply-benares-12-plated-assorted-starters",
       "edits": [
         "white-balance",
@@ -3632,7 +3632,7 @@
     {
       "id": "simply-benares-13-colourful-drinks-in-stemmed-glasses--grade-v1",
       "file": "derivatives/simply-benares-13-colourful-drinks-in-stemmed-glasses--grade-v1.webp",
-      "sha256": "acdc6fe9c33513a2c8fa50cffc4fa54d2d4c0f8b5f656a5594fe2bca55aeb6e9",
+      "sha256": "421dd57e717fa996f7361e3cd5ed3687659a513ca8ae7d8763fa282cbb36f6d4",
       "derivedFrom": "simply-benares-13-colourful-drinks-in-stemmed-glasses",
       "edits": [
         "white-balance",
@@ -3659,7 +3659,7 @@
     {
       "id": "simply-benares-14-plated-food-selection-on-counter--grade-v1",
       "file": "derivatives/simply-benares-14-plated-food-selection-on-counter--grade-v1.webp",
-      "sha256": "4b4299d5ebd037809c117ee52188cc679c508a26c304ea4322280e9a3fe71aaa",
+      "sha256": "549f09839a7ac451e36b12898a0a1ce22dd340e1b677ed790efbdce56cd9b875",
       "derivedFrom": "simply-benares-14-plated-food-selection-on-counter",
       "edits": [
         "white-balance",
@@ -3686,7 +3686,7 @@
     {
       "id": "simply-benares-08-simply-benares-sign-and-booth-seating--grade-v1",
       "file": "derivatives/simply-benares-08-simply-benares-sign-and-booth-seating--grade-v1.webp",
-      "sha256": "b9ddf7de4ab0a7d4a4ae230ce75353f36231fb0de90c92c5b63a0184a2ad04d0",
+      "sha256": "24f83bce180073e5b474e488c2df0b8e1fc5f44ab4eac0e969b75b9f0374f3bf",
       "derivedFrom": "simply-benares-08-simply-benares-sign-and-booth-seating",
       "edits": [
         "white-balance",
@@ -3713,7 +3713,7 @@
     {
       "id": "simply-benares-19-orange-citrus-drink--grade-v1",
       "file": "derivatives/simply-benares-19-orange-citrus-drink--grade-v1.webp",
-      "sha256": "bc3e5f2ec2645b6c2f9103ed08d6170c1d1abbbcc0dea027786ff648e580acc1",
+      "sha256": "91494bc942d66b172e04e21ec1b7560804febd4189bb2ea8e32f3b5b3bdddb2c",
       "derivedFrom": "simply-benares-19-orange-citrus-drink",
       "edits": [
         "white-balance",
@@ -3740,7 +3740,7 @@
     {
       "id": "simply-benares-09-logo-wall-and-table-setting-closeup--grade-v1",
       "file": "derivatives/simply-benares-09-logo-wall-and-table-setting-closeup--grade-v1.webp",
-      "sha256": "07f4a8e26247865cfcc48360202e5eda977d46f8e222a1d834ad4ae0857a30f1",
+      "sha256": "a08fa819346f63a7d4a7c4fa5cec5b8054052f94120113710998de0d88841dd6",
       "derivedFrom": "simply-benares-09-logo-wall-and-table-setting-closeup",
       "edits": [
         "white-balance",
@@ -3767,7 +3767,7 @@
     {
       "id": "simply-benares-15-colourful-bar-and-dining-interior--grade-v1",
       "file": "derivatives/simply-benares-15-colourful-bar-and-dining-interior--grade-v1.webp",
-      "sha256": "6d6fea044c8a69577850332375ed66cd4e4501231b2cfbf06c6288bc44f0015f",
+      "sha256": "6e4b10b23e69e3de36c3b11f6034eb7285265b20a7c67a8047773cd4b83e1c37",
       "derivedFrom": "simply-benares-15-colourful-bar-and-dining-interior",
       "edits": [
         "white-balance",
@@ -3794,7 +3794,7 @@
     {
       "id": "simply-benares-20-plated-food-assortment--grade-v1",
       "file": "derivatives/simply-benares-20-plated-food-assortment--grade-v1.webp",
-      "sha256": "22168d12ac3ea1c27a2320d7e0762f28bb10a148335b19166cc437864107a2ee",
+      "sha256": "632cc9b2a6b11c369e6cb5050f0111ed2fcb11f16da7a45bb3be6e0a0acdc310",
       "derivedFrom": "simply-benares-20-plated-food-assortment",
       "edits": [
         "white-balance",
@@ -3821,7 +3821,7 @@
     {
       "id": "simply-benares-21-restaurant-entrance-and-display-shelf--grade-v1",
       "file": "derivatives/simply-benares-21-restaurant-entrance-and-display-shelf--grade-v1.webp",
-      "sha256": "c080d8a26ec7a3d549e63addb581efe5d7cb3e73ea3f5c3d36b314a34b94f5eb",
+      "sha256": "24ab92c62a5a015a7ad3633a78b296899fad5d71ed3338a583140bef1e46bb0f",
       "derivedFrom": "simply-benares-21-restaurant-entrance-and-display-shelf",
       "edits": [
         "white-balance",
@@ -3848,7 +3848,7 @@
     {
       "id": "simply-benares-22-red-ceiling-dining-room-interior--grade-v1",
       "file": "derivatives/simply-benares-22-red-ceiling-dining-room-interior--grade-v1.webp",
-      "sha256": "fa5133a711e164043df54f07da335f51f587b8ab772ab57dfd2a9558faa5ef6e",
+      "sha256": "78508331c63c7ffae4ace7c14d5d13d202c516427264858cd65bad212f7ba15f",
       "derivedFrom": "simply-benares-22-red-ceiling-dining-room-interior",
       "edits": [
         "white-balance",
@@ -3875,7 +3875,7 @@
     {
       "id": "simply-benares-16-dining-table-and-booth-seating--grade-v1",
       "file": "derivatives/simply-benares-16-dining-table-and-booth-seating--grade-v1.webp",
-      "sha256": "db55b8d107b0e5ca738e5f2d5753178b269bd02bec530ed9ac7ce8c3301f7571",
+      "sha256": "4579a97278bbacb2f915a54c93ae3a8b4863f2be1c313cab449e7809f63fa5da",
       "derivedFrom": "simply-benares-16-dining-table-and-booth-seating",
       "edits": [
         "white-balance",
@@ -3902,7 +3902,7 @@
     {
       "id": "simply-benares-23-decorative-pendant-lighting-detail--grade-v1",
       "file": "derivatives/simply-benares-23-decorative-pendant-lighting-detail--grade-v1.webp",
-      "sha256": "76a024b67e37e271a136b70c98c7a59a552f9eea2d499a5e58da760174dc7d8a",
+      "sha256": "57ba8e3b0c0cf01adf8541f1e23efed92dfcac3d429233db05823f49890fe704",
       "derivedFrom": "simply-benares-23-decorative-pendant-lighting-detail",
       "edits": [
         "white-balance",
@@ -3929,7 +3929,7 @@
     {
       "id": "simply-benares-17-colour-lit-dining-area--grade-v1",
       "file": "derivatives/simply-benares-17-colour-lit-dining-area--grade-v1.webp",
-      "sha256": "c454792bf04c14a8a25dce67f5b3e00930d255421d4b73eec74c2a5e949f1286",
+      "sha256": "cb30f9d957b85588215d52456762b569321bb6016ef878a789cd74b66aee169f",
       "derivedFrom": "simply-benares-17-colour-lit-dining-area",
       "edits": [
         "white-balance",
@@ -3956,7 +3956,7 @@
     {
       "id": "aqua-lounge-01-rooftop-dining-area-colourful-canopy-night--grade-v1",
       "file": "derivatives/aqua-lounge-01-rooftop-dining-area-colourful-canopy-night--grade-v1.webp",
-      "sha256": "a5de3cf92c7ba78a9d8f7cfb5d1a248adff9c5d8bc289609bdbb56d5a8e1301b",
+      "sha256": "476cc0bd0ef21b82b3681ce286ad0aae975e79c30631c782d1ba66e3c784ab08",
       "derivedFrom": "aqua-lounge-01-rooftop-dining-area-colourful-canopy-night",
       "edits": [
         "white-balance",
@@ -3983,7 +3983,7 @@
     {
       "id": "aqua-lounge-02-rooftop-dining-area-wide-night-view--grade-v1",
       "file": "derivatives/aqua-lounge-02-rooftop-dining-area-wide-night-view--grade-v1.webp",
-      "sha256": "adc3d450121ffba5369752d60f75b40fbd2f28aaa2dc471759ffedf3f056fc15",
+      "sha256": "714bcf60a2cb9e1336d69b5f5658cf5a6db033923931527f916849be59a0f2b5",
       "derivedFrom": "aqua-lounge-02-rooftop-dining-area-wide-night-view",
       "edits": [
         "white-balance",
@@ -4010,7 +4010,7 @@
     {
       "id": "aqua-lounge-03-swimming-pool-under-colourful-canopy-day--grade-v1",
       "file": "derivatives/aqua-lounge-03-swimming-pool-under-colourful-canopy-day--grade-v1.webp",
-      "sha256": "69152fec177c69c543b108fd0ca313a5484c33d0e2d4eeebbf51f0ed811f182f",
+      "sha256": "074e2ed2b2abfd21c9a75940c2cbcc1918bd9300f2df2fea2a27e67f86c272b4",
       "derivedFrom": "aqua-lounge-03-swimming-pool-under-colourful-canopy-day",
       "edits": [
         "white-balance",
@@ -4037,7 +4037,7 @@
     {
       "id": "aqua-lounge-04-swimming-pool-and-seating-area-day--grade-v1",
       "file": "derivatives/aqua-lounge-04-swimming-pool-and-seating-area-day--grade-v1.webp",
-      "sha256": "af7b1111dc6646d2d3dd181d322498b1c74b499cc6937d41921d35964d840d61",
+      "sha256": "d51b9623c49772024c3c2639b6bc2209da6ba3c113c5462d1f84ed3d95c3d288",
       "derivedFrom": "aqua-lounge-04-swimming-pool-and-seating-area-day",
       "edits": [
         "white-balance",
@@ -4063,7 +4063,7 @@
     {
       "id": "aqua-lounge-05-rooftop-seating-under-shade-day--grade-v1",
       "file": "derivatives/aqua-lounge-05-rooftop-seating-under-shade-day--grade-v1.webp",
-      "sha256": "47f8ef257f8950a1948756080304187a0532ce150d5f76aef826b53277142f2d",
+      "sha256": "949a5a079a8f3d9e2a668ba2e04d20bd5b48b2f9cb70c06b33eade0192ed974c",
       "derivedFrom": "aqua-lounge-05-rooftop-seating-under-shade-day",
       "edits": [
         "white-balance",
@@ -4090,7 +4090,7 @@
     {
       "id": "aqua-lounge-08-rooftop-bar-and-dining-area-night--grade-v1",
       "file": "derivatives/aqua-lounge-08-rooftop-bar-and-dining-area-night--grade-v1.webp",
-      "sha256": "32df46134991d6d8dca33f70375d661a795c8b80187f06c9cdd3e3a4b454e10a",
+      "sha256": "71c40fa0d8ec564b4d442ff232b443d3d6c423b7d58c10733b216b5f2f4ca641",
       "derivedFrom": "aqua-lounge-08-rooftop-bar-and-dining-area-night",
       "edits": [
         "white-balance",
@@ -4117,7 +4117,7 @@
     {
       "id": "aqua-lounge-09-rooftop-dining-area-canopy-night-alternate--grade-v1",
       "file": "derivatives/aqua-lounge-09-rooftop-dining-area-canopy-night-alternate--grade-v1.webp",
-      "sha256": "0cfce42ffe2d9bf5d568dffa6a76a27ef4ca65066e99bb2d8fae4821d08ed038",
+      "sha256": "6d527e5024d757d246cc7ed3e0f0808306fba5b9601957588d313be39fcf46a3",
       "derivedFrom": "aqua-lounge-09-rooftop-dining-area-canopy-night-alternate",
       "edits": [
         "white-balance",
@@ -4144,7 +4144,7 @@
     {
       "id": "aqua-lounge-10-rooftop-lounge-and-pool-night--grade-v1",
       "file": "derivatives/aqua-lounge-10-rooftop-lounge-and-pool-night--grade-v1.webp",
-      "sha256": "693c04267d6511b6f586de4afb146977f10bb26f7147f0c2966478dfe05a264f",
+      "sha256": "adea95d700c722562d6ac04d6aa8cdf7627084e6d783f3ea69344e9d3bb329fe",
       "derivedFrom": "aqua-lounge-10-rooftop-lounge-and-pool-night",
       "edits": [
         "white-balance",
@@ -4171,7 +4171,7 @@
     {
       "id": "aqua-lounge-12-swimming-pool-garden-edge-day--grade-v1",
       "file": "derivatives/aqua-lounge-12-swimming-pool-garden-edge-day--grade-v1.webp",
-      "sha256": "491df666ae5cdc73cac178040e448a247e2ff262e222266e1ddc068882359911",
+      "sha256": "1f44202da3de27368b2f8a98bb6edb9994e9b76b8ea6eb227e03e4490d35c78c",
       "derivedFrom": "aqua-lounge-12-swimming-pool-garden-edge-day",
       "edits": [
         "white-balance",

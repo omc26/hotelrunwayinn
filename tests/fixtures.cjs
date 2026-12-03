@@ -49,7 +49,7 @@ module.exports = {
   withdrawnFacts: ['room.maharajaSuite.name', 'room.maharajaSuite.area', 'room.premiumEconomy.area', 'room.businessClass.area', 'room.juniorFamilySuite.area'],
   withdrawnText: [/maharaja/i, /431\s*[–-]\s*518/, /150\s*[–-]\s*215/, /210\s*[–-]\s*240/, /144\s*[–-]\s*288/, /sq\.?\s*ft|square f(ee|oo)t/i],
   /** Removed by the owner (2026-12-03): never published (no airport walking distance or time). */
-  removedFactIds: ['location.airportWalkDistance', 'location.airportTransferEnquiry', 'google.rating', 'google.reviewCount'],
+  removedFactIds: ['location.airportWalkDistance', 'location.airportTransferEnquiry', 'google.reviewCount'],
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
   overlayHeaderPages: ['', 'aqua-lounge/', 'about/'], // Aqua Lounge and About RI (redesign): full-bleed opening photographs
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */
@@ -64,9 +64,9 @@ module.exports = {
   /** Hindi pages that must NOT exist in Phase 1. */
   hindiPages: ['hi/', 'hi/sample/'],
   /** The hero's priority image, as requested (any optimised format) and as a finished optimised file. */
-  heroImage: /exterior-01-main-facade-daylight.*\.(avif|webp|jpg)$/,
-  heroImageOptimised: /exterior-01-main-facade-daylight\.[^.]+_.*\.(avif|webp|jpg)$/,
-  heroImageName: /exterior-01-main-facade-daylight/,
+  heroImage: /exterior-04-daytime-facade-aqua-lounge-signage.*\.(avif|webp|jpg)$/,
+  heroImageOptimised: /exterior-04-daytime-facade-aqua-lounge-signage(?:--grade-v\d+)?\.[^.]+_.*\.(avif|webp|jpg)$/,
+  heroImageName: /exterior-04-daytime-facade-aqua-lounge-signage/,
   /** Hero image and clip on the video fixture page (heroVideo). */
   videoHeroImageName: /placeholder-hero/,
   videoHeroImageOptimised: /placeholder-hero\.[^.]+_.*\.(avif|webp|jpg)$/,

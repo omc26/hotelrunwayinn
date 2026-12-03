@@ -1,11 +1,12 @@
 ---
 // The Google trust element in the homepage hero (brief §6, owner revision 2026-12-03: approval pack Decision 8).
-// A static discovery link, "View us on Google", that opens the hotel's Google Business Profile in a new tab.
-// - No rating, no review count, no live or fetched data, no API, widget or paid service: nothing here changes
-//   unless the code changes.
-// - The symbol is a single-colour, Google-style "G" drawn for this site in the approved palette. It is not the
-//   official multicolour Google logo, whose red, blue, yellow and green fall outside the approved colours and whose
-//   use follows Google's brand terms (an owner decision if wanted).
+// Owner revision 2026-12-03 ("replace view on google with a 4.1 star icon and a g icon beside that, more illustrative,
+// less text", with a reference of the form "4,8 ★★★★★ Google", "but for the hotel runway inn approved theme"): the
+// owner-stated rating, five stars filled to it and the word Google, linking to the Business Profile in a new tab.
+// Theme: champagne-gold stars and white text (red is not an approved UI colour; the multicolour Google logo is not
+// used, so the word is set in Montserrat).
+// - The rating is a static, owner-confirmed fact (google.rating). No review count, no live or fetched data, no API,
+//   widget or paid service: nothing here changes unless the code changes.
 // - Until the profile URL is verified (fact `google.profile`), the element is not a link: it shows a visible TBC
 //   marker, and a production build refuses it. Never link an unverified URL.
 // Placement as before (Story Hero-informed): one quiet line in the hero copy, no badge or card.
@@ -16,19 +17,30 @@ import type { FactLink } from '../facts';
 const shown = presentFact('google.profile');
 const link = shown.kind === 'value' ? (shown.value as FactLink) : null;
 const hotel = requireConfirmed('hotel.name');
-const label = 'View us on Google'; // owner-supplied wording (Decision 8 revision)
+const rating = requireConfirmed('google.rating'); // owner-stated, static (owner, 2026-12-03)
+// Five stars, filled to the rating (4.1 → four whole stars and a tenth of the fifth). Each star spans x 3–21 of its 24px cell.
+const r = Math.max(0, Math.min(5, Number(rating)));
+const whole = Math.floor(r);
+const fillWidth = whole * 24 + (r > whole ? 3 + (r - whole) * 18 : 0);
 ---
 {link ? (
   <p class="hero-google">
     <a class="hero-google-link" href={link.href} target="_blank" rel="noopener noreferrer" data-fact="google.profile" data-fact-status="confirmed">
-      <svg class="hero-google-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 12H12.5" /></svg>
-      <span>{label}</span><span class="visually-hidden">: {hotel} on Google (opens in a new tab)</span>
-      <svg class="hero-google-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 16L16 8M9.5 8H16v6.5" /></svg>
+      <span class="hero-google-rating" aria-hidden="true" data-fact="google.rating" data-fact-status="confirmed">{rating}</span>
+      <svg class="hero-google-stars" viewBox="0 0 120 24" width="115" height="23" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="ri-star" d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z" />
+          <clipPath id="ri-star-fill"><rect x="0" y="0" width={fillWidth} height="24" /></clipPath>
+        </defs>
+        <g class="hero-google-stars-track">{[0, 1, 2, 3, 4].map((i) => <use href="#ri-star" x={i * 24} />)}</g>
+        <g class="hero-google-stars-fill" clip-path="url(#ri-star-fill)">{[0, 1, 2, 3, 4].map((i) => <use href="#ri-star" x={i * 24} />)}</g>
+      </svg>
+      <span class="hero-google-word" aria-hidden="true">Google</span>
+      <span class="visually-hidden">Rated {rating} out of 5 on Google: {hotel} on Google (opens in a new tab)</span>
     </a>
   </p>
 ) : (
   <p class="hero-google is-pending">
-    <svg class="hero-google-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 12H12.5" /></svg>
-    <span>{label}</span> <Fact id="google.profile" />
+    <span class="hero-google-word">Google</span> <Fact id="google.profile" />
   </p>
 )}

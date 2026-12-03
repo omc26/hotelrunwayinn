@@ -20,8 +20,14 @@ export const facts = {
   'legal.entityName': { status: 'confirmed', label: 'Registered legal name', value: 'Hotel Runway Inn', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Owner: the exact name on the business registration documents; no company suffix or legal form.' },
 
   // ---------- Google trust element in the hero (brief §6; owner revision 2026-12-03, approval pack Decision 8) ----------
-  // A static "View us on Google" link to the hotel's Google Business Profile. No rating, no review count and no live
-  // or fetched data (the former google.rating and google.reviewCount facts were removed by the owner).
+  // A static link to the hotel's Google Business Profile showing the owner-stated rating (owner, 2026-12-03: "replace
+  // view on google with a 4.1 star icon and a g icon"). No review count and no live or fetched data: the rating is a
+  // fixed, owner-confirmed value that changes only when the owner updates it.
+  'google.rating': {
+    status: 'confirmed', label: 'Google rating (owner-stated)', value: '4.1',
+    source: 'PROJECT_BRIEF.md §15 (owner instruction 2026-12-03)',
+    note: 'Static value supplied by the owner; not fetched. Update it here when the owner reports a new rating. Not used in structured data (no review count).',
+  },
   'google.profile': {
     status: 'confirmed', label: 'Google Business Profile link', value: { text: 'View us on Google', href: 'https://maps.app.goo.gl/t9U5QwQU57xqKirn8' },
     source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package; owner confirmation 2026-12-03)',

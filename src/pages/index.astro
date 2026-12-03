@@ -32,10 +32,12 @@ const spacesFact = presentFact('aqua.spaces');
 const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
 <BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
-  <Hero lang="en" heading={name} photo="exterior-01-main-facade-daylight" focus="20% 50%">
-    <p class="hero-place"><Fact id="hotel.locality" /></p>
+  <Hero lang="en" heading={name} photo="exterior-04-daytime-facade-aqua-lounge-signage" focus="42% 50%" hideHeading>
     <GoogleTrust />
   </Hero>
+
+  <!-- Scroll curtain (owner, 2026-12-03): the hero stays pinned and the rest of the page slides up over it. -->
+  <div class="curtain">
 
   <!-- Introduction: the owner-requested statement (56–76px desktop), set against an architectural detail. -->
   <section class="container home-intro" aria-labelledby="intro-heading">
@@ -81,7 +83,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
 
   <section class="section home-aqua" aria-labelledby="aqua-heading">
     <div class="home-aqua-stage">
-      <MediaFrame photo="aqua-lounge-04-swimming-pool-and-seating-area-day" section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed" sizes="100vw" />
+      <MediaFrame photo="aqua-lounge-12-swimming-pool-garden-edge-day" section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed" sizes="100vw" />
       <div class="container home-aqua-title">
         <p class="kicker"><span class="kicker-index" aria-hidden="true">03</span> Rooftop</p>
         <h2 id="aqua-heading" class="text-display">Aqua Lounge</h2>
@@ -149,4 +151,5 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       </div>
     </div>
   </section>
+  </div>
 </BaseLayout>

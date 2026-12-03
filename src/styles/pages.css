@@ -101,19 +101,6 @@
   .accordion details[open]::details-content { block-size: auto; }
   @media (prefers-reduced-motion: reduce) { .accordion details::details-content { transition: none; } }
 
-  /* ---------- Menu refinements (Hotel 6000-informed, adapted) ---------- */
-  /* Links arrive in a short top-to-bottom sequence when the menu opens (occasional action, spatial cue).
-     Opacity and an 8px lift only; links are usable immediately; no motion under reduced motion. */
-  @media (prefers-reduced-motion: no-preference) {
-    .nav-dialog[open] .nav-links li { transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
-    @starting-style { .nav-dialog[open] .nav-links li { opacity: 0; transform: translateY(8px); } }
-    .nav-dialog[open] .nav-links li:nth-child(2) { transition-delay: 30ms; }
-    .nav-dialog[open] .nav-links li:nth-child(3) { transition-delay: 60ms; }
-    .nav-dialog[open] .nav-links li:nth-child(4) { transition-delay: 90ms; }
-    .nav-dialog[open] .nav-links li:nth-child(5) { transition-delay: 120ms; }
-    .nav-dialog[open] .nav-links li:nth-child(6) { transition-delay: 150ms; }
-    .nav-dialog[open] .nav-links li:nth-child(7) { transition-delay: 180ms; }
-  }
 }
 
 /* ---------- Page-specific compositions (Rooms & Suites, Dine, Aqua Lounge) ---------- */
@@ -210,9 +197,18 @@
   /* Google discovery link (Decision 8 revision): footnote-sized, white text over the photograph, champagne symbol;
      a 44px target without growing visually; underline and a small arrow nudge on hover (fine pointers) and focus. */
   .hero-google { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; margin-block-start: var(--space-xs); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
-  .hero-google-link { display: inline-flex; align-items: center; gap: .45em; min-height: var(--target-min); color: var(--color-text); text-decoration: none; font-weight: var(--weight-nav); }
+  .hero-google-link { display: inline-flex; align-items: center; gap: .5em; min-height: var(--target-min); color: var(--color-text); text-decoration: none; font-weight: var(--weight-nav); }
+  /* Rating mark (owner, 2026-12-03; reference "4,8 ★★★★★ Google" in the RI theme): number, gold stars, the word. */
+  .hero-google-link { gap: .75em; }
+  .hero-google-rating { font-size: var(--text-lead-size); font-weight: var(--weight-semibold); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  .hero-google-stars { flex: none; overflow: visible; filter: drop-shadow(0 1px 3px var(--color-text-halo)); }
+  .hero-google-stars-fill { fill: var(--color-accent); }
+  .hero-google-stars-track { fill: var(--color-text); fill-opacity: .4; }
+  .hero-google-word { font-size: var(--text-lead-size); font-weight: var(--weight-semibold); letter-spacing: -.01em; }
+  .hero-google-link:focus-visible .hero-google-rating { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .3em; }
   .hero-google-mark, .hero-google-arrow { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hero-google-mark { color: var(--color-accent); }
+  .hero-google-link .hero-google-mark { color: var(--color-text); }
   .hero-google-arrow { transition: translate var(--dur-short) var(--ease-out); }
   .hero-google-link:focus-visible > span:first-of-type { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .3em; }
   .hero-google-link:focus-visible .hero-google-arrow { translate: 2px -2px; }
@@ -222,7 +218,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .hero-google-arrow { transition: none; } }
   /* Opening reveal starts from this inset while the loader shows (first visit only; src/scripts/loader.ts). */
-  .js-loading:not(.rm) .hero-media { transform: scale(.86); } /* compositor-only reveal (square-edged, like all imagery) */
+  .js-loading:not(.rm) .hero-media img { transform: scale(1.12); } /* settles to 1 as the curtain lifts (loader.ts) */
 
   .home-intro .section-head { margin-block-end: 0; }
 

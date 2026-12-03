@@ -37,13 +37,7 @@ const langHref = (l: Lang) => (path !== null && (l === 'en' || hindiRoutes.has(p
       <button class="lang-button" type="button" popovertarget="lang-menu" aria-label={`${s.language}: ${s.langName}`}>
         {s.langShort}
       </button>
-    ) : (
-      /* Phase 1: English only. Static text, not a control, so no dead selector is exposed. */
-      <span class="lang-indicator" lang="en">
-        <span aria-hidden="true">{t.en.langShort}</span>
-        <span class="visually-hidden">{t.en.language}: {t.en.langName}</span>
-      </span>
-    )}
+    ) : null /* No language indicator: the site is English only (owner, 2026-12-03: no translation feature). */}
     {hindiEnabled && <div id="lang-menu" class="lang-menu" popover>
       <ul role="list">
         {otherLangs.map((l) => (

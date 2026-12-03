@@ -271,7 +271,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const tabbedIn = await page.evaluate(() => !!document.activeElement.closest('#site-nav'));
       check('4 Fallbacks', '[JS disabled] Tab moves into the open menu', tabbedIn);
       await page.click('.nav-close-link');
-      await page.waitForTimeout(400); // the menu fades out over 250ms
+      await page.waitForTimeout(1000); // the menu curtain lifts away over 760ms
       const hidden = await page.$eval('#site-nav', (d) => getComputedStyle(d).display === 'none');
       check('4 Fallbacks', '[JS disabled] close link hides the menu', hidden);
       await page.goto(SECONDARY, { waitUntil: 'load' });
@@ -307,7 +307,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.keyboard.press('Tab');
       const inside = await page.evaluate(() => !!document.activeElement.closest('#site-nav'));
       if (strip) await page.click('.nav-close'); else await page.keyboard.press('Escape');
-      await page.waitForTimeout(400); // the menu fades out over 250ms
+      await page.waitForTimeout(1000); // the menu curtain lifts away over 760ms
       const c = await page.evaluate(() => ({ hidden: getComputedStyle(document.querySelector('#site-nav')).display === 'none', focus: document.activeElement.className, expanded: document.querySelector('.menu-button').getAttribute('aria-expanded') }));
       const ok = o.visible && inside && c.hidden && (strip ? o.viaHash : (c.focus === 'menu-button' && o.expanded === 'true' && c.expanded === 'false' && o.label === 'Close menu'))
         && (name.includes('showModal') ? !o.modal : true);
@@ -718,22 +718,21 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const p = await c.newPage();
       await p.goto(BASE, { waitUntil: 'load' }); await seen(p); await p.reload({ waitUntil: 'load' });
-      // Owner revision 2026-12-03 (Decision 8): a static "View us on Google" link to the Business Profile. No rating,
-      // review count, stars or digits; no link at all until the profile URL is verified (visible TBC instead); once
-      // verified, a new-tab link with rel="noopener noreferrer" and its new-tab announcement.
+      // Owner revision 2026-12-03: the owner-stated rating, five gold stars filled to it and the word Google (reference
+      // "4,8 ★★★★★ Google" in the RI theme), linking to the Business Profile in a new tab. Static: no review count.
       const trust = await p.evaluate(() => {
         const t = document.querySelectorAll('.hero-google'); const el = t[0]; const cs = getComputedStyle(el); const a = el.querySelector('a');
         const facts = [...el.querySelectorAll('[data-fact]')].map((f) => `${f.dataset.fact}:${f.dataset.factStatus}`);
         const visible = el.cloneNode(true); visible.querySelectorAll('.fact-tbc, .visually-hidden').forEach((n) => n.remove());
-        return { count: t.length, inHero: !!el.closest('.hero-copy'), bg: cs.backgroundColor, border: cs.borderStyle, size: parseFloat(cs.fontSize), h1: parseFloat(getComputedStyle(document.querySelector('.hero-copy h1')).fontSize),
-          text: visible.textContent.replace(/\s+/g, ' ').trim(), facts, link: a ? { href: a.getAttribute('href'), target: a.target, rel: a.rel, name: a.textContent.replace(/\s+/g, ' ').trim(), h: a.getBoundingClientRect().height } : null,
-          oldFacts: !!document.querySelector('[data-fact="google.rating"], [data-fact="google.reviewCount"]') };
+        return { count: t.length, inHero: !!el.closest('.hero-copy'), bg: cs.backgroundColor, border: cs.borderStyle,
+          text: visible.textContent.replace(/\s+/g, ' ').trim(), facts, stars: el.querySelectorAll('.hero-google-stars-fill use').length,
+          link: a ? { href: a.getAttribute('href'), target: a.target, rel: a.rel, name: a.textContent.replace(/\s+/g, ' ').trim(), h: a.getBoundingClientRect().height } : null,
+          reviewCount: !!document.querySelector('[data-fact="google.reviewCount"]'), ld: [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) => /aggregateRating|ratingValue/.test(s.textContent)) };
       });
-      const pending = trust.facts.includes('google.profile:tbc');
-      check('8 Pages', 'homepage hero: one understated "View us on Google" element (no badge, smaller than body); no rating, review count, stars or figures; no link until the profile URL is verified, then a new-tab link',
-        trust.count === 1 && trust.inHero && trust.bg === 'rgba(0, 0, 0, 0)' && trust.border === 'none' && trust.size <= 16 && trust.size < trust.h1 / 3
-        && trust.text === 'View us on Google' && !/\d|★|☆|review|rating/i.test(trust.text) && !trust.oldFacts
-        && (pending ? trust.link === null : (trust.link && trust.link.target === '_blank' && /noopener/.test(trust.link.rel) && /noreferrer/.test(trust.link.rel) && /opens in a new tab/.test(trust.link.name) && trust.link.h >= 44)),
+      check('8 Pages', 'homepage hero: rating mark "4.1 ★★★★★ Google" (owner-stated, static), new-tab link to the Business Profile; no review count; rating not in structured data',
+        trust.count === 1 && trust.inHero && trust.bg === 'rgba(0, 0, 0, 0)' && trust.border === 'none' && trust.text.replace(/\s/g, '') === '4.1Google' && trust.stars === 5
+        && trust.facts.includes('google.rating:confirmed') && !trust.reviewCount && !trust.ld
+        && trust.link && trust.link.target === '_blank' && /noopener/.test(trust.link.rel) && /noreferrer/.test(trust.link.rel) && /Rated 4\.1 out of 5 on Google/.test(trust.link.name) && /opens in a new tab/.test(trust.link.name) && trust.link.h >= 44,
         JSON.stringify(trust));
       // Reveals: everything visible once scrolled into view; nothing left clipped.
       for (let y = 0; y < 8000; y += 600) { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(60); }
@@ -746,12 +745,12 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await l.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, 900)); r.continue(); });
       const q = await l.newPage();
       await q.goto(BASE, { waitUntil: 'domcontentloaded' });
-      // Owner refinement 2026-12-03: the opening is compositor-only (transform), so it cannot stutter: the framed
-      // photograph grows from scale .86 to full bleed.
-      const during = await q.$eval('.hero-media', (e) => getComputedStyle(e).transform);
+      // Owner redesign 2026-12-03: the curtain opening is compositor-only (transform): the veil lifts and the photograph
+      // beneath settles from scale 1.12 to 1.
+      const during = await q.$eval('.hero-media img', (e) => getComputedStyle(e).transform);
       await q.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 8000 });
-      const after = await q.$eval('.hero-media', (e) => ({ transform: getComputedStyle(e).transform, clip: getComputedStyle(e).clipPath, anims: e.getAnimations().length }));
-      check('8 Pages', 'homepage opening: framed hero grows to full bleed as the logo settles (first visit; transform only)', /^matrix\(0\.86, 0, 0, 0\.86/.test(during) && after.transform === 'none' && after.clip === 'none' && after.anims === 0, `${during} → ${JSON.stringify(after)}`);
+      const after = await q.$eval('.hero-media img', (e) => ({ transform: getComputedStyle(e).transform, clip: getComputedStyle(e.closest('.hero-media')).clipPath, anims: e.getAnimations().length }));
+      check('8 Pages', 'homepage opening: the curtain lifts and the photograph settles from 1.12 (first visit; transform only)', /^matrix\(1\.12, 0, 0, 1\.12/.test(during) && after.transform === 'none' && after.clip === 'none' && after.anims === 0, `${during} → ${JSON.stringify(after)}`);
       await l.close();
       const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
       const r = await rm.newPage();

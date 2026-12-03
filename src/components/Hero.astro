@@ -19,8 +19,10 @@ interface Props {
   video?: string;
   /** CSS object-position keeping the subject in view when the photograph is cropped (e.g. on phones). */
   focus?: string;
+  /** Keep the page heading for assistive technology and search, but show no text over the photograph. */
+  hideHeading?: boolean;
 }
-const { lang, heading, lede, photo, fixture = false, video, focus } = Astro.props;
+const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false } = Astro.props;
 if (!photo && !fixture) throw new Error('Hero needs an owner-approved photo id');
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -53,7 +55,7 @@ const alt = shot ? shot.alt : '';
     </>)}
   </div>
   <div class="hero-copy">
-    <h1>{heading}</h1>
+    <h1 class:list={[{ 'visually-hidden': hideHeading }]}>{heading}</h1>
     {lede && <p>{lede}</p>}
     <slot />
   </div>

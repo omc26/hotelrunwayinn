@@ -33,6 +33,7 @@
   --brand-scrim-header: rgb(43 42 40 / .62);   /* legibility under text over photographs */
   --brand-scrim-control: rgb(43 42 40 / .4);
   --brand-scrim-media: rgb(43 42 40 / .6);
+  --brand-halo: rgb(43 42 40 / .7);           /* soft shadow close around text over photographs (no full scrim; owner 2026-12-03) */
   --brand-line-faint: rgb(255 255 255 / .1);
   --brand-line: rgb(255 255 255 / .16);
   --brand-line-medium: rgb(255 255 255 / .2);
@@ -67,6 +68,7 @@
   --color-scrim-header: var(--brand-scrim-header);
   --color-scrim-control: var(--brand-scrim-control);
   --color-scrim-media: var(--brand-scrim-media);
+  --color-text-halo: var(--brand-halo);
   --color-media-mat: var(--ri-white);
   --color-band: var(--brand-band);      /* secondary background (alternating sections) */
   --color-rule: var(--brand-gold-rule); /* champagne hairlines and index marks (decorative) */

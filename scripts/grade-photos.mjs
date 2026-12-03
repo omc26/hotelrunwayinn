@@ -151,12 +151,17 @@ async function grade(src, out) {
   const ts = [mix(s.sd[0], Lt.Lsd, 0.5), mix(s.sd[1], H.asd, 0.3), mix(s.sd[2], H.bsd, 0.3)];
   const gain = [0, 1, 2].map((c) => Math.min(1.35, Math.max(0.7, ts[c] / Math.max(s.sd[c], 1e-3))));
   // House signature: a hint of warmth (b* +2, a* +0.6), matte blacks (L* floor 3), a soft highlight shoulder.
+  // Neutral-highlight protection: bright, near-neutral areas (an overcast sky, white walls, linen) keep their own
+  // colour, so the global shift never tints a white sky pink or a white wall beige.
+  const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
   for (let j = 0; j < lab.length; j += 3) {
-    let L = (lab[j] - s.mean[0]) * gain[0] + tm[0];
+    const L0 = lab[j], a0 = lab[j + 1], b0 = lab[j + 2];
+    let L = (L0 - s.mean[0]) * gain[0] + tm[0];
     L = 3 + L * 0.97; if (L > 88) L = 88 + (L - 88) * 0.6;
     lab[j] = Math.min(100, Math.max(0, L));
-    lab[j + 1] = (lab[j + 1] - s.mean[1]) * gain[1] + tm[1] + 0.6;
-    lab[j + 2] = (lab[j + 2] - s.mean[2]) * gain[2] + tm[2] + 2;
+    const keep = smooth(72, 92, L0) * (1 - smooth(6, 16, Math.hypot(a0, b0)));
+    lab[j + 1] = ((a0 - s.mean[1]) * gain[1] + tm[1] + 0.6) * (1 - keep) + a0 * keep;
+    lab[j + 2] = ((b0 - s.mean[2]) * gain[2] + tm[2] + 2) * (1 - keep) + b0 * keep;
   }
   labToRgb(lab, data);
   await sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } })

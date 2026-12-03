@@ -94,18 +94,14 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       check('1 Base path & routing', '[Phase 2] dropdown button shows the current language (ENG / हिन्दी)', labels.en === 'ENG' && labels.hi === 'हिन्दी', JSON.stringify(labels));
       } else {
         await page.goto(HERO, { waitUntil: 'load' });
+        // Owner, 2026-12-03: "we will not have translate feature anymore": no language indicator or selector at all.
         const lang = await page.evaluate(() => ({
-          visible: document.querySelector('.lang-indicator [aria-hidden="true"]')?.innerText.trim(),
-          hiddenLabel: getComputedStyle(document.querySelector('.lang-indicator .visually-hidden')).clipPath,
-          isControl: !!document.querySelector('.header-actions .lang-button, #lang-menu, [popovertarget="lang-menu"]'),
+          indicator: !!document.querySelector('.lang-indicator, .lang-button, #lang-menu, [popovertarget="lang-menu"]'),
+          eng: /\bENG\b/.test(document.querySelector('.site-header').innerText),
           hindiLinks: document.querySelectorAll('a[hreflang="hi"], a[href*="/hi/"]').length,
-          style: (() => { const cs = getComputedStyle(document.querySelector('.lang-indicator')); return { bg: cs.backgroundColor, border: cs.borderStyle, radius: cs.borderRadius, size: cs.fontSize, transform: cs.textTransform, pointer: cs.cursor }; })(),
         }));
-        const snap = await page.locator('.lang-indicator').ariaSnapshot();
-        check('1 Base path & routing', '[Phase 1] header shows "ENG" only, as a plain indicator', lang.visible === 'ENG' && !lang.isControl, JSON.stringify(lang));
-        check('1 Base path & routing', '[Phase 1] ENG is small uppercase text: no pill, background or border', lang.style.bg === 'rgba(0, 0, 0, 0)' && lang.style.border === 'none' && parseFloat(lang.style.size) <= 13 && lang.style.transform === 'uppercase', JSON.stringify(lang.style));
+        check('1 Base path & routing', '[Phase 1] no language indicator or selector in the header (no "ENG")', !lang.indicator && !lang.eng, JSON.stringify(lang));
         check('1 Base path & routing', '[Phase 1] no Hindi selector or Hindi links exposed', lang.hindiLinks === 0, `Hindi links: ${lang.hindiLinks}`);
-        check('1 Base path & routing', '[Phase 1] indicator has an accessible name', /Language: English/.test(snap), snap.replace(/\n/g, ' ⏎ '));
       }
       await ctx.close();
     }
@@ -133,19 +129,19 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       await page.waitForSelector('.site-logo');
       const t0 = Date.now();
       while (Date.now() - t0 < 4000) {
-        samples.push(await page.evaluate(`({n:(${visibleLogos})(), b:(${logoBox})(), loading:document.documentElement.classList.contains('js-loading'), ring:getComputedStyle(document.querySelector('.loader-progress')).strokeDashoffset})`));
+        samples.push(await page.evaluate(`({n:(${visibleLogos})(), b:(${logoBox})(), loading:document.documentElement.classList.contains('js-loading'), ring:getComputedStyle(document.querySelector('.loader-progress')).transform})`));
         await page.waitForTimeout(60);
       }
       const first = samples.find((s) => s.loading && s.n === 1);
       const last = samples[samples.length - 1];
       const maxLogos = Math.max(...samples.map((s) => s.n));
-      const rings = [...new Set(samples.filter((s) => s.loading).map((s) => Math.round(parseFloat(s.ring))))];
+      const rings = [...new Set(samples.filter((s) => s.loading).map((s) => { const m = /^matrix\(([^,]+)/.exec(s.ring); return m ? Math.round(parseFloat(m[1]) * 100) : 0; }))];
       const events = await page.evaluate(() => window.__pocLoaderEvents);
       check('3 Loader & logo', 'logo starts at viewport centre while loading', first && Math.abs(first.b.cx - 720) < 2 && Math.abs(first.b.cy - 450) < 2, first && JSON.stringify(first.b));
       check('3 Loader & logo', 'logo is larger at centre, scaled proportionally into the header', first && first.b.h > last.b.h * 1.3, first && `centre h ${first.b.h.toFixed(0)}px → header h ${last.b.h.toFixed(0)}px`);
       check('3 Loader & logo', 'logo ends in top-left header slot, untransformed', !last.loading && last.b.top < 20 && last.b.left < 40 && (await page.$eval('.site-logo', (e) => getComputedStyle(e).transform)) === 'none', JSON.stringify(last.b));
       check('3 Loader & logo', 'never more than one visible logo', maxLogos <= 1, `max visible logos ${maxLogos} over ${samples.length} samples`);
-      check('3 Loader & logo', 'radial indicator advanced with real image readiness', rings.length >= 2, `dashoffset values seen: ${rings.join(' → ')}`);
+      check('3 Loader & logo', 'hairline progress advanced with real image readiness', rings.length >= 2, `fill % seen: ${rings.join(' → ')}`);
       const positions = samples.filter((s) => s.n === 1).map((s) => Math.round(s.b.cx));
       const jumps = positions.slice(1).map((x, i) => Math.abs(x - positions[i]));
       check('3 Loader & logo', 'movement is continuous (no single-frame jump > 25% of path)', Math.max(...jumps) < 0.25 * Math.abs(positions[0] - positions[positions.length - 1]), `largest step ${Math.max(...jumps)}px`);
@@ -170,7 +166,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         const st = await page.evaluate(() => {
           const img = document.querySelector('.site-logo img'); const r = img.getBoundingClientRect();
           return { r: { x: r.left, y: r.top, w: r.width, h: r.height }, natural: [img.naturalWidth, img.naturalHeight], src: img.currentSrc.split('/').pop(), fit: getComputedStyle(img).objectFit,
-            bg: getComputedStyle(document.querySelector('.loader')).backgroundColor, ring: getComputedStyle(document.querySelector('.loader-progress')).stroke, loading: document.documentElement.classList.contains('js-loading'), dpr: devicePixelRatio };
+            bg: getComputedStyle(document.querySelector('.loader')).backgroundColor, ring: getComputedStyle(document.querySelector('.loader-progress')).backgroundColor, loading: document.documentElement.classList.contains('js-loading'), dpr: devicePixelRatio };
         });
         // Sample just outside and just inside the logo edge (inside = its own charcoal margin, before the gold frame).
         const { data, info } = await sharp(shot).raw().toBuffer({ resolveWithObject: true });

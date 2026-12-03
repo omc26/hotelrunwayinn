@@ -597,6 +597,16 @@ Format: date — decision.
     contact details. The official restaurant name is "Satvik Bhoj", not "Satvik Bhojan", in every public-facing use
     (headings, navigation, copy, SEO metadata, structured data). The banner and poster stay unchanged as approved
     final artwork although they read "Satvik Bhojan".
+  - **Hero, loader, rating and language (owner, 2026-12-03, later the same day):**
+    - Hero photograph: `exterior-04-daytime-facade-aqua-lounge-signage`. No visible text over it: the location line and
+      the hotel name are removed (the name stays as a visually hidden page heading). No full-photo scrim; only a soft
+      shadow close around the remaining text.
+    - Google element: "replace view on google with a 4.1 star icon and a g icon beside that". The owner-stated Google
+      rating, 4.1, is shown as a star, the number and a G symbol, linking to the Business Profile. This supersedes
+      Decision 8's "no rating" rule. Static value only: no review count, no live data, not in structured data.
+    - Language: "we will not have translate feature anymore". The ENG indicator is removed; Hindi (Phase 2) is
+      cancelled. The gated Phase 2 code stays inert and unpublished.
+    - Loader: completely redesigned (a lifting curtain). Scroll: the page content rises over a pinned hero, like a curtain.
   - **Launch preparation (owner, 2026-12-03):**
     - Google Business Profile link: confirmed by the owner ("business profile link is already given"):
       https://maps.app.goo.gl/t9U5QwQU57xqKirn8, shown as the static "View us on Google" link.

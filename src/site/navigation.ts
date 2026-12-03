@@ -9,20 +9,20 @@ export interface PageEntry {
   route: string;
   /** Page name, as in brief §4 (menu label and page heading). */
   label: string;
-  /** Owner-approved photo id for the menu's contextual preview (src/assets/photos/manifest.json), normally the
-   *  page's own lead photograph. Null shows a neutral placeholder frame (used before photographs were approved).
+  /** Owner-approved photo id for the menu's contextual preview (src/assets/photos/manifest.json): the highest-quality
+   *  photograph of the page's subject, measured by resolution and sharpness (owner, 2026-12-03). Null shows a neutral placeholder frame (used before photographs were approved).
    *  Never a photo whose visible signage advertises an unconfirmed facility (e.g. the "BANQUET" wayfinding sign). */
   preview: string | null;
 }
 
 /** The seven pages, in the brief's order (§4). */
 export const mainPages: PageEntry[] = [
-  { key: 'home', route: '', label: 'Home', preview: 'exterior-01-main-facade-daylight' },
-  { key: 'rooms', route: 'rooms/', label: 'Rooms & Suites', preview: 'premium-economy-04-bedroom-window-and-bed-view' },
-  { key: 'dine', route: 'dine/', label: 'Dine', preview: 'simply-benares-11-full-restaurant-interior-and-service-area' },
-  { key: 'aqua-lounge', route: 'aqua-lounge/', label: 'Aqua Lounge', preview: 'aqua-lounge-04-swimming-pool-and-seating-area-day' },
-  { key: 'gallery', route: 'gallery/', label: 'Gallery', preview: 'aqua-lounge-01-rooftop-dining-area-colourful-canopy-night' },
-  { key: 'about', route: 'about/', label: 'About RI', preview: 'exterior-03-main-building-night' },
+  { key: 'home', route: '', label: 'Home', preview: 'aqua-lounge-04-swimming-pool-and-seating-area-day' },
+  { key: 'rooms', route: 'rooms/', label: 'Rooms & Suites', preview: 'business-class-04-bed-and-patterned-feature-wall' },
+  { key: 'dine', route: 'dine/', label: 'Dine', preview: 'simply-benares-18-shared-food-and-drinks-table' },
+  { key: 'aqua-lounge', route: 'aqua-lounge/', label: 'Aqua Lounge', preview: 'aqua-lounge-12-swimming-pool-garden-edge-day' },
+  { key: 'gallery', route: 'gallery/', label: 'Gallery', preview: 'junior-family-suite-06-two-bed-room-window-and-seating' },
+  { key: 'about', route: 'about/', label: 'About RI', preview: 'exterior-01-main-facade-daylight' },
   { key: 'location', route: 'location/', label: 'Location & Contact', preview: 'exterior-02-front-facade-dusk-event-context' },
 ];
 
