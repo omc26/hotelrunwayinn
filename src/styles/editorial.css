@@ -706,4 +706,13 @@
   .inline-list ul { display: inline; margin: 0; padding: 0; list-style: none; }
   .inline-list li { display: inline; }
   .inline-list li + li::before { content: ' · '; color: var(--color-text-muted); }
+
+  /* Menu categories folded on phones (src/scripts/menu-collapse.ts). */
+  .menu-category-toggle {
+    display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--space-s); min-height: var(--target-min);
+    padding: var(--space-xs) 0; background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer;
+  }
+  .menu-category-toggle::after { content: '+'; flex: none; color: var(--color-accent); font-weight: var(--weight-regular); font-size: 1.3em; line-height: 1; transition: transform var(--dur-short) var(--ease-out); }
+  .menu-category-toggle[aria-expanded="true"]::after { transform: rotate(45deg); }
+  @media (max-width: 639px) { .menu-category { padding-block: var(--space-2xs); border-top: var(--line-width) solid var(--color-line); } .menu-category h4 { margin: 0; } }
 }

@@ -32,7 +32,7 @@ brief only when whole-project context is needed.
   - Latest results (pre-production review, 2026-12-03): see the commit message and `docs/production-readiness.md`
     (the launch register: every remaining blocker with evidence and owner). axe-core: 0 violations on 10 pages at
     two widths. Lighthouse (local preview): Accessibility, Best Practices and SEO 100; CLS ≤ 0.001.
-    `npm run build:production` still refuses. Chromium only.
+    `npm run build:production` passes (since the owner confirmed the directions link). Chromium only.
   - **Owner content package (2026-12-03)** is the latest source of truth: unchanged copy in `docs/owner-package/`,
     reconciliation and open conflicts in `docs/owner-package-audit.md`. Its photographs are owner-approved (94 distinct,
     registered in `manifest.json`); **no video** (homepage hero is a photograph; the placeholder clip is fixture-only).
@@ -48,11 +48,24 @@ brief only when whole-project context is needed.
   - **Launch state (owner, 2026-12-03):** no draft copy remains; legal pages removed until the lawyer's review; the domain
     stays on GitHub Pages; Proposal 1 colours approved; map = automatic embed of the confirmed address; directions link
     Confirmed (owner-supplied Google Maps URL). `npm run build:production` passes.
-  - **Later owner changes (2026-12-03):** Hindi/translation cancelled (no language indicator); hero = exterior-04 with
-    no overlaid name or scrim and the static Google rating mark (4.1 ★ Google; supersedes the "no rating" rule; no review
-    count, no live data); curtain loader/menu/scroll; inertial wheel scroll; scroll/hover/press reactions; one line-icon
-    set (`Icon.astro`) and single-colour third-party marks in gold (`BrandIcon.astro`, Simple Icons CC0; monogram where no
-    open mark exists); current page = gold text, no underline; short button labels.
+  - **Later owner changes (2026-12-03), current state:**
+    - Hindi/translation cancelled (no language indicator).
+    - Hero: one owner-supplied photograph only (`exterior-14-owner-hero-facade`, ESRGAN-upscaled derivative, never
+      regraded), shown with its background throughout: no fade, bloom, cutout or zoom. No overlaid name, no scrim; the
+      static Google rating mark (4.1 ★ Google; no review count, no live data). Its "Pool Lounge" sign differs from the
+      real "Food Lounge" sign (flagged to the owner).
+    - Motion: the curtain (first-visit opening, page changes as a top-layer popover, menu) and scroll-linked effects
+      only. No one-time animations, no paragraph fades. Inertial wheel scroll; eased floating header (`--hp`) that
+      shrinks into a sharp liquid-glass bar.
+    - Every inner page opens on a full-screen photograph cover (`PageIntro` with `photo`).
+    - Visual system: no rounded or circular elements (all radius tokens 0); secondary controls are sharp liquid glass;
+      display type Montserrat Light, section titles Regular; one line-icon set (`Icon.astro`); third-party marks in
+      gold (`BrandIcon.astro`: Simple Icons CC0, and the booking sites' own logos as masks, `public/marks/SOURCES.md`);
+      logos only for the primary booking partners in the footer; current page = gold text.
+    - Dine: one published menu (Simply Benares) with Satvik Bhoj's distinct dishes merged in once at its prices; the
+      Satvik Bhoj record is archived (`archivedMenus`). Chef's specials (the menu's own chef's-hat dishes), kitchen band.
+    - FAQ on Location & Contact (`Faq.astro`), answers from Confirmed facts only; parking available and no pets
+      (owner-confirmed). Gallery filters. No Explore Varanasi photograph (the licensed one was declined by the owner).
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs). Every booking link
     opens in a **new tab** with `noopener noreferrer` (owner, 2026-12-03; the earlier same-tab rule is superseded). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`); never add them anywhere else.

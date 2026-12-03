@@ -31,7 +31,7 @@ document.querySelectorAll<HTMLElement>('.menu-book').forEach((book) => {
     float();
     if (pinned !== null) return mark(pinned);
     const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
-    const line = (nav.classList.contains('is-floating') ? header : nav.getBoundingClientRect().bottom) + 56;
+    const line = (nav.classList.contains('is-floating') ? header : Math.max(header, nav.getBoundingClientRect().bottom)) + 56;
     let index = 0;
     sections.forEach((s, i) => { if (s!.getBoundingClientRect().top <= line) index = i; });
     // At the very end of the page the last categories can never reach the bar: take the last one on screen.
