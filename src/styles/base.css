@@ -2,7 +2,7 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   /* scroll-padding: in-page targets and focused elements never end up under the fixed header (WCAG 2.4.11). */
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--space-s)); }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-pill-h) + var(--space-s)); } /* in-page jumps happen with the header formed as the bar */
   body {
     margin: 0;
     background: var(--color-canvas);

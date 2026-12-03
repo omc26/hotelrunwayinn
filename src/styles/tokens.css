@@ -33,6 +33,9 @@
   --brand-scrim-header: rgb(43 42 40 / .62);   /* legibility under text over photographs */
   --brand-scrim-control: rgb(43 42 40 / .4);
   --brand-scrim-media: rgb(43 42 40 / .6);
+  --brand-glass: rgb(43 42 40 / .55);          /* floating header: liquid-glass surface (owner, 2026-12-03) */
+  --brand-glass-edge: rgb(255 255 255 / .18);  /* its hairline edge */
+  --brand-glass-sheen: rgb(255 255 255 / .1);  /* its top highlight */
   --brand-halo: rgb(43 42 40 / .7);           /* soft shadow close around text over photographs (no full scrim; owner 2026-12-03) */
   --brand-line-faint: rgb(255 255 255 / .1);
   --brand-line: rgb(255 255 255 / .16);
@@ -68,6 +71,9 @@
   --color-scrim-header: var(--brand-scrim-header);
   --color-scrim-control: var(--brand-scrim-control);
   --color-scrim-media: var(--brand-scrim-media);
+  --color-glass: var(--brand-glass);
+  --color-glass-edge: var(--brand-glass-edge);
+  --color-glass-sheen: var(--brand-glass-sheen);
   --color-text-halo: var(--brand-halo);
   --color-media-mat: var(--ri-white);
   --color-band: var(--brand-band);      /* secondary background (alternating sections) */
@@ -138,6 +144,13 @@
   --container-wide: 100rem;  /* 1600px for full-bleed editorial grids */
   --header-h: 88px;          /* header and logo sizes: owner-approved (brief §4) */
   --logo-h: 72px;
+  /* Floating header (owner, 2026-12-03): --hp is the header's scroll progress, written on the header by
+     src/scripts/header.ts (0 = original full-width form, 1 = pill); the pill's width, and the space it occupies
+     at the top of the viewport (12px offset + 64px height), which sticky bars sit beneath. */
+  --hp: 0;
+  --pill-w: min(640px, 100vw - 2 * var(--gutter));
+  --header-pill-h: 76px;
+  --mark: none;       /* a third-party mark's mask image, set per element by BrandIcon.astro */
   --target-min: 44px;        /* minimum touch target (brief §10) */
 
   /* ---------- Shape ---------- */
@@ -163,7 +176,6 @@
   --dur-short: 250ms;    /* menus, small state changes */
   --dur-medium: 450ms;   /* overlay fades */
   --dur-long: 600ms;     /* media cross-fades */
-  --reveal-delay: 0ms;  /* per-element stagger set by src/scripts/reveal.ts */
   --dur-logo: 900ms;     /* loader-to-header logo travel (mirrored in src/scripts/loader.ts) */
 
   /* ---------- Layers ---------- */

@@ -3,9 +3,9 @@
 // is mentioned like whatsapp or booking platforms but in the decided color scheme"). Single-colour, drawn in the
 // site's champagne gold (currentColor), never the brands' own colours. Decorative only: the visible name beside it
 // always carries the meaning.
-// Source: Simple Icons 13.21.0 (CC0-1.0, https://simpleicons.org), path data copied unmodified. Brands without an
-// openly licensed mark there (Booking.com, MakeMyTrip, Agoda, Goibibo, ixigo, Skyscanner, Bag2Bag) get a neutral
-// monogram instead of a redrawn logo; official logos need the brand's permission (owner decision).
+// Sources: Simple Icons 13.21.0 (CC0-1.0, https://simpleicons.org), path data copied unmodified; and, for the booking
+// sites Simple Icons lacks, the companies' own logos from Wikimedia Commons as gold masks (public/marks/SOURCES.md).
+// No logo is shown where none could be found (Bag2Bag).
 interface Props { brand: string; size?: number; class?: string }
 const { brand, size = 18, class: className } = Astro.props;
 const paths: Record<string, string> = {
@@ -21,10 +21,20 @@ const paths: Record<string, string> = {
 const key = brand.toLowerCase().replace(/\.com$/, 'dotcom').replace(/[^a-z]/g, '');
 const alias: Record<string, string> = { googlehotels: 'google', googlebusinessprofile: 'google' };
 const d = paths[alias[key] ?? key];
-const initial = brand.trim().charAt(0).toUpperCase();
+// The companies' own logos as single-colour masks (public/marks/SOURCES.md), shown in gold through CSS mask.
+// Wordmarks carry the name themselves, so the link's text is then kept for screen readers only (see Fact.astro).
+const masks: Record<string, { w: number; h: number; wordmark: boolean }> = {
+  bookingdotcom: { w: 98, h: 96, wordmark: false }, skyscanner: { w: 152, h: 96, wordmark: false },
+  makemytrip: { w: 302, h: 96, wordmark: true }, agoda: { w: 186, h: 95, wordmark: true },
+  goibibo: { w: 317, h: 96, wordmark: true }, ixigo: { w: 197, h: 96, wordmark: true },
+};
+const mask = d ? null : masks[key];
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const height = mask?.wordmark ? Math.round(size * 1.5) : size;
 ---
 {d ? (
   <svg class:list={['brand-icon', className]} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false"><path d={d} /></svg>
-) : (
-  <span class:list={['brand-icon', 'brand-monogram', className]} style={`width: ${size}px; height: ${size}px; font-size: ${Math.round(size * 0.55)}px`} data-initial={initial} aria-hidden="true"></span>
-)}
+) : mask ? (
+  <span class:list={['brand-icon', 'brand-mask', mask.wordmark && 'is-wordmark', className]} aria-hidden="true"
+    style={`--mark: url('${base}marks/${key}.png'); height: ${height}px; width: ${Math.round((height * mask.w) / mask.h)}px`}></span>
+) : null}

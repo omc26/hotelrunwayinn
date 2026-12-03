@@ -327,5 +327,5 @@
 
 /* Cross-document page transitions: progressive enhancement only. The logo keeps its own name, so it stays put. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Cross-document view transitions are off: page changes use the curtain (src/scripts/page-curtain.ts). */
+  /* Cross-document view transitions are off: page changes are instant (owner, 2026-12-03: "no fade on clicking links"). */
 }

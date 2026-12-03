@@ -21,7 +21,7 @@ export const t = {
     pauseVideo: 'Pause background video',
     playVideo: 'Play background video',
     preview: 'Preview',
-    bookStay: 'Book a Stay',
+    bookStay: 'Book now', // owner, 2026-12-03 (was "Book a Stay")
     bookShort: 'Book',
     footerNav: 'Footer',
     legalNav: 'Legal',

@@ -476,7 +476,10 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
     {
       const { facts } = await import(path.resolve('src/facts/registry.ts'));
       const CHARCOAL = 'rgb(43, 42, 40)';
-      const surface = (page) => page.evaluate(() => { const cs = getComputedStyle(document.querySelector('.site-header'), '::before'); return { opacity: cs.opacity, bg: cs.backgroundColor, duration: cs.transitionDuration }; });
+      // Owner, 2026-12-03: the header is a solid charcoal layer (::before) at the top of plain pages and a liquid-glass
+      // bar (::after: charcoal at 55% with a blur) once scrolled; over the hero it starts fully transparent.
+      const surface = (page) => page.evaluate(() => { const h = document.querySelector('.site-header'); const b = getComputedStyle(h, '::before'); const g = getComputedStyle(h, '::after');
+        return { opacity: String(Math.max(+b.opacity, +g.opacity)), solid: b.opacity, glass: g.opacity, bg: +g.opacity > +b.opacity ? g.backgroundColor : b.backgroundColor, blur: g.backdropFilter, duration: b.transitionDuration }; });
       const open = async (ctx, u) => { const p = await ctx.newPage(); await p.goto(BASE + u, { waitUntil: 'load' }); await seen(p); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(150); return p; };
 
       // 7a. Header states.
@@ -489,7 +492,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(500);
       const back = await surface(page);
-      check('7 Shared structure', 'overlay header: transparent at the top of the hero, charcoal #2B2A28 after scrolling, transparent again at the top', top.opacity === '0' && scrolled.opacity === '1' && scrolled.bg === CHARCOAL && back.opacity === '0', JSON.stringify({ top, scrolled, back }));
+      check('7 Shared structure', 'overlay header: transparent at the top of the hero, a charcoal liquid-glass bar after scrolling, transparent again at the top', top.opacity === '0' && scrolled.glass === '1' && /^rgba\(43, 42, 40, 0\.55\)$/.test(scrolled.bg) && /blur/.test(scrolled.blur) && back.opacity === '0', JSON.stringify({ top, scrolled, back }));
       const solid = [];
       for (const r of FX.mainPages.filter((x) => !FX.overlayHeaderPages.includes(x))) {
         await page.goto(BASE + r, { waitUntil: 'load' });
@@ -529,7 +532,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
 
       // 7b. Book a Stay: label, keyboard, links from the registry, new tab (owner, 2026-12-03), light dismiss, menu interplay.
       for (const [name, opts, visible] of [
-        ['desktop', { viewport: { width: 1440, height: 900 } }, 'Book a Stay'],
+        ['desktop', { viewport: { width: 1440, height: 900 } }, 'Book now'],
         ['320px phone', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, 'Book'],
       ]) {
         const c = await browser.newContext(opts);
@@ -537,7 +540,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         // Visible text: " a Stay" is clipped (visually hidden) on narrow screens but stays in the accessible name.
         const btn = await p.$eval('.book-button', (b) => { const r = b.getBoundingClientRect(); const rest = b.querySelector('.book-label-rest'); const hidden = getComputedStyle(rest).clipPath === 'inset(50%)'; return { text: hidden ? b.firstChild.textContent.trim() : b.textContent.trim(), w: r.width, h: r.height }; });
         const snap = await p.locator('.book-button').ariaSnapshot();
-        check('7 Shared structure', `[${name}] Book a Stay: visible "${visible}", accessible name "Book a Stay", ≥44px`, btn.text === visible && /button "Book a Stay"/.test(snap) && btn.w >= 44 && btn.h >= 44, `${JSON.stringify(btn)} ${snap}`);
+        check('7 Shared structure', `[${name}] Book a Stay: visible "${visible}", accessible name "Book now", ≥44px`, btn.text === visible && /button "Book now"/.test(snap) && btn.w >= 44 && btn.h >= 44, `${JSON.stringify(btn)} ${snap}`);
         await p.focus('.book-button');
         await p.keyboard.press('Enter');
         await p.waitForFunction(() => document.querySelector('.book-button').getAttribute('aria-expanded') === 'true', null, { timeout: 1000 }).catch(() => {});

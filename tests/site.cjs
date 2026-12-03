@@ -184,7 +184,7 @@ for (const f of pages) {
   for (const id of ['booking.makeMyTrip', 'booking.bookingCom']) if (!book.includes(`data-fact="${id}"`)) sIssues.push(`Book a Stay is missing ${id}`);
   const bookLinks = tags(book, 'a');
   if (bookLinks.length !== 2 || !bookLinks.every((a) => /target="_blank"/.test(a) && /rel="noopener noreferrer"/.test(a)) || (book.match(/\(opens in a new tab\)/g) ?? []).length !== 2) sIssues.push('booking links must open in a new tab, with noopener noreferrer and the new-tab announcement');
-  if (!/<button class="book-button"[^>]*>Book<span class="book-label-rest"> a Stay<\/span><\/button>/.test(header)) sIssues.push('Book a Stay button text/accessible name');
+  if (!/<button class="book-button"[^>]*>Book<span class="book-label-rest"> now<\/span><\/button>/.test(header)) sIssues.push('Book a Stay button text/accessible name');
   if (!/<a class="book-fallback" href="#booking"/.test(header) || !/id="booking"/.test(footer)) sIssues.push('no-popover fallback link to #booking');
   // Menu: the seven pages in order, approved URLs.
   const menuLinks = [...section(/<ul class="nav-links"[\s\S]*?<\/ul>/).matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/g)].map((m) => [m[1], m[2].replace(/&amp;/g, '&')]);
@@ -212,7 +212,7 @@ for (const f of pages) {
   const mIssues = [];
   if (!more || !footer.includes(more)) mIssues.push('no "More booking options" subsection in the footer');
   if (!/<h2 class="footer-heading"[^>]*>More booking options<\/h2>/.test(more)) mIssues.push('subsection heading');
-  const moreLinks = [...more.matchAll(/data-fact="([^"]+)"[^>]*><a href="([^"]+)"(?: class="[^"]*")? target="_blank" rel="noopener noreferrer">(?:<svg class="brand-icon"[\s\S]*?<\/svg>|<span class="brand-icon[^"]*"[^>]*><\/span>)?([^<]+)<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/g)].map((m) => [m[1], m[3]]);
+  const moreLinks = [...more.matchAll(/data-fact="([^"]+)"[^>]*><a href="([^"]+)"(?: class="[^"]*")? target="_blank" rel="noopener noreferrer">(?:<svg class="brand-icon"[\s\S]*?<\/svg>|<span class="brand-icon[^"]*"[^>]*><\/span>)?(?:<span class="visually-hidden">)?([^<]+)(?:<\/span>)?<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/g)].map((m) => [m[1], m[3]]);
   const wantMore = FX.moreBooking.flatMap(([, ls]) => ls.map(([id, name]) => [id, name]));
   if (JSON.stringify(moreLinks) !== JSON.stringify(wantMore)) mIssues.push(`links ${JSON.stringify(moreLinks)}`);
   for (const [label] of FX.moreBooking) if (!more.includes(`>${label}</h3>`)) mIssues.push(`group label "${label}"`);

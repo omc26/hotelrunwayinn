@@ -8,6 +8,8 @@
 // The data-fact-* attributes let scripts/check-release.mjs and the tests audit every built page.
 import { presentFact, type FactId, type FactLink } from '../facts';
 import BrandIcon from './BrandIcon.astro';
+// Wordmark logos already spell the name: the visible text is then kept for screen readers only.
+const WORDMARKS = new Set(['makemytrip', 'agoda', 'goibibo', 'ixigo']);
 
 interface Props {
   id: FactId;
@@ -28,6 +30,7 @@ const shown = presentFact(id);
 const status = shown.kind === 'value' ? 'confirmed' : shown.kind === 'flagged' ? 'verify' : 'tbc';
 const value = shown.kind === 'placeholder' ? null : shown.value;
 const isList = Array.isArray(value);
+const brandKey = (b: string) => b.toLowerCase().replace(/[^a-z]/g, '');
 const link = value && !isList && typeof value === 'object' ? (value as FactLink) : null;
 const external = link?.href.startsWith('https://');
 const Wrapper = isList ? 'div' : 'span';
@@ -40,9 +43,9 @@ const Wrapper = isList ? 'div' : 'span';
       <ul role="list">{(value as readonly string[]).map((item) => <li>{item}</li>)}</ul>
     ) : link && !plain && status !== 'verify' ? (
       newTab && external ? (
-        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} target="_blank" rel="noopener noreferrer">{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
+        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} target="_blank" rel="noopener noreferrer">{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{brand && WORDMARKS.has(brandKey(typeof brand === 'string' ? brand : link.text)) ? <span class="visually-hidden">{link.text}</span> : link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
       ) : (
-        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} {...(external ? { rel: 'noopener' } : {})}>{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{link.text}</a>
+        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} {...(external ? { rel: 'noopener' } : {})}>{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{brand && WORDMARKS.has(brandKey(typeof brand === 'string' ? brand : link.text)) ? <span class="visually-hidden">{link.text}</span> : link.text}</a>
       )
     ) : link ? link.text : value}
     {status === 'verify' && <span class="fact-flag" data-pagefind-ignore>Verify<span class="visually-hidden">: to be checked before launch</span></span>}

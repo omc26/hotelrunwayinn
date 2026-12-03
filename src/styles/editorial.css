@@ -45,7 +45,6 @@
   @media (hover: hover) and (pointer: fine) { .onward:hover { background-size: 100% 1px; } }
 
   /* ---------- Header: transparent over opening imagery; the approved solid charcoal once scrolled (owner, Step 2) ---------- */
-  .header-actions button, .header-actions .menu-link, .book-fallback { border-radius: var(--radius-pill); }
   /* The booking action is the one champagne fill in the chrome: the route to a stay is always obvious. */
   .header-actions .book-button, .book-fallback {
     background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent);
@@ -309,7 +308,7 @@
   .satvik-media { display: grid; gap: var(--space-m); }
   @media (min-width: 900px) {
     .satvik-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-3xl); align-items: start; }
-    .satvik-grid > .stack { position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+    .satvik-grid > .stack { position: sticky; top: calc(var(--header-pill-h) + var(--space-l)); }
   }
   .menu-restaurant > h3 { font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); color: var(--color-text); text-transform: none; font-weight: var(--weight-heading); margin-block-end: var(--space-m); }
   .menu-category h4 { font-size: var(--text-title-2-size); letter-spacing: var(--text-title-2-tracking); }
@@ -347,23 +346,12 @@
     @media (prefers-reduced-motion: no-preference) {
       .hero-media picture { animation: hero-settle linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
       .hero-copy, .hero-aside { animation: hero-recede linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
-      .home-aqua-stage > .media-frame img { animation: stage-depth linear both; animation-timeline: view(); animation-range: cover; }
     }
   }
   @keyframes hero-settle { from { scale: 1.06; } to { scale: 1; translate: 0 8%; } }
   @keyframes hero-recede { to { opacity: 0; translate: 0 -2.5rem; } }
   @keyframes stage-depth { from { scale: 1.08; translate: 0 -3%; } to { scale: 1.08; translate: 0 3%; } }
-  /* ---------- Page curtain (owner, 2026-12-03): down on leaving, up on arriving ----------
-     Charcoal like the loader, with a champagne hairline on its leading edge. Above everything, never interactive. */
-  .page-curtain { display: none; }
-  .js .page-curtain {
-    display: block; position: fixed; inset: 0; z-index: calc(var(--z-loader) + 5); pointer-events: none;
-    background: var(--color-brand); transform: translateY(-100%); will-change: transform;
-  }
-  .js .page-curtain::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--color-accent); opacity: .6; }
-  .curtain-in .page-curtain, .curtain-out .page-curtain { transform: translateY(0); }
-  .curtain-in:not(.js-loading) .hero-media img { transform: scale(1.12); }
-  .js-loading .page-curtain { display: none; } /* the first-visit loader has its own curtain */
+
 
   /* ---------- Menu: curtain open and close (owner refinement 2026-12-03; Hotel 6000 / Red Dot Tours-informed) ----------
      The black surface is a layer of its own (::before) that slides down like a curtain; the page names rise out of their
@@ -442,12 +430,37 @@
      - Hover (mouse and trackpad only): photographs inside links lean in slowly; the gesture never implies a link
        where there is none.
      - Press: every link and button gives a small, immediate press (scale .97), released on pointer up. */
+  /* Scroll-linked layer (owner, 2026-12-03: "photos and text actively reacting to my scroll, parallax and other visual
+     effects"; no one-time animations apart from the opening). Every effect below is tied to the scroll position through
+     CSS scroll-driven animations: it plays forwards as the page scrolls down and backwards as it scrolls up, and
+     stands still when the page does. Compositor properties only (scale, translate, opacity). Absent without
+     animation-timeline support or under reduced motion: everything is then simply shown. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      main .media-frame:not(.is-contain):not(.click-map) img { animation: frame-drift linear both; animation-timeline: view(); animation-range: cover; }
+      /* Photographs: the frame grows to full size as it enters; inside it, the image travels against the scroll
+         (parallax depth). Posters, artwork and the map are never moved or cropped. */
+      main .media-frame:not(.is-contain):not(.click-map):not(.is-bleed) { animation: frame-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      main .media-frame:not(.is-contain):not(.click-map) img { animation: frame-parallax linear both; animation-timeline: view(); animation-range: cover; }
+      /* Text: headings, kickers and paragraphs rise into place as they enter, by how far they have entered. */
+      main :is(h2, h3, .kicker, .eyebrow, .text-lead, .home-section-lead):not(.hero *):not(.visually-hidden) { animation: text-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+      main p:not(.hero *):not(.kicker):not(.eyebrow):not(.text-lead):not(.home-section-lead):not(.menu-book *) { animation: text-rise-soft linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      /* Display type: lines slide against each other across the screen (horizontal parallax). */
+      .home-statement .line:nth-child(odd) { display: inline-block; animation: drift-right linear both; animation-timeline: view(); animation-range: cover; }
+      .home-statement .line:nth-child(even) { display: inline-block; animation: drift-left linear both; animation-timeline: view(); animation-range: cover; }
+      .home-explore-title span, .home-aqua-title h2 { animation: drift-left linear both; animation-timeline: view(); animation-range: cover; }
+      /* Page openings (pages without the hero): the title eases up and away as the page scrolls. */
+      main > :first-child :is(h1):not(.visually-hidden) { animation: title-lift linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
     }
   }
-  @keyframes frame-drift { from { scale: 1.08; translate: 0 -2.5%; } to { scale: 1.08; translate: 0 2.5%; } }
+  /* Sideways drift never causes sideways scrolling (clip, unlike hidden, keeps the sticky hero working). */
+  main { overflow-x: clip; }
+  @keyframes frame-grow { from { scale: .9; } to { scale: 1; } }
+  @keyframes frame-parallax { from { scale: 1.16; translate: 0 -6%; } to { scale: 1.16; translate: 0 6%; } }
+  @keyframes text-rise { from { opacity: .1; translate: 0 2.5rem; } to { opacity: 1; translate: 0 0; } }
+  @keyframes text-rise-soft { from { opacity: .3; translate: 0 1.25rem; } to { opacity: 1; translate: 0 0; } }
+  @keyframes drift-right { from { translate: -4% 0; } to { translate: 4% 0; } }
+  @keyframes drift-left { from { translate: 4% 0; } to { translate: -4% 0; } }
+  @keyframes title-lift { to { translate: 0 -30%; opacity: .25; } }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     a .media-frame img, button .media-frame img { transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
     a:hover .media-frame img, button:hover .media-frame img { transform: scale(1.04); }
@@ -475,12 +488,8 @@
   .home-explore-media .media-frame { aspect-ratio: auto; overflow: visible; border-radius: 0; background: none; }
   .home-explore-media .media-frame picture { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-m); }
   @media (min-width: 900px) { .home-explore-media .media-frame picture { aspect-ratio: 21 / 9; } }
-  .reveal-ready .home-explore-media .reveal picture, .reveal-ready .reveal.is-bleed picture { scale: 1; } /* unclipped frame (credit below) / full-bleed stage: no settle scale beyond the viewport */
   .home-explore-media .media-credit { position: static; display: block; margin-block-start: var(--space-xs); padding: 0; background: none; color: var(--color-text-muted); }
   .media-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: .2em; }
-  /* A revealed block never hides keyboard focus: anything focused inside it shows at once (WCAG 2.4.7, 2.4.11). */
-  .reveal-ready .reveal:focus-within { clip-path: none; }
-  .reveal-ready .reveal-text:focus-within { opacity: 1; translate: 0 0; }
   /* Credit links: inline text, but a 24px target (WCAG 2.5.8). */
   .media-credit a { display: inline-block; padding-block: 4px; }
 
@@ -501,9 +510,41 @@
 
   /* Third-party marks (src/components/BrandIcon.astro): champagne gold, never the brands' own colours. */
   .brand-icon { flex: none; fill: var(--color-accent); }
-  /* The initial is drawn by CSS, so it never becomes part of the link's text or accessible name. */
-  .brand-monogram { display: inline-grid; place-items: center; border: 1.25px solid var(--color-accent); border-radius: 50%; color: var(--color-accent); font-weight: var(--weight-bold); line-height: 1; }
-  .brand-monogram::before { content: attr(data-initial); }
+  .brand-mask { display: inline-block; background: var(--color-accent); -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
   a.has-brand { display: inline-flex; align-items: center; gap: .5em; }
   dt > .brand-icon { width: 1.2em; height: 1.2em; }
+
+  /* ---------- Floating header (owner, 2026-12-03; src/scripts/header.ts sets --hp, 0 → 1 over the first 220px) ----------
+     At the top: the full-width header in its original place (transparent over the hero; charcoal on other pages).
+     Scrolling down, it shrinks continuously into a centred, sharp-cornered liquid-glass bar (max 640px wide, 12px from
+     the top): translucent charcoal, a strong backdrop blur, a hairline edge and a top sheen. Scrolling back up opens it
+     out again. Without the script (--hp unset = 0) it stays in its original form. Square corners throughout. */
+  .site-header {
+    top: calc(var(--hp) * 12px);
+    left: calc(var(--hp) * (100vw - var(--pill-w)) / 2);
+    right: calc(var(--hp) * (100vw - var(--pill-w)) / 2);
+    height: calc(var(--header-h) - var(--hp) * (var(--header-h) - 64px));
+    border-radius: 0;
+    padding-inline: calc(max(var(--gutter), env(safe-area-inset-left)) - var(--hp) * (max(var(--gutter), env(safe-area-inset-left)) - 12px));
+  }
+  /* Solid surface (pages without the hero) gives way to the glass as the bar forms. */
+  .site-header[data-header="solid"]::before { opacity: calc(1 - var(--hp)); }
+  .header-live .site-header[data-header="overlay"]::before, .header-live .site-header[data-header="overlay"]:not(.is-scrolled)::before { opacity: 0; }
+  .site-header::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--hp);
+    background: var(--color-glass);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    border: var(--line-width) solid var(--color-glass-edge);
+    box-shadow: inset 0 1px 0 var(--color-glass-sheen);
+  }
+  .site-header.header-ready::before { transition: none; }
+  .site-header .site-logo { height: calc(var(--logo-h) - var(--hp) * (var(--logo-h) - 44px)); }
+  /* Header buttons: rectangular, colours unchanged (owner, 2026-12-03). */
+  .header-actions button, .header-actions .menu-link, .book-fallback { border-radius: 0; }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .site-header::before, .header-live .site-header[data-header="overlay"]::before, .header-live .site-header[data-header="overlay"]:not(.is-scrolled)::before { opacity: 1; }
+    .site-header::after { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  /* While the first-visit loader stages the logo, the header keeps its original form. */
+  .js-loading .site-header { --hp: 0 !important; }
 }
