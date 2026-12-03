@@ -218,7 +218,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .hero-google-arrow { transition: none; } }
   /* Opening reveal starts from this inset while the loader shows (first visit only; src/scripts/loader.ts). */
-  .js-loading:not(.rm) .hero-media img { transform: scale(1.12); } /* settles to 1 as the curtain lifts (loader.ts) */
+
 
   .home-intro .section-head { margin-block-end: 0; }
 

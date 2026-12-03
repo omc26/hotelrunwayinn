@@ -602,6 +602,13 @@ Format: date — decision.
     It replaces the earlier short link (never confirmed, never published). `location.mapsDirections` is Confirmed.
   - **Homepage rooms (owner, 2026-12-03):** the separate rows for Premium Economy and Junior Family Suite are removed;
     one "View all rooms" link follows the featured Business Class.
+  - **Refinement round (owner, 2026-12-03, evening):** one hero photograph only (owner-supplied, shown with its
+    background throughout; no fade, bloom or cutout); less motion (the curtain and scroll-linked effects stay, no
+    one-time animations); lighter display type and one spacing rhythm; Satvik Bhoj's menu is no longer shown separately:
+    its dishes not already on the Simply Benares menu are added to it once, at the Satvik Bhoj prices (Simply Benares
+    keeps its own notes); a chef's-specials block and kitchen photographs on Dine with the whole menu retained; an FAQ
+    built only from Confirmed facts; a calmer footer; a larger logo in the header bar. Facts from public listings may
+    be used only where they are specific to the hotel and verifiable (none were usable this round).
   - **Hero, loader, rating and language (owner, 2026-12-03, later the same day):**
     - Hero photograph: `exterior-04-daytime-facade-aqua-lounge-signage`. No visible text over it: the location line and
       the hotel name are removed (the name stays as a visually hidden page heading). No full-photo scrim; only a soft

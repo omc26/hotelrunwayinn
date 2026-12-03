@@ -8,8 +8,6 @@
 // - Never under reduced motion (navigation is then instant). Never blocks: pointer-events none; any input lifts it;
 //   a failsafe lifts it after 2.5s. Back/forward restores pages uncovered.
 // - Ignored: new-tab and modified clicks, downloads, external links, mail/phone, same-page #anchors.
-import { bloom } from './hero-bloom';
-
 const root = document.documentElement;
 const curtain = document.querySelector<HTMLElement>('.page-curtain');
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,7 +19,6 @@ function lift() {
   const finish = () => { root.classList.remove('curtain-in'); curtain.style.transform = ''; };
   try {
     const a = curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1100, easing: EASE, fill: 'forwards' });
-    if (!bloom(250).length) document.querySelector<HTMLElement>('.hero-media img')?.animate([{ transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 1700, easing: SETTLE });
     a.finished.then(() => { finish(); a.cancel(); }, finish);
   } catch { finish(); }
 }

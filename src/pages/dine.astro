@@ -13,16 +13,18 @@ import BrandIcon from '../components/BrandIcon.astro';
 import { requireConfirmed } from '../facts';
 import MenuBook from '../components/MenuBook.astro';
 import { approvedMenu } from '../menus';
+import { itemsOf, formatPrice } from '../menus/rules';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const simply = requireConfirmed('dine.simplyBenares.name');
 const satvik = requireConfirmed('dine.satvikBhoj.name');
-// Only owner-approved menus are shown; each restaurant without one keeps its visible TBC.
-const menuSets = [
-  { id: 'simply-benares' as const, name: simply, menu: approvedMenu('simply-benares') },
-  { id: 'satvik-bhoj' as const, name: satvik, menu: approvedMenu('satvik-bhoj') },
-];
+// One menu (owner, 2026-12-03): Simply Benares, with the Satvik Bhoj dishes it did not already list merged in.
+const menu = approvedMenu('simply-benares');
+// Chef's specials: the dishes the printed menu itself marks with the chef's hat (no selection of our own).
+const specials = menu ? menu.categories.flatMap(itemsOf).filter((i) => i.symbols?.includes('chef-hat')).slice(0, 8) : [];
+// "From the kitchen": owner-approved food and kitchen photographs (no dish is named from a photograph).
+const kitchen = ['simply-benares-12-plated-assorted-starters', 'simply-benares-26-chef-working-at-kitchen-station', 'simply-benares-20-plated-food-assortment', 'simply-benares-13-colourful-drinks-in-stemmed-glasses'];
 ---
 <BaseLayout lang="en" path="dine/" overlayHeader title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
   <PageIntro eyebrow="Dine" title="Dine" photo="simply-benares-18-shared-food-and-drinks-table" section="dine">
@@ -41,7 +43,7 @@ const menuSets = [
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.simplyBenares.hours" class="hours" />
         <p class="text-muted"><Fact id="dine.openDays" /></p>
-        {menuSets[0].menu && <p><a class="onward" href="#simply-benares-menu">View menu<span class="visually-hidden">: <Fact id="dine.simplyBenares.name" plain /></span></a></p>}
+        {menu && <p><a class="onward" href="#menu">View menu</a></p>}
         <h3 class="text-label">Call or message</h3>
         <ul class="plain-list" role="list">
           <li class="with-icon"><Icon name="phone" /><span>Call <Fact id="contact.mobile" /></span></li>
@@ -55,6 +57,35 @@ const menuSets = [
         </ul>
       </div>
     </div>
+  </section>
+
+  {specials.length > 0 && (
+    <section class="section container dine-specials" aria-labelledby="specials-heading">
+      <div class="section-head">
+        <p class="kicker with-icon"><Icon name="chef-hat" size={16} /><span>Chef’s specials</span></p>
+        <h2 id="specials-heading">From the chef’s side of the menu</h2>
+        <p class="home-section-lead">The dishes the menu marks with the chef’s hat.</p>
+      </div>
+      <ul class="specials-grid" role="list">
+        {specials.map((i) => (
+          <li class="special-card">
+            <span class="special-mark" aria-hidden="true"><Icon name="chef-hat" size={22} /></span>
+            <h3 class="special-name">{i.name}</h3>
+            {i.description && <p class="special-desc">{i.description}</p>}
+            <p class="special-price"><span class="menu-price" data-menu-price>{i.price !== undefined ? formatPrice(i.price) : i.priceText}</span></p>
+          </li>
+        ))}
+      </ul>
+      <p><a class="onward" href="#menu">The whole menu</a></p>
+    </section>
+  )}
+
+  <section class="dine-kitchen" aria-label="From the kitchen">
+    <ul class="kitchen-band" role="list">
+      {kitchen.map((id, k) => (
+        <li><MediaFrame photo={id} section="dine" need="Photograph from the kitchen" ratio={k % 2 ? '4 / 5' : '3 / 4'} sizes="(min-width: 900px) 25vw, 50vw" /></li>
+      ))}
+    </ul>
   </section>
 
   <!-- Satvik Bhoj: its own white surface (its artwork has a white ground); banner and poster shown whole, as supplied. -->
@@ -72,29 +103,24 @@ const menuSets = [
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.satvikBhoj.hours" class="hours" />
         <p class="text-muted"><Fact id="dine.openDays" /></p>
-        {menuSets[1].menu && <p><a class="onward" href="#satvik-bhoj-menu">View menu<span class="visually-hidden">: <Fact id="dine.satvikBhoj.name" plain /></span></a></p>}
+        {menu && <p><a class="onward" href="#menu">View menu</a></p>}
       </div>
     </div>
   </section>
 
-  <section class="section is-band" id="menus" aria-labelledby="menus-heading">
+  <section class="section is-band" id="menu" aria-labelledby="menus-heading">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Menus</p>
-        <h2 id="menus-heading">Browse the menus</h2>
-        <p>The full menus of both restaurants, as printed. Choose a category to jump to it.</p>
+        <p class="kicker with-icon"><Icon name="cutlery" size={16} /><span>The menu</span></p>
+        <h2 id="menus-heading">The menu</h2>
+        <p class="home-section-lead">The complete <Fact id="dine.simplyBenares.name" /> menu as printed, with the dishes from the <Fact id="dine.satvikBhoj.name" /> menu added. Choose a category to jump to it.</p>
       </div>
-      {menuSets.map(({ id, name, menu }) => (
-        <div class="menu-restaurant" id={`${id}-menu`}>
-          <h3 class="text-label">{name}</h3>
-          {menu ? <MenuBook menu={menu} title={name} /> : (
-            <dl class="details" data-menu-pending={id}>
-              <div><dt>Menu</dt><dd><Fact id="dine.menus" /></dd></div>
-              <div><dt>Download</dt><dd><Fact id="dine.menuPdf" /></dd></div>
-            </dl>
-          )}
-        </div>
-      ))}
+      {menu && <h3 class="visually-hidden">{simply}</h3>}
+      {menu ? <MenuBook menu={menu} title={simply} /> : (
+        <dl class="details" data-menu-pending="simply-benares">
+          <div><dt>Menu</dt><dd><Fact id="dine.menus" /></dd></div>
+        </dl>
+      )}
     </div>
   </section>
 </BaseLayout>

@@ -125,24 +125,22 @@ for (const f of pages) {
   const approvedMenus = (html.match(/data-menu-approved="(approved|fixture)"/g) ?? []).length;
   if (menuPriceSlots && !approvedMenus) rIssues.push('menu prices outside an approved menu');
   if (stage(html) === 'production' && /data-menu-approved="fixture"/.test(html)) rIssues.push('fixture menu in production');
-  // Dine: both owner-approved menus (2026-12-03), each with only its own printed notes; the approved disclaimer with
-  // each; Satvik Bhoj's printed ratings only with the qualifier, and never on Simply Benares.
+  // Dine (owner, 2026-12-03): one published menu, Simply Benares, with the Satvik Bhoj dishes it lacked merged in; its own
+  // printed notes and the approved disclaimer; no separate Satvik Bhoj menu (and so none of its printed ratings).
   if (f === 'dine/index.html') {
     const book = (r) => (html.match(new RegExp(`<section class="menu-book[^"]*"[^>]*data-menu-restaurant="${r}"[\\s\\S]*?</footer>`)) ?? [''])[0];
     const sb = book('simply-benares'), sv = book('satvik-bhoj'); const m = [];
-    if (!sb || !sv) m.push('both approved menus');
-    if (!/\*WE LEVY 5% SERVICE CHARGE \(OPTIONAL\)/.test(sb) || /SERVICE CHARGE/.test(sv)) m.push('service charge note on Simply Benares only');
-    if (!/\*\*GOVT TAX APPLICABLE ON ALL ITEMS/.test(sv) || /GOVT TAX/.test(sb)) m.push('each menu keeps its own tax note');
-    for (const [n, b] of [['Simply Benares', sb], ['Satvik Bhoj', sv]]) if (!/data-fact="dine\.menuDisclaimer"[^>]*>Menu items, prices and dish availability are subject to change\./.test(b)) m.push(`disclaimer with ${n}`);
-    if (/data-menu-ratings/.test(sb) || !/Tripadvisor<\/span> 4\.8/.test(sv) || !/data-menu-ratings-qualifier>Ratings are subject to change\.</.test(sv)) m.push('ratings on Satvik Bhoj only, with the qualifier');
-    if (/Non-veg/.test(sv)) m.push('no non-veg marker on the vegetarian menu');
-    if (/data-menu-pending/.test(html)) m.push('no menu TBC once both are approved');
+    if (!sb || sv) m.push('one menu (Simply Benares), no separate Satvik Bhoj menu');
+    if (!/\*WE LEVY 5% SERVICE CHARGE \(OPTIONAL\)/.test(sb) || !/\*\*TAX APPLICABLE ON ALL ITEMS/.test(sb)) m.push('Simply Benares keeps its printed notes');
+    if (!/data-fact="dine\.menuDisclaimer"[^>]*>Menu items, prices and dish availability are subject to change\./.test(sb)) m.push('disclaimer with the menu');
+    if (!/Saatvik Veg Special Thali/.test(sb)) m.push('Satvik Bhoj dishes merged into the menu');
+    if (/data-menu-pending/.test(html)) m.push('no menu TBC once the menu is approved');
     // The Satvik Bhoj poster (owner, 2026-12-03): shown whole, as supplied; its printed numbers are never links or contacts.
     const poster = (html.match(/<figure class="media-frame is-contain satvik-poster"[\s\S]*?<\/figure>/) ?? [''])[0];
     if (!/satvik-bhoj-restaurant-and-food-promotional-poster/.test(poster) || !/--ratio: 1 \/ 1/.test(poster)) m.push('poster shown whole (1:1, contained)');
     if (/href="tel:[^"]*(8853754446|7518916666)/.test(html) || /wa\.me\/[^"]*(8853754446|7518916666)/.test(html)) m.push('poster numbers never linked');
     if (/88537|75189/.test(fs.readFileSync('src/facts/registry.ts', 'utf8'))) m.push('poster numbers never registered as contacts');
-    check('9 Content rules', `${tag} menus: each outlet's own notes, disclaimer, ratings with qualifier; Satvik Bhoj poster whole, numbers never linked`, m.length === 0, m.join('; ') || `${menuPriceSlots} printed prices`);
+    check('9 Content rules', `${tag} menu: one merged menu with its own notes and the disclaimer; Satvik Bhoj poster whole, numbers never linked`, m.length === 0, m.join('; ') || `${menuPriceSlots} printed prices`);
   }
   const visibleNoMenuPrices = html.replace(/<span class="menu-price" data-menu-price>[^<]*<\/span>/g, ' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
   if (/₹|\bINR\b|\bRs\.?\s?\d|per night|starting (?:at|from)|\bdiscount/i.test(visibleNoMenuPrices)) rIssues.push('price or rate wording');

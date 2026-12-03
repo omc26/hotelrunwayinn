@@ -19,6 +19,9 @@ const d = (name: string, price: number, description: string, extra: Partial<Menu
 const hat: Pick<MenuItem, 'symbols'> = { symbols: ['chef-hat'] };
 const star: Pick<MenuItem, 'symbols'> = { symbols: ['star'] };
 
+// Dishes merged in from the Satvik Bhoj menu carry this note (owner, 2026-12-03).
+const SV: Partial<MenuItem> = { sourceNote: 'From the Satvik Bhoj menu (merged into this menu, owner 2026-12-03).' };
+
 const simplyBenares: Menu = {
   restaurant: 'simply-benares',
   source: 'SIMPLY-BENARES-MENU-FINAL.pdf (owner content package 2026-12-03), pages 2–9',
@@ -114,6 +117,7 @@ const simplyBenares: Menu = {
         d('ALOO DUM BANARASI', 315, 'Spiced and Stuffed potato curry in the style of Banaras.', hat),
         d('CORN PALAK', 315, 'A dish combining corn and spinach in a savory gravy.'),
         d('ALOO JEERA', 205, 'A simple and popular Indian dish consisting of potatoes (aloo) sautéed with cumin seeds (jeera) and seasoned with spices.'),
+        i('Sauté Vegetable', 250, SV),
       ] },
       { title: 'NON-VEG', markers: nonVeg, items: [ // page 7
         d('MUTTON ROGAN JOSH', 550, 'Pieces of mutton braised with a gravy flavoured with garlic, ginger and aromatic spices, and in some versions incorporating onions or yoghurt.', hat),
@@ -134,6 +138,8 @@ const simplyBenares: Menu = {
         d('EGG CURRY', 250, 'Hard-boiled eggs in a spiced and flavorful gravy.'),
       ] },
     ] },
+    // Satvik Bhoj's two thalis (owner, 2026-12-03: the menus are merged; prices as printed on the Satvik Bhoj menu).
+    { id: 'thali', title: 'THALI', markers: veg, items: [i('Saatvik Veg Special Thali', 490, SV), i('Veg Special Thali', 425, SV)] },
     { id: 'indian-breads', title: 'INDIAN BREADS', markers: veg, items: [ // page 8
       { name: 'TAWA ROTI (PLAIN/BUTTER)', priceText: '₹40/45' }, { name: 'TANDOORI ROTI (PLAIN/BUTTER)', priceText: '₹45/50' },
       { name: 'TANDOORI NAAN (PLAIN/BUTTER)', priceText: '₹50/55' }, { name: 'TANDOORI GARLIC NAAN (PLAIN/BUTTER)', priceText: '₹65/70' },
@@ -147,6 +153,7 @@ const simplyBenares: Menu = {
     ] },
     { id: 'accompaniments', title: 'ACCOMPANIMENTS', markers: veg, items: [ // page 8
       i('RAITA (PLAIN/ BOONDI/ PINEAPPLE/ MIX VEG)', 105), i('SALAD', 90), i('FRUIT SALAD', 155), i('PAPAD', 95), i('MASALA PAPAD', 125),
+      i('Kachumber Salad', 90, SV),
     ] },
     { id: 'mocktails', title: 'MOCKTAILS', markers: veg, items: [ // page 9, grouped exactly as printed
       i('MOJITO', 175), i('MANGO AND PASION FRUIT FUSION', 215), i('MARGARITA', 185), i('LEMON ICEBERG', 105),
@@ -161,6 +168,8 @@ const simplyBenares: Menu = {
     { id: 'beverages', title: 'BEVERAGES', markers: veg, items: [ // page 9
       i('FRESH LIME SODA', 125), i('AERATED DRINK(300 ML CAN)', 60), i('CANNED JUICE BY GLASS', 150),
       i('MINERAL WATER', 25), i('TEA/COFFEE', 60), i('COLD COFFEE', 160), i('MONSTER ENERGY DRINK', 195), i('RED BULL', 185),
+      i('Choice of Milk (hot/cold)', 125, SV), i('Choice of Shakes', 155, SV), i('Choice of Buttermilk', 155, SV),
+      i('Alkaline Water', 80, SV), i('Soda', 125, SV),
     ] },
   ],
 };
@@ -212,6 +221,10 @@ const satvikBhoj: Menu = {
     { id: 'thali', title: 'Thali', items: [i('Saatvik Veg Special Thali', 490), i('Veg Special Thali', 425)] },
   ],
 };
-export const menus: Menu[] = [simplyBenares, satvikBhoj];
+// One menu (owner, 2026-12-03: "remove Satvik Bhoj menu altogether, only keep Simply Benares; add the Satvik Bhoj items
+// to Simply Benares but do not duplicate"). The Satvik Bhoj record stays below as the audit trail of its printed menu;
+// dishes that appear on Simply Benares under another wording (e.g. "Paneer Nazakat" / "Paneer najakat") were not added.
+export const menus: Menu[] = [simplyBenares];
+export const archivedMenus: Menu[] = [satvikBhoj];
 
 export const approvedMenu = (restaurant: Menu['restaurant']) => menus.find((m) => m.restaurant === restaurant && publishable(m));

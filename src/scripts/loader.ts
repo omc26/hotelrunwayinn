@@ -1,7 +1,5 @@
 // Loader sequence: a gold hairline tracks real asset readiness, then the charcoal veil lifts like a curtain and the SAME
 // header logo element rides up with it from the centre to its header slot. See PROJECT_BRIEF.md §5 (logo-transition fallbacks).
-import { bloom } from './hero-bloom';
-
 declare global {
   interface Window {
     __pocLoaderActive?: boolean;
@@ -84,19 +82,8 @@ function run() {
         ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'translate(0px, 0px) scale(1)' }], { duration: 1200, delay: 200, easing: curtain, fill: 'both' })
         : null);
       // Homepage: the photograph beneath the curtain settles as it is uncovered. Never under reduced motion.
-      // With the owner's cutout, the hero blooms (building first, then the world around it); otherwise the
-      // photograph settles from a slight scale.
-      const bloomed = move ? bloom(200) : [];
-      bloomed.forEach(track);
-      const heroImg = move && !bloomed.length ? document.querySelector<HTMLElement>('.hero-media img') : null;
-      const reveal = track(heroImg
-        ? animate(heroImg, [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 1800, delay: 200, easing: settle, fill: 'both' })
-        : null);
-      if (move) {
-        const lines = [...document.querySelectorAll<HTMLElement>('.hero-copy > :not(.visually-hidden)')];
-        lines.forEach((el, i) => track(animate(el, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'translateY(0px)' }], { duration: 900, delay: 1000 + i * 100, easing: settle, fill: 'backwards' })));
-        track(animate(document.querySelector('.site-header .header-actions'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 1100, easing: 'ease-out', fill: 'backwards' }));
-      }
+      // Less motion (owner, 2026-12-03): only the curtain moves; the photograph and the header appear as they are.
+      const reveal: Animation | null = null;
       if (!move) { // reduced motion, no staging, or the animation could not start: static header
         if (logo) logo.style.transform = '';
         if (!lift) return finishStatic();

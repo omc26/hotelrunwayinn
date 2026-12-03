@@ -9,7 +9,6 @@
 // block a production build.
 import Fact from './Fact.astro';
 import Icon from './Icon.astro';
-import BrandIcon from './BrandIcon.astro';
 import { t, type Lang } from '../i18n';
 import { mainPages, legalPages } from '../site/navigation';
 import { pageHref } from '../site/links';
@@ -33,7 +32,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
         <h2 class="footer-heading">{s.address}</h2>
         <p class="with-icon"><Icon name="pin" /><span><Fact id="hotel.streetAddress" /></span></p>
         <p><Fact id="hotel.locality" /></p>
-        <p><Fact id="location.mapsDirections" brand="googlemaps" /></p>
+        <p><Fact id="location.mapsDirections" /></p>
       </address>
     </div>
 
@@ -41,7 +40,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
       <h2 class="footer-heading" id="footer-contact">{s.contact}</h2>
       <dl class="footer-contacts">
         <div><dt><Icon name="phone" />{s.mobile}</dt><dd><Fact id="contact.mobile" /></dd></div>
-        <div><dt><BrandIcon brand="WhatsApp" />{s.whatsapp}</dt><dd><Fact id="contact.whatsapp" /></dd></div>
+        <div><dt><Icon name="chat" />{s.whatsapp}</dt><dd><Fact id="contact.whatsapp" /></dd></div>
         <div><dt><Icon name="landline" />{s.landline}</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
         <div><dt><Icon name="mail" />{s.email}</dt><dd><Fact id="contact.emailGeneral" /></dd></div>
         <div><dt><Icon name="calendar" />{s.reservations}</dt><dd><Fact id="contact.emailReservations" /></dd></div>
@@ -69,7 +68,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
       <div class="footer-more-group">
         <h3 class="footer-more-label" id={`footer-more-${g.key}`}>{s[g.key]}</h3>
         <ul class="footer-more-links" role="list" aria-labelledby={`footer-more-${g.key}`}>
-          {g.ids.map((id) => <li><Fact id={id} newTab newTabLabel={s.newTab} brand /></li>)}
+          {g.ids.map((id) => <li><Fact id={id} newTab newTabLabel={s.newTab} /></li>)}
         </ul>
       </div>
     ))}

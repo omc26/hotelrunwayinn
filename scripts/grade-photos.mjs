@@ -32,7 +32,7 @@ const MANIFEST = path.join(LIB, 'manifest.json');
 const TAG = 'grade-v1';
 const NEVER_GRADE = new Set(['satvik-bhoj-brand-banner', 'satvik-bhoj-restaurant-and-food-promotional-poster',
   // Owner-edited hero images (2026-12-03): already finished by the owner; never regraded.
-  'exterior-12-owner-edited-facade-blue-sky', 'exterior-13-owner-edited-facade-cutout']);
+  'exterior-12-owner-edited-facade-blue-sky', 'exterior-13-owner-edited-facade-cutout', 'exterior-14-owner-hero-facade']);
 const MAX_EDGE = 2400;
 const WATERMARKED = new Set([
   'premium-economy-01-room-entry-desk-and-bed-view', 'premium-economy-08-bed-and-headboard-detail', 'premium-economy-09-bedroom-tv-and-work-desk-view',

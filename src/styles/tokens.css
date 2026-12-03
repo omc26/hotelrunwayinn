@@ -90,6 +90,7 @@
   /* No Devanagari token until the companion font is chosen: Hindi glyphs fall back to the system font. */
 
   /* Weights by role (brief §2): headings SemiBold/Bold, body Regular, navigation Medium, buttons SemiBold. */
+  --weight-light: 300;   /* display titles (owner, 2026-12-03: lighter, more refined type) */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -118,7 +119,7 @@
   /* Hero name (redesign): ~48px at 320px to ~136px at 1600px; very tight leading and tracking at this size. */
   --text-hero-size: clamp(3rem, 1.6rem + 6.4vw, 8.5rem);          --text-hero-leading: .92;     --text-hero-tracking: -.045em;
   /* Kicker: the small uppercase label that opens a section, with an index number in champagne. */
-  --text-kicker-size: .75rem;     --text-kicker-tracking: .18em;
+  --text-kicker-size: .75rem;     --text-kicker-tracking: .24em;
   --text-nav-size: clamp(1.75rem, 1.2rem + 2.75vw, 3rem);         --text-nav-leading: 1.2;      --text-nav-tracking: -.015em;
   --measure: 65ch;        /* comfortable line length for running text */
   --measure-narrow: 45ch; /* captions, intros */
@@ -148,8 +149,8 @@
      src/scripts/header.ts (0 = original full-width form, 1 = pill); the pill's width, and the space it occupies
      at the top of the viewport (12px offset + 64px height), which sticky bars sit beneath. */
   --hp: 0;
-  --pill-w: min(640px, 100vw - 2 * var(--gutter));
-  --header-pill-h: 76px;
+  --pill-w: min(720px, 100vw - 2 * var(--gutter));
+  --header-pill-h: 88px;
   --cover-focus: 50% 50%; /* page-cover photograph framing, set per page by PageIntro.astro */
   --mark: none;       /* a third-party mark's mask image, set per element by BrandIcon.astro */
   --target-min: 44px;        /* minimum touch target (brief §10) */

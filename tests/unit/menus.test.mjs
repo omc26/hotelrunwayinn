@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateMenu, publishable, formatPrice, itemsOf, RATINGS_QUALIFIER } from '../../src/menus/rules.ts';
-import { menus, approvedMenu } from '../../src/menus/index.ts';
+import { menus, archivedMenus, approvedMenu } from '../../src/menus/index.ts';
 
 const base = () => ({ restaurant: 'satvik-bhoj', source: 'menu.pdf (owner, 2026-12-01)', approval: { status: 'approved', by: 'Owner', date: '2026-12-02' },
   categories: [{ id: 'mains', title: 'Mains', items: [{ name: 'Item', price: 250, markers: ['Veg'] }] }] });
@@ -36,16 +36,17 @@ test('prices are shown in rupees exactly as given', () => {
   assert.equal(formatPrice(99.5), '₹99.5');
 });
 
-// The two approved menus.
+// One published menu (owner, 2026-12-03: Simply Benares, with Satvik Bhoj's distinct dishes merged in); the Satvik
+// Bhoj record is kept, unpublished, as the audit trail of its printed menu.
 const sb = menus.find((m) => m.restaurant === 'simply-benares');
-const sv = menus.find((m) => m.restaurant === 'satvik-bhoj');
+const sv = archivedMenus.find((m) => m.restaurant === 'satvik-bhoj');
 const all = (m) => m.categories.flatMap(itemsOf);
 const find = (m, name) => all(m).find((i) => i.name === name);
 
-test('both approved menus are valid and published, one record per restaurant', () => {
-  assert.equal(menus.length, 2);
-  for (const m of menus) assert.deepEqual(validateMenu(m), [], m.restaurant);
-  assert.ok(approvedMenu('simply-benares') && approvedMenu('satvik-bhoj'));
+test('one published menu (Simply Benares); the Satvik Bhoj menu is not published', () => {
+  assert.equal(menus.length, 1);
+  for (const m of [...menus, ...archivedMenus]) assert.deepEqual(validateMenu(m), [], m.restaurant);
+  assert.ok(approvedMenu('simply-benares') && !approvedMenu('satvik-bhoj'));
   assert.match(sb.source, /SIMPLY-BENARES-MENU-FINAL\.pdf/);
   assert.match(sv.source, /VEG-MENU-FINAL-2\.pdf/);
 });
@@ -62,10 +63,18 @@ test('ratings appear only on Satvik Bhoj, as printed, with the qualifier defined
   ]);
   assert.equal(RATINGS_QUALIFIER, 'Ratings are subject to change.');
 });
-test('no dish is listed on both menus (owner, 2026-12-03: shared dishes are removed from Satvik Bhoj)', () => {
+test('merged menu: no dish twice; Satvik Bhoj dishes not already on Simply Benares are added once with its prices', () => {
+  const merged = all(sb).filter((i) => /Satvik Bhoj menu/.test(i.sourceNote ?? '')).map((i) => [i.name, i.price]);
+  assert.deepEqual(merged.map(([n]) => n).sort(), ['Alkaline Water', 'Choice of Buttermilk', 'Choice of Milk (hot/cold)', 'Choice of Shakes', 'Kachumber Salad', 'Saatvik Veg Special Thali', 'Sauté Vegetable', 'Soda', 'Veg Special Thali']);
+  const names = all(sb).map((i) => i.name.trim().toUpperCase());
+  assert.equal(new Set(names).size, names.length);
+});
+test('the archived Satvik Bhoj record: the 57 shared dishes removed; its remaining dishes merged or already on Simply Benares', () => {
   const norm = (n) => n.trim().replace(/\s+/g, ' ').toUpperCase();
   const sbNames = new Set(all(sb).map((i) => norm(i.name)));
-  assert.deepEqual(all(sv).filter((i) => sbNames.has(norm(i.name))).map((i) => i.name), []);
+  const merged = new Set(all(sb).filter((i) => /Satvik Bhoj menu/.test(i.sourceNote ?? '')).map((i) => norm(i.name)));
+  // Every archived Satvik Bhoj dish that appears on Simply Benares is one of the dishes merged in from it.
+  assert.deepEqual(all(sv).filter((i) => sbNames.has(norm(i.name)) && !merged.has(norm(i.name))).map((i) => i.name), []);
   assert.equal(find(sb, 'CHILLI PANEER').price, 425); assert.equal(find(sb, 'DAL MAKHANI').price, 315);
   assert.equal(find(sb, 'TANDOORI CHICKEN (Half/Full)').priceText, '₹475/₹650');
   assert.equal(find(sv, 'Paneer Do Pyaza').price, 425); assert.equal(find(sv, 'Saatvik Veg Special Thali').price, 490);

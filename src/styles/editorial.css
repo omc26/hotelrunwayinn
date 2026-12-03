@@ -109,7 +109,7 @@
   }
 
   /* ---------- Homepage introduction: asymmetric, with an architectural portrait ---------- */
-  .home-intro { padding-block: clamp(5rem, 3rem + 8vw, 10rem); align-items: start; }
+  .home-intro { padding-block: var(--space-section) var(--space-xl); align-items: start; }
   .home-intro-photo { max-width: 22rem; width: 70%; justify-self: end; }
   /* Tablet and up: the portrait sits beside the statement (never stranded beneath it). */
   @media (min-width: 640px) {
@@ -123,7 +123,7 @@
     .home-intro { grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); grid-template-rows: auto auto auto; column-gap: var(--space-3xl); }
     .home-intro-eyebrow { grid-column: 1 / -1; }
     .home-intro .home-statement { grid-column: 1; grid-row: 2; }
-    .home-intro-aside { grid-column: 1; grid-row: 3; max-width: 30rem; margin-inline-start: 18%; }
+    .home-intro-aside { grid-column: 1; grid-row: 3; max-width: 34rem; }
     .home-intro-photo { grid-column: 2; grid-row: 2 / span 2; width: 100%; max-width: none; margin-block-start: var(--space-2xl); }
   }
 
@@ -440,8 +440,7 @@
       main .media-frame:not(.is-contain):not(.click-map):not(.is-bleed) { animation: frame-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
       main .media-frame:not(.is-contain):not(.click-map) img { animation: frame-parallax linear both; animation-timeline: view(); animation-range: cover; }
       /* Text: headings, kickers and paragraphs rise into place as they enter, by how far they have entered. */
-      main :is(h2, h3, .kicker, .eyebrow, .text-lead, .home-section-lead):not(.hero *):not(.visually-hidden) { animation: text-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-      main p:not(.hero *):not(.kicker):not(.eyebrow):not(.text-lead):not(.home-section-lead):not(.menu-book *) { animation: text-rise-soft linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      main :is(h2, .kicker):not(.hero *):not(.page-cover *):not(.visually-hidden) { animation: text-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
       /* Display type: lines slide against each other across the screen (horizontal parallax). */
       .home-statement .line:nth-child(odd) { display: inline-block; animation: drift-right linear both; animation-timeline: view(); animation-range: cover; }
       .home-statement .line:nth-child(even) { display: inline-block; animation: drift-left linear both; animation-timeline: view(); animation-range: cover; }
@@ -452,12 +451,11 @@
   }
   /* Sideways drift never causes sideways scrolling (clip, unlike hidden, keeps the sticky hero working). */
   main { overflow-x: clip; }
-  @keyframes frame-grow { from { scale: .86; } to { scale: 1; } }
-  @keyframes frame-parallax { from { scale: 1.2; translate: 0 -8%; } to { scale: 1.2; translate: 0 8%; } }
-  @keyframes text-rise { from { opacity: 0; translate: 0 4rem; } to { opacity: 1; translate: 0 0; } }
-  @keyframes text-rise-soft { from { opacity: .2; translate: 0 2rem; } to { opacity: 1; translate: 0 0; } }
-  @keyframes drift-right { from { translate: -7% 0; } to { translate: 7% 0; } }
-  @keyframes drift-left { from { translate: 7% 0; } to { translate: -7% 0; } }
+  @keyframes frame-grow { from { scale: .94; } to { scale: 1; } }
+  @keyframes frame-parallax { from { scale: 1.08; translate: 0 -3%; } to { scale: 1.08; translate: 0 3%; } }
+  @keyframes text-rise { from { opacity: .25; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
+    @keyframes drift-right { from { translate: -2.5% 0; } to { translate: 2.5% 0; } }
+  @keyframes drift-left { from { translate: 2.5% 0; } to { translate: -2.5% 0; } }
   @keyframes title-lift { to { translate: 0 -30%; opacity: .25; } }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     a .media-frame img, button .media-frame img { transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
@@ -528,7 +526,7 @@
     top: calc(var(--hp) * 12px);
     left: calc(var(--hp) * (100vw - var(--pill-w)) / 2);
     right: calc(var(--hp) * (100vw - var(--pill-w)) / 2);
-    height: calc(var(--header-h) - var(--hp) * (var(--header-h) - 64px));
+    height: calc(var(--header-h) - var(--hp) * (var(--header-h) - 76px));
     border-radius: 0;
     padding-inline: calc(max(var(--gutter), env(safe-area-inset-left)) - var(--hp) * (max(var(--gutter), env(safe-area-inset-left)) - 12px));
   }
@@ -543,7 +541,7 @@
     box-shadow: inset 0 1px 0 var(--color-glass-sheen);
   }
   .site-header.header-ready::before { transition: none; }
-  .site-header .site-logo { height: calc(var(--logo-h) - var(--hp) * (var(--logo-h) - 44px)); }
+  .site-header .site-logo { height: calc(var(--logo-h) - var(--hp) * (var(--logo-h) - 60px)); }
   /* Header buttons: rectangular, colours unchanged (owner, 2026-12-03). */
   .header-actions button, .header-actions .menu-link, .book-fallback, .nav-close, .nav-close-link { border-radius: 0; }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -562,7 +560,7 @@
      the building's name, entrance and the Aqua Lounge sign in view, and the scroll-linked settle starts closer to 1 so
      less of the photograph is cropped away. ---------- */
   @media (max-aspect-ratio: 4 / 5) {
-    .hero-media img, .hero-cutout img { object-position: 18% 50%; }
+    .hero-media img { object-position: 18% 50%; }
   }
 
   /* ---------- Page curtain (owner, 2026-12-03; src/scripts/page-curtain.ts): down on leaving, up on arriving ----------
@@ -579,7 +577,6 @@
   .curtain-in .page-curtain { transform: translateY(0); z-index: 2147483000; }
   .page-curtain::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--color-accent); opacity: .7; }
   .page-curtain::backdrop { background: transparent; }
-  .curtain-in .hero-media img { transform: scale(1.1); }
 
   /* ---------- Sharp liquid-glass controls (owner, 2026-12-03: "no circle buttons anywhere, only sharp rectangular liquid
      glass buttons or elements"). Every radius token is 0. Secondary controls share one glass surface: translucent
@@ -594,14 +591,6 @@
   }
 
 
-  /* Hero bloom layers (src/scripts/hero-bloom.ts): the cutout sits exactly over the photograph (same framing) and is
-     only visible during the opening; it is never interactive. */
-  .hero-cutout { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; }
-  .hero-cutout picture, .hero-cutout img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-cutout img { object-fit: cover; object-position: var(--hero-focus, 50% 50%); }
-  .js-loading:not(.rm) .hero:has(.hero-cutout) .hero-media, .curtain-in .hero:has(.hero-cutout) .hero-media { opacity: 0; }
-  .js-loading:not(.rm) .hero-cutout, .curtain-in .hero-cutout { opacity: 1; }
-  .js-loading:not(.rm) .hero:has(.hero-cutout) .hero-media img, .curtain-in .hero:has(.hero-cutout) .hero-media img { transform: none; }
 
   /* ---------- Page covers (owner, 2026-12-03): every page opens on a full-screen photograph ----------
      The photograph fills the viewport (svh); the page's title block sits at its foot with a soft shadow close around
@@ -639,4 +628,49 @@
   .header-live .site-header[data-header="overlay"]:not(.is-pill) :is(.site-logo img, .book-button, .menu-button) {
     box-shadow: 0 2px 6px var(--color-text-halo), 0 8px 28px var(--color-text-halo);
   }
+
+  /* ---------- Dine (owner, 2026-12-03): chef's specials and a kitchen photo band above the one menu ---------- */
+  .specials-grid { list-style: none; margin: var(--space-l) 0; padding: 0; display: grid; gap: var(--line-width); background: var(--color-line); border: var(--line-width) solid var(--color-line); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .special-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--space-2xs); padding: var(--space-m); background: var(--color-canvas); }
+  .special-mark { color: var(--color-accent); }
+  .special-name { margin: var(--space-2xs) 0 0; font-size: var(--text-title-3-size); line-height: var(--text-title-3-leading); font-weight: var(--weight-heading); text-transform: uppercase; letter-spacing: .02em; }
+  .special-desc { margin: 0; color: var(--color-text-muted); font-size: var(--text-footnote-size); }
+  .special-price { margin: var(--space-s) 0 0; color: var(--color-accent); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .kitchen-band { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--line-width); }
+  .kitchen-band li { min-width: 0; }
+  .kitchen-band .media-frame { margin: 0; width: 100%; }
+  @media (min-width: 900px) { .kitchen-band { grid-template-columns: repeat(4, minmax(0, 1fr)); } .kitchen-band li:nth-child(even) { margin-block-start: var(--space-xl); } }
+
+  /* ---------- FAQ (owner, 2026-12-03) ---------- */
+  .faq-groups { display: grid; gap: var(--space-xl); margin-block-start: var(--space-l); }
+  @media (min-width: 900px) { .faq-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2xl); } }
+  .faq-group > .text-label { margin: 0 0 var(--space-xs); color: var(--color-accent); }
+  .faq-item { border-top: var(--line-width) solid var(--color-line); }
+  .faq-group .faq-item:last-child { border-bottom: var(--line-width) solid var(--color-line); }
+  .faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-s); min-height: var(--target-min); padding-block: var(--space-s); cursor: pointer; list-style: none; font-weight: var(--weight-medium); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; flex: none; color: var(--color-accent); font-weight: var(--weight-regular); font-size: 1.25em; line-height: 1; transition: transform var(--dur-short) var(--ease-out); }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item > div { padding-block: 0 var(--space-m); color: var(--color-text-muted); display: grid; gap: var(--space-2xs); }
+  .faq-item p { margin: 0; }
+  .faq-list ul { margin: 0; padding-inline-start: 1.1em; }
+  .faq-item a { display: inline-block; padding-block: 3px; } /* 24px targets (WCAG 2.5.8) */
+  .glance-faq { margin-block-start: var(--space-s); }
+
+  /* ---------- Typography and rhythm (owner, 2026-12-03: "more refined") ----------
+     Montserrat stays (mandated); the hierarchy is carried by size and air rather than weight: display titles in Light,
+     section titles in Regular, small headings in Medium; small capitals tracked wider. One vertical rhythm:
+     --space-section between sections, --space-xl under section heads. */
+  .page-intro h1, .hero-copy h1, .home-statement, .home-aqua-title h2, .home-explore-title, .home-explore-title span,
+  .home-section-head h2, .text-display, .about-hotel h2 { font-weight: var(--weight-light); }
+  main h2 { font-weight: var(--weight-regular); }
+  main h3, .room-index-link, .glance-list dd, .special-name, .aqua-spaces .space-name, .menu-category-title { font-weight: var(--weight-medium); }
+  .home-statement { letter-spacing: -.02em; }
+  .home-glance { padding-block: 0 var(--space-section); }
+  .home-section-head, .section-head { margin-block-end: var(--space-xl); }
+  .section-head > p:last-child, .home-section-lead { max-width: 40rem; }
+  /* The footer, calmer: one quiet size for links, footer-only platforms in muted text. */
+  .site-footer { font-size: var(--text-footnote-size); }
+  .footer-more-links a { color: var(--color-text-muted); }
+  @media (hover: hover) and (pointer: fine) { .footer-more-links a:hover { color: var(--color-text); } }
 }

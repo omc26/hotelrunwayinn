@@ -1,0 +1,58 @@
+---
+// Frequently asked questions (owner, 2026-12-03: "add written content, FAQs, whatever guests look for"). Every answer is
+// built only from Confirmed facts in the registry (<Fact>), never typed in, so nothing here can drift from the approved
+// record. Questions whose answers the owner has not confirmed (parking, pets, smoking, ID, airport transfers) are not
+// asked. Native <details> rows (keyboard and screen-reader native; open several at once).
+import Fact from './Fact.astro';
+import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<section class="section container faq" id="faq" aria-labelledby="faq-heading">
+  <div class="section-head">
+    <p class="kicker with-icon"><Icon name="question" size={16} /><span>Questions</span></p>
+    <h2 id="faq-heading">Questions guests ask</h2>
+  </div>
+  <div class="faq-groups">
+    <div class="faq-group">
+      <h3 class="text-label">Your stay</h3>
+      <details class="faq-item"><summary>What time are check-in and check-out?</summary>
+        <div><p>Check-in from <Fact id="hotel.checkInTime" />; check-out by <Fact id="hotel.checkOutTime" />.</p><p><Fact id="hotel.earlyCheckIn" /> <Fact id="hotel.earlyCheckOut" /></p></div></details>
+      <details class="faq-item"><summary>How many guests can stay in a room?</summary>
+        <div><p>Maximum occupancy: <Fact id="rooms.occupancy" />.</p><p><Fact id="rooms.bedConfigurations" /></p></div></details>
+      <details class="faq-item"><summary>Is breakfast included?</summary>
+        <div><p><Fact id="rooms.breakfast" /></p></div></details>
+      <details class="faq-item"><summary>What is in the rooms? Is there Wi-Fi?</summary>
+        <div><Fact id="rooms.amenities" class="faq-list" /></div></details>
+      <details class="faq-item"><summary>How do I book?</summary>
+        <div><p>Online through <Fact id="booking.makeMyTrip" newTab /> or <Fact id="booking.bookingCom" newTab />, or contact the hotel: <Fact id="contact.mobile" />, <Fact id="contact.emailReservations" />.</p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="text-label">Getting here</h3>
+      <details class="faq-item"><summary>How close is the airport?</summary>
+        <div><p><Fact id="location.airportWalkable" /></p><p><Fact id="hotel.streetAddress" /></p></div></details>
+      <details class="faq-item"><summary>How do I reach the hotel?</summary>
+        <div><p><Fact id="location.mapsDirections" newTab />, or call <Fact id="contact.mobile" /> or message on WhatsApp <Fact id="contact.whatsapp" />.</p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="text-label">Dining</h3>
+      <details class="faq-item"><summary>When are the restaurants open?</summary>
+        <div><p><Fact id="dine.openDays" /></p><Fact id="dine.simplyBenares.hours" class="faq-list" /></div></details>
+      <details class="faq-item"><summary>Is there vegetarian food?</summary>
+        <div><p><Fact id="dine.satvikBhoj.name" />: <Fact id="dine.satvikBhoj.diet" />.</p><p><a class="onward" href={`${base}dine/#menu`}>See the menu</a></p></div></details>
+      <details class="faq-item"><summary>Can I order food to my door?</summary>
+        <div><p><Fact id="dine.simplyBenares.name" /> is listed on <Fact id="dine.zomato" newTab /> (Zomato) and <Fact id="dine.swiggy" newTab /> (Swiggy).</p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="text-label">Aqua Lounge and the pool</h3>
+      <details class="faq-item"><summary>Can I use the swimming pool?</summary>
+        <div><p><Fact id="aqua.poolIncluded" /> <Fact id="aqua.poolHours" /></p><p><Fact id="aqua.poolLifeguard" /> <Fact id="aqua.poolChildren" /></p><p><Fact id="aqua.poolAccess" /></p></div></details>
+      <details class="faq-item"><summary>Can I hold a party or celebration?</summary>
+        <div><p>Contact the hotel on <Fact id="contact.mobile" /> or <Fact id="contact.emailGeneral" />. <Fact id="aqua.enquiryResponseTime" /></p><p><Fact id="aqua.enquiryNotBooking" /></p></div></details>
+    </div>
+    <div class="faq-group">
+      <h3 class="text-label">Exploring Varanasi</h3>
+      <details class="faq-item"><summary>Can you help with sightseeing and travel?</summary>
+        <div><p><Fact id="travelZone.relationship" /></p><Fact id="travelZone.services" class="faq-list" /><p>Travel Zone: <Fact id="travelZone.phone" />, <Fact id="travelZone.email" />.</p></div></details>
+    </div>
+  </div>
+</section>

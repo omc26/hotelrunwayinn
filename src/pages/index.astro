@@ -30,7 +30,7 @@ const spacesFact = presentFact('aqua.spaces');
 const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
 <BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
-  <Hero lang="en" heading={name} photo="exterior-12-owner-edited-facade-blue-sky" cutout="exterior-13-owner-edited-facade-cutout" focus="45% 50%" hideHeading>
+  <Hero lang="en" heading={name} photo="exterior-14-owner-hero-facade" focus="45% 50%" hideHeading>
     <GoogleTrust />
   </Hero>
 
@@ -67,6 +67,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       <li class="with-icon"><Icon name="cutlery" /><span>Restaurants: <Fact id="dine.openDays" /></span></li>
     </ul>
     </div>
+    <p class="glance-faq"><a class="onward" href={`${base}location/#faq`}>Questions guests ask</a></p>
   </section>
 
   <section class="section container home-rooms" id="featured-rooms" aria-labelledby="rooms-heading">
@@ -164,9 +165,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         </div>
       </div>
     </div>
-    <div class="container home-explore-media">
-      <MediaFrame photo="ev-dashashwamedh-ghat-boats-001" section="explore-varanasi" need="Licensed photograph of Varanasi" ratio="3 / 2" sizes="(min-width: 1280px) 1200px, 100vw" />
-    </div>
+    {/* The licensed Dashashwamedh photograph is not used (owner, 2026-12-03); a golden-hour view of the ghats is awaited. */}
   </section>
   </div>
 </BaseLayout>

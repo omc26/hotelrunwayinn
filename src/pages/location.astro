@@ -5,6 +5,7 @@
 // Manager Operations appears here (not in the footer). Airport transfer enquiries are kept separate.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
+import Faq from '../components/Faq.astro';
 import Fact from '../components/Fact.astro';
 import Icon from '../components/Icon.astro';
 import BrandIcon from '../components/BrandIcon.astro';
@@ -73,4 +74,5 @@ const locality = requireConfirmed('hotel.locality');
       </div>
     </div>
   </section>
+  <Faq />
 </BaseLayout>

@@ -464,7 +464,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         return res;
       });
       check('6 Typography', 'Montserrat is the rendered family, and its upright latin face is loaded', /^Montserrat-/.test(t.family) && t.navFamily === t.family && t.loaded.some((l) => l.startsWith('normal/U+0-FF')), JSON.stringify({ family: t.family, loaded: t.loaded }));
-      check('6 Typography', 'weights by role: body 400, headings 600/700, navigation 500, buttons 600', t.body === '400' && ['600', '700'].includes(t.h1) && t.nav === '500' && t.button === '600', JSON.stringify({ body: t.body, h1: t.h1, nav: t.nav, button: t.button }));
+      check('6 Typography', 'weights by role: body 400, display titles light 300 (owner, 2026-12-03: more refined), navigation 500, buttons 600', t.body === '400' && t.h1 === '300' && t.nav === '500' && t.button === '600', JSON.stringify({ body: t.body, h1: t.h1, nav: t.nav, button: t.button }));
       check('6 Typography', 'display heading tracking is negative (size-specific tracking)', t.h1Tracking < 0, `${t.h1Tracking}px`);
       check('6 Typography', 'the rupee sign ₹ is drawn by Montserrat (latin-ext), not a fallback font', t.rupeeInMontserrat);
       const offsite = fontRequests.filter((r) => !r.url.startsWith(`${ORIGIN}/hotelrunwayinn/_astro/fonts/`) || !(r.status < 400)); // 304 = revalidated from cache
@@ -748,13 +748,12 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await l.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, 900)); r.continue(); });
       const q = await l.newPage();
       await q.goto(BASE, { waitUntil: 'domcontentloaded' });
-      // Owner, 2026-12-03: the opening blooms: the veil lifts on the building alone (the owner's cutout) on charcoal, then
-      // the full photograph fades in around it and the cutout fades away. Opacity and transform only.
-      const during = await q.evaluate(() => ({ photo: getComputedStyle(document.querySelector('.hero-media')).opacity, cutout: getComputedStyle(document.querySelector('.hero-cutout')).opacity }));
+      // Owner, 2026-12-03 ("less motion"; "display the one with background throughout"): the curtain lifts over the
+      // hero photograph, which is shown as it is the whole time: no fade, no zoom.
+      const during = await q.evaluate(() => ({ loading: document.documentElement.classList.contains('js-loading'), opacity: getComputedStyle(document.querySelector('.hero-media')).opacity, transform: getComputedStyle(document.querySelector('.hero-media img')).transform }));
       await q.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 8000 });
-      await q.waitForTimeout(3500);
-      const after = await q.evaluate(() => ({ photo: getComputedStyle(document.querySelector('.hero-media')).opacity, cutout: getComputedStyle(document.querySelector('.hero-cutout')).opacity, clip: getComputedStyle(document.querySelector('.hero-media')).clipPath, anims: document.querySelector('.hero-cutout').getAnimations().length + document.querySelector('.hero-media').getAnimations().length }));
-      check('8 Pages', 'homepage opening: the building (cutout) first, then the full photograph blooms in around it; ends on the photograph alone (first visit)', during.photo === '0' && during.cutout === '1' && after.photo === '1' && after.cutout === '0' && after.clip === 'none' && after.anims === 0, `${JSON.stringify(during)} → ${JSON.stringify(after)}`);
+      const after = await q.evaluate(() => ({ opacity: getComputedStyle(document.querySelector('.hero-media')).opacity, transform: getComputedStyle(document.querySelector('.hero-media img')).transform, cutout: !!document.querySelector('.hero-cutout'), anims: document.querySelector('.hero-media img').getAnimations().length }));
+      check('8 Pages', 'homepage opening: the curtain lifts over the photograph, shown as it is throughout (no fade, no zoom, no cutout)', during.loading && during.opacity === '1' && during.transform === 'none' && after.opacity === '1' && after.transform === 'none' && !after.cutout && after.anims === 0, `${JSON.stringify(during)} → ${JSON.stringify(after)}`);
       await l.close();
       const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
       const r = await rm.newPage();
