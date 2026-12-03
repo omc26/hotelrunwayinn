@@ -7,7 +7,7 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
-export interface LightboxItem { image: ImageMetadata; alt: string; credit?: string }
+export interface LightboxItem { image: ImageMetadata; alt: string; credit?: string; /** Gallery filter group. */ group?: string }
 interface Props { items: LightboxItem[]; label: string; id?: string; /** 'strip': one row of square thumbnails (e.g. inside a room). */ layout?: 'masonry' | 'strip' }
 const { items, label, id = 'lightbox', layout = 'masonry' } = Astro.props;
 // Rendered thumbnail widths: masonry = 2 columns on phones, 2–3 on tablets, ~410px columns on desktop (4 from 1280px);
@@ -28,7 +28,7 @@ const prepared = await Promise.all(items.map(async (it) => {
 ---
 <ul class:list={[layout === 'strip' ? 'thumb-strip' : 'masonry', 'lightbox-grid']} role="list" data-lightbox={id}>
   {prepared.map((it, i) => (
-    <li>
+    <li data-group={it.group}>
       <a class="lightbox-thumb" href={it.full} data-index={i} data-full={it.full} data-alt={it.alt} data-credit={it.credit} data-w={it.w} data-h={it.h}>
         <img src={it.thumb} srcset={it.srcset} sizes={thumbSizes} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
       </a>

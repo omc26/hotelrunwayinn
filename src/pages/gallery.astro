@@ -15,7 +15,12 @@ import { galleryPhotos } from '../site/gallery';
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const ratios = ['4 / 5', '3 / 2', '1 / 1', '4 / 3', '2 / 3', '3 / 2'];
-const photos = await Promise.all(galleryPhotos.map((id) => getPhoto(id, 'gallery')));
+// Filter groups by the photograph's subject (its library id prefix).
+const groupOf = (id: string) => (id.startsWith('exterior-') ? 'hotel'
+  : /^(premium-economy|business-class|junior-family-suite)-/.test(id) ? 'rooms'
+  : /^(simply-benares|satvik-bhoj)-/.test(id) ? 'dining' : id.startsWith('aqua-lounge-') ? 'aqua' : 'hotel');
+const photos = await Promise.all(galleryPhotos.map(async (id) => ({ ...(await getPhoto(id, 'gallery')), group: groupOf(id) })));
+const groups = [['all', 'All'], ['hotel', 'The hotel'], ['rooms', 'Rooms'], ['dining', 'Dining'], ['aqua', 'Aqua Lounge']];
 ---
 <BaseLayout lang="en" path="gallery/" overlayHeader title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
   <PageIntro eyebrow="Gallery" title="Gallery" photo="aqua-lounge-01-rooftop-dining-area-colourful-canopy-night" section="gallery">
@@ -24,6 +29,11 @@ const photos = await Promise.all(galleryPhotos.map((id) => getPhoto(id, 'gallery
 
   <section class="section container" aria-labelledby="photos-heading">
     <h2 class="visually-hidden" id="photos-heading">Photographs</h2>
+    {photos.length > 0 && (
+      <div class="gallery-filter" role="group" aria-label="Show photographs of" data-gallery-filter="gallery-lightbox" hidden>
+        {groups.map(([g, label]) => <button type="button" data-group={g} aria-pressed={g === 'all' ? 'true' : 'false'}>{label}</button>)}
+      </div>
+    )}
     {photos.length ? (
       <Lightbox items={photos} label="Gallery" id="gallery-lightbox" />
     ) : (
@@ -35,4 +45,7 @@ const photos = await Promise.all(galleryPhotos.map((id) => getPhoto(id, 'gallery
       </>
     )}
   </section>
+  <script>
+    import '../scripts/gallery-filter';
+  </script>
 </BaseLayout>

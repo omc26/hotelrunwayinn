@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
+import Icon from '../components/Icon.astro';
 import { requireConfirmed } from '../facts';
 
 const name = requireConfirmed('hotel.name');
@@ -23,6 +24,15 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <div class="stack">
         <h2 id="ri-heading"><Fact id="hotel.name" /></h2>
         <p class="text-lead"><Fact id="location.airportWalkable" /></p>
+        {/* At the hotel (owner, 2026-12-03: more written content): a summary built only from Confirmed facts. */}
+        <dl class="details about-facts">
+          <div><dt><Icon name="bed" />Rooms</dt><dd><Fact id="room.premiumEconomy.name" />, <Fact id="room.businessClass.name" />, <Fact id="room.juniorFamilySuite.name" /></dd></div>
+          <div><dt><Icon name="cutlery" />Restaurants</dt><dd><Fact id="dine.simplyBenares.name" /> (<Fact id="dine.simplyBenares.cuisine" />), <Fact id="dine.satvikBhoj.name" /> (<Fact id="dine.satvikBhoj.diet" />)</dd></div>
+          <div><dt><Icon name="waves" />Aqua Lounge</dt><dd><Fact id="aqua.spaces" class="inline-list" /></dd></div>
+          <div><dt><Icon name="clock-in" />Check-in · check-out</dt><dd><Fact id="hotel.checkInTime" /> · <Fact id="hotel.checkOutTime" /></dd></div>
+          <div><dt><Icon name="car" />Parking</dt><dd><Fact id="hotel.parking" /></dd></div>
+          <div><dt><Icon name="paw" />Pets</dt><dd><Fact id="hotel.pets" /></dd></div>
+        </dl>
         <ul class="plain-list" role="list">
           <li><a class="onward" href={`${base}rooms/`}>Rooms &amp; Suites</a></li>
           <li><a class="onward" href={`${base}dine/`}>Dine</a></li>

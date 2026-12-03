@@ -17,15 +17,18 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
   let index = 0;
   let opener: HTMLElement | null = null;
 
+  // Only the photographs currently shown in the grid (the gallery filter hides the others) are stepped through.
+  const visible = () => thumbs.filter((t) => !t.closest('li')?.hidden);
   const show = (i: number) => {
-    index = (i + thumbs.length) % thumbs.length;
-    const t = thumbs[index];
+    const list = visible();
+    index = (i + list.length) % list.length;
+    const t = list[index];
     img.width = Number(t.dataset.w); img.height = Number(t.dataset.h); // intrinsic size: no layout jump
     img.src = t.dataset.full!;
     img.alt = t.dataset.alt ?? '';
     caption.textContent = t.dataset.credit ?? '';
     caption.hidden = !t.dataset.credit;
-    counter.textContent = `${index + 1} of ${thumbs.length}`;
+    counter.textContent = `${index + 1} of ${list.length}`;
     figure.style.transform = '';
   };
   // Slide out in the direction of travel, swap, slide in from the other side (or swap instantly under reduced motion).
@@ -39,11 +42,11 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
       }, () => show(index + dir));
   };
 
-  thumbs.forEach((t, i) => t.addEventListener('click', (e) => {
+  thumbs.forEach((t) => t.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     opener = t;
-    show(i);
+    show(visible().indexOf(t));
     dialog.showModal();
   }));
   dialog.querySelector('.lightbox-close')!.addEventListener('click', () => dialog.close());
@@ -53,7 +56,7 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
     if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
     else if (e.key === 'Home') { e.preventDefault(); show(0); }
-    else if (e.key === 'End') { e.preventDefault(); show(thumbs.length - 1); }
+    else if (e.key === 'End') { e.preventDefault(); show(visible().length - 1); }
   });
   dialog.addEventListener('close', () => { img.removeAttribute('src'); opener?.focus(); });
   // A click on the dark area around the photograph closes the lightbox (but not a click on the photograph).
@@ -70,7 +73,7 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
   stage.addEventListener('pointermove', (e) => {
     if (!tracking || e.pointerId !== pointer) return;
     dx = e.clientX - startX;
-    const atEdge = (dx > 0 && index === 0) || (dx < 0 && index === thumbs.length - 1);
+    const atEdge = (dx > 0 && index === 0) || (dx < 0 && index === visible().length - 1);
     const w = stage.clientWidth;
     const shown = atEdge ? (dx * w * 0.55) / (w + 0.55 * Math.abs(dx)) : dx; // rubber-band (apple-design §9)
     figure.style.transform = `translateX(${shown}px)`;
@@ -81,7 +84,7 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
     const w = stage.clientWidth;
     const velocity = Math.abs(dx) / Math.max(1, performance.now() - startT); // px per ms
     const dir = dx < 0 ? 1 : -1;
-    const canMove = (dir === 1 && index < thumbs.length - 1) || (dir === -1 && index > 0);
+    const canMove = (dir === 1 && index < visible().length - 1) || (dir === -1 && index > 0);
     const current = new DOMMatrix(getComputedStyle(figure).transform).m41;
     if (canMove && (Math.abs(dx) > w * 0.25 || (velocity > 0.5 && Math.abs(dx) > 30))) go(dir as 1 | -1, current);
     else if (reduce.matches || typeof figure.animate !== 'function') figure.style.transform = '';
