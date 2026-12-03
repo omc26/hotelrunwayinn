@@ -426,4 +426,52 @@
     .onward:active, .hero-book-link:active, .feature-link:active, .header-actions .book-button:active, .header-actions .menu-button:active { transform: none; }
     .feature-link:hover .media-frame img { transform: none; }
   }
+
+  /* ---------- Reactive layer (owner, 2026-12-03: text and images react to scroll, hover and click, with taste) ----------
+     - Scroll: every photograph (not posters or artwork, which are never cropped) drifts a few percent against the scroll
+       as it crosses the screen: depth, never a gimmick. Scroll-driven, compositor-only; absent without support.
+     - Hover (mouse and trackpad only): photographs inside links lean in slowly; the gesture never implies a link
+       where there is none.
+     - Press: every link and button gives a small, immediate press (scale .97), released on pointer up. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      main .media-frame:not(.is-contain):not(.click-map) img { animation: frame-drift linear both; animation-timeline: view(); animation-range: cover; }
+    }
+  }
+  @keyframes frame-drift { from { scale: 1.08; translate: 0 -2.5%; } to { scale: 1.08; translate: 0 2.5%; } }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    a .media-frame img, button .media-frame img { transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    a:hover .media-frame img, button:hover .media-frame img { transform: scale(1.04); }
+    main a:not(.onward):not(.btn):not(.feature-link):not(.room-index-link) { transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .onward, .hero-google-link, .lightbox-thumb, .room-index-link { transition-property: transform, color, background-color, border-color, background-size; }
+    .btn:active, .onward:active, .hero-google-link:active, .lightbox-thumb:active, .room-index-link:active { transform: scale(.97); transition-duration: 80ms; }
+  }
+
+  /* ---------- Homepage written content (owner, 2026-12-03: "add more written content") ---------- */
+  .home-intro-more { color: var(--color-text-muted); }
+  .home-section-lead { max-width: 40rem; margin-block-start: var(--space-s); font-size: var(--text-lead-size); line-height: var(--text-lead-leading); color: var(--color-text-muted); }
+  .home-glance { padding-block: 0 var(--space-xl); }
+  .glance-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: var(--space-s) 0 0; border-top: var(--line-width) solid var(--color-line); }
+  .glance-list > div { padding: var(--space-s) var(--space-s) var(--space-s) 0; border-bottom: var(--line-width) solid var(--color-line); }
+  .glance-list dt { font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
+  .glance-list dd { margin: .35rem 0 0; font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); font-weight: var(--weight-heading); }
+  @media (min-width: 900px) { .glance-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; } .glance-list > div + div { padding-inline-start: var(--space-m); border-inline-start: var(--line-width) solid var(--color-line); } }
+  .glance-notes { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: grid; gap: .35rem; color: var(--color-text-muted); font-size: var(--text-footnote-size); }
+  @media (min-width: 900px) { .glance-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-m); } }
+
+  /* Explore Varanasi photographs (licensed; credit linked beneath, never over the image). */
+  .home-explore-media { margin-block-start: var(--space-2xl); }
+  .home-explore-media .media-frame { aspect-ratio: auto; overflow: visible; border-radius: 0; background: none; }
+  .home-explore-media .media-frame picture { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-m); }
+  @media (min-width: 900px) { .home-explore-media .media-frame picture { aspect-ratio: 21 / 9; } }
+  .reveal-ready .home-explore-media .reveal picture, .reveal-ready .reveal.is-bleed picture { scale: 1; } /* unclipped frame (credit below) / full-bleed stage: no settle scale beyond the viewport */
+  .home-explore-media .media-credit { position: static; display: block; margin-block-start: var(--space-xs); padding: 0; background: none; color: var(--color-text-muted); }
+  .media-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: .2em; }
+  /* A revealed block never hides keyboard focus: anything focused inside it shows at once (WCAG 2.4.7, 2.4.11). */
+  .reveal-ready .reveal:focus-within { clip-path: none; }
+  .reveal-ready .reveal-text:focus-within { opacity: 1; translate: 0 0; }
+  /* Credit links: inline text, but a 24px target (WCAG 2.5.8). */
+  .media-credit a { display: inline-block; padding-block: 4px; }
 }

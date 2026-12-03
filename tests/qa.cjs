@@ -736,7 +736,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         JSON.stringify(trust));
       // Reveals: everything visible once scrolled into view; nothing left clipped.
       for (let y = 0; y < 8000; y += 600) { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(60); }
-      await p.waitForTimeout(800);
+      await p.waitForTimeout(2000); // the longest reveal: 1100ms curtain + up to 420ms stagger
       const clipped = await p.$$eval('.reveal', (els) => els.filter((e) => getComputedStyle(e).clipPath !== 'none' && getComputedStyle(e).clipPath !== 'inset(0px)').length);
       check('8 Pages', 'homepage scroll reveals: every revealed element ends fully visible', clipped === 0, `${clipped} still clipped`);
       await c.close();

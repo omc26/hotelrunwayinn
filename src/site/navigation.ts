@@ -23,7 +23,7 @@ export const mainPages: PageEntry[] = [
   { key: 'aqua-lounge', route: 'aqua-lounge/', label: 'Aqua Lounge', preview: 'aqua-lounge-12-swimming-pool-garden-edge-day' },
   { key: 'gallery', route: 'gallery/', label: 'Gallery', preview: 'junior-family-suite-06-two-bed-room-window-and-seating' },
   { key: 'about', route: 'about/', label: 'About RI', preview: 'exterior-01-main-facade-daylight' },
-  { key: 'location', route: 'location/', label: 'Location & Contact', preview: 'exterior-02-front-facade-dusk-event-context' },
+  { key: 'location', route: 'location/', label: 'Location & Contact', preview: 'exterior-05-entrance-wayfinding-and-bench' },
 ];
 
 /** Legal pages (brief §11). Removed for now by the owner (2026-12-03: "for now legal pages should be deleted"); they

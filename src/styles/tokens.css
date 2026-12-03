@@ -163,6 +163,7 @@
   --dur-short: 250ms;    /* menus, small state changes */
   --dur-medium: 450ms;   /* overlay fades */
   --dur-long: 600ms;     /* media cross-fades */
+  --reveal-delay: 0ms;  /* per-element stagger set by src/scripts/reveal.ts */
   --dur-logo: 900ms;     /* loader-to-header logo travel (mirrored in src/scripts/loader.ts) */
 
   /* ---------- Layers ---------- */

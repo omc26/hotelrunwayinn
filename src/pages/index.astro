@@ -46,6 +46,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <div class="home-intro-aside">
       <p class="home-intro-lead">Three room categories, two restaurants and the rooftop Aqua Lounge, all at one address.</p>
       <p class="home-intro-fact"><Fact id="location.airportWalkable" /></p>
+      <p class="home-intro-more">Step off a flight and you are almost here. Rest in a quiet room, eat at either of the two restaurants, then go up to the rooftop pool: everything a short stopover or a longer stay needs is in one place.</p>
       <a class="explore-cta" href="#featured-rooms" data-smooth-scroll>
         <span class="explore-cta-label">Explore the rooms</span>
         <span class="explore-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
@@ -54,10 +55,25 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <MediaFrame photo="exterior-07-entrance-signature-structure" section="home" need="Architectural detail" ratio="4 / 5" sizes="(min-width: 1024px) 26vw, 60vw" class="home-intro-photo reveal" />
   </section>
 
+  <!-- At a glance: the practical facts guests ask first, straight from the registry. -->
+  <section class="container home-glance" aria-labelledby="glance-heading">
+    <h2 id="glance-heading" class="kicker">At a glance</h2>
+    <dl class="glance-list">
+      <div><dt>Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd></div>
+      <div><dt>Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd></div>
+    </dl>
+    <ul class="glance-notes" role="list">
+      <li><Fact id="aqua.poolHours" /></li>
+      <li><Fact id="aqua.poolIncluded" /></li>
+      <li>Restaurants: <Fact id="dine.openDays" /></li>
+    </ul>
+  </section>
+
   <section class="section container home-rooms" id="featured-rooms" aria-labelledby="rooms-heading">
     <div class="home-section-head">
       <p class="kicker"><span class="kicker-index" aria-hidden="true">02</span> Stay</p>
       <h2 id="rooms-heading">Rooms &amp; Suites</h2>
+      <p class="home-section-lead">Three categories, from <Fact id="room.premiumEconomy.name" /> to the <Fact id="room.juniorFamilySuite.name" />, each furnished for a restful night and a calm morning. Maximum occupancy: <Fact id="rooms.occupancy" />.</p>
     </div>
     <div class="feature-single">
       <a class="feature-link feature-card is-lead" href={`${base}rooms/#${featured.key}`}>
@@ -99,6 +115,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         ))}
       </ul>
       <div class="home-aqua-notes">
+        <p class="text-lead">The roof is where the day slows down: a swim in the afternoon, dinner under the canopy as the lights come on, or a celebration with friends and family.</p>
         <p class="text-muted"><Fact id="aqua.poolAccess" /></p>
         <p><a class="onward" href={`${base}aqua-lounge/`}>Discover Aqua Lounge</a></p>
       </div>
@@ -109,6 +126,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <div class="home-section-head">
       <p class="kicker"><span class="kicker-index" aria-hidden="true">04</span> Dine</p>
       <h2 id="dine-heading">Two restaurants</h2>
+      <p class="home-section-lead">Breakfast, lunch and dinner at both. <Fact id="dine.simplyBenares.name" />: <Fact id="dine.simplyBenares.cuisine" />. <Fact id="dine.satvikBhoj.name" />: <Fact id="dine.satvikBhoj.diet" />.</p>
     </div>
     <div class="dine-grid">
       <article class="dine-lead" aria-labelledby="home-sb">
@@ -135,20 +153,24 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <p><a class="onward" href={`${base}dine/`}>Menus, hours and how to reach us</a></p>
   </section>
 
-  <!-- Explore Varanasi: typographic. No licensed destination photograph is available (brief §6 imagery policy), so
-       the section is composed with type rather than an empty frame or stock imagery. Travel Zone stays secondary. -->
+  <!-- Explore Varanasi: licensed photographs of the real city (brief §6 imagery policy: full licence record per image,
+       credited with links; never implying RI). Travel Zone stays secondary. -->
   <section class="section is-band home-explore" aria-labelledby="explore-heading">
     <div class="container home-explore-grid">
       <p class="kicker"><span class="kicker-index" aria-hidden="true">05</span> Beyond the hotel</p>
       <h2 id="explore-heading" class="home-explore-title">Explore <span>Varanasi</span></h2>
       <div class="home-explore-copy">
         <p class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</p>
+        <p class="text-muted">Take a boat out on the river at first light, walk the long line of ghats from one end to the other, or join the crowds at Dashashwamedh Ghat as the boats gather for the evening aarti.</p>
         <div class="explore-tz">
           <h3 class="text-label">Travel Zone</h3>
           <p><Fact id="travelZone.relationship" /></p>
           <p><a class="onward" href={`${base}about/#travel-zone`}>Travel Zone’s services</a></p>
         </div>
       </div>
+    </div>
+    <div class="container home-explore-media">
+      <MediaFrame photo="ev-dashashwamedh-ghat-boats-001" section="explore-varanasi" need="Licensed photograph of Varanasi" ratio="3 / 2" sizes="(min-width: 1280px) 1200px, 100vw" />
     </div>
   </section>
   </div>

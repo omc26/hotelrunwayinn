@@ -4196,5 +4196,31 @@
       }
     }
   ],
-  "external": []
+  "external": [
+    {
+      "id": "ev-dashashwamedh-ghat-boats-001",
+      "file": "external/explore-varanasi/ev-dashashwamedh-ghat-boats-001.jpg",
+      "sha256": "0b05b95c98b0ffd6d51b88cfe6b6fd6adec1aba262f8322fce9967e6c8729704",
+      "section": "explore-varanasi",
+      "place": "Dashashwamedh Ghat, Varanasi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assembly_of_boats_in_Dasashwamedh_Ghat_in_the_evening_before_Arati,_Varanasi.jpg",
+      "creator": "Sujay25",
+      "licence": "CC BY-SA 4.0",
+      "attribution": "Photo: Sujay25, CC BY-SA 4.0, via Wikimedia Commons (resized)",
+      "proofOfLicence": "licences/ev-dashashwamedh-ghat-boats-001.txt",
+      "aiGenerated": false,
+      "edits": [
+        "resizing",
+        "cropping"
+      ],
+      "alt": {
+        "en": "Boats gathered on the Ganga below Dashashwamedh Ghat in the evening, with the ghat steps and riverside buildings of Varanasi behind"
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: \"some images of varanasi ... high quality high res\"; licensed under the Explore Varanasi imagery policy, brief §6)",
+        "date": "2026-12-03"
+      }
+    }
+  ]
 }

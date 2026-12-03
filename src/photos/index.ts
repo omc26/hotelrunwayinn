@@ -19,7 +19,17 @@ export interface Photo {
   alt: string;
   /** Required attribution for licensed external photographs; show it with the image. */
   credit?: string;
+  /** For licensed external photographs: the source page and the licence deed, linked from the credit. */
+  sourceUrl?: string;
+  licenceUrl?: string;
 }
+
+/** Creative Commons deeds for the licence names used in the register. */
+const LICENCE_URLS: Record<string, string> = {
+  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
+  'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/', 'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/', 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+  'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+};
 
 /** The house grade (scripts/grade-photos.mjs; owner, 2026-12-03): when an approved graded derivative of an original
  *  exists, pages receive it in place of the original. Pages keep using original ids. Brand artwork has no derivative
@@ -39,5 +49,6 @@ export async function getPhoto(id: string, section: Section): Promise<Photo> {
   if (!load) throw new Error(`Photo "${id}": ${record.file} is not a web image format; use an approved derivative`);
   const image = (await load()).default;
   const credit = 'attribution' in record && !/^none required$/i.test(record.attribution) ? record.attribution : undefined;
-  return { image, alt: record.alt!.en, credit };
+  const external = 'sourceUrl' in record ? record : null;
+  return { image, alt: record.alt!.en, credit, sourceUrl: external?.sourceUrl, licenceUrl: external ? LICENCE_URLS[external.licence] : undefined };
 }
