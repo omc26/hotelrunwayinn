@@ -123,9 +123,9 @@ async function houseTargets(files) {
 }
 
 let HOUSE = null;
-async function grade(src, out) {
+async function grade(src, out, idOverride) {
   const meta = await sharp(src).metadata();
-  const id = path.basename(src).replace(/\.[a-z]+$/, '');
+  const id = idOverride ?? path.basename(src).replace(/\.[a-z]+$/, '');
   // Geometry: the watermark crop (ceiling only), then the delivery size. Photographs below 2400px on the long edge are
   // upscaled carefully (Lanczos 3, never more than 2x) so they hold up on large and high-density screens.
   let img = sharp(src).rotate();
@@ -196,20 +196,27 @@ fs.mkdirSync(path.join(LIB, 'derivatives'), { recursive: true });
 HOUSE = await houseTargets(eligible.map((r) => path.join(LIB, r.file)));
 console.log('[grade] house targets', JSON.stringify(HOUSE, (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v)));
 const today = new Date().toISOString().slice(0, 10);
-const kept = manifest.derivatives.filter((d) => !d.id.endsWith(`--${TAG}`));
+// --only <original id>: regrade one photograph, keeping every other derivative as it is.
+const onlyAt = process.argv.indexOf('--only');
+const only = onlyAt > -1 ? process.argv[onlyAt + 1] : null;
+const kept = manifest.derivatives.filter((d) => !d.id.endsWith(`--${TAG}`) || (only && d.derivedFrom !== only));
 for (const r of eligible) {
+  if (only && r.id !== only) continue;
   const id = `${r.id}--${TAG}`;
   const file = `derivatives/${id}.webp`;
-  const { settings, cropTop, upscaled } = await grade(path.join(LIB, r.file), path.join(LIB, file));
+  // An approved AI super-resolution derivative (<id>--upscale-esrgan), where one exists, is the grade's input instead
+  // of the original, so the photograph is not enlarged a second time with Lanczos.
+  const sr = manifest.derivatives.find((d) => d.id === `${r.id}--upscale-esrgan` && d.approval?.status === 'approved');
+  const { settings, cropTop, upscaled } = await grade(path.join(LIB, sr ? sr.file : r.file), path.join(LIB, file), r.id);
   const sha256 = createHash('sha256').update(fs.readFileSync(path.join(LIB, file))).digest('hex');
   kept.push({
     id, file, sha256, derivedFrom: r.id,
-    edits: ['white-balance', 'exposure', 'contrast', 'colour-grading', 'sharpening', ...(cropTop ? ['cropping'] : []), ...(upscaled ? ['upscaling'] : [])],
-    aiAssisted: false,
+    edits: ['white-balance', 'exposure', 'contrast', 'colour-grading', 'sharpening', ...(cropTop ? ['cropping'] : []), ...(upscaled || sr ? ['upscaling'] : [])],
+    aiAssisted: !!sr,
     editedBy: 'Claude, scripts/grade-photos.mjs (Lab colour transfer to one house look; no local edits)',
     date: today,
     preservesProperty: true,
-    notes: `Global colour transfer to the house look (identical method for every photograph): ${JSON.stringify(settings)}.${cropTop ? ` Top ${(cropTop * 100).toFixed(1)}% cropped to remove the corner watermark (ceiling only; no pixels painted).` : ''}${upscaled ? ` Upscaled ${upscaled} (Lanczos 3, ≤2x).` : ''} Long edge ≤ ${MAX_EDGE}px.`,
+    notes: `Global colour transfer to the house look (identical method for every photograph): ${JSON.stringify(settings)}.${cropTop ? ` Top ${(cropTop * 100).toFixed(1)}% cropped to remove the corner watermark (ceiling only; no pixels painted).` : ''}${sr ? ` Source: ${sr.id} (ESRGAN 2x super-resolution).` : ''}${upscaled ? ` Upscaled ${upscaled} (Lanczos 3, ≤2x).` : ''} Long edge ≤ ${MAX_EDGE}px.`,
     alt: r.alt,
     approval: { status: 'approved', by: 'Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)', date: today },
   });
@@ -217,4 +224,4 @@ for (const r of eligible) {
 }
 manifest.derivatives = kept;
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
-console.log(`\n[grade] ${eligible.length} derivatives written (${NEVER_GRADE.size} artwork files never graded).`);
+console.log(`\n[grade] ${only ? 1 : eligible.length} derivatives written (${NEVER_GRADE.size} artwork files never graded).`);

@@ -1754,33 +1754,6 @@
       }
     },
     {
-      "id": "exterior-04-daytime-facade-aqua-lounge-signage--grade-v1",
-      "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--grade-v1.webp",
-      "sha256": "07947fdf48095ebf7de259533a6315d48fe3ffadd4460e8deaecf63840e02a1e",
-      "derivedFrom": "exterior-04-daytime-facade-aqua-lounge-signage",
-      "edits": [
-        "white-balance",
-        "exposure",
-        "contrast",
-        "colour-grading",
-        "sharpening",
-        "upscaling"
-      ],
-      "aiAssisted": false,
-      "editedBy": "Claude, scripts/grade-photos.mjs (Lab colour transfer to one house look; no local edits)",
-      "date": "2026-12-03",
-      "preservesProperty": true,
-      "notes": "Global colour transfer to the house look (identical method for every photograph): {\"night\":false,\"from\":{\"L\":63.7,\"a\":-2.1,\"b\":13.1},\"to\":{\"L\":54.5,\"a\":2.7,\"b\":14.2},\"gain\":[0.9,0.9,1]}. Upscaled 1360px → 2400px (Lanczos 3, ≤2x). Long edge ≤ 2400px.",
-      "alt": {
-        "en": "Daylight view of the façade with Hotel Runway Inn and Aqua Lounge rooftop signage."
-      },
-      "approval": {
-        "status": "approved",
-        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
-        "date": "2026-12-03"
-      }
-    },
-    {
       "id": "exterior-05-entrance-wayfinding-and-bench--grade-v1",
       "file": "derivatives/exterior-05-entrance-wayfinding-and-bench--grade-v1.webp",
       "sha256": "bdd9548b5f7ef48ddef0f87e79b4888b5e196c5d5c1eee4967961d69f71ad0cf",
@@ -4188,6 +4161,55 @@
       "notes": "Global colour transfer to the house look (identical method for every photograph): {\"night\":false,\"from\":{\"L\":56.4,\"a\":0.3,\"b\":16.2},\"to\":{\"L\":52.3,\"a\":3.7,\"b\":15.5},\"gain\":[1,0.8,0.9]}. Upscaled 1360px → 2400px (Lanczos 3, ≤2x). Long edge ≤ 2400px.",
       "alt": {
         "en": "Swimming pool with tiled deck, planted edge and foreground foliage, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-04-daytime-facade-aqua-lounge-signage--upscale-esrgan",
+      "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--upscale-esrgan.webp",
+      "sha256": "f944a5966caba1ebcdb72968ef18bca5fad6f013f4fe249d054d52c0bc1b90b4",
+      "derivedFrom": "exterior-04-daytime-facade-aqua-lounge-signage",
+      "edits": [
+        "upscaling"
+      ],
+      "aiAssisted": true,
+      "editedBy": "Claude: ESRGAN-thick 2x super-resolution (UpscalerJS @upscalerjs/esrgan-thick, MIT; TensorFlow.js node), whole image, no local edits",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Hero source (owner, 2026-12-03: \"upscale the hero image\"). 1360x907 original upscaled 2x to 2720x1814; checked side by side against a Lanczos enlargement: signage, mural, tiles and windows unchanged, nothing added or removed. Input to the house grade (scripts/grade-photos.mjs) for this photograph.",
+      "alt": {
+        "en": "Daylight view of the façade with Hotel Runway Inn and Aqua Lounge rooftop signage."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: \"upscale the hero image\"; AI-assisted upscaling permitted, brief §2)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-04-daytime-facade-aqua-lounge-signage--grade-v1",
+      "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--grade-v1.webp",
+      "sha256": "9e358745d9b2d59bb96590d1d07806aa3a26558bc7fef63be94bef5157847a1e",
+      "derivedFrom": "exterior-04-daytime-facade-aqua-lounge-signage",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "upscaling"
+      ],
+      "aiAssisted": true,
+      "editedBy": "Claude, scripts/grade-photos.mjs (Lab colour transfer to one house look; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global colour transfer to the house look (identical method for every photograph): {\"night\":false,\"from\":{\"L\":63.7,\"a\":-2.2,\"b\":13.3},\"to\":{\"L\":54.5,\"a\":2.7,\"b\":14.3},\"gain\":[0.9,0.9,1]}. Source: exterior-04-daytime-facade-aqua-lounge-signage--upscale-esrgan (ESRGAN 2x super-resolution). Long edge ≤ 2400px.",
+      "alt": {
+        "en": "Daylight view of the façade with Hotel Runway Inn and Aqua Lounge rooftop signage."
       },
       "approval": {
         "status": "approved",
