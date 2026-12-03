@@ -296,9 +296,9 @@ assets.** RI's brand rules (§2) always apply.
 | Skyscanner (footer only, §15) | | https://www.skyscanner.co.in/hotels/india/varanasi-hotels/hotel-runway-inn/ht-200633787 |
 | Google Hotels (footer only, §15) | | https://www.google.com/travel/hotels/entity/ChoIiNDuwsiN55DQARoNL2cvMTFoNm03dmZqZhAB |
 
-- **Address (*Verify*):** check it against both the existing official website and the Google
-  Business Profile. If they conflict, flag the discrepancy and do not guess. The same address must
-  be used in the footer, on the contact page and in the structured data.
+- **Address (Confirmed, owner 2026-12-03, §15):** 16 GHA, Lal Bahadur Shastri International Airport, Babatpur,
+  Varanasi, Uttar Pradesh 221006, India (the old website's "16 GH" is a typo). The same address is used in the
+  footer, on the contact page and in the structured data.
 - Keep any other usable contact details from the existing official website. These are *Verify*:
   capture them, check them, and add them here before publishing.
 

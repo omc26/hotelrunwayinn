@@ -1,6 +1,6 @@
 # Production-readiness register
 
-What stands between the staging site and an approved production launch. Updated 2026-12-03, after the
+What stands between the staging site and an approved production launch. Implementation and deployment checklists (domain, DNS, email continuity): `docs/launch-checklist.md`. Updated 2026-12-03, after the
 pre-production review. **Evidence** is something that was actually run or inspected. Documentation existing is never
 counted as evidence on its own. Testing so far is **Chromium only** unless stated.
 

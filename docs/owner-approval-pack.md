@@ -1,12 +1,35 @@
 # Owner approval pack
 
-Prepared 2026-12-03 from the staging build at commit `265bebe`; section 6 revised the same day (Decision 8) (branch `claude/ri-production-build`). Nothing here
+Prepared 2026-12-03 from the staging build at commit `265bebe` (branch `claude/ri-production-build`). Section 6
+was revised the same day (Decision 8, commit `a71082a`), and the pack was reconciled with every decision
+communicated so far. The implementation and deployment checklists are in `docs/launch-checklist.md`. Nothing here
 changes the website. It gathers the decisions that are still yours, with the exact current content and screenshots
 of the real site. The evidence is in `docs/owner-approval-pack/`.
 
 - Screenshots are from the current build in Chromium.
 - Images marked **simulated** were produced by changing styles or swapping an image in the browser only. They show
   what an option would look like. Nothing simulated has been committed to the site.
+## Decision status (reconciled 2026-12-03)
+
+**Already decided by you** (implemented; not to be revisited):
+
+| Decision | Status |
+|---|---|
+| Hotel name Hotel Runway Inn; restaurants Simply Benares and **Satvik Bhoj** (never "Satvik Bhojan" in site text) | Implemented. Tests fail on "Bhojan" |
+| Satvik Bhoj banner and poster: approved final artwork, unchanged; poster uncropped on Dine, not in the Gallery; printed numbers never links or contacts | Implemented and tested |
+| No video (low-resolution footage withheld); hero is a photograph | Implemented |
+| Maharaja Luxury Family Suite permanently withdrawn; three room categories only | Implemented and tested |
+| Room areas, rates and airport walking distance/time not published | Implemented and tested |
+| Business Class is the homepage featured room | Implemented |
+| Booking: MakeMyTrip and Booking.com primary (same tab); nine other platforms footer only (new tab) | Implemented; re-audited 2026-12-03 |
+| Both menus exactly as printed; ratings only with "Ratings are subject to change" | Implemented and tested |
+| **Decision 8 (revised):** static "View us on Google" link; no rating, review count, API, paid service or live data | Implemented (`a71082a`); the destination URL awaits verification |
+| Phase 1 English only; Hindi deferred | Gated |
+| Basin form on hold; no analytics | Unchanged |
+
+**Still yours to decide:** sections 1–5 and 7–10 below. The one-page list is §12 and `docs/launch-checklist.md`
+(part C).
+
 - Nothing in this pack approves or publishes anything. The production gate (`npm run build:production`) keeps
   refusing until each item is resolved.
 
@@ -241,6 +264,11 @@ Full-size views, with the Book a Stay popover:
 - Almost identical to today's look (`#111` becomes black).
 - It extends black beyond the menu overlay, where black is currently approved only.
 - Same roles otherwise.
+
+**Status (2026-12-03):** in the Decision 8 revision you referred to "the approved charcoal, champagne and white
+colour system (Proposal 1)". It has **not** been applied, because that instruction was limited to Decision 8. One
+word from you ("implement Proposal 1") is enough. Implementing it is a contained token change, re-tested for
+contrast, as described below.
 
 **Recommendation:** Proposal 1, because it uses only the three brand colours you listed. Choose Proposal 2 if you
 prefer today's deeper contrast and approve black as the page background. Approving either replaces all 17 provisional
@@ -500,7 +528,7 @@ brief update.
 | 3 | "BEST SELLER" placement | Veg Chinese Sizzler |
 | 4 | Symbol note | Option b: no note, symbols as printed (unless you give meanings) |
 | 5 | Explore Varanasi | A (no photograph) for launch |
-| 6 | Colour system | Proposal 1 (charcoal, white, gold and their opacities only) |
+| 6 | Colour system | Confirm "implement Proposal 1" (you referred to it as approved; not yet applied) |
 | 7 | Hero | Keep exterior-01; a new large daytime façade photo later |
 | 8 | Google trust element (revised) | Done as you directed: a static "View us on Google" link, no rating or count. You only verify the profile URL on a phone |
 | 9 | Maps | Phone-check both links; send the embed `src` |
