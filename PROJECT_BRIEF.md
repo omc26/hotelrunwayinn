@@ -597,6 +597,11 @@ Format: date — decision.
     contact details. The official restaurant name is "Satvik Bhoj", not "Satvik Bhojan", in every public-facing use
     (headings, navigation, copy, SEO metadata, structured data). The banner and poster stay unchanged as approved
     final artwork although they read "Satvik Bhojan".
+  - **Directions link (owner, 2026-12-03):** the owner supplied the Google Maps directions link to use:
+    https://www.google.com/maps/dir//CVV4%2BR6X+Hotel+Runway+Inn+Varanasi,+Lal+Bahadur+Shastri+International+Airport,+Varanasi,+16+GHA,+Babatpur,+Uttar+Pradesh+221006/@25.4445593,82.8552801,21z/data=!4m19!1m10!3m9!1s0x398fd5d72fd2041f:0xd0219c6c885ba808!2sHotel+Runway+Inn+Varanasi!5m2!4m1!1i2!8m2!3d25.4446549!4d82.8555197!16s%2Fg%2F11h6m7vfjf!4m7!1m0!1m5!1m1!1s0x398fd5d72fd2041f:0xd0219c6c885ba808!2m2!1d82.8555197!2d25.4446549?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D
+    It replaces the earlier short link (never confirmed, never published). `location.mapsDirections` is Confirmed.
+  - **Homepage rooms (owner, 2026-12-03):** the separate rows for Premium Economy and Junior Family Suite are removed;
+    one "View all rooms" link follows the featured Business Class.
   - **Hero, loader, rating and language (owner, 2026-12-03, later the same day):**
     - Hero photograph: `exterior-04-daytime-facade-aqua-lounge-signage`. No visible text over it: the location line and
       the hotel name are removed (the name stays as a visually hidden page heading). No full-photo scrim; only a soft

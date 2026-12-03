@@ -2,12 +2,13 @@
 
 What stands between the staging site and an approved production launch.
 
-**Status 2026-12-03 (owner launch instruction):**
-- Resolved: draft copy (delegated to Claude; facts only), Google Business Profile link (owner-confirmed), colour
-  system (Proposal 1 approved), interactive map (click-to-load embed of the confirmed address), legal pages (removed
-  for now), domain (stays on the GitHub Pages address until approval).
-- `npm run build:production` has **one** remaining blocker: the directions link `location.mapsDirections` is still
-  *Verify*. The owner provided it, but has not confirmed it. Once confirmed, the production build passes the gate. Implementation and deployment checklists (domain, DNS, email continuity): `docs/launch-checklist.md`. Updated 2026-12-03, after the
+**Status 2026-12-03 (latest):** `npm run build:production` **passes** (8 pages, 0 blockers). The last blocker, the
+directions link, was resolved by the owner supplying the Google Maps directions URL (now Confirmed). Also resolved
+today: draft copy, Google Business Profile link and rating (4.1, static), Proposal 1 colours, the map (automatic
+embed of the confirmed address), legal pages (removed until the lawyer's review), domain (stays on GitHub Pages),
+Hindi (cancelled by the owner). Remaining before a public launch: real-device and screen-reader testing (Firefox,
+Safari, iOS, Android) and the owner's launch approval; the legal pages return after the lawyer's review. Older rows
+below are kept as the audit trail. Implementation and deployment checklists (domain, DNS, email continuity): `docs/launch-checklist.md`. Updated 2026-12-03, after the
 pre-production review. **Evidence** is something that was actually run or inspected. Documentation existing is never
 counted as evidence on its own. Testing so far is **Chromium only** unless stated.
 

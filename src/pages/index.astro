@@ -10,17 +10,15 @@ import Hero from '../components/Hero.astro';
 import GoogleTrust from '../components/GoogleTrust.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
+import Icon from '../components/Icon.astro';
 import { presentFact, requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-// Featured room: Business Class (owner, content package 2026-12-03); the other two categories are linked beneath it.
+// Featured room: Business Class (owner, content package 2026-12-03); beneath it a single "View all rooms" link (owner,
+// 2026-12-03: the separate rows for the other two categories were removed).
 const featured: { key: string; name: FactId } = { key: 'business-class', name: 'room.businessClass.name' };
-const others: { key: string; name: FactId }[] = [
-  { key: 'premium-economy', name: 'room.premiumEconomy.name' },
-  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name' },
-];
 // Aqua Lounge spaces (fact aqua.spaces), each with one owner-approved venue photograph.
 const spacePhotos: Record<string, string> = {
   Rooftop: 'aqua-lounge-05-rooftop-seating-under-shade-day',
@@ -45,10 +43,10 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <h2 id="intro-heading" class="home-statement"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></h2>
     <div class="home-intro-aside">
       <p class="home-intro-lead">Three room categories, two restaurants and the rooftop Aqua Lounge, all at one address.</p>
-      <p class="home-intro-fact"><Fact id="location.airportWalkable" /></p>
+      <p class="home-intro-fact with-icon"><Icon name="plane" /><span><Fact id="location.airportWalkable" /></span></p>
       <p class="home-intro-more">Step off a flight and you are almost here. Rest in a quiet room, eat at either of the two restaurants, then go up to the rooftop pool: everything a short stopover or a longer stay needs is in one place.</p>
       <a class="explore-cta" href="#featured-rooms" data-smooth-scroll>
-        <span class="explore-cta-label">Explore the rooms</span>
+        <span class="explore-cta-label">Rooms</span>
         <span class="explore-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
       </a>
     </div>
@@ -59,13 +57,13 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
   <section class="container home-glance" aria-labelledby="glance-heading">
     <h2 id="glance-heading" class="kicker">At a glance</h2>
     <dl class="glance-list">
-      <div><dt>Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd></div>
-      <div><dt>Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd></div>
+      <div><dt><Icon name="clock-in" />Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd></div>
+      <div><dt><Icon name="clock-out" />Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd></div>
     </dl>
     <ul class="glance-notes" role="list">
-      <li><Fact id="aqua.poolHours" /></li>
-      <li><Fact id="aqua.poolIncluded" /></li>
-      <li>Restaurants: <Fact id="dine.openDays" /></li>
+      <li class="with-icon"><Icon name="waves" /><span><Fact id="aqua.poolHours" /></span></li>
+      <li class="with-icon"><Icon name="sparkle" /><span><Fact id="aqua.poolIncluded" /></span></li>
+      <li class="with-icon"><Icon name="cutlery" /><span>Restaurants: <Fact id="dine.openDays" /></span></li>
     </ul>
   </section>
 
@@ -86,15 +84,10 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       </a>
       <div class="feature-aside">
         <MediaFrame photo="business-class-04-bed-and-patterned-feature-wall" section="home" need="Room photograph" ratio="3 / 4" focus="60% 100%" sizes="(min-width: 1024px) 26vw, 50vw" class="feature-detail reveal" />
-        <p class="text-footnote text-muted"><Fact id="rooms.occupancy" /></p>
+        <p class="text-footnote text-muted with-icon"><Icon name="guests" /><span><Fact id="rooms.occupancy" /></span></p>
       </div>
     </div>
-    <ul class="feature-others" role="list">
-      {others.map((room, i) => (
-        <li><a class="onward room-index-link" href={`${base}rooms/#${room.key}`}><Fact id={room.name} plain /><span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></li>
-      ))}
-    </ul>
-    <p><a class="onward" href={`${base}rooms/`}>All three rooms and suites</a></p>
+    <p class="home-rooms-all"><a class="onward" href={`${base}rooms/`}>View all rooms</a></p>
   </section>
 
   <section class="section home-aqua" aria-labelledby="aqua-heading">
@@ -116,8 +109,8 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       </ul>
       <div class="home-aqua-notes">
         <p class="text-lead">The roof is where the day slows down: a swim in the afternoon, dinner under the canopy as the lights come on, or a celebration with friends and family.</p>
-        <p class="text-muted"><Fact id="aqua.poolAccess" /></p>
-        <p><a class="onward" href={`${base}aqua-lounge/`}>Discover Aqua Lounge</a></p>
+        <p class="text-muted with-icon"><Icon name="waves" /><span><Fact id="aqua.poolAccess" /></span></p>
+        <p><a class="onward" href={`${base}aqua-lounge/`}>Discover<span class="visually-hidden"> Aqua Lounge</span></a></p>
       </div>
     </div>
   </section>
@@ -135,22 +128,22 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
           <MediaFrame photo="simply-benares-14-plated-food-selection-on-counter" section="home" need="Photograph of Simply Benares food" ratio="4 / 5" sizes="(min-width: 1024px) 24vw, 50vw" class="dine-pair-detail reveal" />
         </div>
         <div class="dine-lead-text">
-          <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
+          <p class="eyebrow with-icon"><Icon name="cutlery" size={16} /><span><Fact id="dine.simplyBenares.cuisine" /></span></p>
           <h3 id="home-sb" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h3>
           <p class="text-muted"><Fact id="dine.openDays" /></p>
-          <p><a class="onward" href={`${base}dine/#simply-benares`}>The restaurant and its menu</a></p>
+          <p><a class="onward" href={`${base}dine/#simply-benares`}>View menu<span class="visually-hidden">: <Fact id="dine.simplyBenares.name" /></span></a></p>
         </div>
       </article>
       <article class="dine-second" aria-labelledby="home-satvik">
         <MediaFrame photo="satvik-bhoj-brand-banner" section="home" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 1024px) 34vw, 100vw" />
         <div>
-          <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
+          <p class="eyebrow with-icon"><Icon name="leaf" size={16} /><span><Fact id="dine.satvikBhoj.diet" /></span></p>
           <h3 id="home-satvik" class="text-title-2"><Fact id="dine.satvikBhoj.name" /></h3>
-          <p><a class="onward" href={`${base}dine/#satvik-bhoj`}>The restaurant and its menu</a></p>
+          <p><a class="onward" href={`${base}dine/#satvik-bhoj`}>View menu<span class="visually-hidden">: <Fact id="dine.satvikBhoj.name" /></span></a></p>
         </div>
       </article>
     </div>
-    <p><a class="onward" href={`${base}dine/`}>Menus, hours and how to reach us</a></p>
+    <p><a class="onward" href={`${base}dine/`}>All dining</a></p>
   </section>
 
   <!-- Explore Varanasi: licensed photographs of the real city (brief §6 imagery policy: full licence record per image,
@@ -163,9 +156,9 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         <p class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</p>
         <p class="text-muted">Take a boat out on the river at first light, walk the long line of ghats from one end to the other, or join the crowds at Dashashwamedh Ghat as the boats gather for the evening aarti.</p>
         <div class="explore-tz">
-          <h3 class="text-label">Travel Zone</h3>
+          <h3 class="text-label with-icon"><Icon name="compass" size={16} /><span>Travel Zone</span></h3>
           <p><Fact id="travelZone.relationship" /></p>
-          <p><a class="onward" href={`${base}about/#travel-zone`}>Travel Zone’s services</a></p>
+          <p><a class="onward" href={`${base}about/#travel-zone`}>Services<span class="visually-hidden"> of Travel Zone</span></a></p>
         </div>
       </div>
     </div>

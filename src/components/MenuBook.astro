@@ -71,7 +71,7 @@ const used = new Set(menu.categories.flatMap((c) => groupsOf(c).flatMap((g) => g
   <footer class="menu-footer">
     {menu.notes?.map((n) => <p class="menu-note" data-menu-note>{n}</p>)}
     {!fixture && <p class="menu-disclaimer" data-menu-disclaimer><Fact id="dine.menuDisclaimer" /></p>}
-    {menu.pdf && <p><a class="onward" href={menu.pdf}>Download the menu (PDF)</a></p>}
+    {menu.pdf && <p><a class="onward" href={menu.pdf}>Menu PDF</a></p>}
   </footer>
 </section>
 

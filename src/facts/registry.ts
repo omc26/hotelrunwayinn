@@ -62,8 +62,9 @@ export const facts = {
     note: 'One large map, loaded only after the visitor asks for it (no data sent before). Needs the verified address or Google Business Profile place.',
   },
   'location.mapsDirections': {
-    status: 'verify', label: 'Google Maps directions', value: { text: 'Get directions', href: 'https://maps.app.goo.gl/ChyxZyH474ueMqEE8' }, source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)',
-    note: 'Owner-provided short link. Open it on a device before launch and confirm it resolves to Hotel Runway Inn at 16 GHA, Babatpur, Varanasi 221006; then mark Confirmed.',
+    status: 'confirmed', label: 'Google Maps directions', value: { text: 'Get directions', href: 'https://www.google.com/maps/dir//CVV4%2BR6X+Hotel+Runway+Inn+Varanasi,+Lal+Bahadur+Shastri+International+Airport,+Varanasi,+16+GHA,+Babatpur,+Uttar+Pradesh+221006/@25.4445593,82.8552801,21z/data=!4m19!1m10!3m9!1s0x398fd5d72fd2041f:0xd0219c6c885ba808!2sHotel+Runway+Inn+Varanasi!5m2!4m1!1i2!8m2!3d25.4446549!4d82.8555197!16s%2Fg%2F11h6m7vfjf!4m7!1m0!1m5!1m1!1s0x398fd5d72fd2041f:0xd0219c6c885ba808!2m2!1d82.8555197!2d25.4446549?entry=ttu&g_ep=EgoyMDI2MTEzMC4wIKXMDSoASAFQAw%3D%3D' },
+    source: 'PROJECT_BRIEF.md §15 (owner, 2026-12-03: directions link supplied in the conversation)',
+    note: 'Owner-supplied Google Maps directions link to "Hotel Runway Inn Varanasi", 16 GHA, Babatpur, 221006 (25.4446549, 82.8555197). Replaces the earlier unverified short link maps.app.goo.gl/ChyxZy…, which is never published.',
   },
 
   // ---------- Rooms & Suites (brief §6; areas are approximate ranges only, never length × width) ----------

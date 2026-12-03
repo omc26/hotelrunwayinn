@@ -1,4 +1,4 @@
-// In-page links marked data-smooth-scroll (homepage "Explore the rooms"): glide to the target, then move focus to
+// In-page links marked data-smooth-scroll (homepage "Rooms"): glide to the target, then move focus to
 // its heading so keyboard and screen-reader users land in the same place they see. Instant under reduced motion.
 // Without JavaScript the link is an ordinary #fragment jump (scroll-padding keeps it clear of the header).
 document.querySelectorAll<HTMLAnchorElement>('a[data-smooth-scroll]').forEach((link) => {

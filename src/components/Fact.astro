@@ -7,6 +7,7 @@
 //   TBC       → staging: a visible [TBC: …] placeholder, excluded from search. Production: build error.
 // The data-fact-* attributes let scripts/check-release.mjs and the tests audit every built page.
 import { presentFact, type FactId, type FactLink } from '../facts';
+import BrandIcon from './BrandIcon.astro';
 
 interface Props {
   id: FactId;
@@ -19,8 +20,10 @@ interface Props {
   /** Open an external link in a new tab (rel="noopener noreferrer"), announced by `newTabLabel` for screen readers. */
   newTab?: boolean;
   newTabLabel?: string;
+  /** Show the linked service's single-colour mark before the text: `true` uses the link text, a string names the brand. */
+  brand?: boolean | string;
 }
-const { id, plain = false, class: className, linkClass, newTab = false, newTabLabel = '(opens in a new tab)' } = Astro.props;
+const { id, plain = false, class: className, linkClass, newTab = false, newTabLabel = '(opens in a new tab)', brand } = Astro.props;
 const shown = presentFact(id);
 const status = shown.kind === 'value' ? 'confirmed' : shown.kind === 'flagged' ? 'verify' : 'tbc';
 const value = shown.kind === 'placeholder' ? null : shown.value;
@@ -37,9 +40,9 @@ const Wrapper = isList ? 'div' : 'span';
       <ul role="list">{(value as readonly string[]).map((item) => <li>{item}</li>)}</ul>
     ) : link && !plain && status !== 'verify' ? (
       newTab && external ? (
-        <a href={link.href} class={linkClass} target="_blank" rel="noopener noreferrer">{link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
+        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} target="_blank" rel="noopener noreferrer">{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
       ) : (
-        <a href={link.href} class={linkClass} {...(external ? { rel: 'noopener' } : {})}>{link.text}</a>
+        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} {...(external ? { rel: 'noopener' } : {})}>{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{link.text}</a>
       )
     ) : link ? link.text : value}
     {status === 'verify' && <span class="fact-flag" data-pagefind-ignore>Verify<span class="visually-hidden">: to be checked before launch</span></span>}

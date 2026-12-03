@@ -6,6 +6,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Fact from '../components/Fact.astro';
+import Icon from '../components/Icon.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import ClickToLoadMap from '../components/ClickToLoadMap.astro';
 import { requireConfirmed } from '../facts';
 
@@ -29,7 +31,7 @@ const locality = requireConfirmed('hotel.locality');
         <h2 id="find-heading">Address and airport</h2>
       </div>
       <dl class="details">
-        <div><dt>Street address</dt><dd><Fact id="hotel.streetAddress" /></dd></div>
+        <div><dt><Icon name="pin" />Street address</dt><dd><Fact id="hotel.streetAddress" /></dd></div>
         <div><dt>Locality</dt><dd><Fact id="hotel.locality" /></dd></div>
         <div><dt>Directions</dt><dd><Fact id="location.mapsDirections" /></dd></div>
         <div><dt>Airport</dt><dd><Fact id="location.airportWalkable" /></dd></div>
@@ -44,12 +46,12 @@ const locality = requireConfirmed('hotel.locality');
         <h2 id="contact-heading">Call, message or write</h2>
       </div>
       <dl class="details">
-        <div><dt>Hotel mobile</dt><dd><Fact id="contact.mobile" /></dd></div>
-        <div><dt>WhatsApp</dt><dd><Fact id="contact.whatsapp" /></dd></div>
+        <div><dt><Icon name="phone" />Hotel mobile</dt><dd><Fact id="contact.mobile" /></dd></div>
+        <div><dt><BrandIcon brand="WhatsApp" class="ri-icon-brand" />WhatsApp</dt><dd><Fact id="contact.whatsapp" /></dd></div>
         <div><dt>Manager Operations</dt><dd><Fact id="contact.managerOperations" /></dd></div>
-        <div><dt>Landlines</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
-        <div><dt>General email</dt><dd><Fact id="contact.emailGeneral" /></dd></div>
-        <div><dt>Reservations email</dt><dd><Fact id="contact.emailReservations" /></dd></div>
+        <div><dt><Icon name="landline" />Landlines</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
+        <div><dt><Icon name="mail" />General email</dt><dd><Fact id="contact.emailGeneral" /></dd></div>
+        <div><dt><Icon name="calendar" />Reservations email</dt><dd><Fact id="contact.emailReservations" /></dd></div>
         <div><dt>Book a Stay</dt><dd><Fact id="booking.makeMyTrip" newTab /></dd><dd><Fact id="booking.bookingCom" newTab /></dd></div>
       </dl>
     </div>
@@ -64,9 +66,9 @@ const locality = requireConfirmed('hotel.locality');
       <div class="stack">
         <p class="notice"><Fact id="aqua.airportTransfer" /></p>
         <dl class="details">
-          <div><dt>Hotel mobile</dt><dd><Fact id="contact.mobile" /></dd></div>
+          <div><dt><Icon name="phone" />Hotel mobile</dt><dd><Fact id="contact.mobile" /></dd></div>
           <div><dt>Manager Operations</dt><dd><Fact id="contact.managerOperations" /></dd></div>
-          <div><dt>Landlines</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
+          <div><dt><Icon name="landline" />Landlines</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
         </dl>
       </div>
     </div>

@@ -474,4 +474,27 @@
   .reveal-ready .reveal-text:focus-within { opacity: 1; translate: 0 0; }
   /* Credit links: inline text, but a 24px target (WCAG 2.5.8). */
   .media-credit a { display: inline-block; padding-block: 4px; }
+
+  /* ---------- Symbols (owner, 2026-12-03: "use more symbols to make the ux more appealing") ----------
+     One line-icon set (src/components/Icon.astro): champagne gold, 1.5px stroke, set on the text's first line. */
+  .ri-icon { flex: none; fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .with-icon { display: flex; align-items: flex-start; gap: .6em; }
+  .with-icon > .ri-icon { margin-block-start: .1em; }
+  dt:has(> .ri-icon), dt:has(> .brand-icon) { display: flex; align-items: center; gap: .55em; }
+  dt > .ri-icon { width: 1.35em; height: 1.35em; }
+  .eyebrow.with-icon, .text-label.with-icon { align-items: center; }
+
+  /* Current page (owner, 2026-12-03): shown by a gold text fill, never an underline. Screen readers get the state
+     from aria-current="page". */
+  .site-footer a[aria-current="page"], .nav-links a[aria-current="page"], .menu-nav a[aria-current="true"] {
+    text-decoration: none; color: var(--color-accent);
+  }
+
+  /* Third-party marks (src/components/BrandIcon.astro): champagne gold, never the brands' own colours. */
+  .brand-icon { flex: none; fill: var(--color-accent); }
+  /* The initial is drawn by CSS, so it never becomes part of the link's text or accessible name. */
+  .brand-monogram { display: inline-grid; place-items: center; border: 1.25px solid var(--color-accent); border-radius: 50%; color: var(--color-accent); font-weight: var(--weight-bold); line-height: 1; }
+  .brand-monogram::before { content: attr(data-initial); }
+  a.has-brand { display: inline-flex; align-items: center; gap: .5em; }
+  dt > .brand-icon { width: 1.2em; height: 1.2em; }
 }

@@ -21,7 +21,7 @@ export const mainPages: PageEntry[] = [
   { key: 'rooms', route: 'rooms/', label: 'Rooms & Suites', preview: 'business-class-04-bed-and-patterned-feature-wall' },
   { key: 'dine', route: 'dine/', label: 'Dine', preview: 'simply-benares-18-shared-food-and-drinks-table' },
   { key: 'aqua-lounge', route: 'aqua-lounge/', label: 'Aqua Lounge', preview: 'aqua-lounge-12-swimming-pool-garden-edge-day' },
-  { key: 'gallery', route: 'gallery/', label: 'Gallery', preview: 'junior-family-suite-06-two-bed-room-window-and-seating' },
+  { key: 'gallery', route: 'gallery/', label: 'Gallery', preview: 'aqua-lounge-01-rooftop-dining-area-colourful-canopy-night' },
   { key: 'about', route: 'about/', label: 'About RI', preview: 'exterior-01-main-facade-daylight' },
   { key: 'location', route: 'location/', label: 'Location & Contact', preview: 'exterior-05-entrance-wayfinding-and-bench' },
 ];

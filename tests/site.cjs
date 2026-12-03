@@ -212,7 +212,7 @@ for (const f of pages) {
   const mIssues = [];
   if (!more || !footer.includes(more)) mIssues.push('no "More booking options" subsection in the footer');
   if (!/<h2 class="footer-heading"[^>]*>More booking options<\/h2>/.test(more)) mIssues.push('subsection heading');
-  const moreLinks = [...more.matchAll(/data-fact="([^"]+)"[^>]*><a href="([^"]+)" target="_blank" rel="noopener noreferrer">([^<]+)<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/g)].map((m) => [m[1], m[3]]);
+  const moreLinks = [...more.matchAll(/data-fact="([^"]+)"[^>]*><a href="([^"]+)"(?: class="[^"]*")? target="_blank" rel="noopener noreferrer">(?:<svg class="brand-icon"[\s\S]*?<\/svg>|<span class="brand-icon[^"]*"[^>]*><\/span>)?([^<]+)<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/g)].map((m) => [m[1], m[3]]);
   const wantMore = FX.moreBooking.flatMap(([, ls]) => ls.map(([id, name]) => [id, name]));
   if (JSON.stringify(moreLinks) !== JSON.stringify(wantMore)) mIssues.push(`links ${JSON.stringify(moreLinks)}`);
   for (const [label] of FX.moreBooking) if (!more.includes(`>${label}</h3>`)) mIssues.push(`group label "${label}"`);

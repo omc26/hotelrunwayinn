@@ -42,11 +42,17 @@ brief only when whole-project context is needed.
     Suite was removed by the owner (2026-12-02): its facts are `withdrawn` (audit record, never rendered). Never list it,
     count it, or describe it as sold out, unavailable or coming soon. Room areas, rates and the airport walking
     distance/time are not published (owner, 2026-12-03). Homepage featured room: Business Class only.
-  - **Google trust element:** a static "View us on Google" link to the owner-confirmed Business Profile (new tab). No rating,
-    review count, live data, API, widget, scraping or paid service (owner, 2026-12-03).
+  - **Google trust element:** the owner-stated rating (static fact `google.rating`, 4.1), five gold stars and the word
+    Google, linking to the owner-confirmed Business Profile (new tab). No review count, live data, API, widget, scraping
+    or paid service (owner, 2026-12-03, superseding the earlier no-rating rule).
   - **Launch state (owner, 2026-12-03):** no draft copy remains; legal pages removed until the lawyer's review; the domain
-    stays on GitHub Pages; Proposal 1 colours approved; map = click-to-load embed of the confirmed address. The only
-    production-gate blocker left is the unconfirmed directions link.
+    stays on GitHub Pages; Proposal 1 colours approved; map = automatic embed of the confirmed address; directions link
+    Confirmed (owner-supplied Google Maps URL). `npm run build:production` passes.
+  - **Later owner changes (2026-12-03):** Hindi/translation cancelled (no language indicator); hero = exterior-04 with
+    no overlaid name or scrim and the static Google rating mark (4.1 ★ Google; supersedes the "no rating" rule; no review
+    count, no live data); curtain loader/menu/scroll; inertial wheel scroll; scroll/hover/press reactions; one line-icon
+    set (`Icon.astro`) and single-colour third-party marks in gold (`BrandIcon.astro`, Simple Icons CC0; monogram where no
+    open mark exists); current page = gold text, no underline; short button labels.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs). Every booking link
     opens in a **new tab** with `noopener noreferrer` (owner, 2026-12-03; the earlier same-tab rule is superseded). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`); never add them anywhere else.

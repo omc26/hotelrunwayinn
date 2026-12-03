@@ -622,7 +622,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           && JSON.stringify(f.mail) === JSON.stringify([reg('contact.emailGeneral'), reg('contact.emailReservations')])
           && JSON.stringify(f.wa) === JSON.stringify([reg('contact.whatsapp')]) && !f.tel.includes(reg('contact.managerOperations'));
         check('7 Shared structure', 'footer contacts: main mobile, WhatsApp, both landlines, both emails, from the registry (no Manager Operations)', ok, JSON.stringify(f));
-        check('7 Shared structure', 'footer: booking links at #booking, legal links (none while removed), confirmed address, directions visibly flagged Verify, copyright from the registry', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.length === 0 && f.address === facts['hotel.streetAddress'].value && f.directions === 'verify' && f.copyright === `© ${new Date().getFullYear()} ${facts['legal.entityName'].value}`, JSON.stringify(f));
+        check('7 Shared structure', 'footer: booking links at #booking, legal links (none while removed), confirmed address, directions confirmed (owner-supplied link), copyright from the registry', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.length === 0 && f.address === facts['hotel.streetAddress'].value && f.directions === 'confirmed' && f.copyright === `© ${new Date().getFullYear()} ${facts['legal.entityName'].value}`, JSON.stringify(f));
         check('7 Shared structure', 'landmarks: one banner, one contentinfo, distinctly named navigation regions', f.landmarks.banner === 1 && f.landmarks.contentinfo === 1 && new Set(f.landmarks.navs).size === f.landmarks.navs.length && f.landmarks.navs.every(Boolean), JSON.stringify(f.landmarks));
         await c.close();
       }
@@ -691,10 +691,9 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         onward: document.querySelector('#featured-rooms > p > .onward')?.textContent.trim(),
         areas: /sq\.?\s*ft/i.test(document.body.textContent),
       }));
-      check('8 Pages', 'Homepage featured room: Business Class only (owner), the other two linked; "All three rooms and suites"; no room areas',
+      check('8 Pages', 'Homepage featured room: Business Class only (owner), then one "View all rooms" link (no per-room rows); no room areas',
         JSON.stringify(feat.names) === JSON.stringify(FX.featuredRooms) && JSON.stringify(feat.links) === '["#business-class"]'
-        && JSON.stringify(feat.others) === JSON.stringify([[FX.otherRooms[0], '#premium-economy'], [FX.otherRooms[1], '#junior-family-suite']])
-        && feat.onward === 'All three rooms and suites' && !feat.areas, JSON.stringify(feat));
+        && feat.others.length === 0 && feat.onward === 'View all rooms' && !feat.areas, JSON.stringify(feat));
       await p.goto(BASE + 'rooms/', { waitUntil: 'load' });
       const openBody = await p.$eval('.room-list details[open] .room-body', (b) => { const r = b.getBoundingClientRect(); return r.height > 100; });
       check('8 Pages', 'Rooms & Suites: the open room shows its details (accordion content visible after the transition)', openBody);
@@ -1003,9 +1002,9 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         else await cp.click('.explore-cta');
         await cp.waitForTimeout(name === 'reduced motion' ? 150 : 1200);
         const land = await cp.evaluate(() => { const h = document.querySelector('#rooms-heading'); const r = h.getBoundingClientRect(); return { focused: document.activeElement === h, top: Math.round(r.top), inView: r.top >= 0 && r.bottom <= innerHeight, hash: location.hash, header: document.querySelector('.site-header').getBoundingClientRect().bottom }; });
-        const ok = /link "Explore the rooms"/.test(name0) && land.focused && land.inView && land.top >= land.header - 1 && land.hash === '#featured-rooms'
+        const ok = /link "Rooms"/.test(name0) && land.focused && land.inView && land.top >= land.header - 1 && land.hash === '#featured-rooms'
           && (name !== 'mouse' || hoverShift === 'matrix(1, 0, 0, 1, 0, 3)');
-        check('8 Pages', `"Explore the rooms" [${name}]: reaches the featured rooms below the header, moves focus there${name === 'mouse' ? ', arrow nudges on hover' : ''}`, ok, JSON.stringify({ name0, hoverShift, ...land }));
+        check('8 Pages', `"Rooms" [${name}]: reaches the featured rooms below the header, moves focus there${name === 'mouse' ? ', arrow nudges on hover' : ''}`, ok, JSON.stringify({ name0, hoverShift, ...land }));
         await cc.close();
       }
     }

@@ -8,6 +8,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
+import Icon from '../components/Icon.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import { requireConfirmed } from '../facts';
 import MenuBook from '../components/MenuBook.astro';
 import { approvedMenu } from '../menus';
@@ -39,17 +41,17 @@ const menuSets = [
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.simplyBenares.hours" class="hours" />
         <p class="text-muted"><Fact id="dine.openDays" /></p>
-        {menuSets[0].menu && <p><a class="onward" href="#simply-benares-menu"><Fact id="dine.simplyBenares.name" plain /> menu</a></p>}
+        {menuSets[0].menu && <p><a class="onward" href="#simply-benares-menu">View menu<span class="visually-hidden">: <Fact id="dine.simplyBenares.name" plain /></span></a></p>}
         <h3 class="text-label">Call or message</h3>
         <ul class="plain-list" role="list">
-          <li>Call <Fact id="contact.mobile" /></li>
-          <li>WhatsApp <Fact id="contact.whatsapp" /></li>
+          <li class="with-icon"><Icon name="phone" /><span>Call <Fact id="contact.mobile" /></span></li>
+          <li class="with-icon"><BrandIcon brand="WhatsApp" /><span>WhatsApp <Fact id="contact.whatsapp" /></span></li>
         </ul>
         <h3 class="text-label">Zomato and Swiggy</h3>
         <p>On Zomato and Swiggy, <Fact id="dine.simplyBenares.name" /> is listed as “<Fact id="hotel.name" />”.</p>
         <ul class="plain-list platform-links" role="list">
-          <li><span class="platform">Zomato</span> <Fact id="dine.zomato" /></li>
-          <li><span class="platform">Swiggy</span> <Fact id="dine.swiggy" /></li>
+          <li class="with-icon"><BrandIcon brand="Zomato" size={30} /><span class="platform">Zomato</span> <Fact id="dine.zomato" /></li>
+          <li class="with-icon"><BrandIcon brand="Swiggy" /><span class="platform">Swiggy</span> <Fact id="dine.swiggy" /></li>
         </ul>
       </div>
     </div>
@@ -70,7 +72,7 @@ const menuSets = [
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.satvikBhoj.hours" class="hours" />
         <p class="text-muted"><Fact id="dine.openDays" /></p>
-        {menuSets[1].menu && <p><a class="onward" href="#satvik-bhoj-menu"><Fact id="dine.satvikBhoj.name" plain /> menu</a></p>}
+        {menuSets[1].menu && <p><a class="onward" href="#satvik-bhoj-menu">View menu<span class="visually-hidden">: <Fact id="dine.satvikBhoj.name" plain /></span></a></p>}
       </div>
     </div>
   </section>

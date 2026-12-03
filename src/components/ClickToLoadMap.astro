@@ -6,14 +6,17 @@
 // for the hotel's name and its Confirmed street address. Checked 2026-12-03: it resolves to "Hotel Runway Inn
 // Varanasi" at 25.4447, 82.8555 (Babatpur). No API key, no paid service.
 import { presentFact, requireConfirmed, type FactLink } from '../facts';
+import { facts } from '../facts/registry';
 
 interface Props {
   /** Test fixtures only: an explicit, harmless embed source instead of the registry value. */
   fixtureSrc?: string;
 }
 const { fixtureSrc } = Astro.props;
-const shown = presentFact('location.map');
-const link = shown.kind === 'placeholder' ? null : (shown.value as FactLink);
+// The owner's own embed link is used only once Confirmed; otherwise (TBC) the address embed is used and the TBC fact is
+// never looked up, so a production build does not depend on it.
+const mapFact = facts['location.map'] as { status: string; value?: unknown };
+const link = mapFact.status === 'confirmed' ? (presentFact('location.map').value as FactLink) : null;
 const placeQuery = `${requireConfirmed('hotel.name')}, ${requireConfirmed('hotel.streetAddress')}`;
 const addressEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${encodeURIComponent(placeQuery).replace(/%20/g, '+')}`;
 const src = fixtureSrc ?? link?.href ?? addressEmbed;
@@ -31,4 +34,4 @@ if (!fixtureSrc && !/^https:\/\/www\.google\.com\/maps\/embed\?/.test(src)) {
   <iframe src={src} title={`Map showing the location of ${requireConfirmed('hotel.name')}`} loading="lazy" tabindex="-1"
     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
-{profile && <p class="map-open"><a class="onward" href={profile} target="_blank" rel="noopener noreferrer">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
+{profile && <p class="map-open"><a class="onward" href={profile} target="_blank" rel="noopener noreferrer">Open map<span class="visually-hidden"> in Google Maps (opens in a new tab)</span></a></p>}
