@@ -40,8 +40,15 @@ const graded = (id: string) => {
   return d && 'derivedFrom' in d && d.derivedFrom === id && d.approval?.status === 'approved' ? d : null;
 };
 
+/** An approved AI super-resolution derivative, served where an image has no house-graded version (owner-finished
+ *  images are never regraded, e.g. the owner-edited hero). */
+const upscaled = (id: string) => {
+  const d = records.get(`${id}--upscale-esrgan`);
+  return d && 'derivedFrom' in d && d.derivedFrom === id && d.approval?.status === 'approved' ? d : null;
+};
+
 export async function getPhoto(id: string, section: Section): Promise<Photo> {
-  const record = graded(id) ?? records.get(id);
+  const record = graded(id) ?? upscaled(id) ?? records.get(id);
   if (!record) throw new Error(`Unknown photo "${id}": register it in src/assets/photos/manifest.json`);
   const refusal = usable(record, section);
   if (refusal) throw new Error(`Cannot use ${refusal}`);

@@ -486,13 +486,13 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       let page = await open(ctx, FX.overlayHeaderPages[0]);
       const top = await surface(page);
-      await page.mouse.wheel(0, 300);
-      await page.waitForTimeout(500);
+      await page.mouse.wheel(0, 400);
+      await page.waitForTimeout(1200); // the header eases into the bar over several frames
       const scrolled = await surface(page);
       await page.evaluate(() => scrollTo(0, 0));
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(1200);
       const back = await surface(page);
-      check('7 Shared structure', 'overlay header: transparent at the top of the hero, a charcoal liquid-glass bar after scrolling, transparent again at the top', top.opacity === '0' && scrolled.glass === '1' && /^rgba\(43, 42, 40, 0\.55\)$/.test(scrolled.bg) && /blur/.test(scrolled.blur) && back.opacity === '0', JSON.stringify({ top, scrolled, back }));
+      check('7 Shared structure', 'overlay header: transparent at the top of the hero, a charcoal liquid-glass bar after scrolling, transparent again at the top', top.opacity === '0' && +scrolled.glass >= 0.999 && /^rgba\(43, 42, 40, 0\.55\)$/.test(scrolled.bg) && /blur/.test(scrolled.blur) && +back.opacity <= 0.001, JSON.stringify({ top, scrolled, back }));
       const solid = [];
       for (const r of FX.mainPages.filter((x) => !FX.overlayHeaderPages.includes(x))) {
         await page.goto(BASE + r, { waitUntil: 'load' });
@@ -748,12 +748,13 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await l.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, 900)); r.continue(); });
       const q = await l.newPage();
       await q.goto(BASE, { waitUntil: 'domcontentloaded' });
-      // Owner redesign 2026-12-03: the curtain opening is compositor-only (transform): the veil lifts and the photograph
-      // beneath settles from scale 1.12 to 1.
-      const during = await q.$eval('.hero-media img', (e) => getComputedStyle(e).transform);
+      // Owner, 2026-12-03: the opening blooms: the veil lifts on the building alone (the owner's cutout) on charcoal, then
+      // the full photograph fades in around it and the cutout fades away. Opacity and transform only.
+      const during = await q.evaluate(() => ({ photo: getComputedStyle(document.querySelector('.hero-media')).opacity, cutout: getComputedStyle(document.querySelector('.hero-cutout')).opacity }));
       await q.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 8000 });
-      const after = await q.$eval('.hero-media img', (e) => ({ transform: getComputedStyle(e).transform, clip: getComputedStyle(e.closest('.hero-media')).clipPath, anims: e.getAnimations().length }));
-      check('8 Pages', 'homepage opening: the curtain lifts and the photograph settles from 1.12 (first visit; transform only)', /^matrix\(1\.12, 0, 0, 1\.12/.test(during) && after.transform === 'none' && after.clip === 'none' && after.anims === 0, `${during} → ${JSON.stringify(after)}`);
+      await q.waitForTimeout(3500);
+      const after = await q.evaluate(() => ({ photo: getComputedStyle(document.querySelector('.hero-media')).opacity, cutout: getComputedStyle(document.querySelector('.hero-cutout')).opacity, clip: getComputedStyle(document.querySelector('.hero-media')).clipPath, anims: document.querySelector('.hero-cutout').getAnimations().length + document.querySelector('.hero-media').getAnimations().length }));
+      check('8 Pages', 'homepage opening: the building (cutout) first, then the full photograph blooms in around it; ends on the photograph alone (first visit)', during.photo === '0' && during.cutout === '1' && after.photo === '1' && after.cutout === '0' && after.clip === 'none' && after.anims === 0, `${JSON.stringify(during)} → ${JSON.stringify(after)}`);
       await l.close();
       const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
       const r = await rm.newPage();

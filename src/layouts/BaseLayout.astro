@@ -137,6 +137,7 @@ const structured = path === '' && lang === 'en'
           sessionStorage.removeItem('ri-curtain');
           if (curtainAt > 0 && Date.now() - curtainAt < 6000 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
             d.classList.add('curtain-in');
+            try { history.scrollRestoration = 'manual'; } catch (e) {} // a curtained page always opens at the top
             setTimeout(function () { d.classList.remove('curtain-in'); }, 2500);
             return; // the curtain is the opening for this page: no loader
           }

@@ -1,12 +1,34 @@
 ---
-// Opening of a page without full-bleed imagery: an eyebrow, the page's single h1 and an optional lead (slot).
-interface Props { eyebrow?: string; title: string; id?: string }
-const { eyebrow: label, title, id } = Astro.props;
+// Page opening. With a photograph (owner, 2026-12-03: "make the other pages viewport height and width responsive;
+// the content does not look good when landing on a page"): a full-screen cover like the homepage hero. The
+// owner-approved photograph fills the viewport (svh, so phone browser bars never crop it) and the eyebrow, the page's
+// single h1 and the lead sit at its foot, with a soft shadow close around the text and no scrim. Without a photograph:
+// the plain typographic opening (eyebrow, h1, optional lead).
+import { Picture } from 'astro:assets';
+import { getPhoto, type Section } from '../photos';
+
+interface Props { eyebrow?: string; title: string; id?: string; photo?: string; section?: Section; focus?: string }
+const { eyebrow: label, title, id, photo, section = 'home', focus } = Astro.props;
 // An eyebrow that only repeats the title adds noise (Dine, Gallery, About RI, Location & Contact): omit it.
 const eyebrow = label && label.trim().toLowerCase() !== title.trim().toLowerCase() ? label : undefined;
+const shot = photo ? await getPhoto(photo, section) : null;
 ---
-<header class="page-intro container" id={id}>
-  {eyebrow && <p class="kicker eyebrow"><span class="kicker-index" aria-hidden="true"></span>{eyebrow}</p>}
-  <h1 class="text-display">{title}</h1>
-  {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
-</header>
+{shot ? (
+  <header class="page-intro page-cover" id={id} style={focus ? `--cover-focus: ${focus}` : undefined}>
+    <div class="page-cover-media">
+      <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2400]} sizes="100vw"
+        loading="eager" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="page-cover-copy container">
+      {eyebrow && <p class="kicker eyebrow"><span class="kicker-index" aria-hidden="true"></span>{eyebrow}</p>}
+      <h1 class="text-display">{title}</h1>
+      {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
+    </div>
+  </header>
+) : (
+  <header class="page-intro container" id={id}>
+    {eyebrow && <p class="kicker eyebrow"><span class="kicker-index" aria-hidden="true"></span>{eyebrow}</p>}
+    <h1 class="text-display">{title}</h1>
+    {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
+  </header>
+)}

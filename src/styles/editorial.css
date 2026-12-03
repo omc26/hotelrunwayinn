@@ -524,6 +524,7 @@
      the top): translucent charcoal, a strong backdrop blur, a hairline edge and a top sheen. Scrolling back up opens it
      out again. Without the script (--hp unset = 0) it stays in its original form. Square corners throughout. */
   .site-header {
+    will-change: top, left, right, height;
     top: calc(var(--hp) * 12px);
     left: calc(var(--hp) * (100vw - var(--pill-w)) / 2);
     right: calc(var(--hp) * (100vw - var(--pill-w)) / 2);
@@ -561,7 +562,7 @@
      the building's name, entrance and the Aqua Lounge sign in view, and the scroll-linked settle starts closer to 1 so
      less of the photograph is cropped away. ---------- */
   @media (max-aspect-ratio: 4 / 5) {
-    .hero-media img { object-position: 18% 50%; }
+    .hero-media img, .hero-cutout img { object-position: 18% 50%; }
   }
 
   /* ---------- Page curtain (owner, 2026-12-03; src/scripts/page-curtain.ts): down on leaving, up on arriving ----------
@@ -574,7 +575,8 @@
     background: var(--color-brand); will-change: transform;
   }
   .page-curtain:popover-open { transform: translateY(-100%); }
-  .curtain-in .page-curtain { transform: translateY(0); }
+  /* Arriving, the curtain covers everything, the header included, until it lifts (owner, 2026-12-03). */
+  .curtain-in .page-curtain { transform: translateY(0); z-index: 2147483000; }
   .page-curtain::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--color-accent); opacity: .7; }
   .page-curtain::backdrop { background: transparent; }
   .curtain-in .hero-media img { transform: scale(1.1); }
@@ -591,34 +593,50 @@
     .explore-cta-icon, .lightbox-close, .lightbox-prev, .lightbox-next, .video-toggle, .nav-close, .header-actions .menu-button, .hero-book-link { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
 
-  /* ---------- Hero: editorial frame and scroll cue (owner, 2026-12-03: full creative freedom to stylise the hero) ----------
-     A one-pixel champagne frame, inset from the edges and starting below the header, echoes the gold border of the RI
-     logo and turns the photograph into a framed plate. The rating sits in its lower-left corner; a small "Scroll"
-     cue with a gold line sits in the lower right. Scroll-linked: as the page moves, the frame draws in tighter and
-     fades, and the cue's line fills, so the hero answers the reader's first scroll. No scrim, nothing over the photo
-     but these hairlines. */
-  .hero-frame {
-    position: absolute; z-index: 1; pointer-events: none;
-    inset: calc(var(--header-h) + var(--frame) * .25) var(--frame) var(--frame) var(--frame);
-    border: var(--line-width) solid var(--color-accent); opacity: .75;
+
+  /* Hero bloom layers (src/scripts/hero-bloom.ts): the cutout sits exactly over the photograph (same framing) and is
+     only visible during the opening; it is never interactive. */
+  .hero-cutout { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; }
+  .hero-cutout picture, .hero-cutout img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-cutout img { object-fit: cover; object-position: var(--hero-focus, 50% 50%); }
+  .js-loading:not(.rm) .hero:has(.hero-cutout) .hero-media, .curtain-in .hero:has(.hero-cutout) .hero-media { opacity: 0; }
+  .js-loading:not(.rm) .hero-cutout, .curtain-in .hero-cutout { opacity: 1; }
+  .js-loading:not(.rm) .hero:has(.hero-cutout) .hero-media img, .curtain-in .hero:has(.hero-cutout) .hero-media img { transform: none; }
+
+  /* ---------- Page covers (owner, 2026-12-03): every page opens on a full-screen photograph ----------
+     The photograph fills the viewport (svh); the page's title block sits at its foot with a soft shadow close around
+     the letters (no scrim, as on the homepage). The transparent header sits over it and forms into the bar on scroll. */
+  .page-intro.page-cover {
+    position: relative; display: grid; align-items: end; max-width: none; margin: 0; padding: 0; border: 0;
+    height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; grid-template-columns: 1fr;
   }
-  .hero-copy { left: calc(var(--frame) + clamp(14px, 2vw, 28px)); bottom: calc(var(--frame) + clamp(12px, 1.6vw, 24px)); }
-  .hero-scroll {
-    position: absolute; z-index: 1; right: calc(var(--frame) + clamp(14px, 2vw, 28px)); bottom: calc(var(--frame) + clamp(12px, 1.6vw, 24px));
-    display: flex; align-items: center; gap: .75rem; color: var(--color-text);
-    font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); text-transform: uppercase; font-weight: var(--weight-medium);
-    text-shadow: 0 0 1px var(--color-text-halo), 0 1px 3px var(--color-text-halo), 0 0 14px var(--color-text-halo);
+  .page-cover-media { position: absolute; inset: 0; }
+  .page-cover-media picture, .page-cover-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .page-cover-media img { object-fit: cover; object-position: var(--cover-focus, 50% 50%); }
+  .page-cover-copy {
+    position: relative; z-index: 1; width: 100%; padding-block: 0 clamp(2.5rem, 1.5rem + 5vh, 5rem);
+    display: grid; gap: var(--space-s); align-items: end; color: var(--color-text);
+    text-shadow: 0 0 1px var(--color-text-halo), 0 1px 3px var(--color-text-halo), 0 0 18px var(--color-text-halo);
   }
-  .hero-scroll-line { position: relative; width: 4rem; height: 1px; background: var(--color-line-strong); overflow: hidden; }
-  .hero-scroll-line::after { content: ''; position: absolute; inset: 0; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(.18); }
-  @media (max-width: 639px) { .hero-scroll { display: none; } }
+  .page-cover-copy .page-intro-lead { color: var(--color-text); max-width: 36rem; font-size: var(--text-lead-size); line-height: var(--text-lead-leading); }
+  .page-cover-copy .kicker { margin: 0; }
+  @media (min-width: 900px) {
+    .page-cover-copy { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: var(--space-xl); }
+    .page-cover-copy .kicker { grid-column: 1 / -1; }
+    .page-cover-copy .page-intro-lead { padding-block-end: .7rem; }
+  }
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .hero-frame { animation: frame-close linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-      .hero-scroll-line::after { animation: cue-fill linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-      .hero-scroll { animation: hero-recede linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+      .page-cover-media img { animation: cover-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+      .page-cover-copy { animation: hero-recede linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     }
   }
-  @keyframes frame-close { to { inset: calc(var(--header-h) + var(--frame) * 1.5) calc(var(--frame) * 2.5) calc(var(--frame) * 2.5) calc(var(--frame) * 2.5); opacity: 0; } }
-  @keyframes cue-fill { to { transform: scaleX(1); } }
+  @keyframes cover-drift { from { scale: 1; } to { scale: 1.08; translate: 0 6%; } }
+
+  /* Transparent header over a photograph (owner, 2026-12-03): a soft shadow lifts the logo, Book now and the menu
+     button off the image; it fades as the header forms into the glass bar, which needs none. */
+  .site-header .site-logo img, .header-actions .book-button, .header-actions .menu-button { transition: box-shadow 450ms var(--ease-out); }
+  .header-live .site-header[data-header="overlay"]:not(.is-pill) :is(.site-logo img, .book-button, .menu-button) {
+    box-shadow: 0 2px 6px var(--color-text-halo), 0 8px 28px var(--color-text-halo);
+  }
 }

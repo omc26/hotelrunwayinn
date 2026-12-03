@@ -150,7 +150,7 @@
   --hp: 0;
   --pill-w: min(640px, 100vw - 2 * var(--gutter));
   --header-pill-h: 76px;
-  --frame: clamp(14px, 2.4vw, 36px); /* hero frame inset (owner, 2026-12-03) */
+  --cover-focus: 50% 50%; /* page-cover photograph framing, set per page by PageIntro.astro */
   --mark: none;       /* a third-party mark's mask image, set per element by BrandIcon.astro */
   --target-min: 44px;        /* minimum touch target (brief §10) */
 

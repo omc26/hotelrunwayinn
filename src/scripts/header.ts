@@ -1,30 +1,46 @@
-// Header (owner, 2026-12-03: a rounded, floating header like the reference; "when I scroll down it should get smaller
-// into its form and when I come back at the hero image it gets transparent and back to its original place, actively
-// reacting to my scroll").
-// One number drives it: --hp, the header's scroll progress, 0 at the top of the page and 1 after PILL_AT pixels,
-// written once per frame while scrolling. The CSS (editorial.css, "Floating header") maps it continuously to the
-// header's inset, height, corner radius, surface opacity and logo size, so the header shrinks into a centred pill
-// as the page scrolls down and opens back out, transparent over the hero, as it scrolls up. Nothing is timed.
-// - Reduced motion: no in-between states; the header is either open (top) or the pill.
+// Header (owner, 2026-12-03: a floating header that "gets smaller into its form" as the page scrolls and opens back out,
+// transparent, at the top, "actively reacting to my scroll", and smooth: "use more frames").
+// One number drives it: --hp, 0 at the top of the page and 1 after PILL_AT pixels. Rather than jumping to the value a
+// scroll step implies (a mouse wheel moves 100px at a time), --hp is eased towards it every animation frame with a
+// frame-rate-independent exponential glide, and mapped through a smoothstep curve, so the bar forms and opens as one
+// continuous motion at the display's full frame rate whatever the input. The CSS (editorial.css, "Floating header")
+// maps it to the inset, height, surface and logo size.
+// - Reduced motion: no in-between states; the header is either open (top) or the bar.
 // - .is-scrolled (past the first few pixels) is kept for styles and tests that need a simple state.
-// - .header-ready marks that the first state is known (set before first paint by the inline bootstrap's
-//   .header-live, so loading never animates the header).
 const header = document.querySelector<HTMLElement>('.site-header');
 if (header) {
-  const PILL_AT = 220;
+  const PILL_AT = 260;
+  const TAU = 90; // ms: how quickly the header catches up with the scroll (small enough to feel attached to it)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let queued = false;
-  const update = () => {
-    queued = false;
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  let shown = -1;
+  let raf = 0;
+  let last = 0;
+  const target = () => {
     const y = Math.max(0, scrollY);
-    const p = reduce.matches ? (y > 8 ? 1 : 0) : Math.min(1, y / PILL_AT);
-    header.style.setProperty('--hp', p.toFixed(4));
-    header.classList.toggle('is-scrolled', y > 8);
-    header.classList.toggle('is-pill', p >= 1);
+    return reduce.matches ? (y > 8 ? 1 : 0) : smooth(Math.min(1, y / PILL_AT));
   };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener('resize', update, { passive: true });
-  update();
+  const paint = (p: number) => {
+    header.style.setProperty('--hp', p.toFixed(4));
+    header.classList.toggle('is-pill', p >= 0.999);
+  };
+  const frame = (now: number) => {
+    const goal = target();
+    const dt = Math.min(64, now - (last || now - 16));
+    last = now;
+    shown = shown < 0 || reduce.matches ? goal : shown + (goal - shown) * (1 - Math.exp(-dt / TAU));
+    if (Math.abs(goal - shown) < 0.001) shown = goal;
+    paint(shown);
+    raf = shown === goal ? 0 : requestAnimationFrame(frame);
+    if (!raf) last = 0;
+  };
+  const kick = () => {
+    header.classList.toggle('is-scrolled', scrollY > 8);
+    if (!raf) raf = requestAnimationFrame(frame);
+  };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick, { passive: true });
+  shown = target(); paint(shown); header.classList.toggle('is-scrolled', scrollY > 8);
   requestAnimationFrame(() => header.classList.add('header-ready'));
 }
 export {};

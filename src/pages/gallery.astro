@@ -17,8 +17,8 @@ const locality = requireConfirmed('hotel.locality');
 const ratios = ['4 / 5', '3 / 2', '1 / 1', '4 / 3', '2 / 3', '3 / 2'];
 const photos = await Promise.all(galleryPhotos.map((id) => getPhoto(id, 'gallery')));
 ---
-<BaseLayout lang="en" path="gallery/" title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
-  <PageIntro eyebrow="Gallery" title="Gallery">
+<BaseLayout lang="en" path="gallery/" overlayHeader title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
+  <PageIntro eyebrow="Gallery" title="Gallery" photo="aqua-lounge-01-rooftop-dining-area-colourful-canopy-night" section="gallery">
     <p>The hotel, its rooms, its restaurants and Aqua Lounge, in photographs.</p>
   </PageIntro>
 

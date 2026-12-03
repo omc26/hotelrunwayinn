@@ -8,6 +8,8 @@
 // - Never under reduced motion (navigation is then instant). Never blocks: pointer-events none; any input lifts it;
 //   a failsafe lifts it after 2.5s. Back/forward restores pages uncovered.
 // - Ignored: new-tab and modified clicks, downloads, external links, mail/phone, same-page #anchors.
+import { bloom } from './hero-bloom';
+
 const root = document.documentElement;
 const curtain = document.querySelector<HTMLElement>('.page-curtain');
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,12 +21,13 @@ function lift() {
   const finish = () => { root.classList.remove('curtain-in'); curtain.style.transform = ''; };
   try {
     const a = curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1100, easing: EASE, fill: 'forwards' });
-    document.querySelector<HTMLElement>('.hero-media img')?.animate([{ transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 1700, easing: SETTLE });
+    if (!bloom(250).length) document.querySelector<HTMLElement>('.hero-media img')?.animate([{ transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 1700, easing: SETTLE });
     a.finished.then(() => { finish(); a.cancel(); }, finish);
   } catch { finish(); }
 }
 
 if (root.classList.contains('curtain-in')) {
+  scrollTo(0, 0);
   const img = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]');
   const ready = img && !img.complete ? img.decode().catch(() => undefined) : Promise.resolve();
   // A short, fixed hold so the arrival always reads as one deliberate motion, never a flicker.
@@ -39,7 +42,9 @@ document.addEventListener('click', (e) => {
   if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
-  if (url.pathname === location.pathname && url.search === location.search) return; // same page
+  // Same page: in-page #anchors scroll as usual; a plain link to the page itself (the logo on the homepage) plays the
+  // curtain and reopens the page from the top (owner, 2026-12-03).
+  if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
   e.preventDefault();
   leaving = true;
   try { sessionStorage.setItem('ri-curtain', String(Date.now())); } catch { /* storage may be unavailable */ }

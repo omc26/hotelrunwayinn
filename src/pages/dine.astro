@@ -24,8 +24,8 @@ const menuSets = [
   { id: 'satvik-bhoj' as const, name: satvik, menu: approvedMenu('satvik-bhoj') },
 ];
 ---
-<BaseLayout lang="en" path="dine/" title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
-  <PageIntro eyebrow="Dine" title="Dine">
+<BaseLayout lang="en" path="dine/" overlayHeader title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
+  <PageIntro eyebrow="Dine" title="Dine" photo="simply-benares-18-shared-food-and-drinks-table" section="dine">
     <p>Two restaurants at the hotel: <Fact id="dine.simplyBenares.name" /> and <Fact id="dine.satvikBhoj.name" />.</p>
   </PageIntro>
 

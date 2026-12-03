@@ -27,11 +27,7 @@ const spacesFact = presentFact('aqua.spaces');
 const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
 <BaseLayout lang="en" path="aqua-lounge/" overlayHeader={opening !== null} title={`Aqua Lounge · ${name}`} description={`Aqua Lounge at ${name}, ${locality}: rooftop, swimming pool, dining, and parties and celebrations.`}>
-  <div class:list={['page-opening', opening && 'is-under-header']}>
-    <MediaFrame photo={opening} section="aqua-lounge" need="Full-bleed photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed" priority />
-  </div>
-
-  <PageIntro eyebrow="Rooftop" title="Aqua Lounge">
+  <PageIntro eyebrow="Rooftop" title="Aqua Lounge" photo={opening ?? undefined} section="aqua-lounge">
     <p>The rooftop, the swimming pool, dining, and parties and celebrations: one place to unwind or to gather.</p>
   </PageIntro>
 

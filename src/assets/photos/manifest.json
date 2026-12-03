@@ -1696,6 +1696,40 @@
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
       }
+    },
+    {
+      "id": "exterior-12-owner-edited-facade-blue-sky",
+      "file": "originals/exterior-12-owner-edited-facade-blue-sky.webp",
+      "sha256": "d3260a78dfa4a886e548a944914e919c1475b7758698b98f2e2197b9a8f9f32a",
+      "source": "Owner (supplied in the conversation, 2026-12-03)",
+      "sourceRef": "Owner-edited hero image, blue sky. Owner-supplied edited version of exterior-04 (sky and colours edited by the owner). Differences from the original photograph noted for the owner: the 'Food Lounge' sign reads 'Pool Lounge' and the canopy plaques differ (jalsa/3M/ice/fika).",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: the Hotel Runway Inn façade with the Aqua Lounge signage under a blue sky (owner-edited)",
+      "alt": {
+        "en": "The Hotel Runway Inn building with its Aqua Lounge rooftop signage under a blue sky."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (conversation 2026-12-03: \"use this as hero image; I have uploaded both with and without background\")",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-13-owner-edited-facade-cutout",
+      "file": "originals/exterior-13-owner-edited-facade-cutout.webp",
+      "sha256": "c515fa013cc680ec3b81e05a19029946188fb51c7488b82f7ded628b86bd3f17",
+      "source": "Owner (supplied in the conversation, 2026-12-03)",
+      "sourceRef": "Owner-edited hero image, background removed (transparent). Owner-supplied edited version of exterior-04 (sky and colours edited by the owner). Differences from the original photograph noted for the owner: the 'Food Lounge' sign reads 'Pool Lounge' and the canopy plaques differ (jalsa/3M/ice/fika).",
+      "receivedOn": "2026-12-03",
+      "subject": "exterior: the Hotel Runway Inn façade cut out from its background (owner-edited)",
+      "alt": {
+        "en": "The Hotel Runway Inn building with its Aqua Lounge rooftop signage."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (conversation 2026-12-03: \"use this as hero image; I have uploaded both with and without background\")",
+        "date": "2026-12-03"
+      }
     }
   ],
   "derivatives": [
@@ -4214,6 +4248,28 @@
       "approval": {
         "status": "approved",
         "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-12-owner-edited-facade-blue-sky--upscale-esrgan",
+      "file": "derivatives/exterior-12-owner-edited-facade-blue-sky--upscale-esrgan.webp",
+      "sha256": "053878746acd5f2b4fbc264a68e4a58bf533868a0a177c47064aa536a3b92520",
+      "derivedFrom": "exterior-12-owner-edited-facade-blue-sky",
+      "edits": [
+        "upscaling"
+      ],
+      "aiAssisted": true,
+      "editedBy": "Claude: ESRGAN-thick 2x super-resolution (UpscalerJS, TensorFlow.js node), whole image, no local edits",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Hero (owner, 2026-12-03). 1535x1024 owner-edited image upscaled 2x to 3070x2048 for large and high-density screens. No grade applied.",
+      "alt": {
+        "en": "The Hotel Runway Inn building with its Aqua Lounge rooftop signage under a blue sky."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: hero image; earlier instruction to upscale the hero)",
         "date": "2026-12-03"
       }
     }

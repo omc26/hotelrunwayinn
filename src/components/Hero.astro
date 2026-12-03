@@ -19,10 +19,13 @@ interface Props {
   video?: string;
   /** CSS object-position keeping the subject in view when the photograph is cropped (e.g. on phones). */
   focus?: string;
+  /** Owner-supplied cutout of the same scene (transparent background), used for the opening bloom only. */
+  cutout?: string;
   /** Keep the page heading for assistive technology and search, but show no text over the photograph. */
   hideHeading?: boolean;
 }
-const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false } = Astro.props;
+const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false, cutout } = Astro.props;
+const cut = cutout ? await getPhoto(cutout, 'home') : null;
 if (!photo && !fixture) throw new Error('Hero needs an owner-approved photo id');
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -54,16 +57,15 @@ const alt = shot ? shot.alt : '';
     </button>
     </>)}
   </div>
+  {cut && (
+    <div class="hero-cutout" aria-hidden="true">
+      <Picture src={cut.image} alt="" formats={['avif', 'webp']} widths={[640, 960, 1280, 1535]} sizes="100vw" loading="eager" decoding="async" />
+    </div>
+  )}
   <div class="hero-copy">
     <h1 class:list={[{ 'visually-hidden': hideHeading }]}>{heading}</h1>
     {lede && <p>{lede}</p>}
     <slot />
   </div>
   {Astro.slots.has('aside') && <div class="hero-aside"><slot name="aside" /></div>}
-  {/* Editorial frame (owner, 2026-12-03: "stylize the hero"): a fine champagne frame inset around the photograph,
-      echoing the gold border of the RI logo, and a scroll cue in its lower right corner. Decorative only. */}
-  {!fixture && (<>
-    <span class="hero-frame" aria-hidden="true"></span>
-    <span class="hero-scroll" aria-hidden="true"><span class="hero-scroll-label">Scroll</span><span class="hero-scroll-line"></span></span>
-  </>)}
 </section>

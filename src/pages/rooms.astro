@@ -30,8 +30,8 @@ const roomPhotos = await Promise.all(rooms.map(async (r) => Promise.all(r.more.m
   const p = await getPhoto(id, 'rooms'); return { image: p.image, alt: p.alt };
 }))));
 ---
-<BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: three room categories for up to three guests, booked through MakeMyTrip and Booking.com.`}>
-  <PageIntro eyebrow="Stay" title="Rooms & Suites">
+<BaseLayout lang="en" path="rooms/" overlayHeader title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: three room categories for up to three guests, booked through MakeMyTrip and Booking.com.`}>
+  <PageIntro eyebrow="Stay" title="Rooms & Suites" photo="business-class-04-bed-and-patterned-feature-wall" section="rooms">
     <p>Three room categories. Open one to see its occupancy, beds and amenities.</p>
   </PageIntro>
 
