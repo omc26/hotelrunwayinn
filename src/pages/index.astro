@@ -56,6 +56,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
   <!-- At a glance: the practical facts guests ask first, straight from the registry. -->
   <section class="container home-glance" aria-labelledby="glance-heading">
     <h2 id="glance-heading" class="kicker">At a glance</h2>
+    <div class="glance-grid">
     <dl class="glance-list">
       <div><dt><Icon name="clock-in" />Check-in</dt><dd><Fact id="hotel.checkInTime" /></dd></div>
       <div><dt><Icon name="clock-out" />Check-out</dt><dd><Fact id="hotel.checkOutTime" /></dd></div>
@@ -65,6 +66,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       <li class="with-icon"><Icon name="sparkle" /><span><Fact id="aqua.poolIncluded" /></span></li>
       <li class="with-icon"><Icon name="cutlery" /><span>Restaurants: <Fact id="dine.openDays" /></span></li>
     </ul>
+    </div>
   </section>
 
   <section class="section container home-rooms" id="featured-rooms" aria-labelledby="rooms-heading">

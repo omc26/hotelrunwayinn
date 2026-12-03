@@ -51,14 +51,20 @@ if (dialog && opener) {
   // Contextual preview: follows keyboard focus, and hover on mouse/trackpad only (brief §5). Touch never
   // depends on it: tapping a link simply navigates.
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  // No photograph until a page name is hovered or focused (owner, 2026-12-03); it clears again when the pointer
+  // leaves the list or focus leaves the links, and whenever the menu closes.
   const activate = (key: string | undefined) => {
-    if (!key || !previews.some((p) => p.dataset.key === key)) return;
-    previews.forEach((p) => p.toggleAttribute('data-active', p.dataset.key === key));
+    if (key && !previews.some((p) => p.dataset.key === key)) return;
+    previews.forEach((p) => p.toggleAttribute('data-active', !!key && p.dataset.key === key));
   };
+  const list = dialog.querySelector<HTMLElement>('.nav-links');
   dialog.querySelectorAll<HTMLAnchorElement>('.nav-links a').forEach((a) => {
     a.addEventListener('focus', () => activate(a.dataset.key));
+    a.addEventListener('blur', () => requestAnimationFrame(() => { if (!list?.contains(document.activeElement)) activate(undefined); }));
     a.addEventListener('pointerenter', (e) => { if (finePointer.matches && e.pointerType !== 'touch') activate(a.dataset.key); });
   });
+  list?.addEventListener('pointerleave', () => { if (!list.contains(document.activeElement)) activate(undefined); });
+  dialog.addEventListener('close', () => activate(undefined));
 }
 
 // Popovers (Book a Stay; Phase 2 language menu): the native popover handles open/close, light dismiss and

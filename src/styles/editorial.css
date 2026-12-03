@@ -255,7 +255,7 @@
     display: flex; align-items: baseline; gap: var(--space-s); padding: .55rem 0; font-weight: var(--weight-nav);
     transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
   }
-  .nav-links a::before { content: counter(nav, decimal-leading-zero); font-size: var(--text-kicker-size); letter-spacing: .08em; color: var(--color-accent); min-width: 2ch; transform: translateY(-.2em); }
+  /* No numbers beside the page names (owner, 2026-12-03). */
   .nav-links a[aria-current="page"] { text-decoration: none; color: var(--color-accent); }
   /* Fine pointers: the other links recede so the one pointed at leads, and it shifts slightly toward its preview. */
   @media (hover: hover) and (pointer: fine) {
@@ -474,14 +474,20 @@
   /* ---------- Homepage written content (owner, 2026-12-03: "add more written content") ---------- */
   .home-intro-more { color: var(--color-text-muted); }
   .home-section-lead { max-width: 40rem; margin-block-start: var(--space-s); font-size: var(--text-lead-size); line-height: var(--text-lead-leading); color: var(--color-text-muted); }
+  /* At a glance (owner, 2026-12-03: aligned on large screens): one band between two hairlines. Phones: the two times
+     side by side, the three notes beneath. Large screens: check-in | check-out | the notes, three equal columns. */
   .home-glance { padding-block: 0 var(--space-xl); }
-  .glance-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: var(--space-s) 0 0; border-top: var(--line-width) solid var(--color-line); }
-  .glance-list > div { padding: var(--space-s) var(--space-s) var(--space-s) 0; border-bottom: var(--line-width) solid var(--color-line); }
+  .glance-grid { margin-block-start: var(--space-s); border-block: var(--line-width) solid var(--color-line); }
+  .glance-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .glance-list > div { padding: var(--space-m) var(--space-s) var(--space-m) 0; }
+  .glance-list > div + div { padding-inline-start: var(--space-m); border-inline-start: var(--line-width) solid var(--color-line); }
   .glance-list dt { font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); text-transform: uppercase; color: var(--color-text-muted); }
   .glance-list dd { margin: .35rem 0 0; font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); font-weight: var(--weight-heading); }
-  @media (min-width: 900px) { .glance-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; } .glance-list > div + div { padding-inline-start: var(--space-m); border-inline-start: var(--line-width) solid var(--color-line); } }
-  .glance-notes { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: grid; gap: .35rem; color: var(--color-text-muted); font-size: var(--text-footnote-size); }
-  @media (min-width: 900px) { .glance-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-m); } }
+  .glance-notes { list-style: none; margin: 0; padding: var(--space-m) 0; display: grid; gap: .6rem; align-content: center; color: var(--color-text-muted); font-size: var(--text-footnote-size); border-block-start: var(--line-width) solid var(--color-line); }
+  @media (min-width: 900px) {
+    .glance-grid { display: grid; grid-template-columns: 2fr 1fr; }
+    .glance-notes { border-block-start: 0; border-inline-start: var(--line-width) solid var(--color-line); padding-inline-start: var(--space-m); }
+  }
 
   /* Explore Varanasi photographs (licensed; credit linked beneath, never over the image). */
   .home-explore-media { margin-block-start: var(--space-2xl); }

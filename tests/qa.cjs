@@ -584,7 +584,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         }));
         const want = FX.mainPages.map((r, i) => [`/hotelrunwayinn/${r}`, FX.mainLabels[i]]);
         check('7 Shared structure', 'menu: the seven pages in brief order at the approved URLs, current page marked', JSON.stringify(nav.links) === JSON.stringify(want) && nav.current === 'Dine', JSON.stringify(nav));
-        check('7 Shared structure', 'menu previews: one owner-approved photograph per page (decorative, alt=""), no placeholders, current page shown first', nav.images === 7 && nav.placeholders === 0 && nav.decorative && nav.active === 'dine', JSON.stringify(nav));
+        check('7 Shared structure', 'menu previews: one owner-approved photograph per page (decorative, alt=""), no placeholders, none shown until a page name is hovered or focused (owner, 2026-12-03)', nav.images === 7 && nav.placeholders === 0 && nav.decorative && !nav.active, JSON.stringify(nav));
         await p.focus('.nav-links a[data-key="gallery"]');
         const afterFocus = await p.$eval('.nav-preview-item[data-active]', (e) => e.dataset.key);
         await p.hover('.nav-links a[data-key="about"]');
@@ -597,9 +597,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         await q.tap('.menu-button');
         await q.waitForTimeout(300);
         await q.$eval('.nav-links a[data-key="gallery"]', (a) => a.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'touch' })));
-        const touchActive = await q.$eval('.nav-preview-item[data-active]', (e) => e.dataset.key);
-        const layout = await q.evaluate(() => { const pv = document.querySelector('.nav-preview').getBoundingClientRect(); const l = document.querySelector('.nav-links').getBoundingClientRect(); return pv.bottom <= l.top + 1; });
-        check('7 Shared structure', '[touch] preview never depends on hover; image above links on mobile', touchActive === 'dine' && layout, `active ${touchActive}, preview above links ${layout}`);
+        const touch = await q.evaluate(() => ({ active: document.querySelectorAll('.nav-preview-item[data-active]').length, previewShown: getComputedStyle(document.querySelector('.nav-preview')).display !== 'none' }));
+        check('7 Shared structure', '[touch] no hover preview on phones (owner, 2026-12-03): the menu shows the page names only', touch.active === 0 && !touch.previewShown, JSON.stringify(touch));
         await t.close();
       }
 

@@ -42,7 +42,7 @@ const current = links.find((l) => l.route === path)?.key ?? 'home';
 
     <div class="nav-preview" aria-hidden="true">
       {links.map((l) => (
-        <figure class="nav-preview-item" data-key={l.key} data-active={l.key === current ? '' : undefined}>
+        <figure class="nav-preview-item" data-key={l.key}>
           {l.photo ? (
             <Image src={l.photo.image} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" decoding="async" />
           ) : (
