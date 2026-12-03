@@ -10,6 +10,15 @@ package files (the package itself is unchanged; mapping and duplicates: `docs/ow
 homepage hero is `exterior-01-main-facade-daylight`. The placeholder (`src/assets/placeholder-hero.jpg`) remains
 only for test fixtures.
 
+## House grade (owner, 2026-12-03)
+
+`scripts/grade-photos.mjs` writes one graded derivative per approved original (`derivatives/<id>--grade-v1.webp`):
+a uniform, global, non-deceptive grade (white balance, exposure, contrast, colour, light sharpening) so the set reads as
+one shoot, plus a top crop on the 13 room photographs that carry the hotel's corner watermark (ceiling only; no pixel
+painted). `getPhoto(id)` serves the graded version automatically; pages keep using original ids. The Satvik Bhoj
+banner and poster and the logo are never graded. Re-run the script after adding originals; `--stats` reports how
+consistent the set is (brightness, colour cast and saturation spread, originals vs graded).
+
 ## Folders
 
 | Folder | Holds | Rule |

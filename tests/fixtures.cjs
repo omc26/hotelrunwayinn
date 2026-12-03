@@ -51,7 +51,7 @@ module.exports = {
   /** Removed by the owner (2026-12-03): never published (no airport walking distance or time). */
   removedFactIds: ['location.airportWalkDistance', 'location.airportTransferEnquiry', 'google.rating', 'google.reviewCount'],
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
-  overlayHeaderPages: ['', 'aqua-lounge/'], // Aqua Lounge: full-bleed opening photo since 2026-12-03
+  overlayHeaderPages: ['', 'aqua-lounge/', 'about/'], // Aqua Lounge and About RI (redesign): full-bleed opening photographs
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */
   expectedPages: {
     '': 'en', 'rooms/': 'en', 'dine/': 'en', 'aqua-lounge/': 'en', 'gallery/': 'en', 'about/': 'en', 'location/': 'en',

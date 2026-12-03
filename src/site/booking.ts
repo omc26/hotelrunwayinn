@@ -1,5 +1,6 @@
 // Booking links (owner, 2026-12-02).
-// - Primary: MakeMyTrip and Booking.com, the only options in Book a Stay and in page booking calls to action.
+// - Primary: MakeMyTrip and Booking.com, the only options in Book a Stay and in page booking calls to action. They
+//   open in a new tab (owner, 2026-12-03: "make book now links open in a new tab").
 // - More booking options: the platforms below appear ONLY in the global footer (SiteFooter.astro). Never in the
 //   hero, room cards or pages, Book a Stay, any button, call to action, menu or page content; no badges or prices.
 //   They open in a new tab. They are fallback options, not a guarantee of availability in every country.

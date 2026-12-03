@@ -178,10 +178,12 @@ for (const f of pages) {
   const route = is404 ? null : f.replace(/index\.html$/, '');
   const expectOverlay = route !== null && FX.overlayHeaderPages.includes(route.replace(/^hi\//, ''));
   if (attr(tags(header, 'header')[0] ?? '', 'data-header') !== (expectOverlay ? 'overlay' : 'solid')) sIssues.push(`header state ${attr(tags(header, 'header')[0] ?? '', 'data-header')}, expected ${expectOverlay ? 'overlay' : 'solid'}`);
-  // Book a Stay: both booking facts, same tab (no target), accessible name "Book a Stay", fallback to #booking.
+  // Book a Stay: both booking facts, a new tab (owner, 2026-12-03: "make book now links open in a new tab"), with
+  // rel="noopener noreferrer" and the new-tab announcement; accessible name "Book a Stay", fallback to #booking.
   const book = section(/<div id="book-menu"[\s\S]*?<\/div>/);
   for (const id of ['booking.makeMyTrip', 'booking.bookingCom']) if (!book.includes(`data-fact="${id}"`)) sIssues.push(`Book a Stay is missing ${id}`);
-  if (/\starget=/.test(book)) sIssues.push('booking links must open in the same tab');
+  const bookLinks = tags(book, 'a');
+  if (bookLinks.length !== 2 || !bookLinks.every((a) => /target="_blank"/.test(a) && /rel="noopener noreferrer"/.test(a)) || (book.match(/\(opens in a new tab\)/g) ?? []).length !== 2) sIssues.push('booking links must open in a new tab, with noopener noreferrer and the new-tab announcement');
   if (!/<button class="book-button"[^>]*>Book<span class="book-label-rest"> a Stay<\/span><\/button>/.test(header)) sIssues.push('Book a Stay button text/accessible name');
   if (!/<a class="book-fallback" href="#booking"/.test(header) || !/id="booking"/.test(footer)) sIssues.push('no-popover fallback link to #booking');
   // Menu: the seven pages in order, approved URLs.

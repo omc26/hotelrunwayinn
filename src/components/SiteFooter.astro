@@ -60,7 +60,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
     <section class="footer-section" id="booking" aria-labelledby="footer-book">
       <h2 class="footer-heading" id="footer-book">{s.bookStay}</h2>
       <ul class="footer-links" role="list">
-        {primaryBooking.map((id) => <li><Fact id={id} /></li>)}
+        {primaryBooking.map((id) => <li><Fact id={id} newTab /></li>)}
       </ul>
     </section>
   </div>

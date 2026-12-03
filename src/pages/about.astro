@@ -13,16 +13,20 @@ const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
-<BaseLayout lang="en" path="about/" title={`About RI · ${name}`} description={`About ${name}, ${locality}, and Travel Zone, run by the same owners.`}>
-  <PageIntro eyebrow="About RI" title="About RI">
+<BaseLayout lang="en" path="about/" overlayHeader title={`About RI · ${name}`} description={`About ${name}, ${locality}, and Travel Zone, run by the same owners.`}>
+  <!-- Redesign: a cinematic opening on the hotel at night (the only night-time opening on the site), under a
+       transparent header; the hotel section below uses the canopy detail so no photograph repeats. -->
+  <div class="page-opening is-under-header about-opening">
+    <MediaFrame photo="exterior-03-main-building-night" section="about" need="Photograph of the hotel exterior at night" ratio="21 / 9" focus="50% 12%" class="is-bleed" sizes="100vw" priority />
+  </div>
+  <PageIntro eyebrow="The hotel" title="About RI">
     <Draft><Fact id="hotel.name" /> is in <Fact id="hotel.locality" />, where two restaurants, a rooftop Aqua Lounge and three room categories share one address.</Draft>
   </PageIntro>
 
   <section class="section container" aria-labelledby="ri-heading">
-    <div class="split is-media-wide">
-      <MediaFrame photo="exterior-03-main-building-night" section="about" need="Photograph of the hotel exterior" ratio="16 / 9" sizes="(min-width: 900px) 55vw, 100vw" />
+    <div class="split about-hotel">
+      <MediaFrame photo="exterior-09-entrance-canopy-detail" section="about" need="Photograph of the hotel entrance" ratio="4 / 5" sizes="(min-width: 900px) 40vw, 100vw" class="reveal" />
       <div class="stack">
-        <p class="eyebrow">The hotel</p>
         <h2 id="ri-heading"><Fact id="hotel.name" /></h2>
         <p class="text-lead"><Fact id="location.airportWalkable" /></p>
         <ul class="plain-list" role="list">

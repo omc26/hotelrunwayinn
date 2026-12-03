@@ -21,8 +21,17 @@ export interface Photo {
   credit?: string;
 }
 
+/** The house grade (scripts/grade-photos.mjs; owner, 2026-12-03): when an approved graded derivative of an original
+ *  exists, pages receive it in place of the original. Pages keep using original ids. Brand artwork has no derivative
+ *  (never graded), so it is always served exactly as supplied. */
+export const GRADE_TAG = 'grade-v1';
+const graded = (id: string) => {
+  const d = records.get(`${id}--${GRADE_TAG}`);
+  return d && 'derivedFrom' in d && d.derivedFrom === id && d.approval?.status === 'approved' ? d : null;
+};
+
 export async function getPhoto(id: string, section: Section): Promise<Photo> {
-  const record = records.get(id);
+  const record = graded(id) ?? records.get(id);
   if (!record) throw new Error(`Unknown photo "${id}": register it in src/assets/photos/manifest.json`);
   const refusal = usable(record, section);
   if (refusal) throw new Error(`Cannot use ${refusal}`);

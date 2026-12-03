@@ -597,6 +597,14 @@ Format: date — decision.
     contact details. The official restaurant name is "Satvik Bhoj", not "Satvik Bhojan", in every public-facing use
     (headings, navigation, copy, SEO metadata, structured data). The banner and poster stay unchanged as approved
     final artwork although they read "Satvik Bhojan".
+  - **Booking links open in a new tab (owner, 2026-12-03):** "make book now links open in a new tab". MakeMyTrip and
+    Booking.com, wherever they appear, open in a new tab (`rel="noopener noreferrer"`, announced to screen readers).
+    Supersedes the Step 2 same-tab rule; the footer-only rule for the other nine platforms is unchanged.
+  - **Photo post-production (owner, 2026-12-03):** "use post-production techniques used by photo editors of major hotel
+    brands and make the photos look homogenous, don't modify any element". A uniform, non-deceptive grade (white
+    balance, exposure, contrast, colour, noise, sharpening) is applied to the hotel photographs as separate derivative
+    files; nothing in any photograph is added, removed or altered, and every original is kept unchanged. Brand artwork
+    (the Satvik Bhoj banner and poster) and the logo are never graded.
   - **Google trust element (owner revision 2026-12-03, approval pack Decision 8):** no live Google ratings or
     review-count integration, and no paid service, API, subscription, third-party widget, scraping or external
     data-fetching to obtain them. The element stays, as a static, text-and-symbol link: a Google-style symbol,

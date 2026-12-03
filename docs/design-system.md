@@ -264,3 +264,53 @@ Not animated, deliberately: search results, facts, contact details, and anything
 | `MenuBook.astro` + `menu-nav.ts` | Sticky category bar (`aria-current` on the section in view; a clicked category stays current until the visitor scrolls). Prices only in `.menu-price`, only from approved menus (`src/menus/`). | Smooth scroll to a category | Instant jump; plain anchor links |
 | `Lightbox.astro` + `lightbox.ts` | Modal `<dialog>`, counter "n of N" (live region), 44px close/previous/next, arrows/Home/End, wrap-around, focus returned on close. Swipe tracks 1:1 with rubber-band at the ends; commits at 25% width or 0.5 px/ms. Comparison with PhotoSwipe: `docs/lightbox-evaluation.md`. | Settle with `--ease-out` | Instant change (tracking stays); without JavaScript thumbnails link to the full image |
 | Footer "More booking options" | Footer only (`SiteFooter.astro`, `src/site/booking.ts`). Heading in the footer label style, then two compact wrapped rows (muted group label + text links). Links open in a new tab and say so to screen readers; ≥24px targets; no badges or prices. | None | Plain links |
+
+## Redesign (2026-12-03): luxury editorial × contemporary interaction × Indian hospitality
+
+Implemented in `src/styles/editorial.css`, which loads last in the components layer and refines the earlier rules
+without `!important`. Before/after screenshots: `docs/redesign/before/`, `docs/redesign/after/` (desktop 1440, phone
+390).
+
+**Colour.** Every provisional token is now one of the three brand colours (charcoal `#2B2A28`, champagne `#D7B56D`,
+white), solid or at a fixed opacity (approval pack §4, Proposal 1). The tokens stay *provisional*, and the production
+gate keeps refusing them until the owner approves the palette.
+- Page: charcoal.
+- Bands: white 3.5%.
+- Secondary text: white 72%.
+- Control borders: white 48%.
+- Hairlines: white 16%.
+- Champagne hairline marks: gold 55%.
+- Satvik Bhoj surface: white paper with charcoal text.
+
+The token unit test composites translucent colours before checking contrast (every pairing ≥ AA).
+
+**Type.** The hero name (`--text-hero-*`) runs from about 48px to 136px, with 0.92 leading and −0.045em tracking.
+Section titles use the display step. Kickers combine a champagne index number, a hairline and uppercase tracked at
+0.18em. Montserrat throughout.
+
+**Shape.** Imagery and frames are square-edged (2px). Pills are kept only for the actions in the header and the
+hero's booking links.
+
+**Compositions (one per section, never repeated):**
+- Hero: bottom-anchored name, with the booking choice beside it.
+- Introduction: an asymmetric statement with an architectural portrait.
+- Rooms: a large photograph, a staggered detail, and a numbered typographic index of the other categories.
+- Aqua Lounge: a full-bleed stage, then a staggered strip of four spaces.
+- Dining: an overlapping image pair for Simply Benares; a white surface for Satvik Bhoj.
+- Explore Varanasi: type only, with no licensed photograph and no empty frame.
+- Page openings: a large title with the lead set beside it.
+- About: a night-time full-bleed opening.
+
+**Motion (`apple-design`: response, interruptibility, critically damped springs):**
+- Loader: real readiness. The ring dissolves, then the same logo travels to the header on the `--ease-spring` curve
+  while the hero opens from its inset, its photograph settles from a 1.12 scale, and the hero lines rise in a 60ms
+  cascade. Any input finishes every animation at once.
+- Scroll-linked (compositor-only, never forced): the hero settles and recedes, and the Aqua Lounge stage gains depth.
+- Press feedback: scale .97 on pointer-down.
+- Hover: on fine pointers only.
+- Reduced motion: opacity only, and no scroll-linked motion.
+- Cross-page view transitions: a 250ms cross-fade.
+
+**Photographs.** A house grade (`scripts/grade-photos.mjs`) applies a uniform global white balance, exposure, contrast,
+colour and sharpening as derivatives, and crops away the corner watermark on 13 room photographs. Originals are
+unchanged. The brand artwork is never graded.

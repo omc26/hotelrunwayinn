@@ -1698,6 +1698,2412 @@
       }
     }
   ],
-  "derivatives": [],
+  "derivatives": [
+    {
+      "id": "exterior-03-main-building-night--grade-v1",
+      "file": "derivatives/exterior-03-main-building-night--grade-v1.webp",
+      "sha256": "05417407cf30ac8c10e191167413ac743d948767c107cf15ececd1a747423b22",
+      "derivedFrom": "exterior-03-main-building-night",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.945,0.99,1.088],\"exposure\":1.146,\"contrast\":1.08,\"lift\":8,\"saturation\":0.826}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Full hotel façade at night, with the illuminated Hotel Runway Inn rooftop sign and entrance canopy."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-08-entrance-canopy-flags-and-reception--grade-v1",
+      "file": "derivatives/exterior-08-entrance-canopy-flags-and-reception--grade-v1.webp",
+      "sha256": "a498ef9dc849699c5bde9d45db9bae69ecee7772fa899e1068a7fa0159b7b390",
+      "derivedFrom": "exterior-08-entrance-canopy-flags-and-reception",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,0.957,1.133],\"exposure\":1.285,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Beneath the entrance canopy, with decorative flags, lighting and the reception door area, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-04-daytime-facade-aqua-lounge-signage--grade-v1",
+      "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--grade-v1.webp",
+      "sha256": "e28fe7774475974136ac6f0a24f1ff61eb435cb4e1d6172d834f3d37ae057abe",
+      "derivedFrom": "exterior-04-daytime-facade-aqua-lounge-signage",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.999,0.978,1.028],\"exposure\":0.853,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Daylight view of the façade with Hotel Runway Inn and Aqua Lounge rooftop signage."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-05-entrance-wayfinding-and-bench--grade-v1",
+      "file": "derivatives/exterior-05-entrance-wayfinding-and-bench--grade-v1.webp",
+      "sha256": "0964189e09818daffca68595fc8080a976baafff20cbfdd021333565beb8b09a",
+      "derivedFrom": "exterior-05-entrance-wayfinding-and-bench",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.952,0.977,1.095],\"exposure\":1.162,\"contrast\":1.08,\"lift\":8,\"saturation\":0.834}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Hotel Runway Inn wayfinding sign, planted frontage, a bench and a wall mural, in daylight."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-01-main-facade-daylight--grade-v1",
+      "file": "derivatives/exterior-01-main-facade-daylight--grade-v1.webp",
+      "sha256": "b753072d05891161a68f137acb6298f06d756ae1f01baac427e35f774fc3b360",
+      "derivedFrom": "exterior-01-main-facade-daylight",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.057,1.001,0.944],\"exposure\":0.902,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Daylight view of the full hotel façade, entrance canopy, frontage and road, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-07-entrance-signature-structure--grade-v1",
+      "file": "derivatives/exterior-07-entrance-signature-structure--grade-v1.webp",
+      "sha256": "e8a39dab72c755faf8053941f8c1ca016d77b763baaa965547c44a667035d9b4",
+      "derivedFrom": "exterior-07-entrance-signature-structure",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.962,0.983,1.072],\"exposure\":1.099,\"contrast\":1.08,\"lift\":8,\"saturation\":0.903}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Large illuminated “RI” entrance sculpture with the hotel's façade behind it, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-06-wayfinding-sign-portrait--grade-v1",
+      "file": "derivatives/exterior-06-wayfinding-sign-portrait--grade-v1.webp",
+      "sha256": "a78bf1b3b866f381983cf372f3cbade352778baa6c404f84477710701a669d52",
+      "derivedFrom": "exterior-06-wayfinding-sign-portrait",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.98,0.94,1.107],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.833}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Hotel Runway Inn wayfinding sign beside planting, in daylight."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-02-front-facade-dusk-event-context--grade-v1",
+      "file": "derivatives/exterior-02-front-facade-dusk-event-context--grade-v1.webp",
+      "sha256": "a9bc2b33e3dba1fd80828ac696f3fdb82db0bd4a2a162dac7b1095524e6d74c6",
+      "derivedFrom": "exterior-02-front-facade-dusk-event-context",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.007,1.133],\"exposure\":1.17,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "The illuminated hotel façade and main canopy at dusk, with international flags and G20 event display, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-11-canopy-flags-and-lighting-detail--grade-v1",
+      "file": "derivatives/exterior-11-canopy-flags-and-lighting-detail--grade-v1.webp",
+      "sha256": "4dd7051de6917bedd0ef9e1f9fd271b0724dc6fe0b6187a6649bed9866977cb7",
+      "derivedFrom": "exterior-11-canopy-flags-and-lighting-detail",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,0.954,1.133],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of the canopy edge, decorative international flags and warm exterior lighting, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-09-entrance-canopy-detail--grade-v1",
+      "file": "derivatives/exterior-09-entrance-canopy-detail--grade-v1.webp",
+      "sha256": "ff707f049729a84c33508b98fd41846dfc3e70b1d5f53016d5c5fc4234863b78",
+      "derivedFrom": "exterior-09-entrance-canopy-detail",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.035,1.133],\"exposure\":1.177,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "The curved entrance canopy, lighting, chandelier and façade, Hotel Runway Inn."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "exterior-10-wayfinding-sign-g20-event-context--grade-v1",
+      "file": "derivatives/exterior-10-wayfinding-sign-g20-event-context--grade-v1.webp",
+      "sha256": "731b894d5b106266d96fd91226b63d168b4a206eb4142f0f6f987177c777af98",
+      "derivedFrom": "exterior-10-wayfinding-sign-g20-event-context",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.928,0.991,1.118],\"exposure\":1.203,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Illuminated Hotel Runway Inn roadside sign at dusk, with a G20 graphic at its base."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-07-bathroom-vanity-and-shower--grade-v1",
+      "file": "derivatives/premium-economy-07-bathroom-vanity-and-shower--grade-v1.webp",
+      "sha256": "783ced1124e2ad05312214db2d2fbda3b0c80603536558cac2c4b0e9064adfae",
+      "derivedFrom": "premium-economy-07-bathroom-vanity-and-shower",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.966,0.994,1.051],\"exposure\":0.981,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bathroom with a countertop washbasin, mirror, toilet and glass-partitioned shower area, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-01-room-entry-desk-and-bed-view--grade-v1",
+      "file": "derivatives/premium-economy-01-room-entry-desk-and-bed-view--grade-v1.webp",
+      "sha256": "29275904ba27e015bb560ed01e14e9c176a301c471b50a3fd914b32f3479fc2b",
+      "derivedFrom": "premium-economy-01-room-entry-desk-and-bed-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.958,1,1.055],\"exposure\":0.971,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Top 11.2% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with the bed edge in the foreground, entry door, full-length mirror, desk chair, work surface and kettle station, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-02-bedroom-full-bed-view--grade-v1",
+      "file": "derivatives/premium-economy-02-bedroom-full-bed-view--grade-v1.webp",
+      "sha256": "376a498f7f268e9677099c996dc4a06eb8febb5b79d8d4c3559375340e6778bd",
+      "derivedFrom": "premium-economy-02-bedroom-full-bed-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.978,0.996,1.032],\"exposure\":1.047,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bed with dark upholstered headboard, bedside table, decorative wall panel and open wardrobe, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-04-bedroom-window-and-bed-view--grade-v1",
+      "file": "derivatives/premium-economy-04-bedroom-window-and-bed-view--grade-v1.webp",
+      "sha256": "8691ea57a1f961379d848891a9c3cc542edfc1ff489d7dfde011c7d10f7b9732",
+      "derivedFrom": "premium-economy-04-bedroom-window-and-bed-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.95,1.012,1.052],\"exposure\":0.954,\"contrast\":1.08,\"lift\":8,\"saturation\":0.939}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bedroom with tan upholstered headboard, bed, large curtained window and wall-mounted television, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-05-in-room-kettle-tea-and-water-station--grade-v1",
+      "file": "derivatives/premium-economy-05-in-room-kettle-tea-and-water-station--grade-v1.webp",
+      "sha256": "ba204fef868de59806736955226f6279a1239a28ea03ed5c40a88b7382a14147",
+      "derivedFrom": "premium-economy-05-in-room-kettle-tea-and-water-station",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.115,1.003,0.9],\"exposure\":1.13,\"contrast\":1.08,\"lift\":8,\"saturation\":1.034}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of an in-room hospitality tray with electric kettle, cups, tea and coffee sachets and bottled water, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-08-bed-and-headboard-detail--grade-v1",
+      "file": "derivatives/premium-economy-08-bed-and-headboard-detail--grade-v1.webp",
+      "sha256": "2eda7767a0af1cb6408815b7a98194040bf02e285ba44bb10cc53b4e6e09707d",
+      "derivedFrom": "premium-economy-08-bed-and-headboard-detail",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.964,1.015,1.03],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":1.065}. Top 8.7% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bed with dark brown upholstered headboard, blue decorative cushions and matching bed runner, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-06-bedroom-window-side-layout--grade-v1",
+      "file": "derivatives/premium-economy-06-bedroom-window-side-layout--grade-v1.webp",
+      "sha256": "75895d4edc97ac08261db6cda783c97d39f89121cad47920aa8b9110144c85e8",
+      "derivedFrom": "premium-economy-06-bedroom-window-side-layout",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.887,1.003,1.133],\"exposure\":0.963,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with a bed, large window, television, wooden console and open wardrobe, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-03-bathroom-white-tile-shower--grade-v1",
+      "file": "derivatives/premium-economy-03-bathroom-white-tile-shower--grade-v1.webp",
+      "sha256": "6c8a0cf36417683933c6b214be14cca0dd1091a6deb767fceb822c1337b4a272",
+      "derivedFrom": "premium-economy-03-bathroom-white-tile-shower",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.976,0.998,1.033],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Compact bathroom with white tiled walls, washbasin, mirror, towel rail and shower fittings with hot and cold indicators, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-09-bedroom-tv-and-work-desk-view--grade-v1",
+      "file": "derivatives/premium-economy-09-bedroom-tv-and-work-desk-view--grade-v1.webp",
+      "sha256": "87702d76679bb49863c8af466665efc9a02bd3ef735b502abd104c82dd4fb225",
+      "derivedFrom": "premium-economy-09-bedroom-tv-and-work-desk-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.95,1.006,1.06],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":0.974}. Top 11.2% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bedroom with the bed, television, work desk, chair, bedside arrangement and decorative wall art, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "premium-economy-10-wardrobe-tv-and-entry-side-view--grade-v1",
+      "file": "derivatives/premium-economy-10-wardrobe-tv-and-entry-side-view--grade-v1.webp",
+      "sha256": "80eea6c42230fd056b9580a702f3da2b488db94853d033a56ebf81bd4e8b30ce",
+      "derivedFrom": "premium-economy-10-wardrobe-tv-and-entry-side-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.914,1.014,1.111],\"exposure\":1.008,\"contrast\":1.08,\"lift\":8,\"saturation\":0.878}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Open wardrobe shelving, wall-mounted television, console and the bathroom and entry doorway, in a Premium Economy room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-11-bedroom-wide-angle-entry-and-bed--grade-v1",
+      "file": "derivatives/business-class-11-bedroom-wide-angle-entry-and-bed--grade-v1.webp",
+      "sha256": "f8919471e81f52d8d0f9eed49423ef7b4ed2426e296d0e3ad7883b4c3c3e3a55",
+      "derivedFrom": "business-class-11-bedroom-wide-angle-entry-and-bed",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.979,1.015,1.01],\"exposure\":0.868,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bedroom with bed, wardrobe, entry-side area, television edge and seating, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-20-wardrobe-safe-and-ironing-facilities--grade-v1",
+      "file": "derivatives/business-class-20-wardrobe-safe-and-ironing-facilities--grade-v1.webp",
+      "sha256": "22d3a976eb2f757c7a3d9faf78b0011497633137a365d67b7b9700b67a015493",
+      "derivedFrom": "business-class-20-wardrobe-safe-and-ironing-facilities",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.04,1.133],\"exposure\":1.066,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Top 8.7% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Open wooden wardrobe and storage unit in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-09-bedroom-and-sitting-area-overview--grade-v1",
+      "file": "derivatives/business-class-09-bedroom-and-sitting-area-overview--grade-v1.webp",
+      "sha256": "4e071273c8a4d6237287d4352585048373726d78ad7068552ac202fc0533e012",
+      "derivedFrom": "business-class-09-bedroom-and-sitting-area-overview",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.946,1,1.073],\"exposure\":0.899,\"contrast\":1.08,\"lift\":8,\"saturation\":1.025}. Top 11.2% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with bed, sitting area, window and television, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-04-bed-and-patterned-feature-wall--grade-v1",
+      "file": "derivatives/business-class-04-bed-and-patterned-feature-wall--grade-v1.webp",
+      "sha256": "0e3a59593f5873c796a71853137fa69b3082238db193b3421d8a567262db0c77",
+      "derivedFrom": "business-class-04-bed-and-patterned-feature-wall",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.946,0.996,1.078],\"exposure\":0.926,\"contrast\":1.08,\"lift\":8,\"saturation\":1.037}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bed and upholstered headboard against a patterned feature wall, with sofa and coffee table, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-02-window-side-bedroom-and-workspace--grade-v1",
+      "file": "derivatives/business-class-02-window-side-bedroom-and-workspace--grade-v1.webp",
+      "sha256": "e008001df7d7ff38e75e32ffc2929117437b48dcbff569e459452e190247c1da",
+      "derivedFrom": "business-class-02-window-side-bedroom-and-workspace",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.912,0.997,1.133],\"exposure\":0.963,\"contrast\":1.08,\"lift\":8,\"saturation\":0.84}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Daylit bedroom with bed, window, television and work desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-17-entry-side-tv-and-workspace-alternate--grade-v1",
+      "file": "derivatives/business-class-17-entry-side-tv-and-workspace-alternate--grade-v1.webp",
+      "sha256": "60f13480cc9a2463e565793372c66018529ad1207d5ec198e977a55c92be1f74",
+      "derivedFrom": "business-class-17-entry-side-tv-and-workspace-alternate",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.949,1.002,1.066],\"exposure\":1.001,\"contrast\":1.08,\"lift\":8,\"saturation\":0.954}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Entry, mirror, television, desk and seating, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-08-bathroom-vanity-shower-and-toilet--grade-v1",
+      "file": "derivatives/business-class-08-bathroom-vanity-shower-and-toilet--grade-v1.webp",
+      "sha256": "5c2daf5104c9c608bf4767cd50e3653ec6cab27a34d0c1407a4f4cea18e7eb0c",
+      "derivedFrom": "business-class-08-bathroom-vanity-shower-and-toilet",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1,0.999,1.002],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bathroom with washbasin, mirror, glass shower partition and toilet, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-05-blue-floral-feature-wall-room--grade-v1",
+      "file": "derivatives/business-class-05-blue-floral-feature-wall-room--grade-v1.webp",
+      "sha256": "a62ed9a1ca54a3da824bbf2b2d299fed86e80029a06105d6af410d32f3b63bc9",
+      "derivedFrom": "business-class-05-blue-floral-feature-wall-room",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.919,0.999,1.121],\"exposure\":0.903,\"contrast\":1.08,\"lift\":8,\"saturation\":0.805}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with blue floral accent wall, bed, television and work chair, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-06-workspace-tv-and-window-view--grade-v1",
+      "file": "derivatives/business-class-06-workspace-tv-and-window-view--grade-v1.webp",
+      "sha256": "8abf90a8777f970ceed7f0c45b5dcd66c75fe353693ba57720fd55b91aaf2c3f",
+      "derivedFrom": "business-class-06-workspace-tv-and-window-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.955,0.998,1.062],\"exposure\":1.093,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Television, work desk, chair and window in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-12-window-side-workspace-and-bed-detail--grade-v1",
+      "file": "derivatives/business-class-12-window-side-workspace-and-bed-detail--grade-v1.webp",
+      "sha256": "81f0284168ec3a67c559428ef1dbb522141262ae4e1815ec54c7dd2b4b62e486",
+      "derivedFrom": "business-class-12-window-side-workspace-and-bed-detail",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.942,1.002,1.078],\"exposure\":1.002,\"contrast\":1.08,\"lift\":8,\"saturation\":0.938}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Window-side work desk with a kettle tray, beside the bed, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-13-pattern-wall-bedroom-and-sofa-alternate--grade-v1",
+      "file": "derivatives/business-class-13-pattern-wall-bedroom-and-sofa-alternate--grade-v1.webp",
+      "sha256": "c16fcc65d5e46d968e0191f9d197958e3436493aba3365253571d19e7d11f313",
+      "derivedFrom": "business-class-13-pattern-wall-bedroom-and-sofa-alternate",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,0.979,1.133],\"exposure\":1.187,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bed and sofa against a patterned wall, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-18-bed-and-blue-rug-sitting-area-alternate--grade-v1",
+      "file": "derivatives/business-class-18-bed-and-blue-rug-sitting-area-alternate--grade-v1.webp",
+      "sha256": "b15dbc6ca72c9a8e835cb52c19adc2770f65a36a745b7f8749e8bf03ecbee58d",
+      "derivedFrom": "business-class-18-bed-and-blue-rug-sitting-area-alternate",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.998,1.001,1.003],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with bed, seating and blue patterned rug, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-03-full-room-bed-sofa-and-workspace--grade-v1",
+      "file": "derivatives/business-class-03-full-room-bed-sofa-and-workspace--grade-v1.webp",
+      "sha256": "b85c0f5a91ee6f438a2141e21e0b178e353ff11a5bb209f7135a906a19c9b769",
+      "derivedFrom": "business-class-03-full-room-bed-sofa-and-workspace",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.965,0.989,1.058],\"exposure\":0.943,\"contrast\":1.08,\"lift\":8,\"saturation\":0.982}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with bed, sofa, television and desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-16-room-layout-tv-and-seating-alternate--grade-v1",
+      "file": "derivatives/business-class-16-room-layout-tv-and-seating-alternate--grade-v1.webp",
+      "sha256": "085e306f9bfb6e2213df46887bd9455c9c150ae2115d82a25b72afa1ca91a971",
+      "derivedFrom": "business-class-16-room-layout-tv-and-seating-alternate",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.926,1,1.107],\"exposure\":0.936,\"contrast\":1.08,\"lift\":8,\"saturation\":0.893}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with seating, television, desk, entry and bed edge, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-14-bed-and-headboard-close-view--grade-v1",
+      "file": "derivatives/business-class-14-bed-and-headboard-close-view--grade-v1.webp",
+      "sha256": "cd00c8a0d08ccfbfffd1b7658212af1a3e17bcb461b34b033c01c97fb37eae3f",
+      "derivedFrom": "business-class-14-bed-and-headboard-close-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,0.975,1.133],\"exposure\":1.106,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "The bed and upholstered headboard, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-10-patterned-rug-room-and-sitting-area--grade-v1",
+      "file": "derivatives/business-class-10-patterned-rug-room-and-sitting-area--grade-v1.webp",
+      "sha256": "605e3cd91a89cc10578687980bcac7fa6aaa41eda256fe33ccbe1553fc265575",
+      "derivedFrom": "business-class-10-patterned-rug-room-and-sitting-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.995,1,1.006],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with bed, sofa, patterned rug and work desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-19-tea-station-alternate--grade-v1",
+      "file": "derivatives/business-class-19-tea-station-alternate--grade-v1.webp",
+      "sha256": "cdbcba44b96151ac5079ea8aacf44830a377691c4589daabe22d294478006cef",
+      "derivedFrom": "business-class-19-tea-station-alternate",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.983,0.999,1.022],\"exposure\":1.081,\"contrast\":1.08,\"lift\":8,\"saturation\":0.991}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of the in-room kettle and beverage tray, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-01-primary-room-overview-daylight--grade-v1",
+      "file": "derivatives/business-class-01-primary-room-overview-daylight--grade-v1.webp",
+      "sha256": "8ecfd3dea92aa08fc5b77c5b4aa31e5fdb3345ddc04794ae66126c70d7acc716",
+      "derivedFrom": "business-class-01-primary-room-overview-daylight",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.924,0.998,1.115],\"exposure\":1.008,\"contrast\":1.08,\"lift\":8,\"saturation\":0.845}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with bed, window, television and desk, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-15-portrait-bedroom-and-sitting-area--grade-v1",
+      "file": "derivatives/business-class-15-portrait-bedroom-and-sitting-area--grade-v1.webp",
+      "sha256": "b7964a1911a3c72423d34880ba3ff2e3b65cbf37e2e4ccbc6d285a9e7e11873e",
+      "derivedFrom": "business-class-15-portrait-bedroom-and-sitting-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.954,0.998,1.063],\"exposure\":0.964,\"contrast\":1.08,\"lift\":8,\"saturation\":1.023}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bedroom and adjacent sitting area, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "business-class-07-in-room-kettle-tea-and-water-station--grade-v1",
+      "file": "derivatives/business-class-07-in-room-kettle-tea-and-water-station--grade-v1.webp",
+      "sha256": "08fdac3ca661ad99558aee58b2ca9d488ae23989261d4837ff30cd7948068f9c",
+      "derivedFrom": "business-class-07-in-room-kettle-tea-and-water-station",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.114,1.004,0.9],\"exposure\":1.129,\"contrast\":1.08,\"lift\":8,\"saturation\":1.032}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of electric kettle, cups, tea and coffee sachets and bottled water, in a Business Class room."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-10-double-bed-orange-headboard-and-floral-wall--grade-v1",
+      "file": "derivatives/junior-family-suite-10-double-bed-orange-headboard-and-floral-wall--grade-v1.webp",
+      "sha256": "adc5d749122b7a55963a1235f82cb662bd970f66d38ecc3c0115e325d05cf59e",
+      "derivedFrom": "junior-family-suite-10-double-bed-orange-headboard-and-floral-wall",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.028,1.133],\"exposure\":1.025,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "A bed with orange-brown upholstered headboard and blue floral wall panels, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-11-bathroom-stone-tile-vanity-and-shower--grade-v1",
+      "file": "derivatives/junior-family-suite-11-bathroom-stone-tile-vanity-and-shower--grade-v1.webp",
+      "sha256": "07f53029e2d3d761cc643f20000a976c34dbbe251df04a2732e3a28b484f731a",
+      "derivedFrom": "junior-family-suite-11-bathroom-stone-tile-vanity-and-shower",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.969,0.994,1.047],\"exposure\":0.933,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bathroom with stone-patterned wall tiles, glass shower partition, vanity and toilet, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-01-two-bed-room-wide-angle--grade-v1",
+      "file": "derivatives/junior-family-suite-01-two-bed-room-wide-angle--grade-v1.webp",
+      "sha256": "0a5c8f1afc8db05e01ae6ee84a9149fe91af95075eae3068e4b36b19b0a9ad18",
+      "derivedFrom": "junior-family-suite-01-two-bed-room-wide-angle",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.921,0.992,1.128],\"exposure\":0.943,\"contrast\":1.08,\"lift\":8,\"saturation\":0.796}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with two beds, upholstered headboard, seating, television and entry and wardrobe area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-14-bathroom-shower-and-vanity-wide-view--grade-v1",
+      "file": "derivatives/junior-family-suite-14-bathroom-shower-and-vanity-wide-view--grade-v1.webp",
+      "sha256": "2fd83d5101d5a106e33abb5f2313b5f5124d6b3fc32baf36065045cb951f013e",
+      "derivedFrom": "junior-family-suite-14-bathroom-shower-and-vanity-wide-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.972,0.992,1.046],\"exposure\":1.011,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bathroom with shower enclosure, tiled walls, basin and toilet, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-02-two-bed-room-overview--grade-v1",
+      "file": "derivatives/junior-family-suite-02-two-bed-room-overview--grade-v1.webp",
+      "sha256": "a3387028cb93cfb7ec1a8651fe2095bf4330d0be718bdedbcd1ac4164d30d73e",
+      "derivedFrom": "junior-family-suite-02-two-bed-room-overview",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.965,1.008,1.036],\"exposure\":0.936,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with two separate beds, sofa seating, television, wardrobe and entry area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-15-two-bed-room-wide-window-view--grade-v1",
+      "file": "derivatives/junior-family-suite-15-two-bed-room-wide-window-view--grade-v1.webp",
+      "sha256": "c9ef2c42b95a94ebbb14bb75e8d0c728b1e28b8247a08f8a8e6230ec6cf7058a",
+      "derivedFrom": "junior-family-suite-15-two-bed-room-wide-window-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.956,1.016,1.039],\"exposure\":0.898,\"contrast\":1.08,\"lift\":8,\"saturation\":1.02}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with two beds, window, wall panelling and sitting area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-06-two-bed-room-window-and-seating--grade-v1",
+      "file": "derivatives/junior-family-suite-06-two-bed-room-window-and-seating--grade-v1.webp",
+      "sha256": "330c61905adf3e6c43ceffb7165c5711e6f33f2ae89e3dce21336098f32ce49b",
+      "derivedFrom": "junior-family-suite-06-two-bed-room-window-and-seating",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.975,1.005,1.025],\"exposure\":0.92,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with two separate beds, a sofa, window and shared headboard wall, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror--grade-v1",
+      "file": "derivatives/junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror--grade-v1.webp",
+      "sha256": "492b04217f0ee7e7cb2d416eb1f7866a9bb72d5d72bb308cc1a78a0c24656b4f",
+      "derivedFrom": "junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.943,0.994,1.086],\"exposure\":0.887,\"contrast\":1.08,\"lift\":8,\"saturation\":0.89}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bathroom with beige patterned wall tiles, turquoise-framed mirror, vanity basin and shower fittings, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle--grade-v1",
+      "file": "derivatives/junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle--grade-v1.webp",
+      "sha256": "bf1e13615b152d0a548d1232ee5403dc2bba3f2770ba2f0daf3c0e0eb75ff331",
+      "derivedFrom": "junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening",
+        "cropping"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.98,1.008,1.015],\"exposure\":0.994,\"contrast\":1.08,\"lift\":8,\"saturation\":1.059}. Top 11.3% cropped to remove the corner watermark (ceiling only; no pixels painted). Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bedroom with a bed, blue floral wall, window-side sitting area and desk and chair, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-16-double-bed-and-sitting-area--grade-v1",
+      "file": "derivatives/junior-family-suite-16-double-bed-and-sitting-area--grade-v1.webp",
+      "sha256": "f17fb34e8c2821208c5c5d554ca94e2e9807039b996274fd151cc66dbe43e666",
+      "derivedFrom": "junior-family-suite-16-double-bed-and-sitting-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.882,1.015,1.133],\"exposure\":1.155,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bedroom with a bed, sofa seating and blue floral wall treatment, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-03-double-bed-blue-floral-feature-wall--grade-v1",
+      "file": "derivatives/junior-family-suite-03-double-bed-blue-floral-feature-wall--grade-v1.webp",
+      "sha256": "d55cdee4c3b2cc455af412f4b343d8410f3e3503d9f795aa960f02be65e8e31c",
+      "derivedFrom": "junior-family-suite-03-double-bed-blue-floral-feature-wall",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.912,1.019,1.108],\"exposure\":1.16,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "A bed with orange upholstered headboard, blue floral feature wall and wood-finish furniture, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-17-bathroom-shower-and-toilet-detail--grade-v1",
+      "file": "derivatives/junior-family-suite-17-bathroom-shower-and-toilet-detail--grade-v1.webp",
+      "sha256": "eb8d7d5b415cbd3b818b8c2221a90c78cdaea7554ffb542850aa52f277794cac",
+      "derivedFrom": "junior-family-suite-17-bathroom-shower-and-toilet-detail",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.998,0.986,1.019],\"exposure\":0.893,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Bathroom with the glass shower enclosure, shower fittings and toilet, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-04-two-bed-layout-and-sitting-area--grade-v1",
+      "file": "derivatives/junior-family-suite-04-two-bed-layout-and-sitting-area--grade-v1.webp",
+      "sha256": "35797488351c0c03feb3ebf8af3fd82c2961c55e02e39ecfe36039f529ec5c5b",
+      "derivedFrom": "junior-family-suite-04-two-bed-layout-and-sitting-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.891,1,1.133],\"exposure\":0.943,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with two beds, a sitting area and a large window, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-12-window-side-sofa-and-workspace--grade-v1",
+      "file": "derivatives/junior-family-suite-12-window-side-sofa-and-workspace--grade-v1.webp",
+      "sha256": "927841a0a368a41d79fde87e5ae8ad0fcc089abf26da2aca6cdd187121f66540",
+      "derivedFrom": "junior-family-suite-12-window-side-sofa-and-workspace",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.086,0.997,0.926],\"exposure\":0.864,\"contrast\":1.08,\"lift\":8,\"saturation\":0.919}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Window-side sofa, desk, work chair, table and decorative wall art, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "junior-family-suite-13-bedroom-tv-window-and-sitting-area--grade-v1",
+      "file": "derivatives/junior-family-suite-13-bedroom-tv-window-and-sitting-area--grade-v1.webp",
+      "sha256": "5a2977918f7152c6a67040ad33e0b7b1517494eb74744197432798113012f5d0",
+      "derivedFrom": "junior-family-suite-13-bedroom-tv-window-and-sitting-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,0.959,1.133],\"exposure\":1.033,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Room with bed, television, window and nearby sitting and work area, in the Junior Family Suite."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-24-food-lounge-entrance-and-branding--grade-v1",
+      "file": "derivatives/simply-benares-24-food-lounge-entrance-and-branding--grade-v1.webp",
+      "sha256": "e012fa99987312afe65f35f2a636ef5cc86bbb3d56ec8b5eb08ba36f873545b5",
+      "derivedFrom": "simply-benares-24-food-lounge-entrance-and-branding",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.003,0.985,1.014],\"exposure\":1.218,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Restaurant frontage with Food Lounge wording and a visible Simply Benares logo."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-01-chicken-sizzler-food-photograph--grade-v1",
+      "file": "derivatives/simply-benares-01-chicken-sizzler-food-photograph--grade-v1.webp",
+      "sha256": "f8d59fa3939a535e5d31a2f7ba85da801184ea1d6cdfdd23dba44bfca7c99cf1",
+      "derivedFrom": "simply-benares-01-chicken-sizzler-food-photograph",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.032,1.141,0.867],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Plated dish photographed at Simply Benares, with the restaurant’s branding printed on the image."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-29-colour-lit-dining-area-wide-view--grade-v1",
+      "file": "derivatives/simply-benares-29-colour-lit-dining-area-wide-view--grade-v1.webp",
+      "sha256": "c74a3085ef7a6851b5468d65a88a2923f7e53bb9c7692800428ff0fd717de132",
+      "derivedFrom": "simply-benares-29-colour-lit-dining-area-wide-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.186,0.922],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Dining area with colourful accent lighting, tables, chairs and booth seating, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-18-shared-food-and-drinks-table--grade-v1",
+      "file": "derivatives/simply-benares-18-shared-food-and-drinks-table--grade-v1.webp",
+      "sha256": "b7a80bfe81ee9218728121a40472a1dae0cc11a744095d5fb27d8a80d6856d26",
+      "derivedFrom": "simply-benares-18-shared-food-and-drinks-table",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.017,1.133],\"exposure\":1.245,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Several plated dishes and blue beverages arranged for a group, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-04-red-drink-in-mason-jar--grade-v1",
+      "file": "derivatives/simply-benares-04-red-drink-in-mason-jar--grade-v1.webp",
+      "sha256": "eb54e8fa1b4bed172f9754023fd637b615ccfa86dc94bc05428827217ad320d3",
+      "derivedFrom": "simply-benares-04-red-drink-in-mason-jar",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.925,1.027,1.074],\"exposure\":0.927,\"contrast\":1.08,\"lift\":8,\"saturation\":0.932}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of a red beverage served in a handled glass jar with a striped straw, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-26-chef-working-at-kitchen-station--grade-v1",
+      "file": "derivatives/simply-benares-26-chef-working-at-kitchen-station--grade-v1.webp",
+      "sha256": "bbc6d5c344d9e5f34f0c3dfc78a8d5943fb9f380f2fd37582db8cbe609bf224a",
+      "derivedFrom": "simply-benares-26-chef-working-at-kitchen-station",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.004,0.994,1.004],\"exposure\":0.967,\"contrast\":1.08,\"lift\":8,\"saturation\":1.1}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "A chef working at a cooking station with a pan over an active flame, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-10-partitioned-dining-booth--grade-v1",
+      "file": "derivatives/simply-benares-10-partitioned-dining-booth--grade-v1.webp",
+      "sha256": "a31fbfea539fb348873cc893a40fa94e13db79e794c423cccf206ab7cd467bc7",
+      "derivedFrom": "simply-benares-10-partitioned-dining-booth",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.905,1.038,1.097],\"exposure\":1.043,\"contrast\":1.08,\"lift\":8,\"saturation\":0.811}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Partitioned dining area with table, chairs and restaurant sign, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-05-warm-lit-restaurant-interior--grade-v1",
+      "file": "derivatives/simply-benares-05-warm-lit-restaurant-interior--grade-v1.webp",
+      "sha256": "21c4ec7c9cc2c0936fc555d98bf73879f4baaf8aaf290b54fe9a12e583fbe826",
+      "derivedFrom": "simply-benares-05-warm-lit-restaurant-interior",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.186,1.133],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Warm pendant lights, brick-style walls, decorative fixtures and the counter area, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-28-decorative-lantern-closeup--grade-v1",
+      "file": "derivatives/simply-benares-28-decorative-lantern-closeup--grade-v1.webp",
+      "sha256": "436447add28556a8c9e70341a59ae0c1dea40f0ff1f201ad37432d2437c85983",
+      "derivedFrom": "simply-benares-28-decorative-lantern-closeup",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.186,1.133],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of a decorative hanging lantern with warm illuminated bulbs, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-02-daylight-dining-interior-wide--grade-v1",
+      "file": "derivatives/simply-benares-02-daylight-dining-interior-wide--grade-v1.webp",
+      "sha256": "c3f3c79ee152283c0d34b069b3c9b7352abafb1879d4545bd67ae14194b8991f",
+      "derivedFrom": "simply-benares-02-daylight-dining-interior-wide",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.075,1.133],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Daylight view of restaurant tables, seating, windows, pendant lighting and interior partitions, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-06-simply-benares-wall-sign-and-table--grade-v1",
+      "file": "derivatives/simply-benares-06-simply-benares-wall-sign-and-table--grade-v1.webp",
+      "sha256": "bed4beb65df87b8fe0acaf86421ab077fa33d959a6ce8f90efa05b0ce2e4f26f",
+      "derivedFrom": "simply-benares-06-simply-benares-wall-sign-and-table",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.914,1.022,1.099],\"exposure\":0.911,\"contrast\":1.08,\"lift\":8,\"saturation\":0.901}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Simply Benares logo on a light wall above a prepared dining table."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-27-wall-certificates-and-interior-display--grade-v1",
+      "file": "derivatives/simply-benares-27-wall-certificates-and-interior-display--grade-v1.webp",
+      "sha256": "2201e4b75e75c0f62e9df29b4ccf56fb8a58472acd1f883f7f6004b6faee2921",
+      "derivedFrom": "simply-benares-27-wall-certificates-and-interior-display",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.081,1.133],\"exposure\":1.288,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Simply Benares wall with framed documents, decorative objects and a display counter."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-07-decorative-wall-clock-and-motorcycle-art--grade-v1",
+      "file": "derivatives/simply-benares-07-decorative-wall-clock-and-motorcycle-art--grade-v1.webp",
+      "sha256": "3928b968f3fb00544de26866c81f8b554a7c87074be12c8d9a75763ef4f85427",
+      "derivedFrom": "simply-benares-07-decorative-wall-clock-and-motorcycle-art",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.186,1.133],\"exposure\":1.104,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of decorative motorcycle artwork and a Route 66 sign on a brick-style wall, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-11-full-restaurant-interior-and-service-area--grade-v1",
+      "file": "derivatives/simply-benares-11-full-restaurant-interior-and-service-area--grade-v1.webp",
+      "sha256": "3df875801c107cdb5da9dcb107d7b38a8cc95956caf4f4366306557e3f01177a",
+      "derivedFrom": "simply-benares-11-full-restaurant-interior-and-service-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.148,1.133],\"exposure\":1.157,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Restaurant interior with seating, decorative lighting and service activity, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-12-plated-assorted-starters--grade-v1",
+      "file": "derivatives/simply-benares-12-plated-assorted-starters--grade-v1.webp",
+      "sha256": "aef308057d37cafba36254043f3c282e3ffa12b0b9cb7d0b8777c2e6f479461a",
+      "derivedFrom": "simply-benares-12-plated-assorted-starters",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.895,0.989,1.133],\"exposure\":1.117,\"contrast\":1.08,\"lift\":8,\"saturation\":0.797}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Plated assortment of prepared starters with onion rings and garnishes, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-13-colourful-drinks-in-stemmed-glasses--grade-v1",
+      "file": "derivatives/simply-benares-13-colourful-drinks-in-stemmed-glasses--grade-v1.webp",
+      "sha256": "9fcdad656bc47a05878fa489bb21f59c245ce650f4c26a76e50051bf5b2af0fd",
+      "derivedFrom": "simply-benares-13-colourful-drinks-in-stemmed-glasses",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.92,1.011,1.105],\"exposure\":1.037,\"contrast\":1.08,\"lift\":8,\"saturation\":0.893}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Two colourful drinks presented in stemmed glasses with citrus garnish, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-14-plated-food-selection-on-counter--grade-v1",
+      "file": "derivatives/simply-benares-14-plated-food-selection-on-counter--grade-v1.webp",
+      "sha256": "1a6c6971a54632503c59dd205197c5a50198c514e2bb11c027a0af2aa79ba46c",
+      "derivedFrom": "simply-benares-14-plated-food-selection-on-counter",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.004,1.133],\"exposure\":1.129,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "A selection of prepared dishes presented on serving plates over a counter, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-08-simply-benares-sign-and-booth-seating--grade-v1",
+      "file": "derivatives/simply-benares-08-simply-benares-sign-and-booth-seating--grade-v1.webp",
+      "sha256": "b7f851050445e03545547d3aca92e12b2f8d2bb5319e860ef440ca45970810d5",
+      "derivedFrom": "simply-benares-08-simply-benares-sign-and-booth-seating",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.902,1.014,1.133],\"exposure\":0.884,\"contrast\":1.08,\"lift\":8,\"saturation\":0.823}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Simply Benares logo on a wall above a booth-style dining area."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-19-orange-citrus-drink--grade-v1",
+      "file": "derivatives/simply-benares-19-orange-citrus-drink--grade-v1.webp",
+      "sha256": "a87f0c045749b44affe71112688a35a60841272405d6bfd3c6f5b3bdf8e05836",
+      "derivedFrom": "simply-benares-19-orange-citrus-drink",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.172,1.168,0.816],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of an orange-coloured drink in a short glass, with citrus garnish and a straw, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-09-logo-wall-and-table-setting-closeup--grade-v1",
+      "file": "derivatives/simply-benares-09-logo-wall-and-table-setting-closeup--grade-v1.webp",
+      "sha256": "0f37a1fac1f74fc2bbe6cd40c1cfc10dea58f418342e28e290e6cc5b74147ee7",
+      "derivedFrom": "simply-benares-09-logo-wall-and-table-setting-closeup",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.922,1.01,1.1],\"exposure\":0.85,\"contrast\":1.08,\"lift\":8,\"saturation\":0.903}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close view of the Simply Benares sign with cups, plates and table setting in the foreground."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-15-colourful-bar-and-dining-interior--grade-v1",
+      "file": "derivatives/simply-benares-15-colourful-bar-and-dining-interior--grade-v1.webp",
+      "sha256": "78ee775fba21447b5bab7f129a2b414eecaf73e4bac81dcf8b045c623728e932",
+      "derivedFrom": "simply-benares-15-colourful-bar-and-dining-interior",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.902,1.018,1.128],\"exposure\":1.213,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Colourful accent lighting, bar counter and dining tables, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-20-plated-food-assortment--grade-v1",
+      "file": "derivatives/simply-benares-20-plated-food-assortment--grade-v1.webp",
+      "sha256": "c21649ffdbf72f948beeb86763167036405bda7fb54910ed8ce6b166e0b9620e",
+      "derivedFrom": "simply-benares-20-plated-food-assortment",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.006,1.133],\"exposure\":1.239,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Several prepared food items arranged on separate serving platters over a dining table, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-21-restaurant-entrance-and-display-shelf--grade-v1",
+      "file": "derivatives/simply-benares-21-restaurant-entrance-and-display-shelf--grade-v1.webp",
+      "sha256": "6c0eb4cceec3597c5ca067103b13c99fbcfdb68fc75f53e13521af356bf6eefd",
+      "derivedFrom": "simply-benares-21-restaurant-entrance-and-display-shelf",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.952,1.006,1.056],\"exposure\":0.954,\"contrast\":1.08,\"lift\":8,\"saturation\":0.936}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Restaurant entrance with visible Simply Benares branding and a display shelf beside the doorway."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-22-red-ceiling-dining-room-interior--grade-v1",
+      "file": "derivatives/simply-benares-22-red-ceiling-dining-room-interior--grade-v1.webp",
+      "sha256": "09a263f596f563ab62a1f00cc2c6427b9b21f9baee6a478901788d5ac4823f05",
+      "derivedFrom": "simply-benares-22-red-ceiling-dining-room-interior",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.045,1.133],\"exposure\":1.103,\"contrast\":1.08,\"lift\":8,\"saturation\":0.757}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Dining room with red ceiling, pendant lights, booth seating and prepared tables, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-16-dining-table-and-booth-seating--grade-v1",
+      "file": "derivatives/simply-benares-16-dining-table-and-booth-seating--grade-v1.webp",
+      "sha256": "0b050b02dfb30fe1fa1115b844005bd09980d4d27d53e8d7f2a0b42454618af8",
+      "derivedFrom": "simply-benares-16-dining-table-and-booth-seating",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.056,1.133],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Dining table arranged with plates and glasses, booth seating and surrounding restaurant interior, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-23-decorative-pendant-lighting-detail--grade-v1",
+      "file": "derivatives/simply-benares-23-decorative-pendant-lighting-detail--grade-v1.webp",
+      "sha256": "bd8e003647ef8ac5b61cc5ba39d9d75ae15abd9fc13f3dd6c1ed19e8d55f7772",
+      "derivedFrom": "simply-benares-23-decorative-pendant-lighting-detail",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.88,1.186,1.133],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Close-up of decorative pendant lighting beneath the restaurant ceiling, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "simply-benares-17-colour-lit-dining-area--grade-v1",
+      "file": "derivatives/simply-benares-17-colour-lit-dining-area--grade-v1.webp",
+      "sha256": "fa83de7f50fbf6fc2c5d76de88709d8f32052a70d900019bc44f8ae1d5761305",
+      "derivedFrom": "simply-benares-17-colour-lit-dining-area",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.896,1.111,1.035],\"exposure\":1.172,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Dining area with colourful lighting, tables and patterned seating, at Simply Benares."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-01-rooftop-dining-area-colourful-canopy-night--grade-v1",
+      "file": "derivatives/aqua-lounge-01-rooftop-dining-area-colourful-canopy-night--grade-v1.webp",
+      "sha256": "f5c3ea6c37c78c084060b7221edc89653063b1cd7a842c99521c4b9bf5a11afe",
+      "derivedFrom": "aqua-lounge-01-rooftop-dining-area-colourful-canopy-night",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.897,1.168,0.988],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Rooftop dining area at night with colourful canopy and table seating, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-02-rooftop-dining-area-wide-night-view--grade-v1",
+      "file": "derivatives/aqua-lounge-02-rooftop-dining-area-wide-night-view--grade-v1.webp",
+      "sha256": "f4a8d7fc06989702a7e70a1cbd84be7bbe5faf89fe2ef61e0f5806889f09560f",
+      "derivedFrom": "aqua-lounge-02-rooftop-dining-area-wide-night-view",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.927,1.064,1.031],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.766}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Rooftop dining area at night with canopy and seating, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-03-swimming-pool-under-colourful-canopy-day--grade-v1",
+      "file": "derivatives/aqua-lounge-03-swimming-pool-under-colourful-canopy-day--grade-v1.webp",
+      "sha256": "265db4cca00af3f90f2735a5d7656e46496693da8c15a2c886222008222877be",
+      "derivedFrom": "aqua-lounge-03-swimming-pool-under-colourful-canopy-day",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.882,1.015,1.133],\"exposure\":1.096,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Swimming pool beneath a colourful canopy in daylight, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-04-swimming-pool-and-seating-area-day--grade-v1",
+      "file": "derivatives/aqua-lounge-04-swimming-pool-and-seating-area-day--grade-v1.webp",
+      "sha256": "737c1151f6fe52915b630d35ab66c268164829221066167aaff92acbe6112285",
+      "derivedFrom": "aqua-lounge-04-swimming-pool-and-seating-area-day",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.12,0.997,0.902],\"exposure\":1.236,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Swimming pool with surrounding seating area in daylight, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-05-rooftop-seating-under-shade-day--grade-v1",
+      "file": "derivatives/aqua-lounge-05-rooftop-seating-under-shade-day--grade-v1.webp",
+      "sha256": "48878a666f0b3ceb17ccb5b6c03baaaa69f8b5ce2e298ab2cab1333a6e1109f5",
+      "derivedFrom": "aqua-lounge-05-rooftop-seating-under-shade-day",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.018,0.975,1.01],\"exposure\":0.912,\"contrast\":1.08,\"lift\":8,\"saturation\":1.008}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Outdoor rooftop table seating beneath shade, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-08-rooftop-bar-and-dining-area-night--grade-v1",
+      "file": "derivatives/aqua-lounge-08-rooftop-bar-and-dining-area-night--grade-v1.webp",
+      "sha256": "8ea69d2f474aa88f924a646d9359e4da78c3e7bd97ba11259909a145af59198d",
+      "derivedFrom": "aqua-lounge-08-rooftop-bar-and-dining-area-night",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.912,1.024,1.101],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.817}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Rooftop bar and dining area at night, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-09-rooftop-dining-area-canopy-night-alternate--grade-v1",
+      "file": "derivatives/aqua-lounge-09-rooftop-dining-area-canopy-night-alternate--grade-v1.webp",
+      "sha256": "27bee16abe7ef5ae991f2b5822dbbc15749f2315dbae51396ef9633bdb18614c",
+      "derivedFrom": "aqua-lounge-09-rooftop-dining-area-canopy-night-alternate",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.902,1.156,0.989],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.786}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Rooftop dining area under canopy at night, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-10-rooftop-lounge-and-pool-night--grade-v1",
+      "file": "derivatives/aqua-lounge-10-rooftop-lounge-and-pool-night--grade-v1.webp",
+      "sha256": "ef37c6330bd98829f11f4d0b5e3f0d5049c7a1e122aa9ac91eb366d15115032f",
+      "derivedFrom": "aqua-lounge-10-rooftop-lounge-and-pool-night",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[1.221,1.03,0.816],\"exposure\":1.3,\"contrast\":1.08,\"lift\":8,\"saturation\":0.75}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Rooftop lounge and swimming pool, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    },
+    {
+      "id": "aqua-lounge-12-swimming-pool-garden-edge-day--grade-v1",
+      "file": "derivatives/aqua-lounge-12-swimming-pool-garden-edge-day--grade-v1.webp",
+      "sha256": "51b802bbfab4e63053c734fb4833c9556e2d67d9452881be0442f55894c1e6a5",
+      "derivedFrom": "aqua-lounge-12-swimming-pool-garden-edge-day",
+      "edits": [
+        "white-balance",
+        "exposure",
+        "contrast",
+        "colour-grading",
+        "sharpening"
+      ],
+      "aiAssisted": false,
+      "editedBy": "Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)",
+      "date": "2026-12-03",
+      "preservesProperty": true,
+      "notes": "Global adjustments only, identical method for every photograph: {\"gains\":[0.967,0.975,1.075],\"exposure\":0.94,\"contrast\":1.08,\"lift\":8,\"saturation\":0.867}. Long edge capped at 2400px for delivery.",
+      "alt": {
+        "en": "Swimming pool with tiled deck, planted edge and foreground foliage, at Aqua Lounge."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
+        "date": "2026-12-03"
+      }
+    }
+  ],
   "external": []
 }

@@ -1,0 +1,366 @@
+/* =====================================================================================================
+   Editorial layer (redesign 2026-12-03): luxury editorial × contemporary interaction × Indian hospitality.
+   Loaded after pages.css inside the components layer, so it refines the earlier rules without !important.
+   Documentation: docs/design-system.md §Redesign. Authority: apple-design (restraint, type discipline, materials,
+   reduced motion), Montserrat mandated, colours = charcoal, champagne, white and their opacities only (tokens.css).
+
+   Principles used throughout:
+   - Photography leads; type sets identity; one idea per section; no card grids, no decorative icons.
+   - Square-edged images (2px), hairlines instead of boxes, champagne only for marks that guide (index numbers,
+     underlines, the primary booking action). Never gold text on white (fails AA).
+   - Each section has its own composition: hero (bottom-anchored), introduction (asymmetric with a portrait),
+     rooms (large + detail + typographic index), Aqua Lounge (full-bleed + staggered strip), dining (image pair +
+     a white Satvik Bhoj surface), Explore Varanasi (type only).
+   - Motion: press feedback on pointer-down (scale .97), hover only on fine pointers, compositor-only properties,
+     nothing that delays content; reduced motion removes movement but keeps state changes.
+   ===================================================================================================== */
+@layer components {
+  /* ---------- Type: editorial refinements ---------- */
+  body { font-size: var(--text-body-size); line-height: var(--text-body-leading); }
+  h1, h2, h3 { text-wrap: balance; }
+  h2 { font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); font-weight: var(--weight-heading); }
+  p { text-wrap: pretty; }
+
+  /* Kicker: an index number in champagne, a hairline, then an uppercase label. Structure, not decoration: it tells the
+     visitor where they are in the page's story. */
+  .kicker {
+    display: flex; align-items: center; gap: .9em; margin: 0 0 var(--space-s);
+    font-size: var(--text-kicker-size); line-height: 1.4; letter-spacing: var(--text-kicker-tracking);
+    text-transform: uppercase; font-weight: var(--weight-medium); color: var(--color-text-muted);
+  }
+  .kicker-index { color: var(--color-accent); font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+  .kicker-index::after { content: ''; display: inline-block; vertical-align: middle; width: 2.5rem; height: 1px; margin-inline-start: .9em; background: var(--color-rule); }
+  .eyebrow { letter-spacing: var(--text-kicker-tracking); font-weight: var(--weight-medium); }
+
+  /* Onward links: text with a champagne underline that grows on hover/focus; press feedback. */
+  .onward {
+    display: inline-flex; align-items: center; min-height: var(--target-min); color: var(--color-text);
+    text-decoration: none; font-weight: var(--weight-semibold); letter-spacing: .01em;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 calc(100% - .55rem) / 2rem 1px no-repeat;
+    transition: background-size var(--dur-short) var(--ease-out), transform var(--dur-instant) var(--ease-out);
+  }
+  .onward { gap: 0; } /* text and inline facts flow as one line (no flex gap doubling the word space) */
+  .onward:active { transform: scale(.97); }
+  .onward:focus-visible { background-size: 100% 1px; }
+  @media (hover: hover) and (pointer: fine) { .onward:hover { background-size: 100% 1px; } }
+
+  /* ---------- Header: transparent over opening imagery; the approved solid charcoal once scrolled (owner, Step 2) ---------- */
+  .header-actions button, .header-actions .menu-link, .book-fallback { border-radius: var(--radius-pill); }
+  /* The booking action is the one champagne fill in the chrome: the route to a stay is always obvious. */
+  .header-actions .book-button, .book-fallback {
+    background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent);
+    letter-spacing: .02em; transition: transform var(--dur-instant) var(--ease-out), filter var(--dur-short) var(--ease-out);
+  }
+  .header-actions .book-button:active, .header-actions .menu-button:active { transform: scale(.97); }
+  /* The champagne fill holds in every state (the generic header-button hover would otherwise darken it under charcoal
+     text): hover brightens slightly; open (popover showing) keeps the fill with a white ring. */
+  @media (hover: hover) and (pointer: fine) { .header-actions button.book-button:hover { background: var(--color-accent); filter: brightness(1.06); } }
+  .header-actions button.book-button[aria-expanded="true"], .header-actions button.book-button:has(+ .book-menu:popover-open) { background: var(--color-accent); box-shadow: 0 0 0 2px var(--color-brand), 0 0 0 3px var(--color-accent); }
+  .book-menu { border-radius: var(--radius-m); }
+  .header-actions .menu-button { transition: transform var(--dur-instant) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+
+  /* ---------- Hero: bottom-anchored editorial composition ---------- */
+  .hero { min-height: 560px; }
+  .hero-media::after {
+    background:
+      linear-gradient(to top, var(--color-scrim-header) 0%, var(--color-scrim-header) 30%, transparent 70%),
+      linear-gradient(to right, var(--color-scrim-control) 0%, transparent 45%);
+  }
+  .hero-copy {
+    left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
+    bottom: clamp(9.5rem, 6rem + 8vh, 12rem); max-width: none;
+  }
+  .hero-copy h1 {
+    font-size: var(--text-hero-size); line-height: var(--text-hero-leading); letter-spacing: var(--text-hero-tracking);
+    font-weight: var(--weight-semibold); max-width: 9ch; margin-block-end: var(--space-s);
+  }
+  .hero-place { letter-spacing: var(--text-kicker-tracking); font-weight: var(--weight-medium); margin-block-end: var(--space-s); display: flex; align-items: center; gap: .9em; }
+  .hero-place::before { content: ''; width: 2.5rem; height: 1px; background: var(--color-accent); }
+  /* Booking, beside the name: the two approved platforms, same tab. A hairline separates it from the photograph. */
+  .hero-aside {
+    position: absolute; z-index: 1; left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
+    bottom: var(--space-m); padding-block-start: var(--space-s); border-top: var(--line-width) solid var(--color-line-medium);
+  }
+  .hero-book { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-m); }
+  .hero-book .kicker { margin: 0; color: var(--color-text); }
+  .hero-book-links { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2xs); }
+  .hero-book-link {
+    display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 1.1rem;
+    color: var(--color-text); text-decoration: none; font-weight: var(--weight-button); font-size: var(--text-footnote-size);
+    border: var(--line-width) solid var(--color-line-strong); border-radius: var(--radius-pill);
+    background: var(--color-scrim-control);
+    transition: transform var(--dur-instant) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  }
+  .hero-book-link:active { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) { .hero-book-link:hover { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); } }
+  @media (min-width: 900px) {
+    /* Desktop: name and booking share one baseline band at the foot of the photograph. */
+    .hero-copy { bottom: var(--space-2xl); right: auto; max-width: 60%; }
+    .hero-aside { left: auto; bottom: var(--space-2xl); border-top: 0; padding: 0; }
+    .hero-book { flex-direction: column; align-items: flex-end; gap: var(--space-xs); }
+  }
+
+  /* ---------- Homepage introduction: asymmetric, with an architectural portrait ---------- */
+  .home-intro { padding-block: clamp(5rem, 3rem + 8vw, 10rem); align-items: start; }
+  .home-intro-photo { max-width: 22rem; width: 70%; justify-self: end; }
+  /* Tablet and up: the portrait sits beside the statement (never stranded beneath it). */
+  @media (min-width: 640px) {
+    .home-intro { grid-template-columns: minmax(0, 1fr) minmax(11rem, 34%); grid-template-rows: auto auto auto; column-gap: var(--space-xl); }
+    .home-intro-eyebrow { grid-column: 1 / -1; }
+    .home-intro .home-statement { grid-column: 1; grid-row: 2; }
+    .home-intro-aside { grid-column: 1; grid-row: 3; }
+    .home-intro-photo { grid-column: 2; grid-row: 2 / span 2; width: 100%; max-width: none; align-self: end; }
+  }
+  @media (min-width: 1024px) {
+    .home-intro { grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem); grid-template-rows: auto auto auto; column-gap: var(--space-3xl); }
+    .home-intro-eyebrow { grid-column: 1 / -1; }
+    .home-intro .home-statement { grid-column: 1; grid-row: 2; }
+    .home-intro-aside { grid-column: 1; grid-row: 3; max-width: 30rem; margin-inline-start: 18%; }
+    .home-intro-photo { grid-column: 2; grid-row: 2 / span 2; width: 100%; max-width: none; margin-block-start: var(--space-2xl); }
+  }
+
+  /* ---------- Section heads (home) ---------- */
+  .home-section-head { margin-block-end: var(--space-xl); }
+  .home-section-head h2 { font-size: var(--text-display-size); line-height: var(--text-display-leading); letter-spacing: var(--text-display-tracking); }
+
+  /* ---------- Rooms: a large photograph, a detail, and a typographic index of the other categories ---------- */
+  .feature-single { display: grid; gap: var(--space-m); margin-block-end: var(--space-2xl); }
+  .feature-link { position: relative; }
+  .feature-caption { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); margin-block-start: var(--space-s); }
+  .feature-link h3 { margin: 0; font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); }
+  .feature-arrow { display: grid; place-items: center; flex: none; }
+  .feature-arrow svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
+  .feature-link .media-frame img { transition: transform var(--dur-long) var(--ease-out); }
+  .feature-link:active { transform: scale(.995); }
+  @media (hover: hover) and (pointer: fine) {
+    .feature-link:hover .media-frame img { transform: scale(1.025); }
+    .feature-link:hover .feature-arrow svg { transform: translateX(4px); }
+    .feature-link:hover h3 { text-decoration: none; }
+  }
+  .feature-link:focus-visible .feature-arrow svg { transform: translateX(4px); }
+  .feature-aside { display: grid; gap: var(--space-s); align-content: start; }
+  .feature-detail { width: 62%; justify-self: end; }
+  /* Tablet and up: the detail photograph sits beside the main one, offset lower (a deliberate stagger). */
+  @media (min-width: 640px) {
+    .feature-single { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-l); align-items: start; }
+    .feature-detail { width: 100%; margin-block-start: 30%; }
+  }
+  @media (min-width: 1024px) { .feature-single { gap: var(--space-xl); } }
+  /* The other two categories: a numbered index set in large type, each row a full-width link. */
+  .feature-others { display: block; margin: 0 0 var(--space-m); border-top: var(--line-width) solid var(--color-line); counter-reset: room 1; }
+  .feature-others li { border-bottom: var(--line-width) solid var(--color-line); }
+  .room-index-link {
+    display: flex; align-items: center; gap: var(--space-m); width: 100%; min-height: 4.5rem; padding-block: var(--space-s);
+    background: none; font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); letter-spacing: var(--text-title-2-tracking); font-weight: var(--weight-heading);
+  }
+  .room-index-link .feature-arrow { margin-inline-start: auto; }
+  /* Index numbers are drawn by CSS (02, 03: the featured room is 01), so they never become part of the link name. */
+  .feature-others li { counter-increment: room; }
+  .room-index-link::before { content: counter(room, decimal-leading-zero); font-size: var(--text-kicker-size); letter-spacing: .08em; color: var(--color-accent); font-weight: var(--weight-medium); min-width: 2ch; }
+  @media (hover: hover) and (pointer: fine) {
+    .room-index-link:hover { background: none; }
+    .room-index-link:hover .feature-arrow svg { transform: translateX(4px); }
+  }
+  .room-index-link:focus-visible { background: none; }
+
+  /* ---------- Aqua Lounge: full-bleed stage, then a staggered strip of the four spaces ---------- */
+  .home-aqua { padding-block: 0 var(--space-section); }
+  .home-aqua-stage { position: relative; }
+  .home-aqua-stage > .media-frame { width: 100%; max-height: none; aspect-ratio: 4 / 5; }
+  @media (min-width: 640px) { .home-aqua-stage > .media-frame { aspect-ratio: 16 / 9; } }
+  @media (min-width: 1024px) { .home-aqua-stage > .media-frame { aspect-ratio: 21 / 9; } }
+  .home-aqua-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--color-scrim-header) 0%, transparent 55%); }
+  .home-aqua-title { position: absolute; inset: auto 0 var(--space-l) 0; z-index: 1; }
+  .home-aqua-title h2 { margin: 0; font-size: var(--text-hero-size); line-height: var(--text-hero-leading); letter-spacing: var(--text-hero-tracking); font-weight: var(--weight-semibold); }
+  .home-aqua-title .kicker { color: var(--color-text); }
+  .home-aqua-body { display: grid; gap: var(--space-xl); margin-block-start: var(--space-2xl); }
+  .space-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l) var(--space-s); }
+  .space-item { display: grid; gap: var(--space-xs); align-content: start; }
+  .space-item:nth-child(2n) { margin-block-start: var(--space-xl); }
+  .space-name { font-size: var(--text-footnote-size); font-weight: var(--weight-medium); letter-spacing: .02em; }
+  .home-aqua-notes { display: grid; gap: var(--space-s); max-width: 34rem; }
+  @media (min-width: 1024px) {
+    .home-aqua-notes { justify-self: end; text-align: start; }
+    .space-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-m); }
+    .space-item:nth-child(2n) { margin-block-start: var(--space-3xl); }
+  }
+
+  /* ---------- Dining: Simply Benares as an image pair; Satvik Bhoj on its own white surface ---------- */
+  .dine-grid { display: grid; gap: var(--space-2xl); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .dine-grid { grid-template-columns: minmax(0, 1fr); } }
+  .dine-grid article > * + * { margin-block-start: 0; }
+  .dine-grid .media-frame { margin-block-end: 0; }
+  .dine-lead { display: grid; gap: var(--space-l); }
+  .dine-pair { position: relative; padding-block-end: 18%; }
+  .dine-pair > .media-frame:first-child { width: 82%; }
+  .dine-pair > .dine-pair-detail { position: absolute; right: 0; bottom: 0; width: 38%; box-shadow: 0 0 0 .5rem var(--color-canvas); }
+  .dine-lead-text { display: grid; gap: var(--space-xs); align-content: start; }
+  .dine-lead-text h3 { margin: 0; font-size: var(--text-display-size); line-height: var(--text-display-leading); letter-spacing: var(--text-display-tracking); }
+  .dine-second {
+    display: grid; gap: var(--space-m); align-items: center;
+    background: var(--color-paper); color: var(--color-on-paper); padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+  .dine-second .eyebrow { color: var(--color-on-paper); }
+  .dine-second h3 { margin: 0 0 var(--space-2xs); color: var(--color-on-paper); }
+  .dine-second .onward { color: var(--color-on-paper); background-image: linear-gradient(var(--color-on-paper), var(--color-on-paper)); }
+  .dine-second .media-frame.is-contain { background: transparent; }
+  @media (min-width: 1024px) {
+    .dine-lead { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; column-gap: var(--space-xl); }
+    .dine-second { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2xl); width: min(100%, 60rem); margin-inline-start: auto; }
+  }
+
+  /* ---------- Explore Varanasi: type only (no licensed destination photograph) ---------- */
+  .home-explore { padding-block: var(--space-section); }
+  .home-explore-grid { display: grid; gap: var(--space-l); }
+  .home-explore-title { margin: 0; font-weight: var(--weight-semibold); }
+  .home-explore-title { font-size: var(--text-title-2-size); letter-spacing: var(--text-title-2-tracking); line-height: 1; color: var(--color-text-muted); }
+  .home-explore-title span { display: block; margin-block-start: .15em; font-size: clamp(3.5rem, 1rem + 11vw, 12rem); line-height: .9; letter-spacing: -.05em; color: var(--color-accent); }
+  .home-explore-copy { display: grid; gap: var(--space-l); max-width: 36rem; }
+  .home-explore .explore-tz { margin: 0; }
+  @media (min-width: 1024px) {
+    .home-explore-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); align-items: end; }
+    .home-explore-grid > .kicker { grid-column: 1 / -1; }
+    .home-explore-copy { padding-block-end: 1.2rem; }
+  }
+  .section.is-band { background: var(--color-band); }
+
+  /* ---------- Page openings (no full-bleed image): a large title, the lead beside it, a hairline beneath ---------- */
+  .page-intro {
+    padding-block: calc(var(--header-h) + clamp(2.5rem, 1rem + 5vw, 6rem)) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    grid-template-columns: minmax(0, 1fr); align-items: end; column-gap: var(--space-2xl);
+    border-bottom: var(--line-width) solid var(--color-line); margin-block-end: var(--space-2xl);
+  }
+  .page-intro .kicker { margin: 0; }
+  .page-intro h1 { margin: 0; font-size: var(--text-hero-size); line-height: var(--text-hero-leading); letter-spacing: var(--text-hero-tracking); font-weight: var(--weight-semibold); }
+  .page-intro-lead { margin: 0; color: var(--color-text-muted); }
+  @media (min-width: 1024px) {
+    .page-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+    .page-intro .kicker { grid-column: 1 / -1; }
+    .page-intro-lead { padding-block-end: .6rem; }
+  }
+  .page-opening + .page-intro { padding-block-start: clamp(2.5rem, 1rem + 4vw, 5rem); }
+
+  /* ---------- Navigation overlay: numbered, large, calm; the preview photograph square-edged ---------- */
+  .nav-links { counter-reset: nav; }
+  .nav-links li { counter-increment: nav; border-bottom: var(--line-width) solid var(--color-line-faint); }
+  .nav-links a {
+    display: flex; align-items: baseline; gap: var(--space-s); padding: .55rem 0; font-weight: var(--weight-nav);
+    transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+  .nav-links a::before { content: counter(nav, decimal-leading-zero); font-size: var(--text-kicker-size); letter-spacing: .08em; color: var(--color-accent); min-width: 2ch; transform: translateY(-.2em); }
+  .nav-links a[aria-current="page"] { text-decoration: none; color: var(--color-accent); }
+  /* Fine pointers: the other links recede so the one pointed at leads, and it shifts slightly toward its preview. */
+  @media (hover: hover) and (pointer: fine) {
+    .nav-links:hover a:not(:hover) { color: var(--color-text-muted); }
+    .nav-links a:hover { transform: translateX(6px); }
+  }
+  .nav-links a:focus-visible { transform: translateX(6px); }
+  .nav-preview { border-radius: var(--radius-m); }
+  .nav-search label { font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); text-transform: uppercase; font-weight: var(--weight-medium); color: var(--color-text-muted); }
+  .nav-search input { border-radius: var(--radius-s); background: var(--color-field); }
+  @media (min-width: 900px) { .nav-preview { min-height: 66vh; } }
+
+  /* ---------- Footer: quiet, ordered, two columns of contacts on phones ---------- */
+  .site-footer { border-top: var(--line-width) solid var(--color-line); }
+  .footer-heading { font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); font-weight: var(--weight-medium); color: var(--color-accent); }
+  @media (max-width: 899px) {
+    .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-m); }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-contacts { display: grid; grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Rooms & Suites: an editorial index; each room opens to its photographs and details ---------- */
+  .room-list summary { padding-block: clamp(1.25rem, 1rem + 1vw, 2rem); transition: background-color var(--dur-short) var(--ease-out); }
+  .room-title { font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); }
+  .room-index { font-size: var(--text-kicker-size); letter-spacing: .08em; font-weight: var(--weight-medium); }
+  .room-chevron { width: 28px; height: 28px; stroke-width: 1.5; }
+  @media (hover: hover) and (pointer: fine) { .room-list summary:hover .room-title { color: var(--color-accent); } }
+  .room-list summary:active { transform: scale(.995); }
+  .room-body { padding-block: var(--space-s) var(--space-2xl); }
+  .room-body .details { gap: var(--space-m) var(--space-xl); }
+  .room-body .details dd { font-size: var(--text-body-size); line-height: var(--text-body-leading); }
+  .room-body .amenity-list ul { columns: 2 9rem; column-gap: var(--space-l); }
+  .room-body .details > div:has(.amenity-list) { grid-column: 1 / -1; }
+  .notice { background: var(--color-band); border-radius: 0; border-inline-start-width: 1px; }
+
+  /* ---------- Dine ---------- */
+  .dine-page-pair { position: relative; padding-block-end: 16%; }
+  .dine-page-pair > .media-frame:first-child { width: 84%; }
+  .dine-page-pair > .dine-pair-detail { position: absolute; right: 0; bottom: 0; width: 36%; box-shadow: 0 0 0 .5rem var(--color-canvas); }
+  /* Satvik Bhoj: its own surface. White, like its artwork; charcoal text only (gold on white fails AA). */
+  .paper {
+    background: var(--color-paper); color: var(--color-on-paper);
+    --color-text: var(--color-on-paper); --color-text-muted: var(--color-on-paper); --color-focus: var(--color-on-paper);
+  }
+  .paper .eyebrow, .paper .text-label, .paper h2, .paper h3 { color: var(--color-on-paper); }
+  .paper .onward { color: var(--color-on-paper); background-image: linear-gradient(var(--color-on-paper), var(--color-on-paper)); }
+  .paper .media-frame.is-contain { background: transparent; }
+  .section.satvik-section { padding-block: var(--space-section); }
+  .satvik-grid { display: grid; gap: var(--space-xl); }
+  .satvik-media { display: grid; gap: var(--space-m); }
+  @media (min-width: 900px) {
+    .satvik-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-3xl); align-items: start; }
+    .satvik-grid > .stack { position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  }
+  .menu-restaurant > h3 { font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); color: var(--color-text); text-transform: none; font-weight: var(--weight-heading); margin-block-end: var(--space-m); }
+  .menu-category h4 { font-size: var(--text-title-2-size); letter-spacing: var(--text-title-2-tracking); }
+  .menu-nav { background: var(--color-brand); }
+  .menu-nav a { letter-spacing: .04em; }
+
+  /* ---------- Aqua Lounge page ---------- */
+  .aqua-spaces .space-strip { margin-block-end: var(--space-m); }
+  .aqua-spaces .space-name { font-size: var(--text-title-3-size); font-weight: var(--weight-heading); letter-spacing: var(--text-title-3-tracking); }
+
+  /* ---------- Gallery: tighter editorial masonry, square-edged ---------- */
+  .masonry { column-gap: var(--space-s); }
+  .masonry > li { margin-block-end: var(--space-s); }
+  .lightbox-thumb { border-radius: var(--radius-m); }
+  @media (min-width: 1280px) { .masonry { columns: 4 16rem; } }
+  /* Phones: two columns, so the gallery reads as a wall of photographs rather than one long strip. */
+  @media (max-width: 639px) { .masonry { columns: 2; column-gap: var(--space-2xs); } .masonry > li { margin-block-end: var(--space-2xs); } }
+
+  /* ---------- About and Location: large type for the things people look for ---------- */
+  .about-opening > .media-frame { aspect-ratio: 4 / 5; }
+  @media (min-width: 640px) { .about-opening > .media-frame { aspect-ratio: 16 / 9; } }
+  @media (min-width: 1024px) { .about-opening > .media-frame { aspect-ratio: 21 / 9; } }
+  .about-opening + .page-intro { border-bottom: 0; }
+  .about-hotel > .media-frame { max-width: 28rem; }
+  .about-hotel .plain-list { margin-block-start: var(--space-l); gap: 0; }
+  @media (min-width: 900px) { .split.about-hotel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); } .about-hotel h2 { font-size: var(--text-display-size); line-height: var(--text-display-leading); letter-spacing: var(--text-display-tracking); } }
+  .tz-services li { font-size: var(--text-lead-size); }
+  .details dd { font-size: var(--text-lead-size); line-height: var(--text-lead-leading); }
+  .details dd .fact-flag, .details dd .fact-tbc { font-size: var(--text-footnote-size); }
+
+  /* ---------- Cinematic layer: scroll-linked, compositor-only, never forced ---------- */
+  /* The hero photograph settles from a slight scale as the page scrolls; the name eases away. Linked to the scroll
+     position (no timers, nothing to wait for); absent without support or under reduced motion. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-media picture { animation: hero-settle linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+      .hero-copy, .hero-aside { animation: hero-recede linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+      .home-aqua-stage > .media-frame img { animation: stage-depth linear both; animation-timeline: view(); animation-range: cover; }
+    }
+  }
+  @keyframes hero-settle { from { scale: 1.06; } to { scale: 1; translate: 0 8%; } }
+  @keyframes hero-recede { to { opacity: 0; translate: 0 -2.5rem; } }
+  @keyframes stage-depth { from { scale: 1.08; translate: 0 -3%; } to { scale: 1.08; translate: 0 3%; } }
+  /* Cross-page navigation: a short cross-fade of the page body; the logo keeps its own shared transition. */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); }
+
+  /* ---------- Loader arrival (brief §5: charcoal, the unchanged logo centred, a restrained radial indicator) ---------- */
+  /* The staged logo settles in rather than appearing; the ring draws continuously as real assets become ready. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js-loading.logo-staged .site-logo img { animation: logo-arrive 700ms var(--ease-out) both; }
+    .js-loading .loader-ring { animation: ring-arrive 600ms var(--ease-out) 120ms both; }
+  }
+  .loader-progress { transition: stroke-dashoffset var(--dur-spring) var(--ease-spring); }
+  @keyframes logo-arrive { from { opacity: 0; transform: scale(.94); } } /* no blur: the logo edge must stay seamless with the charcoal (poc test) */
+  @keyframes ring-arrive { from { opacity: 0; } }
+
+  /* ---------- Motion preferences ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .onward, .hero-book-link, .feature-arrow svg, .feature-link .media-frame img, .header-actions .book-button, .header-actions .menu-button { transition: none; }
+    .onward:active, .hero-book-link:active, .feature-link:active, .header-actions .book-button:active, .header-actions .menu-button:active { transform: none; }
+    .feature-link:hover .media-frame img { transform: none; }
+  }
+}

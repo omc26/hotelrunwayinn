@@ -1,43 +1,55 @@
 ---
-// Homepage (brief §6, in this order): full-screen hero with one understated Google trust element (a static "View us on
-// Google" link to the Business Profile: no rating or review count, owner revision 2026-12-03); a short
-// editorial introduction; rooms showcase (one featured room, Business Class, with links to all three); Aqua Lounge; dining (Simply
-// Benares prominent, Satvik Bhoj secondary); Explore Varanasi with subtle parallax (Purvanchal secondary, Travel
-// Zone introduced within the section); then the normal footer.
-// Reference-informed (adapted, never copied): Casa Momo (hero imagery opening out as the logo settles, in
-// src/scripts/loader.ts), Red Dot Tours (editorial pacing: full-bleed moments, quiet centred text, large type over
-// imagery), Story Hero (the trust line's restrained placement, src/components/GoogleTrust.astro).
-// Hero media: the strongest exterior photograph (owner package 2026-12-03); no video (owner: none supplied, and
-// low-resolution footage is never used). Photographs: docs/owner-package-audit.md §2.
+// Homepage, redesigned 2026-12-03 (luxury editorial × contemporary interaction × Indian hospitality). The brief §6
+// order is kept: hero with the Google trust element; editorial introduction; rooms (Business Class featured, the other
+// two linked: owner); Aqua Lounge; dining (Simply Benares prominent, Satvik Bhoj secondary with its own surface);
+// Explore Varanasi (typographic: no licensed destination photograph exists, so no empty frame is shown); footer.
+// Every fact comes from the registry; every photograph is owner-approved (getPhoto via MediaFrame). Editorial copy
+// written by Claude stays in <Draft> until the owner approves it. No new claims were added in the redesign.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import GoogleTrust from '../components/GoogleTrust.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
 import Draft from '../components/Draft.astro';
-import { requireConfirmed, type FactId } from '../facts';
+import { presentFact, requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-// Featured room: Business Class (owner decision, content package 2026-12-03). The other two categories are linked
-// beneath it. No room areas are published (owner, 2026-12-03).
+// Featured room: Business Class (owner, content package 2026-12-03); the other two categories are linked beneath it.
 const featured: { key: string; name: FactId } = { key: 'business-class', name: 'room.businessClass.name' };
 const others: { key: string; name: FactId }[] = [
   { key: 'premium-economy', name: 'room.premiumEconomy.name' },
   { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name' },
 ];
+// Aqua Lounge spaces (fact aqua.spaces), each with one owner-approved venue photograph.
+const spacePhotos: Record<string, string> = {
+  Rooftop: 'aqua-lounge-05-rooftop-seating-under-shade-day',
+  'Swimming pool': 'aqua-lounge-03-swimming-pool-under-colourful-canopy-day',
+  Dining: 'aqua-lounge-01-rooftop-dining-area-colourful-canopy-night',
+  'Parties and celebrations': 'aqua-lounge-02-rooftop-dining-area-wide-night-view',
+};
+const spacesFact = presentFact('aqua.spaces');
+const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
 <BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
   <Hero lang="en" heading={name} photo="exterior-01-main-facade-daylight" focus="20% 50%">
     <p class="hero-place"><Fact id="hotel.locality" /></p>
     <GoogleTrust />
+    <Fragment slot="aside">
+      <div class="hero-book" aria-labelledby="hero-book-label">
+        <p class="kicker" id="hero-book-label">Book a Stay</p>
+        <ul class="hero-book-links" role="list">
+          <li><Fact id="booking.makeMyTrip" linkClass="hero-book-link" newTab /></li>
+          <li><Fact id="booking.bookingCom" linkClass="hero-book-link" newTab /></li>
+        </ul>
+      </div>
+    </Fragment>
   </Hero>
 
-  <!-- Introduction: an editorial statement with real presence (owner request), supporting copy alongside, and one
-       purposeful link that leads down to the featured rooms. -->
+  <!-- Introduction: the owner-requested statement (56–76px desktop), set against an architectural detail. -->
   <section class="container home-intro" aria-labelledby="intro-heading">
-    <p class="eyebrow home-intro-eyebrow">Welcome</p>
+    <p class="eyebrow home-intro-eyebrow kicker"><span class="kicker-index" aria-hidden="true">01</span> Welcome</p>
     <h2 id="intro-heading" class="home-statement"><Draft as="span"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></Draft></h2>
     <div class="home-intro-aside">
       <Draft class="home-intro-lead">Three room categories, two restaurants and a rooftop Aqua Lounge, all under one roof.</Draft>
@@ -47,67 +59,97 @@ const others: { key: string; name: FactId }[] = [
         <span class="explore-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
       </a>
     </div>
+    <MediaFrame photo="exterior-07-entrance-signature-structure" section="home" need="Architectural detail" ratio="4 / 5" sizes="(min-width: 1024px) 26vw, 60vw" class="home-intro-photo reveal" />
   </section>
 
-  <section class="section container" id="featured-rooms" aria-labelledby="rooms-heading">
-    <div class="section-head">
-      <p class="eyebrow">Stay</p>
+  <section class="section container home-rooms" id="featured-rooms" aria-labelledby="rooms-heading">
+    <div class="home-section-head">
+      <p class="kicker"><span class="kicker-index" aria-hidden="true">02</span> Stay</p>
       <h2 id="rooms-heading">Rooms &amp; Suites</h2>
     </div>
     <div class="feature-single">
       <a class="feature-link feature-card is-lead" href={`${base}rooms/#${featured.key}`}>
-        {/* focus 50% 100%: the 16:9 crop drops the top band, so the hotel's watermark in the photograph's corner is
-            removed whole rather than cut in half. */}
-        <MediaFrame photo="business-class-01-primary-room-overview-daylight" section="home" need="Room photograph" ratio="16 / 9" focus="50% 100%" sizes="(min-width: 1200px) 1100px, 100vw" class="reveal" />
-        <h3><Fact id={featured.name} /></h3>
+        {/* The graded derivative already has the corner watermark cropped away (scripts/grade-photos.mjs); focus 50% 100% keeps the bed and floor in the 16:9 frame. */}
+        <MediaFrame photo="business-class-01-primary-room-overview-daylight" section="home" need="Room photograph" ratio="16 / 9" focus="50% 100%" sizes="(min-width: 1024px) 62vw, 100vw" class="feature-main reveal" />
+        <span class="feature-caption">
+          <h3><Fact id={featured.name} /></h3>
+          <span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+        </span>
       </a>
-      <p class="text-footnote text-muted"><Fact id="rooms.occupancy" /></p>
+      <div class="feature-aside">
+        <MediaFrame photo="business-class-04-bed-and-patterned-feature-wall" section="home" need="Room photograph" ratio="3 / 4" focus="60% 100%" sizes="(min-width: 1024px) 26vw, 50vw" class="feature-detail reveal" />
+        <p class="text-footnote text-muted"><Fact id="rooms.occupancy" /></p>
+      </div>
     </div>
     <ul class="feature-others" role="list">
-      {others.map((room) => (
-        <li><a class="onward" href={`${base}rooms/#${room.key}`}><Fact id={room.name} plain /></a></li>
+      {others.map((room, i) => (
+        <li><a class="onward room-index-link" href={`${base}rooms/#${room.key}`}><Fact id={room.name} plain /><span class="feature-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></li>
       ))}
     </ul>
     <p><a class="onward" href={`${base}rooms/`}>All three rooms and suites</a></p>
   </section>
 
   <section class="section home-aqua" aria-labelledby="aqua-heading">
-    <MediaFrame photo="aqua-lounge-04-swimming-pool-and-seating-area-day" section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed reveal" sizes="100vw" />
-    <div class="container home-aqua-copy">
-      <p class="eyebrow">Rooftop</p>
-      <h2 id="aqua-heading" class="text-display">Aqua Lounge</h2>
-      <Fact id="aqua.spaces" class="inline-list" />
-      <p><a class="onward" href={`${base}aqua-lounge/`}>Discover Aqua Lounge</a></p>
+    <div class="home-aqua-stage">
+      <MediaFrame photo="aqua-lounge-04-swimming-pool-and-seating-area-day" section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed" sizes="100vw" />
+      <div class="container home-aqua-title">
+        <p class="kicker"><span class="kicker-index" aria-hidden="true">03</span> Rooftop</p>
+        <h2 id="aqua-heading" class="text-display">Aqua Lounge</h2>
+      </div>
+    </div>
+    <div class="container home-aqua-body">
+      <ul class="space-strip" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
+        {spaces.map((space, i) => (
+          <li class:list={['space-item', `is-${i + 1}`]}>
+            <MediaFrame photo={spacePhotos[space] ?? null} section="home" need={`Photograph: ${space}`} ratio={i % 2 ? '4 / 5' : '3 / 4'} sizes="(min-width: 1024px) 22vw, 45vw" class="reveal" />
+            <span class="space-name">{space}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="home-aqua-notes">
+        <p class="text-muted"><Fact id="aqua.poolAccess" /></p>
+        <p><a class="onward" href={`${base}aqua-lounge/`}>Discover Aqua Lounge</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="section container" aria-labelledby="dine-heading">
-    <div class="section-head">
-      <p class="eyebrow">Dine</p>
+  <section class="section container home-dine" aria-labelledby="dine-heading">
+    <div class="home-section-head">
+      <p class="kicker"><span class="kicker-index" aria-hidden="true">04</span> Dine</p>
       <h2 id="dine-heading">Two restaurants</h2>
     </div>
     <div class="dine-grid">
       <article class="dine-lead" aria-labelledby="home-sb">
-        <MediaFrame photo="simply-benares-11-full-restaurant-interior-and-service-area" section="home" need="Photograph of Simply Benares" ratio="3 / 2" sizes="(min-width: 900px) 62vw, 100vw" class="reveal" />
-        <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
-        <h3 id="home-sb" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h3>
+        <div class="dine-pair">
+          <MediaFrame photo="simply-benares-11-full-restaurant-interior-and-service-area" section="home" need="Photograph of Simply Benares" ratio="4 / 3" sizes="(min-width: 1024px) 50vw, 100vw" class="reveal" />
+          <MediaFrame photo="simply-benares-14-plated-food-selection-on-counter" section="home" need="Photograph of Simply Benares food" ratio="4 / 5" sizes="(min-width: 1024px) 24vw, 50vw" class="dine-pair-detail reveal" />
+        </div>
+        <div class="dine-lead-text">
+          <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
+          <h3 id="home-sb" class="text-title-1"><Fact id="dine.simplyBenares.name" /></h3>
+          <p class="text-muted"><Fact id="dine.openDays" /></p>
+          <p><a class="onward" href={`${base}dine/#simply-benares`}>The restaurant and its menu</a></p>
+        </div>
       </article>
       <article class="dine-second" aria-labelledby="home-satvik">
-        <MediaFrame photo="satvik-bhoj-brand-banner" section="home" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 900px) 30vw, 100vw" class="reveal" />
-        <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
-        <h3 id="home-satvik"><Fact id="dine.satvikBhoj.name" /></h3>
+        <MediaFrame photo="satvik-bhoj-brand-banner" section="home" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 1024px) 34vw, 100vw" />
+        <div>
+          <p class="eyebrow"><Fact id="dine.satvikBhoj.diet" /></p>
+          <h3 id="home-satvik" class="text-title-2"><Fact id="dine.satvikBhoj.name" /></h3>
+          <p><a class="onward" href={`${base}dine/#satvik-bhoj`}>The restaurant and its menu</a></p>
+        </div>
       </article>
     </div>
     <p><a class="onward" href={`${base}dine/`}>Menus, hours and how to reach us</a></p>
   </section>
 
+  <!-- Explore Varanasi: typographic. No licensed destination photograph is available (brief §6 imagery policy), so
+       the section is composed with type rather than an empty frame or stock imagery. Travel Zone stays secondary. -->
   <section class="section is-band home-explore" aria-labelledby="explore-heading">
-    <div class="container split is-media-wide">
-      <div class="parallax">
-        <MediaFrame section="explore-varanasi" need="Licensed photograph of Varanasi" ratio="4 / 5" sizes="(min-width: 900px) 55vw, 100vw" />
-      </div>
-      <div class="stack">
-        <h2 id="explore-heading" class="text-title-1">Explore Varanasi</h2>
+    <div class="container home-explore-grid">
+      <p class="kicker"><span class="kicker-index" aria-hidden="true">05</span> Beyond the hotel</p>
+      <h2 id="explore-heading" class="home-explore-title">Explore <span>Varanasi</span></h2>
+      <div class="home-explore-copy">
         <Draft class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</Draft>
         <div class="explore-tz">
           <h3 class="text-label">Travel Zone</h3>

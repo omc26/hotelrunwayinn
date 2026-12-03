@@ -27,6 +27,8 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
+  - **Redesign (2026-12-03):** editorial visual system in `src/styles/editorial.css` (documented in `docs/design-system.md`),
+    house photo grade via `scripts/grade-photos.mjs` (derivatives; originals untouched), before/after in `docs/redesign/`.
   - Latest results (pre-production review, 2026-12-03): see the commit message and `docs/production-readiness.md`
     (the launch register: every remaining blocker with evidence and owner). axe-core: 0 violations on 10 pages at
     two widths. Lighthouse (local preview): Accessibility, Best Practices and SEO 100; CLS ≤ 0.001.
@@ -42,8 +44,9 @@ brief only when whole-project context is needed.
     distance/time are not published (owner, 2026-12-03). Homepage featured room: Business Class only.
   - **Google trust element:** a static "View us on Google" link to the verified Business Profile (new tab). No rating,
     review count, live data, API, widget, scraping or paid service (owner, 2026-12-03). Placeholder until the URL is verified.
-  - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
-    platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
+  - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs). Every booking link
+    opens in a **new tab** with `noopener noreferrer` (owner, 2026-12-03; the earlier same-tab rule is superseded). Other
+    platforms are **footer only** ("More booking options", `src/site/booking.ts`); never add them anywhere else.
   - Launch register: `docs/production-readiness.md`. Step 4 input formats: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and
     owner steps: `docs/basin-form-setup.md`. **On hold (owner):** not built; no Basin plan or live form without approval.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser

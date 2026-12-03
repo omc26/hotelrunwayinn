@@ -20,24 +20,29 @@
   --ri-white: #FFFFFF;
   --ri-black: #000000;    /* menu overlay only (brief §4 "full-screen black overlay"; owner-approved, Step 2) */
 
-  /* ---------- Colour: PROVISIONAL prototype values (NOT approved; owner decision pending, §16.5) ---------- */
-  --provisional-canvas: #111;         /* page background */
-  --provisional-raised: #1c1c1c;      /* popover surface */
-  --provisional-text: #f2f2f2;        /* body text */
-  --provisional-muted: #b5b5b5;       /* secondary text */
-  --provisional-field: #151515;       /* search field */
-  --provisional-preview-a: #2b2b2b;   /* menu preview placeholder frame (until approved photographs) */
-  --provisional-scrim-header: rgb(0 0 0 / .55); /* header legibility gradient over the hero */
-  --provisional-scrim-control: rgb(0 0 0 / .35);
-  --provisional-scrim-media: rgb(0 0 0 / .45);  /* video control over imagery */
-  --provisional-line-faint: rgb(255 255 255 / .15);
-  --provisional-line: rgb(255 255 255 / .2);
-  --provisional-line-medium: rgb(255 255 255 / .25);
-  --provisional-line-strong: rgb(255 255 255 / .35);
-  --provisional-line-control: rgb(255 255 255 / .4);
-  --provisional-line-media: rgb(255 255 255 / .3);
-  --provisional-hover: rgb(255 255 255 / .12);
+  /* ---------- Colour: PROVISIONAL values (NOT approved; owner decision pending, §16.5) ---------- */
+  /* Redesign 2026-12-03: every provisional value is now the approved charcoal, champagne or white, used solid or at a
+     fixed opacity (approval pack §4, Proposal 1). No new hue exists. They stay PROVISIONAL, and the production gate
+     keeps refusing them, until the owner approves the palette. */
+  --provisional-canvas: var(--ri-charcoal);          /* page background: the logo's own charcoal */
+  --provisional-band: rgb(255 255 255 / .035);       /* secondary background: white 3.5% over charcoal */
+  --provisional-raised: rgb(43 42 40 / .92);         /* raised material (popovers): charcoal 92%, blurred */
+  --provisional-text: var(--ri-white);               /* primary text */
+  --provisional-muted: rgb(255 255 255 / .72);       /* secondary text: 8.2:1 on charcoal */
+  --provisional-field: rgb(255 255 255 / .06);       /* search field */
+  --provisional-preview-a: rgb(255 255 255 / .05);   /* empty frame (TBC) */
+  --provisional-scrim-header: rgb(43 42 40 / .62);   /* legibility under text over photographs */
+  --provisional-scrim-control: rgb(43 42 40 / .4);
+  --provisional-scrim-media: rgb(43 42 40 / .6);
+  --provisional-line-faint: rgb(255 255 255 / .1);
+  --provisional-line: rgb(255 255 255 / .16);
+  --provisional-line-medium: rgb(255 255 255 / .2);
+  --provisional-line-strong: rgb(255 255 255 / .48); /* control boundaries: 4.5:1 */
+  --provisional-line-control: rgb(255 255 255 / .48);
+  --provisional-line-media: rgb(255 255 255 / .48);
+  --provisional-hover: rgb(255 255 255 / .08);
   --provisional-gold-track: rgb(215 181 109 / .14); /* the approved gold at 14% opacity: loader ring track */
+  --provisional-gold-rule: rgb(215 181 109 / .55);  /* hairline accents (decorative, non-text) */
 
   /* ---------- Colour: SEMANTIC roles (the only colour tokens components may use) ---------- */
   --color-canvas: var(--provisional-canvas);
@@ -63,7 +68,11 @@
   --color-scrim-header: var(--provisional-scrim-header);
   --color-scrim-control: var(--provisional-scrim-control);
   --color-scrim-media: var(--provisional-scrim-media);
-  --color-media-mat: var(--ri-white);         /* mat behind contained artwork (the Satvik Bhoj banner has a white ground) */
+  --color-media-mat: var(--ri-white);
+  --color-band: var(--provisional-band);      /* secondary background (alternating sections) */
+  --color-rule: var(--provisional-gold-rule); /* champagne hairlines and index marks (decorative) */
+  --color-paper: var(--ri-white);             /* light editorial surface (Satvik Bhoj), approved white */
+  --color-on-paper: var(--ri-charcoal);       /* text on white: 14.3:1 */         /* mat behind contained artwork (the Satvik Bhoj banner has a white ground) */
   --color-preview-a: var(--provisional-preview-a);
   /* Never use gold as text or a fill behind text on white: 1.96:1 fails WCAG AA. */
 
@@ -99,6 +108,10 @@
   --text-display-size: clamp(2rem, 1.1rem + 4.5vw, 4.5rem);       --text-display-leading: 1.04; --text-display-tracking: -.025em;
   /* Editorial statement (homepage introduction): ~36px at 320px, ~72px at 1440px, capped at 76px. */
   --text-statement-size: clamp(2.25rem, 1.6rem + 3.2vw, 4.75rem);  --text-statement-leading: 1.06; --text-statement-tracking: -.03em;
+  /* Hero name (redesign): ~48px at 320px to ~136px at 1600px; very tight leading and tracking at this size. */
+  --text-hero-size: clamp(3rem, 1.6rem + 6.4vw, 8.5rem);          --text-hero-leading: .92;     --text-hero-tracking: -.045em;
+  /* Kicker: the small uppercase label that opens a section, with an index number in champagne. */
+  --text-kicker-size: .75rem;     --text-kicker-tracking: .18em;
   --text-nav-size: clamp(1.75rem, 1.2rem + 2.75vw, 3rem);         --text-nav-leading: 1.2;      --text-nav-tracking: -.015em;
   --measure: 65ch;        /* comfortable line length for running text */
   --measure-narrow: 45ch; /* captions, intros */
@@ -127,8 +140,8 @@
   --target-min: 44px;        /* minimum touch target (brief §10) */
 
   /* ---------- Shape ---------- */
-  --radius-s: 8px;
-  --radius-m: 12px;
+  --radius-s: 2px;  /* redesign: editorial imagery and controls are square-edged; a 2px softening only */
+  --radius-m: 2px;
   --radius-pill: 999px;
   --line-width: 1px;
 
@@ -177,6 +190,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   :root {
+    --color-raised: var(--color-brand);
     --color-scrim-control: var(--color-canvas);
     --color-scrim-media: var(--color-canvas);
   }

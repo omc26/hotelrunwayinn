@@ -36,13 +36,13 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <Draft>Up on the rooftop: the swimming pool, dining, and room for parties and celebrations.</Draft>
   </PageIntro>
 
-  <section class="section container" aria-labelledby="spaces-heading">
+  <section class="section container aqua-spaces" aria-labelledby="spaces-heading">
     <h2 class="visually-hidden" id="spaces-heading">Spaces</h2>
-    <ul class="space-grid" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
-      {spaces.map((space) => (
-        <li class="space-card">
-          <MediaFrame photo={spacePhotos[space] ?? null} section="aqua-lounge" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 900px) 25vw, (min-width: 640px) 50vw, 100vw" />
-          <h3>{space}</h3>
+    <ul class="space-strip" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
+      {spaces.map((space, i) => (
+        <li class="space-item">
+          <MediaFrame photo={spacePhotos[space] ?? null} section="aqua-lounge" need={`Photograph: ${space}`} ratio={i % 2 ? '4 / 5' : '3 / 4'} sizes="(min-width: 1024px) 24vw, 46vw" class="reveal" />
+          <h3 class="space-name">{space}</h3>
         </li>
       ))}
     </ul>

@@ -499,7 +499,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         const st = await surface(page);
         if (st.opacity !== '1' || st.bg !== CHARCOAL) solid.push(`/${r}: ${JSON.stringify(st)}`);
       }
-      check('7 Shared structure', 'every other page starts with the charcoal header (only Home and Aqua Lounge open on a photograph)', solid.length === 0, solid.join('; ') || `${FX.mainPages.length - FX.overlayHeaderPages.length} pages charcoal`);
+      check('7 Shared structure', 'every other page starts with the charcoal header (only Home, Aqua Lounge and About RI open on a photograph)', solid.length === 0, solid.join('; ') || `${FX.mainPages.length - FX.overlayHeaderPages.length} pages charcoal`);
       const gutters = [];
       for (const [w, g] of [[375, 16], [800, 24], [1440, 32]]) {
         await page.setViewportSize({ width: w, height: 900 });
@@ -530,7 +530,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         await c.close();
       }
 
-      // 7b. Book a Stay: label, keyboard, links from the registry, same tab, light dismiss, menu interplay.
+      // 7b. Book a Stay: label, keyboard, links from the registry, new tab (owner, 2026-12-03), light dismiss, menu interplay.
       for (const [name, opts, visible] of [
         ['desktop', { viewport: { width: 1440, height: 900 } }, 'Book a Stay'],
         ['320px phone', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, 'Book'],
@@ -546,14 +546,14 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         await p.waitForFunction(() => document.querySelector('.book-button').getAttribute('aria-expanded') === 'true', null, { timeout: 1000 }).catch(() => {});
         const opened = await p.evaluate(() => ({ open: document.querySelector('#book-menu').matches(':popover-open'), expanded: document.querySelector('.book-button').getAttribute('aria-expanded') }));
         await p.keyboard.press('Tab');
-        const inside = await p.evaluate(() => document.activeElement.closest('#book-menu') ? document.activeElement.textContent.trim() : null);
+        const inside = await p.evaluate(() => document.activeElement.closest('#book-menu') ? document.activeElement.textContent.replace(/\s*\(opens in a new tab\)$/, '').trim() : null);
         const links = await p.$$eval('#book-menu a', (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target') })));
         await p.keyboard.press('Escape');
         await p.waitForTimeout(100);
         const closed = await p.evaluate(() => ({ open: document.querySelector('#book-menu').matches(':popover-open'), focus: document.activeElement.className, expanded: document.querySelector('.book-button').getAttribute('aria-expanded') }));
-        const want = ['booking.makeMyTrip', 'booking.bookingCom'].map((id) => ({ text: facts[id].value.text, href: facts[id].value.href, target: null }));
+        const want = ['booking.makeMyTrip', 'booking.bookingCom'].map((id) => ({ text: `${facts[id].value.text} (opens in a new tab)`, href: facts[id].value.href, target: '_blank' }));
         check('7 Shared structure', `[${name}] Book a Stay by keyboard: Enter opens (expanded), Tab enters, Escape closes and returns focus`, opened.open && opened.expanded === 'true' && inside === 'MakeMyTrip' && !closed.open && closed.focus === 'book-button' && closed.expanded === 'false', `${JSON.stringify(opened)} → in: ${inside} → ${JSON.stringify(closed)}`);
-        check('7 Shared structure', `[${name}] booking links match the fact registry and open in the same tab`, JSON.stringify(links) === JSON.stringify(want), JSON.stringify(links));
+        check('7 Shared structure', `[${name}] booking links match the fact registry and open in a new tab (owner, 2026-12-03)`, JSON.stringify(links) === JSON.stringify(want), JSON.stringify(links));
         if (opts.hasTouch) {
           await p.tap('.book-button');
           await p.touchscreen.tap(160, 600);
@@ -649,8 +649,10 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           const links = [...sec.querySelectorAll('a')];
           return {
             inFooter: !!sec.closest('footer.site-footer'),
-            elsewhere: [...document.querySelectorAll('a[target="_blank"]')].filter((a) => !sec.contains(a)).length,
-            bookMenu: [...document.querySelectorAll('#book-menu a')].map((a) => a.textContent.trim()),
+            // The nine footer-only platforms never appear outside this subsection (primary booking links also open in a
+            // new tab since 2026-12-03, so they are identified by destination, not by target).
+            elsewhere: [...document.querySelectorAll('a[href]')].filter((a) => !sec.contains(a) && [...sec.querySelectorAll('a')].some((s) => s.href === a.href)).length,
+            bookMenu: [...document.querySelectorAll('#book-menu a')].map((a) => a.textContent.replace(/\s*\(opens in a new tab\)$/, '').trim()),
             overflow: document.documentElement.scrollWidth > innerWidth || r.right > innerWidth + 0.5 || r.left < -0.5,
             minH: Math.min(...links.map((a) => a.getBoundingClientRect().height)),
             height: Math.round(r.height),
@@ -759,8 +761,11 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await r.goto(BASE, { waitUntil: 'domcontentloaded' });
       const rmClip = await r.$eval('.hero-media', (e) => getComputedStyle(e).clipPath);
       await r.waitForLoadState('load');
-      const rmState = await r.evaluate(() => ({ ready: document.documentElement.classList.contains('reveal-ready'), parallax: getComputedStyle(document.querySelector('.parallax > .media-frame')).animationName }));
-      check('8 Pages', '[reduced motion] no opening clip, no scroll reveal, no parallax', rmClip === 'none' && !rmState.ready && rmState.parallax === 'none', JSON.stringify({ rmClip, ...rmState }));
+      // Redesign 2026-12-03: the Explore Varanasi parallax image was replaced by a typographic section; the scroll-linked
+      // cinematic layer (hero settle and recede, Aqua Lounge stage depth) must be absent under reduced motion.
+      const rmState = await r.evaluate(() => ({ ready: document.documentElement.classList.contains('reveal-ready'),
+        scrollLinked: ['.hero-media picture', '.hero-copy', '.hero-aside', '.home-aqua-stage > .media-frame img'].map((q) => document.querySelector(q)).filter(Boolean).map((e) => getComputedStyle(e).animationName) }));
+      check('8 Pages', '[reduced motion] no opening clip, no scroll reveal, no scroll-linked motion', rmClip === 'none' && !rmState.ready && rmState.scrollLinked.length === 4 && rmState.scrollLinked.every((a) => a === 'none'), JSON.stringify({ rmClip, ...rmState }));
       await rm.close();
       const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
       const n = await nj.newPage();

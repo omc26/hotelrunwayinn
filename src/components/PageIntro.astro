@@ -6,7 +6,7 @@ const { eyebrow: label, title, id } = Astro.props;
 const eyebrow = label && label.trim().toLowerCase() !== title.trim().toLowerCase() ? label : undefined;
 ---
 <header class="page-intro container" id={id}>
-  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  {eyebrow && <p class="kicker eyebrow"><span class="kicker-index" aria-hidden="true"></span>{eyebrow}</p>}
   <h1 class="text-display">{title}</h1>
   {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
 </header>

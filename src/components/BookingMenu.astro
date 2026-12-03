@@ -1,6 +1,7 @@
 ---
 // "Book a Stay" dropdown (brief §4): links to MakeMyTrip and Booking.com, from the fact registry, opening in
-// the same tab (owner decision). Native popover: light dismiss, Escape, works without JavaScript.
+// a new tab with rel="noopener noreferrer" and a screen-reader announcement (owner, 2026-12-03; supersedes the Step 2
+// same-tab rule). Native popover: light dismiss, Escape, works without JavaScript.
 // - Narrow screens show "Book"; the accessible name stays "Book a Stay" (the hidden words are still read).
 // - Browsers without the Popover API get a plain link to the footer's booking links (#booking) instead of a
 //   dead button (CSS @supports in components.css).
@@ -18,7 +19,7 @@ const langAttr = lang === 'en' ? undefined : 'en';
 <a class="book-fallback" href="#booking" lang={langAttr}>{s.bookShort}<span class="book-label-rest">{rest}</span></a>
 <div id="book-menu" class="book-menu" popover lang={langAttr}>
   <ul role="list">
-    <li><Fact id="booking.makeMyTrip" /></li>
-    <li><Fact id="booking.bookingCom" /></li>
+    <li><Fact id="booking.makeMyTrip" newTab /></li>
+    <li><Fact id="booking.bookingCom" newTab /></li>
   </ul>
 </div>

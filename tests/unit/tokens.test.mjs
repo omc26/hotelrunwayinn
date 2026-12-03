@@ -76,6 +76,17 @@ const lum = (hex) => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+// Colours may be translucent (an approved colour at a fixed opacity, e.g. rgb(255 255 255 / .72)): composite the
+// foreground over its solid background before measuring, as the browser does.
+const rgba = (v) => {
+  const m = v.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*(?:[\/,]\s*([\d.]+))?\s*\)$/);
+  if (m) return { rgb: [+m[1], +m[2], +m[3]], a: m[4] === undefined ? 1 : +m[4] };
+  const h = v.replace('#', ''); const f = h.length === 3 ? [...h].map((c) => c + c).join('') : h;
+  return { rgb: [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16)), a: 1 };
+};
+const hex = (rgb) => '#' + rgb.map((c) => Math.round(c).toString(16).padStart(2, '0')).join('');
+/** Solid colour of `value` drawn over the solid `under` (both CSS colour strings). */
+const over = (value, under) => { const f = rgba(value), u = rgba(under); return hex(f.rgb.map((c, i) => c * f.a + u.rgb[i] * (1 - f.a))); };
 
 test('every text/background pairing in use meets WCAG 2.2 AA', () => {
   // [foreground, background, minimum]: 4.5 for text, 3 for non-text (focus ring, indicator, underline).
@@ -87,8 +98,15 @@ test('every text/background pairing in use meets WCAG 2.2 AA', () => {
     ['--color-on-accent', '--color-accent', 4.5], ['--color-on-brand', '--color-brand', 4.5],
     ['--color-accent', '--color-canvas', 4.5], ['--color-accent', '--color-overlay', 3], ['--color-accent', '--color-brand', 3],
     ['--color-focus', '--color-canvas', 3], ['--color-focus', '--color-overlay', 3], ['--color-focus', '--color-brand', 3],
+    // Redesign surfaces: the secondary band, the light editorial surface, and control boundaries (1.4.11).
+    ['--color-text', '--color-band', 4.5], ['--color-text-muted', '--color-band', 4.5], ['--color-accent', '--color-band', 4.5],
+    ['--color-on-paper', '--color-paper', 4.5], ['--color-line-control', '--color-canvas', 3], ['--color-line-strong', '--color-canvas', 3],
+    ['--color-text-muted', '--color-field', 4.5],
   ];
-  const report = pairs.map(([fg, bg, min]) => ({ fg, bg, min, ratio: contrast(resolve(fg), resolve(bg)) }));
+  // Translucent backgrounds sit on the page canvas; translucent text sits on its (solidified) background.
+  const canvas = resolve('--color-canvas');
+  const solid = (name) => over(resolve(name), canvas);
+  const report = pairs.map(([fg, bg, min]) => { const b = solid(bg); return { fg, bg, min, ratio: contrast(over(resolve(fg), b), b) }; });
   const failing = report.filter((r) => r.ratio < r.min).map((r) => `${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} < ${r.min}`);
   assert.deepEqual(failing, []);
 });

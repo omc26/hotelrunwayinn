@@ -30,7 +30,10 @@ const menuSets = [
 
   <section class="section container" id="simply-benares" aria-labelledby="sb-heading">
     <div class="split is-media-wide">
-      <MediaFrame photo="simply-benares-11-full-restaurant-interior-and-service-area" section="dine" need="Photograph of Simply Benares" ratio="3 / 2" sizes="(min-width: 900px) 55vw, 100vw" />
+      <div class="dine-page-pair">
+        <MediaFrame photo="simply-benares-11-full-restaurant-interior-and-service-area" section="dine" need="Photograph of Simply Benares" ratio="4 / 3" sizes="(min-width: 900px) 50vw, 100vw" />
+        <MediaFrame photo="simply-benares-14-plated-food-selection-on-counter" section="dine" need="Photograph of Simply Benares food" ratio="4 / 5" sizes="(min-width: 900px) 22vw, 40vw" class="dine-pair-detail" />
+      </div>
       <div class="stack">
         <p class="eyebrow"><Fact id="dine.simplyBenares.cuisine" /></p>
         <h2 id="sb-heading" class="text-title-1" data-pagefind-weight="10"><Fact id="dine.simplyBenares.name" /></h2>
@@ -53,9 +56,10 @@ const menuSets = [
     </div>
   </section>
 
-  <section class="section container" id="satvik-bhoj" aria-labelledby="satvik-heading">
-    <div class="split is-reversed">
-      <div class="stack satvik-media">
+  <!-- Satvik Bhoj: its own white surface (its artwork has a white ground); banner and poster shown whole, as supplied. -->
+  <section class="section paper satvik-section" id="satvik-bhoj" aria-labelledby="satvik-heading">
+    <div class="container satvik-grid">
+      <div class="satvik-media">
         <MediaFrame photo="satvik-bhoj-brand-banner" section="dine" need="Photograph of Satvik Bhoj" ratio="783 / 204" fit="contain" sizes="(min-width: 900px) 45vw, 100vw" />
         {/* Owner, 2026-12-03: the poster is shown exactly as supplied (whole, uncropped: frame ratio = its own 1:1).
             Its printed phone numbers are part of the artwork only: never links, never listed as hotel contacts. */}
