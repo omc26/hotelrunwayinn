@@ -353,8 +353,17 @@
   @keyframes hero-settle { from { scale: 1.06; } to { scale: 1; translate: 0 8%; } }
   @keyframes hero-recede { to { opacity: 0; translate: 0 -2.5rem; } }
   @keyframes stage-depth { from { scale: 1.08; translate: 0 -3%; } to { scale: 1.08; translate: 0 3%; } }
-  /* Cross-page navigation: a short cross-fade of the page body; the logo keeps its own shared transition. */
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); }
+  /* ---------- Page curtain (owner, 2026-12-03): down on leaving, up on arriving ----------
+     Charcoal like the loader, with a champagne hairline on its leading edge. Above everything, never interactive. */
+  .page-curtain { display: none; }
+  .js .page-curtain {
+    display: block; position: fixed; inset: 0; z-index: calc(var(--z-loader) + 5); pointer-events: none;
+    background: var(--color-brand); transform: translateY(-100%); will-change: transform;
+  }
+  .js .page-curtain::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--color-accent); opacity: .6; }
+  .curtain-in .page-curtain, .curtain-out .page-curtain { transform: translateY(0); }
+  .curtain-in:not(.js-loading) .hero-media img { transform: scale(1.12); }
+  .js-loading .page-curtain { display: none; } /* the first-visit loader has its own curtain */
 
   /* ---------- Menu: curtain open and close (owner refinement 2026-12-03; Hotel 6000 / Red Dot Tours-informed) ----------
      The black surface is a layer of its own (::before) that slides down like a curtain; the page names rise out of their

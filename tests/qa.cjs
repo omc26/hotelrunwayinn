@@ -236,11 +236,13 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.waitForTimeout(1500);
       const vid = await page.$eval('.hero-media video', (v) => ({ paused: v.paused, src: !!v.currentSrc }));
       check('3 Reduced motion', 'hero video (test fixture) does not autoplay (still frame)', vid.paused && !vid.src, JSON.stringify(vid));
-      // Cross-page transitions: follow a link and confirm no view transition starts.
-      await page.evaluate(() => { window.__vt = false; addEventListener('pageswap', (e) => { window.__vt = !!e.viewTransition; }); });
+      // Page curtain (owner, 2026-12-03): under reduced motion a link navigates at once, with no curtain.
       await page.goto(SECONDARY, { waitUntil: 'load' });
-      const vtRule = await page.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => r.media && /no-preference/.test(r.media.mediaText) && /@view-transition/.test(r.cssText)));
-      check('3 Reduced motion', 'cross-page view transitions only declared for no-preference', vtRule, vtRule ? '@view-transition sits inside (prefers-reduced-motion: no-preference)' : 'rule not found');
+      const navStart = Date.now();
+      await page.evaluate(() => document.querySelector('.site-footer a[href$="/hotelrunwayinn/"]').click());
+      await page.waitForURL(BASE);
+      const rmNav = { ms: Date.now() - navStart, covered: await page.evaluate(() => document.documentElement.classList.contains('curtain-in')) };
+      check('3 Reduced motion', 'page curtain absent: links navigate at once, the next page opens uncovered', !rmNav.covered && rmNav.ms < 1500, JSON.stringify(rmNav));
       if (SHOTS) await page.screenshot({ path: `${SHOTS}/reduced-motion-home.png` });
       await ctx.close();
     }
@@ -404,7 +406,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           check('5 Pages paths', '404 page: menu works', navOk);
           await p404.keyboard.press('Escape');
           await p404.click('.not-found-home');
-          await p404.waitForLoadState('load');
+          await p404.waitForURL(BASE); // after the page curtain drops
           check('5 Pages paths', '404 page: "Go to the homepage" reaches the homepage', p404.url() === BASE, p404.url());
           if (SHOTS) { await p404.goto(BASE + bad404); await p404.waitForTimeout(300); await p404.screenshot({ path: `${SHOTS}/404-desktop.png` }); }
         }
