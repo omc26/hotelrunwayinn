@@ -30,7 +30,10 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
   .map((f) => f.replace(/index\.html$/, '').split(path.sep).join('/'));
 
 (async () => {
-  const server = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
+  // The Astro CLI runs directly under Node (not through npx), so server.kill() stops the server itself. Through npx
+  // only the wrapper died and the preview server was orphaned on PORT, which made the next run time out.
+  const server = spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
+  server.on('exit', (code) => { if (code) console.error(`preview server exited early (code ${code}): is port ${PORT} already in use?`); });
   try {
     await waitForServer(BASE);
     const browser = await pw[ENGINE].launch();
@@ -577,10 +580,11 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           active: document.querySelector('.nav-preview-item[data-active]')?.dataset.key,
           images: document.querySelectorAll('.nav-preview img').length,
           placeholders: document.querySelectorAll('.nav-preview-placeholder').length,
+          decorative: [...document.querySelectorAll('.nav-preview img')].every((i) => i.getAttribute('alt') === '') && document.querySelector('.nav-preview').getAttribute('aria-hidden') === 'true',
         }));
         const want = FX.mainPages.map((r, i) => [`/hotelrunwayinn/${r}`, FX.mainLabels[i]]);
         check('7 Shared structure', 'menu: the seven pages in brief order at the approved URLs, current page marked', JSON.stringify(nav.links) === JSON.stringify(want) && nav.current === 'Dine', JSON.stringify(nav));
-        check('7 Shared structure', 'menu previews: neutral placeholder frames only (no approved photographs yet), current page shown first', nav.images === 0 && nav.placeholders === 7 && nav.active === 'dine', JSON.stringify(nav));
+        check('7 Shared structure', 'menu previews: one owner-approved photograph per page (decorative, alt=""), no placeholders, current page shown first', nav.images === 7 && nav.placeholders === 0 && nav.decorative && nav.active === 'dine', JSON.stringify(nav));
         await p.focus('.nav-links a[data-key="gallery"]');
         const afterFocus = await p.$eval('.nav-preview-item[data-active]', (e) => e.dataset.key);
         await p.hover('.nav-links a[data-key="about"]');

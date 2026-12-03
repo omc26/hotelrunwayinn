@@ -56,7 +56,7 @@
 
   /* ---------- Media frames (src/components/MediaFrame.astro) ---------- */
   .media-frame { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-m); aspect-ratio: var(--ratio, 3 / 2); background: var(--color-preview-a); }
-  .media-frame picture, .media-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .media-frame picture, .media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
   .media-frame.is-placeholder { display: grid; place-items: center; padding: var(--space-m); text-align: center; }
   .media-frame.is-bleed { border-radius: 0; }
   /* Brand artwork shown whole on white (never cropped): the Satvik Bhoj banner. */
@@ -146,6 +146,8 @@
   @media (prefers-reduced-motion: reduce) { .room-chevron { transition: none; } }
   .room-body { padding-block: var(--space-xs) var(--space-xl); }
   .room-notes { display: grid; gap: var(--space-s); margin-block-start: var(--space-m); }
+  /* "Pool details" can wrap onto a line of its own on phones: give it a 24px target (WCAG 2.5.8). */
+  .room-notes .notice a { display: inline-block; padding-block: .2rem; }
 
   /* Dine */
   .hours ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); font-variant-numeric: tabular-nums; }
@@ -161,6 +163,9 @@
 @layer components {
   .page-intro + .section, .page-intro + .section.container { padding-block-start: var(--space-l); }
   .split > .section-head { margin-block-end: 0; }
+  /* A heading beside a column of details starts level with them (was vertically centred, leaving it adrift beside a
+     tall list). Splits with a photograph keep the centred alignment. Without :has() support: centred, as before. */
+  .split:has(> .section-head) { align-items: start; }
   .room-body.split { align-items: start; }
   /* A Verify list keeps its single flag; no underline on every line. */
   div.fact[data-fact-status="verify"] { text-decoration: none; }
@@ -182,6 +187,12 @@
   /* Editorial masonry: CSS columns keep each photograph's own proportions (brief §6 Gallery). */
   .masonry { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: var(--space-m); }
   .masonry > li { break-inside: avoid; margin-block-end: var(--space-m); }
+  /* Room photographs (Rooms & Suites): one row of square thumbnails under the room's main photograph; the full,
+     uncropped photograph opens in the lightbox. */
+  .room-media { display: grid; gap: var(--space-xs); align-content: start; }
+  .thumb-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
+  .thumb-strip .lightbox-thumb { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-s); }
+  .thumb-strip .lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .masonry.is-preview { opacity: .6; }
   .gallery-empty { margin-block-end: var(--space-l); }
 }
@@ -218,7 +229,7 @@
 
   /* Dining: Simply Benares prominent, Satvik Bhoj secondary. */
   .dine-grid { display: grid; gap: var(--space-xl) var(--space-l); margin-block-end: var(--space-l); }
-  @media (min-width: 900px) { .dine-grid { grid-template-columns: 2fr 1fr; align-items: end; } }
+  @media (min-width: 900px) { .dine-grid { grid-template-columns: 2fr 1fr; align-items: start; } }
   .dine-grid article > * + * { margin-block-start: var(--space-xs); }
   .dine-grid .media-frame { margin-block-end: var(--space-s); }
 
@@ -231,6 +242,8 @@
   /* Explore Varanasi: subtle parallax (brief §6), compositor-only, scroll-linked; static without support or
      under reduced motion. The frame is overscanned 12% vertically (the drift axis) so ±5% never shows an edge. */
   .parallax { overflow: hidden; border-radius: var(--radius-m); }
+  /* Below the two-column layout a portrait 4:5 frame fills most of a phone screen before the copy: landscape there. */
+  @media (max-width: 899px) { .home-explore .parallax > .media-frame { aspect-ratio: 3 / 2; } }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .parallax > .media-frame { scale: 1 1.12; border-radius: 0; animation: parallax-drift linear both; animation-timeline: view(); animation-range: cover; }
@@ -304,7 +317,8 @@
      composition on wide screens rather than at opposite edges. */
   @media (min-width: 640px) { .home-statement .line:nth-last-child(2) { display: inline; } } /* the last line (the draft label follows it) */
   @media (min-width: 1024px) {
-    .home-intro { max-width: calc(70rem + 2 * var(--gutter)); grid-template-columns: max-content minmax(18rem, 30rem); justify-content: space-between; }
+    /* minmax(0, max-content): the statement keeps its natural width but can shrink when text is enlarged (1.4.4). */
+    .home-intro { max-width: calc(70rem + 2 * var(--gutter)); grid-template-columns: minmax(0, max-content) minmax(min(18rem, 100%), 30rem); justify-content: space-between; }
     .home-statement { max-width: none; }
   }
 }

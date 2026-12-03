@@ -93,7 +93,9 @@
     background: var(--color-brand); /* matches the logo's own background so it blends seamlessly */
     pointer-events: none; /* never intercepts input */
   }
-  .loader-ring { width: var(--ring); height: var(--ring); transform: rotate(-90deg); }
+  /* Fallback = the inline script's formula (SiteHeader.astro: 70% of the shorter side, max 360px), so a layout before
+     that script runs already has the final size: no layout shift (measured CLS 0.37 without it, Lighthouse desktop). */
+  .loader-ring { width: var(--ring, min(70vmin, 360px)); height: var(--ring, min(70vmin, 360px)); transform: rotate(-90deg); }
   .loader-ring circle { fill: none; stroke-width: 1; } /* restrained: secondary to the logo */
   .loader-track { stroke: var(--color-accent-track); }
   .loader-progress {

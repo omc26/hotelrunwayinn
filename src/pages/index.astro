@@ -55,7 +55,9 @@ const others: { key: string; name: FactId }[] = [
     </div>
     <div class="feature-single">
       <a class="feature-link feature-card is-lead" href={`${base}rooms/#${featured.key}`}>
-        <MediaFrame photo="business-class-01-primary-room-overview-daylight" section="home" need="Room photograph" ratio="16 / 9" sizes="(min-width: 1200px) 1100px, 100vw" class="reveal" />
+        {/* focus 50% 100%: the 16:9 crop drops the top band, so the hotel's watermark in the photograph's corner is
+            removed whole rather than cut in half. */}
+        <MediaFrame photo="business-class-01-primary-room-overview-daylight" section="home" need="Room photograph" ratio="16 / 9" focus="50% 100%" sizes="(min-width: 1200px) 1100px, 100vw" class="reveal" />
         <h3><Fact id={featured.name} /></h3>
       </a>
       <p class="text-footnote text-muted"><Fact id="rooms.occupancy" /></p>
@@ -104,7 +106,6 @@ const others: { key: string; name: FactId }[] = [
         <MediaFrame section="explore-varanasi" need="Licensed photograph of Varanasi" ratio="4 / 5" sizes="(min-width: 900px) 55vw, 100vw" />
       </div>
       <div class="stack">
-        <p class="eyebrow">Explore Varanasi</p>
         <h2 id="explore-heading" class="text-title-1">Explore Varanasi</h2>
         <Draft class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</Draft>
         <div class="explore-tz">

@@ -27,10 +27,10 @@ brief only when whole-project context is needed.
     search quality stays unverified until Phase 2 testing with real content.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
-  - Latest results (owner content package integration, 2026-12-03): unit 35/35; static site audit 134/134
-    (English-only) and 154/154 (Phase 2); prototype checks 111/111 (English-only) and 125/125 (Phase 2); QA suite
-    188/188 (English-only) and 202/202 (Phase 2). `npm run build:production` still refuses (Verify/TBC/Draft gates).
-    Chromium only.
+  - Latest results (pre-production review, 2026-12-03): see the commit message and `docs/production-readiness.md`
+    (the launch register: every remaining blocker with evidence and owner). axe-core: 0 violations on 10 pages at
+    two widths. Lighthouse (local preview): Accessibility, Best Practices and SEO 100; CLS ≤ 0.001.
+    `npm run build:production` still refuses. Chromium only.
   - **Owner content package (2026-12-03)** is the latest source of truth: unchanged copy in `docs/owner-package/`,
     reconciliation and open conflicts in `docs/owner-package-audit.md`. Its photographs are owner-approved (94 distinct,
     registered in `manifest.json`); **no video** (homepage hero is a photograph; the placeholder clip is fixture-only).
@@ -42,7 +42,7 @@ brief only when whole-project context is needed.
     distance/time are not published (owner, 2026-12-03). Homepage featured room: Business Class only.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
-  - Step 4 outstanding inputs and blockers: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and
+  - Launch register: `docs/production-readiness.md`. Step 4 input formats: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and
     owner steps: `docs/basin-form-setup.md`. **On hold (owner):** not built; no Basin plan or live form without approval.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
@@ -98,7 +98,7 @@ tracking, leading and hierarchy rules to Montserrat instead.
   are acceptable on indexable staging pages: keep them visible, never present them as verified facts, and
   never let them reach a production build.
 - **Location wording:** keep "Babatpur, Varanasi, India" and "the airport is within walking distance" as
-  recorded. The exact airport distance, travel time and route stay TBC until verified.
+  recorded. The airport walking distance, travel time and route are not published (owner, 2026-12-03).
 - **Logo:** the original RI logo, completely unchanged. The master JPEG is never modified; responsive
   copies and favicons are scaled from it without cropping, recolouring or distortion. Favicons keep
   the complete logo, even at 16px.
@@ -127,8 +127,8 @@ tracking, leading and hierarchy rules to Montserrat instead.
     Never copy them or imply their facilities belong to RI.
 - **Prices:** no accommodation tariffs, room rates, starting prices or discounts. Approved Simply
   Benares and Satvik Bhoj menu prices may appear when sourced from the current approved menus.
-- **Room sizes:** approximate area ranges only. These are source-derived and must be verified
-  before the public launch.
+- **Room sizes:** not published (owner, 2026-12-03): no owner-confirmed areas exist. The former
+  source-derived ranges are `withdrawn` audit records only.
 - **Bookings:** enquiries are never presented as confirmed bookings.
 - **Restrictions:** the pool and airport transfer restrictions are published as approved.
 - **Travel Zone:** no numerical claims. Never link its current website. Offer direct phone,

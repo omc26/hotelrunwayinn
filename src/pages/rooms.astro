@@ -7,22 +7,33 @@ import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
 import Draft from '../components/Draft.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getPhoto } from '../photos';
 import { requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 // Brief order (§6 Rooms & Suites table): the three current categories. The Maharaja Luxury Family Suite was removed
-// by the owner (2026-12-02); it does not exist and must never be listed. Photo ids stay null until the owner approves photographs.
-const rooms: { key: string; name: FactId; photo: string | null }[] = [
-  { key: 'premium-economy', name: 'room.premiumEconomy.name', photo: 'premium-economy-04-bedroom-window-and-bed-view' },
-  { key: 'business-class', name: 'room.businessClass.name', photo: 'business-class-01-primary-room-overview-daylight' },
-  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name', photo: 'junior-family-suite-02-two-bed-room-overview' },
+// by the owner (2026-12-02); it does not exist and must never be listed. Photographs: owner-approved (2026-12-03).
+const rooms: { key: string; name: FactId; photo: string | null; more: string[] }[] = [
+  { key: 'premium-economy', name: 'room.premiumEconomy.name', photo: 'premium-economy-04-bedroom-window-and-bed-view',
+    more: ['premium-economy-01-room-entry-desk-and-bed-view', 'premium-economy-06-bedroom-window-side-layout', 'premium-economy-09-bedroom-tv-and-work-desk-view', 'premium-economy-07-bathroom-vanity-and-shower'] },
+  { key: 'business-class', name: 'room.businessClass.name', photo: 'business-class-01-primary-room-overview-daylight',
+    more: ['business-class-02-window-side-bedroom-and-workspace', 'business-class-05-blue-floral-feature-wall-room', 'business-class-06-workspace-tv-and-window-view', 'business-class-08-bathroom-vanity-shower-and-toilet'] },
+  { key: 'junior-family-suite', name: 'room.juniorFamilySuite.name', photo: 'junior-family-suite-02-two-bed-room-overview',
+    more: ['junior-family-suite-01-two-bed-room-wide-angle', 'junior-family-suite-03-double-bed-blue-floral-feature-wall', 'junior-family-suite-12-window-side-sofa-and-workspace', 'junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror'] },
 ];
+// More photographs of each category (owner-approved, from that category's own set; never one showing an unconfirmed
+// amenity such as the safe and iron in business-class-20). Configurations vary by room: these show examples, not a
+// promise of a specific room. Each opens in its own lightbox, as in the Gallery.
+const roomPhotos = await Promise.all(rooms.map(async (r) => Promise.all(r.more.map(async (id) => {
+  const p = await getPhoto(id, 'rooms'); return { image: p.image, alt: p.alt };
+}))));
 ---
 <BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: three room categories for up to three guests, booked through MakeMyTrip and Booking.com.`}>
   <PageIntro eyebrow="Stay" title="Rooms & Suites">
-    <Draft>Three ways to stay. Open a room to see what is confirmed so far.</Draft>
+    <Draft>Three room categories. Open one to see its occupancy, beds and amenities.</Draft>
   </PageIntro>
 
   <section class="section container" aria-labelledby="rooms-heading">
@@ -37,7 +48,10 @@ const rooms: { key: string; name: FactId; photo: string | null }[] = [
             <svg class="room-chevron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
           </summary>
           <div class="room-body split is-media-wide">
-            <MediaFrame photo={room.photo} section="rooms" need="Room photograph" ratio="4 / 3" sizes="(min-width: 900px) 55vw, 100vw" />
+            <div class="room-media">
+              <MediaFrame photo={room.photo} section="rooms" need="Room photograph" ratio="3 / 2" sizes="(min-width: 900px) 55vw, 100vw" />
+              <Lightbox items={roomPhotos[i]} label={`${requireConfirmed(room.name)} photographs`} id={`${room.key}-photos`} layout="strip" />
+            </div>
             <div class="stack">
               <dl class="details">
                 <div><dt>Maximum occupancy</dt><dd><Fact id="rooms.occupancy" /></dd></div>

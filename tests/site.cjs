@@ -264,7 +264,12 @@ for (const f of pages) {
   for (const [, raw] of ld) { try { const d = JSON.parse(raw); for (const v of [d.name, d.telephone, d.email, d.address, ...(d.containsPlace || []).flatMap((r) => [r.name, r.servesCuisine])].filter(Boolean)) if (!registry.includes(v)) ldIssues.push(`value not in registry: ${v}`); } catch {} }
   check('11 Search & crawlers', 'structured data: one Hotel block on the homepage, Confirmed registry values only (address as confirmed), no hours/price/rating until verified', ldIssues.length === 0, ldIssues.join('; ') || ld.map((x) => x[1]).join(''));
   const ogMissing = pages.filter((f) => { const h = read(f); return f !== '404.html' && !noindex(h) && !['og:title', 'og:description', 'og:url', 'og:site_name'].every((k) => h.includes(`property="${k}"`)); });
-  check('11 Search & crawlers', 'Open Graph title, description, URL and site name on every indexable page (no og:image until an approved photograph)', ogMissing.length === 0 && !pages.some((f) => read(f).includes('og:image')), ogMissing.join(', ') || 'ok');
+  // Share image (2026-12-03): every indexable page has an absolute og:image under the site, with size and alt text,
+  // and a large Twitter card; the noindex fixture and 404 have none.
+  const ogImg = pages.filter((f) => { const h = read(f); const want = f !== '404.html' && !noindex(h);
+    const m = h.match(/<meta property="og:image" content="([^"]+)"/);
+    return want ? !(m && m[1].startsWith(SITE + BASE) && /og:image:width" content="\d+"/.test(h) && /og:image:alt" content="[^"]{10,}"/.test(h) && /twitter:card" content="summary_large_image"/.test(h) && fs.existsSync(path.join(DIST, m[1].slice((SITE + BASE).length)))) : !!m; });
+  check('11 Search & crawlers', 'Open Graph title, description, URL, site name and an approved share image (absolute, sized, with alt) on every indexable page; none on the fixture or 404', ogMissing.length === 0 && ogImg.length === 0, [...ogMissing, ...ogImg].join(', ') || 'ok');
   const llms = fs.existsSync(path.join(DIST, 'llms.txt')) ? read('llms.txt') : '';
   check('11 Search & crawlers', 'llms.txt present, Confirmed facts only (no TBC, Verify, draft or price content)', llms.startsWith('# Hotel Runway Inn') && !/\[TBC|verify|draft|₹|per night|sq ft/i.test(llms), `${llms.length} chars`);
 }

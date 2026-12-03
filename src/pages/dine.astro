@@ -37,6 +37,7 @@ const menuSets = [
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.simplyBenares.hours" class="hours" />
         <p class="text-muted"><Fact id="dine.openDays" /></p>
+        {menuSets[0].menu && <p><a class="onward" href="#simply-benares-menu"><Fact id="dine.simplyBenares.name" plain /> menu</a></p>}
         <h3 class="text-label">Call or message</h3>
         <ul class="plain-list" role="list">
           <li>Call <Fact id="contact.mobile" /></li>
@@ -66,6 +67,7 @@ const menuSets = [
         <h3 class="text-label">Hours</h3>
         <Fact id="dine.satvikBhoj.hours" class="hours" />
         <p class="text-muted"><Fact id="dine.openDays" /></p>
+        {menuSets[1].menu && <p><a class="onward" href="#satvik-bhoj-menu"><Fact id="dine.satvikBhoj.name" plain /> menu</a></p>}
       </div>
     </div>
   </section>
@@ -78,7 +80,7 @@ const menuSets = [
         <Draft>The full menus of both restaurants, as printed. Choose a category to jump to it.</Draft>
       </div>
       {menuSets.map(({ id, name, menu }) => (
-        <div class="menu-restaurant">
+        <div class="menu-restaurant" id={`${id}-menu`}>
           <h3 class="text-label">{name}</h3>
           {menu ? <MenuBook menu={menu} title={name} /> : (
             <dl class="details" data-menu-pending={id}>

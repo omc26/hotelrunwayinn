@@ -30,8 +30,10 @@ module.exports = {
       'hotel.checkInTime', 'hotel.earlyCheckIn', 'hotel.checkOutTime', 'hotel.earlyCheckOut', 'booking.makeMyTrip', 'booking.bookingCom'],
     'dine/': ['dine.simplyBenares.name', 'dine.simplyBenares.cuisine', 'dine.simplyBenares.hours', 'dine.satvikBhoj.name',
       'dine.satvikBhoj.diet', 'dine.satvikBhoj.hours', 'dine.openDays', 'dine.zomato', 'dine.swiggy', 'contact.mobile', 'contact.whatsapp', 'dine.menuDisclaimer'],
+    // Aqua Lounge (2026-12-03 review): no airport-transfer notice (kept separate from party enquiries, brief §6) and no
+    // form-only "Submitting it…" wording while the form is on hold.
     'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.poolIncluded', 'aqua.poolHours', 'aqua.poolLifeguard', 'aqua.poolChildren',
-      'aqua.airportTransfer', 'aqua.enquiryNotBooking', 'aqua.enquiryResponseTime', 'contact.mobile', 'contact.whatsapp', 'contact.emailGeneral'],
+      'aqua.enquiryResponseTime', 'contact.mobile', 'contact.whatsapp', 'contact.emailGeneral'],
     '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name', 'room.juniorFamilySuite.name',
       'aqua.spaces', 'dine.simplyBenares.name', 'dine.satvikBhoj.name', 'travelZone.relationship'],
     'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],

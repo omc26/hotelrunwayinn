@@ -6,7 +6,9 @@ import SiteFonts from '../components/SiteFonts.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { hindiEnabled, siteStage } from '../site.config';
-import { hindiRoutes } from '../site/navigation';
+import { allPages, hindiRoutes } from '../site/navigation';
+import { getImage } from 'astro:assets';
+import { getPhoto } from '../photos';
 import { hotelStructuredData } from '../site/seo';
 import { requireConfirmed } from '../facts';
 import logo from '../assets/brand/logo-derivatives.json';
@@ -42,9 +44,13 @@ const alternates = indexable && hindiRoutes.has(path) ? { en: getAbsoluteLocaleU
 // Same faithful logo copies as the header (preloaded: the loader shows the logo first).
 const logoSrcset = logo.files.map((f) => `${base}brand/derived/${f.name} ${f.width}w`).join(', ');
 const logoSizes = 'min(31.3vmin, 161px)';
-// Social metadata and structured data (brief §9): Confirmed values only. No og:image until an approved photograph
-// exists; structured data only on the homepage.
+// Social metadata and structured data (brief §9): Confirmed values only; structured data only on the homepage.
+// Share image: the page's own owner-approved lead photograph (its menu preview, src/site/navigation.ts), else the
+// homepage's; a 1200px JPEG, the size social platforms expect. Test fixtures get none.
 const siteName = requireConfirmed('hotel.name');
+const shareId = kind === 'fixture' ? null : (allPages.find((p) => p.route === path)?.preview ?? allPages[0].preview);
+const sharePhoto = canonical && shareId ? await getPhoto(shareId, 'navigation') : null;
+const shareImage = sharePhoto ? await getImage({ src: sharePhoto.image, width: 1200, format: 'jpeg', quality: 80 }) : null;
 const homeAbsolute = getAbsoluteLocaleUrl('en', '');
 const structured = path === '' && lang === 'en'
   ? JSON.stringify(hotelStructuredData(homeAbsolute, new URL(`${base}brand/derived/${logo.files[3].name}`, homeAbsolute).href))
@@ -69,7 +75,15 @@ const structured = path === '' && lang === 'en'
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
-        <meta name="twitter:card" content="summary" />
+        {shareImage && sharePhoto && (
+          <>
+            <meta property="og:image" content={new URL(shareImage.src, homeAbsolute).href} />
+            <meta property="og:image:width" content={String(shareImage.attributes.width)} />
+            <meta property="og:image:height" content={String(shareImage.attributes.height)} />
+            <meta property="og:image:alt" content={sharePhoto.alt} />
+          </>
+        )}
+        <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
       </>
     )}
     {structured && <script type="application/ld+json" set:html={structured} />}

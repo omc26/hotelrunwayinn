@@ -1,7 +1,9 @@
 ---
 // Opening of a page without full-bleed imagery: an eyebrow, the page's single h1 and an optional lead (slot).
 interface Props { eyebrow?: string; title: string; id?: string }
-const { eyebrow, title, id } = Astro.props;
+const { eyebrow: label, title, id } = Astro.props;
+// An eyebrow that only repeats the title adds noise (Dine, Gallery, About RI, Location & Contact): omit it.
+const eyebrow = label && label.trim().toLowerCase() !== title.trim().toLowerCase() ? label : undefined;
 ---
 <header class="page-intro container" id={id}>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}

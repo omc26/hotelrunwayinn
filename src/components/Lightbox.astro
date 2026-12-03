@@ -8,19 +8,24 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 export interface LightboxItem { image: ImageMetadata; alt: string; credit?: string }
-interface Props { items: LightboxItem[]; label: string; id?: string }
-const { items, label, id = 'lightbox' } = Astro.props;
+interface Props { items: LightboxItem[]; label: string; id?: string; /** 'strip': one row of square thumbnails (e.g. inside a room). */ layout?: 'masonry' | 'strip' }
+const { items, label, id = 'lightbox', layout = 'masonry' } = Astro.props;
 const prepared = await Promise.all(items.map(async (it) => {
   const full = await getImage({ src: it.image, width: Math.min(it.image.width, 2400), format: 'webp' });
-  const thumb = await getImage({ src: it.image, width: Math.min(it.image.width, 800), format: 'webp' });
-  return { ...it, full: full.src, thumb: thumb.src, w: it.image.width, h: it.image.height };
+  // Thumbnails at 480 and 800px: the masonry column is ~405px on desktop, so one 800px file per thumbnail sent twice
+  // the pixels needed at 1x (2.3MB first view, Lighthouse desktop); 2x and phone screens still get the 800px file.
+  const widths = [...new Set([480, 800].map((w) => Math.min(it.image.width, w)))];
+  const thumbs = await Promise.all(widths.map((w) => getImage({ src: it.image, width: w, format: 'webp' })));
+  const thumb = thumbs[thumbs.length - 1];
+  const srcset = thumbs.map((t, k) => `${t.src} ${widths[k]}w`).join(', ');
+  return { ...it, full: full.src, thumb: thumb.src, srcset, w: it.image.width, h: it.image.height };
 }));
 ---
-<ul class="masonry lightbox-grid" role="list" data-lightbox={id}>
+<ul class:list={[layout === 'strip' ? 'thumb-strip' : 'masonry', 'lightbox-grid']} role="list" data-lightbox={id}>
   {prepared.map((it, i) => (
     <li>
       <a class="lightbox-thumb" href={it.full} data-index={i} data-full={it.full} data-alt={it.alt} data-credit={it.credit} data-w={it.w} data-h={it.h}>
-        <img src={it.thumb} alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
+        <img src={it.thumb} srcset={it.srcset} sizes="(min-width: 1000px) 410px, (min-width: 640px) 48vw, 92vw" alt={it.alt} width={it.w} height={it.h} loading="lazy" decoding="async" />
       </a>
     </li>
   ))}

@@ -268,7 +268,7 @@ assets.** RI's brand rules (§2) always apply.
 
 ### Location & Contact
 - One large interactive map (never two). It must comply with §11 privacy rules.
-- The airport is within walking distance. The exact distance and route are *Verify* before publishing.
+- The airport is within walking distance. The walking distance, time and route are not published (owner, 2026-12-03, §15).
 - Airport transfer enquiry information is kept separate from other enquiries.
 
 ## 7. Contact and booking details (confirmed)

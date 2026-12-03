@@ -3,7 +3,8 @@
 // swimming pool, dining, and parties and celebrations. Restrictions published exactly as approved. One party
 // enquiry form (§8: Basin; an enquiry, never a booking). The form is on hold by owner decision (2026-12-02): no Basin
 // plan or live form until approved (docs/basin-form-setup.md), so the page offers the confirmed direct contacts.
-// Pool rules (owner, 2026-12-03) always state explicitly that no lifeguard is on duty.
+// Pool rules (owner, 2026-12-03) always state explicitly that no lifeguard is on duty. Airport transfers are kept off
+// this page: they are separate from party enquiries (brief §6) and published on Location & Contact.
 // The header turns transparent over the opening photograph only once that photograph exists (owner decision).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
@@ -14,7 +15,6 @@ import { presentFact, requireConfirmed } from '../facts';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 /** Approved photograph of the rooftop swimming pool (owner package 2026-12-03); turns the header transparent over it. */
 const opening: string | null = 'aqua-lounge-04-swimming-pool-and-seating-area-day';
 /** One approved photograph per confirmed space (docs/owner-package-audit.md §2). A venue photograph, never an event. */
@@ -63,7 +63,6 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
           <div><dt>Lifeguard</dt><dd><strong><Fact id="aqua.poolLifeguard" /></strong></dd></div>
           <div><dt>Children</dt><dd><Fact id="aqua.poolChildren" /></dd></div>
         </dl>
-        <p class="notice"><Fact id="aqua.airportTransfer" /> <a href={`${base}location/#airport-transfers`}>Transfer contacts</a></p>
       </div>
     </div>
   </section>
@@ -73,7 +72,8 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       <div class="section-head">
         <p class="eyebrow">Parties and celebrations</p>
         <h2 id="enquiry-heading">Plan a celebration</h2>
-        <p><Fact id="aqua.enquiryNotBooking" /></p>
+        {/* aqua.enquiryNotBooking ("Submitting it…") belongs with the form, which is on hold: not shown until it exists. */}
+        <Draft>Contact the hotel directly to plan a celebration. An enquiry is not a booking.</Draft>
       </div>
       <div class="stack">
         <p><Fact id="aqua.enquiryResponseTime" /></p>

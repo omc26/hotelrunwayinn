@@ -58,6 +58,17 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 | "Explore the rooms" leads to the featured rooms on the homepage (smooth scroll, focus moved to the section heading), not to the Rooms page. | `index.astro`, `smooth-anchor.ts` | Keeps the visitor in the homepage story; the featured rooms then lead to the full page. |
 | Statement line breaks: "A calm stay / at the edge / of Varanasi" from 640px; natural balanced wrapping on phones. | `pages.css` | Deliberate editorial breaks where the measure allows; no forced breaks on narrow screens. |
 
+### Added in the pre-production review (2026-12-03)
+
+| Choice | Where | Why (Claude's reasoning, not an owner preference) |
+|---|---|---|
+| Menu previews show each page's own lead photograph. Location uses the dusk façade, not the wayfinding sign, because that sign advertises "BANQUET", an unconfirmed facility. | `src/site/navigation.ts` | The Step 2 rule allowed only placeholders until approved photographs existed; they now do. |
+| Share image (Open Graph) per page = that page's preview photograph, 1200 px. | `BaseLayout.astro` | Shared links previously showed no image. |
+| Each room shows four more photographs from its own approved set, opening in a lightbox. The business-class-20 photo (safe and iron, unconfirmed) is excluded. | `src/pages/rooms.astro` | One photograph per category undersold the 10–20 the owner supplied. |
+| Aqua Lounge: the airport-transfer notice is removed (it is on Location & Contact). "Submitting it is an enquiry…" is replaced with a draft line until the form exists. | `aqua-lounge.astro` | Brief §6 keeps transfer enquiries separate from party enquiries; the form-only wording described a form that does not exist. |
+| Eyebrows that only repeat their heading are omitted (Dine, Gallery, About RI, Location & Contact, Explore Varanasi, Travel Zone). | `PageIntro.astro`, pages | Redundant labels. |
+| Headings beside a column of details are top-aligned. Each restaurant on Dine links straight to its own menu. | `pages.css`, `dine.astro` | Alignment, and a 27,000 px page on phones. |
+
 ## 3. Pending owner inputs (block a production launch)
 
 Updated after the owner content package (2026-12-03; full reconciliation in `docs/owner-package-audit.md`). Resolved
@@ -73,4 +84,4 @@ airport transfer contact, Aqua Lounge fields and response time.
 | Licensed Explore Varanasi photographs with licence records (optional) | Explore Varanasi imagery | §6 |
 | Launch stage: legal pages and the lawyer's review; tracking inventory and consent; the Basin form (**on hold**); 17 provisional colour tokens; production domain; robots.txt review; real-browser and screen-reader testing | Production | §16 |
 
-The full Step 4 audit, with the exact format for each input and where it is entered, is in `docs/step4-owner-inputs.md`.
+The complete launch register (status, evidence, owner, whether it blocks launch) is `docs/production-readiness.md`. The Step 4 input formats are in `docs/step4-owner-inputs.md`.

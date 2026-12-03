@@ -35,7 +35,10 @@ const visibleLogos = () => [...document.querySelectorAll('img[src*="/brand/"]')]
 const logoBox = () => { const r = document.querySelector('.site-logo').getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, h: r.height, top: r.top, left: r.left }; };
 
 (async () => {
-  const server = spawn('npx', ['astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
+  // The Astro CLI runs directly under Node (not through npx), so server.kill() stops the server itself. Through npx
+  // only the wrapper died and the preview server was orphaned on PORT, which made the next run time out.
+  const server = spawn(process.execPath, ['node_modules/astro/bin/astro.mjs', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
+  server.on('exit', (code) => { if (code) console.error(`preview server exited early (code ${code}): is port ${PORT} already in use?`); });
   try {
     await waitForServer(BASE);
     const browser = await chromium.launch();
