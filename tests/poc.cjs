@@ -110,50 +110,14 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       await ctx.close();
     }
 
-    // ---------- 2. Pagefind multilingual search ----------
+    // ---------- 2. Search: removed by the owner (2026-12-03) ----------
     {
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
-      const search = async (q) => {
-        await page.fill('#nav-search-input', '');
-        await page.fill('#nav-search-input', q);
-        await page.waitForFunction(() => { const s = document.querySelector('#nav-search-status').textContent; return s && !s.includes('…'); }, null, { timeout: 8000 });
-        await page.waitForTimeout(150);
-        return page.$$eval('.nav-search-results a', (as) => as.map((a) => new URL(a.href).pathname));
-      };
-      const allCases = FX.search.cases;
-      const cases = HINDI ? allCases : allCases.filter(([l]) => l === 'en');
-      const entry = await (await fetch(BASE + 'pagefind/pagefind-entry.json')).json();
-      const langs = Object.keys(entry.languages).sort();
-      check('2 Search', `index languages = ${HINDI ? 'en, hi' : 'en only'}`, JSON.stringify(langs) === JSON.stringify(HINDI ? ['en', 'hi'] : ['en']), langs.join(', '));
-      let current = null;
-      for (const [lang, q, want] of cases) {
-        if (current !== lang) {
-          await page.goto(BASE + (lang === 'hi' ? 'hi/' : ''), { waitUntil: 'load' });
-          await page.evaluate(() => sessionStorage.setItem('poc-loader-seen', '1'));
-          await page.reload({ waitUntil: 'load' });
-          await page.click('.menu-button');
-          current = lang;
-        }
-        const got = await search(q);
-        if (want === null) check('2 Search', `[${lang}] "${q}" (stemming probe)`, true, `results: ${JSON.stringify(got)}`);
-        else if (want.noText) {
-          // The text itself must not be in the index (no excerpt contains it); Pagefind may still return loose matches.
-          const excerpts = await page.$$eval('.nav-search-results li', (li) => li.map((x) => x.textContent));
-          check('2 Search', `[${lang}] "${q}": never in the search index`, excerpts.every((t) => !t.includes(want.noText)), `results: ${JSON.stringify(got)}`);
-        }
-        else if (want.first) check('2 Search', `[${lang}] "${q}" → ${want.first} ranked first`, got[0] === want.first, `got ${JSON.stringify(got)}`);
-        else check('2 Search', `[${lang}] "${q}" → ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}`);
-      }
-      const status = await page.textContent('#nav-search-status');
-      check('2 Search', `live status region announces results (${HINDI ? 'hi' : 'en'})`, HINDI ? /परिणाम/.test(status || '') : /result|No results/.test(status || ''), status);
-      // Clicking a result stays inside the base path.
-      const [clickQuery, clickRoute] = FX.search.clickThrough[HINDI ? 'hi' : 'en'];
-      await search(clickQuery);
-      await page.click('.nav-search-results a');
-      await page.waitForLoadState('load');
-      const target = BASE + clickRoute;
-      check('2 Search', 'result link navigates inside /hotelrunwayinn/', page.url() === target, page.url());
+      await page.goto(BASE, { waitUntil: 'load' });
+      const state = await page.evaluate(() => ({ field: !!document.querySelector('#site-nav input, [role="search"]'), script: [...document.scripts].some((s) => /pagefind/.test(s.src + s.textContent)) }));
+      const index = (await fetch(BASE + 'pagefind/pagefind.js')).status;
+      check('2 Search', 'no search field, script or index (search removed from the menu by the owner)', !state.field && !state.script && index === 404, JSON.stringify({ ...state, index }));
       await ctx.close();
     }
 
@@ -276,9 +240,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       // No JS: the button is swapped for a link to #site-nav, shown by the CSS :target fallback.
       await page.click('.menu-link');
       const open = await page.$eval('#site-nav', (d) => getComputedStyle(d).display !== 'none' && location.hash === '#site-nav');
-      const searchHidden = await page.$eval('.nav-search', (f) => getComputedStyle(f).display === 'none');
       check('5 Navigation & a11y', '[no JS] menu opens through the link fallback (#site-nav)', open);
-      check('5 Navigation & a11y', '[no JS] dead search control hidden', searchHidden);
       await page.click('.nav-close-link');
       if (HINDI) {
         await page.click('.lang-button');

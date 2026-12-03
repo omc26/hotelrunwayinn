@@ -9,9 +9,9 @@
     "check:release": "node scripts/check-release.mjs",
     "prebuild:checks": "node scripts/logo-derivatives.mjs && node scripts/check-facts.mjs && node scripts/check-photos.mjs",
     "dev": "npm run prebuild:checks && astro dev",
-    "build": "npm run prebuild:checks && astro build && pagefind --site dist",
-    "build:phase2": "npm run prebuild:checks && PUBLIC_ENABLE_HINDI=true astro build && pagefind --site dist",
-    "build:production": "npm run prebuild:checks && PUBLIC_SITE_STAGE=production astro build && node scripts/check-release.mjs && pagefind --site dist",
+    "build": "npm run prebuild:checks && astro build",
+    "build:phase2": "npm run prebuild:checks && PUBLIC_ENABLE_HINDI=true astro build",
+    "build:production": "npm run prebuild:checks && PUBLIC_SITE_STAGE=production astro build && node scripts/check-release.mjs",
     "preview": "astro preview",
     "test": "npm run test:unit && npm run build && npm run test:site && npm run test:poc && npm run test:qa",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
@@ -25,8 +25,5 @@
   },
   "dependencies": {
     "astro": "7.4.12"
-  },
-  "devDependencies": {
-    "pagefind": "1.6.0"
   }
 }

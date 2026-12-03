@@ -1,5 +1,6 @@
 ---
-// Full-screen navigation (brief §4): the seven pages from src/site/navigation.ts, site search, and a
+// Full-screen navigation (brief §4): the seven pages from src/site/navigation.ts (site search removed by the owner,
+// 2026-12-03), and a
 // contextual preview. Desktop: black overlay, links left, preview right. Mobile: preview above, links below.
 // Previews show owner-approved RI photographs only (getPhoto, 'navigation'). Until a page has one, its frame
 // is a neutral placeholder: never stock or AI imagery (owner decision, Step 2).
@@ -61,17 +62,7 @@ const current = links.find((l) => l.route === path)?.key ?? 'home';
         </ul>
       </nav>
 
-      <form class="nav-search" role="search" data-base={base} data-lang={lang}
-        data-hint={s.searchHint} data-searching={s.searching} data-none={s.noResults}>
-        <label for="nav-search-input">{s.search}</label>
-        <input id="nav-search-input" type="search" name="q" autocomplete="off" aria-describedby="nav-search-status" />
-        <p id="nav-search-status" class="nav-search-status" role="status" aria-live="polite"></p>
-        <ul class="nav-search-results" role="list"></ul>
-      </form>
     </div>
   </div>
 </dialog>
 
-<script>
-  import '../scripts/search';
-</script>

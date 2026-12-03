@@ -168,12 +168,12 @@ input listed in part C.
 
 | Data flow | Present? | Detail |
 |---|---|---|
-| Cookies | None | The site sets no cookies |
+| Cookies | None set by the site | The site sets no cookies itself. Google may set cookies through the map embed on Location & Contact |
 | Local/session storage | Yes, functional only | `sessionStorage` remembers that the opening animation was seen, and a short-lived logo-replay flag. No personal data |
 | Analytics or session recording | None | GA4 and Clarity disabled; the release gate refuses them |
-| Third-party scripts | None | Fonts and search are self-hosted |
+| Third-party scripts | None | Fonts are self-hosted; site search was removed (owner, 2026-12-03) |
 | Forms and personal data | None | Aqua Lounge form on hold (Basin; see `docs/basin-form-setup.md` if approved later) |
-| Embedded map | Only on click | Google Maps loads, with Google's own cookies and terms, only after the visitor chooses to open it (once the embed URL exists) |
+| Embedded map | Yes, on Location & Contact only (owner, 2026-12-03: shown automatically) | A Google Maps embed loads, lazily, when the visitor scrolls near it on Location & Contact. Google receives the visit and may set its own cookies under its own terms. The Privacy and Cookie policies must say so |
 | External links | Yes | Booking platforms, Zomato, Swiggy, WhatsApp, Google Maps, Google Business Profile: the visitor leaves the site |
 | Hosting logs | Host-dependent | GitHub Pages (or the chosen host) may log IP addresses; the lawyer should note the host |
 | Data controller | Hotel Runway Inn | Legal name Confirmed; privacy contact info@hotelrunwayinn.com |

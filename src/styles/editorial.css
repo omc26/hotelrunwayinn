@@ -386,6 +386,10 @@
   @keyframes logo-arrive { from { opacity: 0; } } /* opacity only: scaling a raster logo shimmers; no blur (the edge must stay seamless with the charcoal) */
   @keyframes ring-arrive { from { opacity: 0; } }
 
+  /* ---------- Map (shown automatically): keyboard focus visible and never under the fixed header ---------- */
+  .map-frame { max-height: calc(100vh - var(--header-h) - 2rem); max-height: calc(100svh - var(--header-h) - 2rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .map-open { margin-block-start: var(--space-s); }
+
   /* ---------- Motion preferences ---------- */
   @media (prefers-reduced-motion: reduce) {
     .onward, .hero-book-link, .feature-arrow svg, .feature-link .media-frame img, .header-actions .book-button, .header-actions .menu-button { transition: none; }

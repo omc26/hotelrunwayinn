@@ -338,9 +338,7 @@
 /* ---------- Click-to-load map (Step 4.2) ---------- */
 @layer components {
   .click-map { display: grid; place-items: center; }
-  .click-map-consent { display: grid; gap: var(--space-s); justify-items: center; text-align: center; padding: var(--space-l); max-width: 30rem; }
   .click-map iframe { width: 100%; height: 100%; border: 0; display: block; }
-  html:not(.js) .click-map-load { display: none; } /* without JavaScript: the plain "Open in Google Maps" link */
 }
 
 /* ---------- Menus (Step 4.2): continuous menu with a sticky category bar ---------- */

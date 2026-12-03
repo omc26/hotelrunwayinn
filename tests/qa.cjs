@@ -102,7 +102,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         if (first.bottom > d.clientHeight) out.push(`first menu link below the fold (bottom ${Math.round(first.bottom)} > ${d.clientHeight})`);
         const close = d.querySelector('.nav-close').getBoundingClientRect();
         if (close.height < 44) out.push(`close button ${Math.round(close.height)}px tall`);
-        // Every link and the search field must be reachable (inside the dialog's scrollable area).
+        // Every link must be reachable (inside the dialog's scrollable area).
         const reachable = d.scrollHeight >= d.clientHeight;
         return { out, reachable, scrollable: d.scrollHeight > d.clientHeight };
       });
@@ -174,15 +174,12 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const firstLink = BASE + FX.firstNavLink.route;
       await page.waitForURL(firstLink, { timeout: 3000 }).catch(() => {});
       check('2 Keyboard', `[${label}] menu link followed with Enter`, page.url() === firstLink, page.url());
-      // Escape inside a filled search field: first clears, second closes.
-      await page.focus('.menu-button');
-      await page.keyboard.press('Enter');
-      await page.fill('#nav-search-input', FX.search.anyHit);
-      await page.keyboard.press('Escape');
-      const e1 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, value: document.querySelector('#nav-search-input').value }));
+      // Site search was removed from the menu by the owner (2026-12-03): the menu holds no search field.
+      await page.focus('.menu-button'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+      const noSearch = await page.evaluate(() => !document.querySelector('#site-nav input, #site-nav [role="search"]'));
       await page.keyboard.press('Escape');
       const e2 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, focus: document.activeElement.className }));
-      check('2 Keyboard', `[${label}] Escape in search: 1st clears text, 2nd closes menu, focus returns`, (e1.open && e1.value === '' && !e2.open && e2.focus === 'menu-button') || (!e1.open && e2.focus === 'menu-button'), `${JSON.stringify(e1)} → ${JSON.stringify(e2)}`);
+      check('2 Keyboard', `[${label}] menu has no search field (owner); Escape closes it and focus returns`, noSearch && !e2.open && e2.focus === 'menu-button', JSON.stringify({ noSearch, ...e2 }));
       // Video control by keyboard (test fixture: no real page has a video).
       await page.goto(VIDEO, { waitUntil: 'load' });
       await page.waitForSelector('.video-toggle:not([hidden])', { timeout: 6000 }).catch(() => {});
@@ -389,7 +386,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const failed = statuses.filter(([, s]) => s !== 200);
       check('5 Pages paths', `all ${local.length} referenced assets (CSS, images, logo copies, favicons, video) load under the base`, outside.length === 0 && failed.length === 0, [...outside.map((u) => `outside base: ${u}`), ...failed.map(([u, s]) => `${s} ${u}`)].join(', ') || 'all 200');
       const pf = await fetch(BASE + 'pagefind/pagefind.js');
-      check('5 Pages paths', 'search index loads under the base', pf.status === 200, String(pf.status));
+      check('5 Pages paths', 'no search index is published (search removed by the owner)', pf.status === 404, String(pf.status));
       const noSlash = await fetch(BASE + 'sample', { redirect: 'manual' });
       notes.push(`/hotelrunwayinn/sample (no trailing slash): local preview answers ${noSlash.status}. GitHub Pages redirects directory URLs to the trailing-slash form; verify on the real Pages deployment.`);
       check('5 Pages paths', 'no failed requests while browsing', bad.length === 0, bad.join(', ') || 'none');
@@ -413,8 +410,6 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
         }
         await p404.close();
       }
-      const idx = JSON.parse(await (await fetch(BASE + 'pagefind/pagefind-entry.json')).text());
-      check('5 Pages paths', '404 page is not in the search index', Object.values(idx.languages).reduce((n, l) => n + l.page_count, 0) === routes.filter((r) => !r.startsWith('404')).length, JSON.stringify(Object.fromEntries(Object.entries(idx.languages).map(([k, v]) => [k, v.page_count]))));
 
       // URL convention: internal links base-absolute with a trailing slash; canonical/hreflang absolute https.
       const issues = [];
@@ -783,19 +778,14 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const mp = await mc.newPage();
       const frames = []; mp.on('framenavigated', (f) => { if (f !== mp.mainFrame()) frames.push(f.url()); });
       await mp.goto(BASE + 'sample/', { waitUntil: 'load' }); await seen(mp); await mp.reload({ waitUntil: 'load' });
-      const before = await mp.evaluate(() => ({ iframes: document.querySelectorAll('.click-map iframe').length, button: !!document.querySelector('.click-map-load') }));
-      await mp.focus('.click-map-load'); await mp.keyboard.press('Enter'); await mp.waitForTimeout(200);
-      const after = await mp.evaluate(() => { const f = document.querySelector('.click-map iframe'); return { iframe: !!f, title: f?.title, focused: document.activeElement === f, consent: !!document.querySelector('.click-map-consent') }; });
-      check('8 Pages', 'map: nothing is framed or requested before the visitor asks; "Show the map" loads it, titled, with focus moved to it',
-        before.iframes === 0 && before.button && after.iframe && after.focused && !after.consent && /Hotel Runway Inn/.test(after.title || ''), JSON.stringify({ before, after }));
-      // Owner, 2026-12-03: the interactive map is added. It is Google's keyless place embed for the hotel's name and its
-      // Confirmed address; nothing is framed until the visitor asks, then it loads with a descriptive title.
+      // Owner, 2026-12-03: the map is shown automatically (no "Show the map" step). It is Google's keyless place embed
+      // for the hotel's name and its Confirmed address, lazy-loaded (Google is contacted only near the map), titled.
       const lp = await mc.newPage(); await lp.goto(BASE + 'location/');
-      const lBefore = await lp.evaluate(() => ({ iframes: document.querySelectorAll('iframe').length, src: document.querySelector('.click-map')?.dataset.mapSrc, tbc: !!document.querySelector('.map-frame .fact-tbc') }));
-      await lp.click('.click-map-load'); await lp.waitForTimeout(200);
-      const lAfter = await lp.evaluate(() => ({ iframes: document.querySelectorAll('.click-map iframe').length, title: document.querySelector('.click-map iframe')?.title }));
-      check('8 Pages', 'Location & Contact: click-to-load Google map for the confirmed address (no iframe before the click, no TBC frame); loads on request with a title',
-        lBefore.iframes === 0 && !lBefore.tbc && /^https:\/\/www\.google\.com\/maps\/embed\?/.test(lBefore.src || '') && /Hotel\+Runway\+Inn/.test(lBefore.src || '') && /Babatpur/.test(decodeURIComponent(lBefore.src || '')) && lAfter.iframes === 1 && /Hotel Runway Inn/.test(lAfter.title || ''), JSON.stringify({ lBefore, lAfter }));
+      const lmap = await lp.evaluate(() => { const f = document.querySelector('.map-frame iframe'); return { iframes: document.querySelectorAll('iframe').length, src: f?.getAttribute('src'), loading: f?.getAttribute('loading'), title: f?.title, button: !!document.querySelector('.click-map-load'), tbc: !!document.querySelector('.map-frame .fact-tbc') }; });
+      check('8 Pages', 'Location & Contact: the map shows automatically (lazy-loaded Google embed of the confirmed address, titled, no button, no TBC frame)',
+        lmap.iframes === 1 && !lmap.button && !lmap.tbc && lmap.loading === 'lazy' && /^https:\/\/www\.google\.com\/maps\/embed\?/.test(lmap.src || '') && /Hotel\+Runway\+Inn/.test(lmap.src || '') && /Babatpur/.test(decodeURIComponent(lmap.src || '')) && /Hotel Runway Inn/.test(lmap.title || ''), JSON.stringify(lmap));
+      const homeIframes = await (async () => { const hp = await mc.newPage(); await hp.goto(BASE); const n = await hp.evaluate(() => document.querySelectorAll('iframe').length); await hp.close(); return n; })();
+      check('8 Pages', 'no other page frames Google Maps (the map lives on Location & Contact only)', homeIframes === 0, `home iframes: ${homeIframes}`);
       // Menu: sticky category bar, category links reach their section and are marked current.
       await mp.$eval('.menu-book', (e) => e.scrollIntoView({ block: 'start' }));
       await mp.mouse.wheel(0, 600); await mp.waitForTimeout(500);
@@ -817,8 +807,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
       const np = await nj.newPage();
       await np.goto(BASE + 'sample/', { waitUntil: 'load' });
-      const nojs = await np.evaluate(() => ({ button: getComputedStyle(document.querySelector('.click-map-load')).display, menuLinks: document.querySelectorAll('.menu-nav a[href^="#"]').length }));
-      check('8 Pages', '[no JavaScript] map button hidden (no dead control); menu categories are ordinary in-page links', nojs.button === 'none' && nojs.menuLinks === 4, JSON.stringify(nojs));
+      const nojs = await np.evaluate(() => ({ map: document.querySelectorAll('.map-frame iframe').length, button: !!document.querySelector('.click-map-load'), menuLinks: document.querySelectorAll('.menu-nav a[href^="#"]').length }));
+      check('8 Pages', '[no JavaScript] the map still shows (plain iframe, no script needed); menu categories are ordinary in-page links', nojs.map === 1 && !nojs.button && nojs.menuLinks === 4, JSON.stringify(nojs));
       await nj.close();
     }
 

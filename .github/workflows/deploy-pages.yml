@@ -36,13 +36,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:unit
-      - run: npm run build # staging build: astro build + pagefind index, under /hotelrunwayinn/
+      - run: npm run build # astro build under /hotelrunwayinn/ (no search index: search removed by the owner)
       - name: Remove the internal test page (no video or placeholder content is published; owner, 2026-12-03)
-        run: rm -rf dist/sample dist/hi/sample dist/pagefind && npx pagefind --site dist # re-index without it
+        run: rm -rf dist/sample dist/hi/sample
       - name: Safety checks on the output
         run: |
           test -f dist/index.html && test -f dist/404.html && test -f dist/.nojekyll
-          if grep -rl "ChyxZyH474ueMqEE8" dist --include=*.html | xargs -r grep -l 'href="https://maps.app.goo.gl/ChyxZyH474ueMqEE8"'; then echo "Unverified directions URL linked in the output"; exit 1; fi
+          if grep -rlF 'href="https://maps.app.goo.gl/ChyxZyH474ueMqEE8"' dist --include=*.html; then echo "Unverified directions URL linked in the output"; exit 1; fi
           if grep -rl "placeholder-hero" dist --include=*.html; then echo "Placeholder media in the output"; exit 1; fi
           if grep -rlE "googletagmanager\.com|google-analytics\.com|clarity\.ms" dist; then echo "Analytics found"; exit 1; fi
       - uses: actions/upload-pages-artifact@v3

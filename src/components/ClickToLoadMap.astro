@@ -1,11 +1,10 @@
 ---
-// The one large interactive map (brief §6 Location & Contact; §11 privacy): nothing is requested from the map
-// provider until the visitor asks for it. Source: the `location.map` fact when the owner supplies an embed link;
-// otherwise (owner, 2026-12-03: "the interactive map should be added") Google's keyless place-search embed for the
-// hotel's name and its Confirmed street address. Checked 2026-12-03: it resolves to "Hotel Runway Inn Varanasi" at
-// 25.4447, 82.8555 (Babatpur). No API key, no paid service; nothing loads before the visitor's click.
-// Without JavaScript the visitor gets a plain link to open the map instead.
-import Fact from './Fact.astro';
+// The one large interactive map (brief §6 Location & Contact). Shown automatically (owner, 2026-12-03: "show the map
+// automatically"; previously click-to-load). The iframe is lazy-loaded, so Google is contacted only when the visitor
+// scrolls near it, never on other pages.
+// Source: the `location.map` fact when the owner supplies an embed link; otherwise Google's keyless place-search embed
+// for the hotel's name and its Confirmed street address. Checked 2026-12-03: it resolves to "Hotel Runway Inn
+// Varanasi" at 25.4447, 82.8555 (Babatpur). No API key, no paid service.
 import { presentFact, requireConfirmed, type FactLink } from '../facts';
 
 interface Props {
@@ -18,42 +17,18 @@ const link = shown.kind === 'placeholder' ? null : (shown.value as FactLink);
 const placeQuery = `${requireConfirmed('hotel.name')}, ${requireConfirmed('hotel.streetAddress')}`;
 const addressEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${encodeURIComponent(placeQuery).replace(/%20/g, '+')}`;
 const src = fixtureSrc ?? link?.href ?? addressEmbed;
+const profileFact = presentFact('google.profile');
+const profile = fixtureSrc || profileFact.kind !== 'value' ? null : (profileFact.value as FactLink).href;
 // Only genuine Google Maps embeds may be framed (or the fixture's about:blank).
-if (src && !fixtureSrc && !/^https:\/\/www\.google\.com\/maps\/embed\?/.test(src)) {
+if (!fixtureSrc && !/^https:\/\/www\.google\.com\/maps\/embed\?/.test(src)) {
   throw new Error(`location.map must be a Google Maps embed link (https://www.google.com/maps/embed?…), got "${src}"`);
 }
-const directions = presentFact('location.mapsDirections');
-// Only a Confirmed directions link is ever linked (an unverified destination is never published, on any build).
-const directionsHref = directions.kind === 'value' ? (directions.value as FactLink).href : null;
 ---
-{src ? (
-  <figure class="map-frame media-frame click-map" style="--ratio: 16 / 9" data-map-src={src} data-fact={link ? 'location.map' : 'hotel.streetAddress'} data-fact-status={fixtureSrc ? 'fixture' : 'confirmed'}>
-    <div class="click-map-consent">
-      <p class="text-footnote">The map is provided by Google Maps. Showing it loads content from Google.</p>
-      <button class="button click-map-load" type="button">Show the map</button>
-      {directionsHref && <a class="onward click-map-open" href={directionsHref}>Open in Google Maps</a>}
-    </div>
-  </figure>
-) : (
-  <figure class="map-frame media-frame is-placeholder" style="--ratio: 16 / 9">
-    <Fact id="location.map" />
-  </figure>
-)}
-
-<script>
-  // Load the map only on request; then hand focus to it so keyboard users arrive at what they asked for.
-  document.querySelectorAll<HTMLElement>('.click-map').forEach((frame) => {
-    const button = frame.querySelector<HTMLButtonElement>('.click-map-load');
-    button?.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.src = frame.dataset.mapSrc!;
-      iframe.title = 'Map showing the location of Hotel Runway Inn';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allowFullscreen = true;
-      frame.querySelector('.click-map-consent')?.replaceWith(iframe);
-      frame.classList.add('is-loaded');
-      iframe.focus();
-    });
-  });
-</script>
+{/* The embedded map is out of the Tab order (its controls live inside Google's frame, beyond the site's focus styles
+    and header offset); keyboard and screen-reader users get the same map through the link below it, which opens the
+    owner-confirmed Google Business Profile. Pointer and touch users use the embed directly. */}
+<figure class="map-frame media-frame click-map is-loaded" style="--ratio: 16 / 9" data-fact={link ? 'location.map' : 'hotel.streetAddress'} data-fact-status={fixtureSrc ? 'fixture' : 'confirmed'}>
+  <iframe src={src} title={`Map showing the location of ${requireConfirmed('hotel.name')}`} loading="lazy" tabindex="-1"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+{profile && <p class="map-open"><a class="onward" href={profile} target="_blank" rel="noopener noreferrer">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
