@@ -540,11 +540,25 @@
   .site-header.header-ready::before { transition: none; }
   .site-header .site-logo { height: calc(var(--logo-h) - var(--hp) * (var(--logo-h) - 44px)); }
   /* Header buttons: rectangular, colours unchanged (owner, 2026-12-03). */
-  .header-actions button, .header-actions .menu-link, .book-fallback { border-radius: 0; }
+  .header-actions button, .header-actions .menu-link, .book-fallback, .nav-close, .nav-close-link { border-radius: 0; }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     .site-header::before, .header-live .site-header[data-header="overlay"]::before, .header-live .site-header[data-header="overlay"]:not(.is-scrolled)::before { opacity: 1; }
     .site-header::after { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; }
   }
   /* While the first-visit loader stages the logo, the header keeps its original form. */
   .js-loading .site-header { --hp: 0 !important; }
+
+  /* ---------- Menu on touch and narrow screens (owner, 2026-12-03): no hover, so no preview; the page names only ---------- */
+  @media (hover: none), (max-width: 899px) {
+    .nav-preview { display: none; }
+    .nav-inner { grid-template: "top" auto "body" 1fr / 1fr; }
+  }
+  /* ---------- Hero on portrait screens (owner, 2026-12-03): the photograph fills the screen height; the framing keeps
+     the building's name, entrance and the Aqua Lounge sign in view, and the scroll-linked settle starts closer to 1 so
+     less of the photograph is cropped away. ---------- */
+  @media (max-aspect-ratio: 4 / 5) {
+    .hero-media img { object-position: 28% 50%; }
+    .hero-media picture { animation-name: hero-drift; }
+  }
+  @keyframes hero-drift { to { translate: 0 8%; } }
 }
