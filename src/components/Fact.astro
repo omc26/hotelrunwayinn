@@ -1,7 +1,9 @@
 ---
 // Renders one hotel fact from src/facts/registry.ts, with its status made visible on staging.
 //   Confirmed → the value (links become <a>, lists become <ul>).
-//   Verify    → staging: the value plus a visible "Verify" flag. Production: build error.
+//   Verify    → staging: the value plus a visible "Verify" flag. Production: build error. An unverified link is
+//               never clickable: its text is shown without the href, so no build (including the public preview)
+//               sends visitors to an unchecked destination.
 //   TBC       → staging: a visible [TBC: …] placeholder, excluded from search. Production: build error.
 // The data-fact-* attributes let scripts/check-release.mjs and the tests audit every built page.
 import { presentFact, type FactId, type FactLink } from '../facts';
@@ -33,7 +35,7 @@ const Wrapper = isList ? 'div' : 'span';
   <Wrapper class:list={['fact', className]} data-fact={id} data-fact-status={status}>
     {isList ? (
       <ul role="list">{(value as readonly string[]).map((item) => <li>{item}</li>)}</ul>
-    ) : link && !plain ? (
+    ) : link && !plain && status !== 'verify' ? (
       newTab && external ? (
         <a href={link.href} class={linkClass} target="_blank" rel="noopener noreferrer">{link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
       ) : (

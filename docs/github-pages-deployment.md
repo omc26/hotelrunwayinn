@@ -1,5 +1,25 @@
 # Getting the site online on GitHub Pages
 
+## Current route (owner, 2026-12-03): Route 2, GitHub Pro, private repository, default github.io URL
+
+- Workflow `.github/workflows/deploy-pages.yml` runs on every push to `claude/ri-production-build` (or manually):
+  unit tests, then the staging build, then output safety checks, then the Pages deployment.
+- Preview URL: `https://omc26.github.io/hotelrunwayinn/`.
+- **Owner, one time:**
+  1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+  2. Settings → Environments → `github-pages` → Deployment branches and tags: add **`claude/ri-production-build`**.
+     The environment appears after step 1.
+  3. Then Claude re-runs the workflow.
+- This session cannot change those settings (GitHub proxy: HTTP 403 on the Pages and environment endpoints).
+- **Safeguards:**
+  - The preview is the staging build. `npm run build:production` (the launch gate) is never used here and still
+    refuses.
+  - An unverified link (*Verify*) is never clickable on any build, so the unchecked directions URL is not published;
+    the workflow fails if it appears in the output.
+  - No analytics; no secrets.
+
+The original assessment follows.
+
 Status 2026-12-03: **not deployed.** Each limitation below was confirmed in this session. Nothing was made public,
 merged or paid for.
 

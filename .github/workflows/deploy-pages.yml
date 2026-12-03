@@ -1,9 +1,19 @@
-# GitHub Pages deployment for the Astro static site (PROJECT_BRIEF.md §12, architecture decision §15).
-# POC: manual trigger only, so nothing deploys automatically from any branch.
-# Before real staging, the owner decides the trigger (e.g. push to main).
-name: Deploy to GitHub Pages
+# Public review preview on GitHub Pages (owner, 2026-12-03: GitHub Pro, private repository, default github.io URL,
+# deploy from the working branch; no custom domain). Live at https://omc26.github.io/hotelrunwayinn/
+#
+# - Builds the STAGING site (`npm run build`): draft and TBC markers stay visible by design. It never runs
+#   `npm run build:production`, which remains the launch gate and keeps refusing until every owner item is resolved.
+# - An unverified (*Verify*) link is never published on any build (src/components/Fact.astro); the job also fails if
+#   the unverified directions URL appears anywhere in the output.
+# - The site is public even though the repository is private: dist/ holds only the website (no source, owner
+#   documents or secrets). No secrets are used here.
+# - Triggers: a push to claude/ri-production-build, or a manual run. The owner must have enabled Pages (Source:
+#   GitHub Actions) and allowed this branch in the `github-pages` environment (docs/github-pages-deployment.md).
+name: Deploy preview to GitHub Pages
 
 on:
+  push:
+    branches: [claude/ri-production-build]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +35,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build # astro build + pagefind index
+      - run: npm run test:unit
+      - run: npm run build # staging build: astro build + pagefind index, under /hotelrunwayinn/
+      - name: Safety checks on the output
+        run: |
+          test -f dist/index.html && test -f dist/404.html && test -f dist/.nojekyll
+          if grep -rl "ChyxZyH474ueMqEE8" dist; then echo "Unverified directions URL in the output"; exit 1; fi
+          if grep -rlE "googletagmanager\.com|google-analytics\.com|clarity\.ms" dist; then echo "Analytics found"; exit 1; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -114,6 +114,10 @@ for (const f of pages) {
   // ---------- Content rules (CLAUDE.md §3), checked on the visible text of every page ----------
   const visible = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
   const rIssues = [];
+  // Unverified link facts are never clickable on any build (public preview included): no <a> inside a Verify fact,
+  // and the unverified directions URL appears nowhere in the page.
+  if (/data-fact-status="verify"[^>]*>(?:(?!<\/span>)[\s\S])*?<a\b/.test(html)) rIssues.push('clickable link inside an unverified (Verify) fact');
+  if (/maps\.app\.goo\.gl\/ChyxZyH474ueMqEE8/.test(html)) rIssues.push('unverified directions URL published');
   // No accommodation tariffs, rates, starting prices or discounts (menu prices only once approved menus exist).
   // The one exception (brief §6 Dine): menu prices inside an owner-approved menu's price slots. They are removed
   // before the check; any other price anywhere fails, and price slots outside an approved menu fail too.

@@ -19,7 +19,8 @@ if (src && !fixtureSrc && !/^https:\/\/www\.google\.com\/maps\/embed\?/.test(src
   throw new Error(`location.map must be a Google Maps embed link (https://www.google.com/maps/embed?…), got "${src}"`);
 }
 const directions = presentFact('location.mapsDirections');
-const directionsHref = directions.kind === 'placeholder' ? null : (directions.value as FactLink).href;
+// Only a Confirmed directions link is ever linked (an unverified destination is never published, on any build).
+const directionsHref = directions.kind === 'value' ? (directions.value as FactLink).href : null;
 ---
 {src ? (
   <figure class="map-frame media-frame click-map" style="--ratio: 16 / 9" data-map-src={src} data-fact="location.map" data-fact-status={fixtureSrc ? 'fixture' : shown.kind === 'value' ? 'confirmed' : 'verify'}>
