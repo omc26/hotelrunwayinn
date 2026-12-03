@@ -725,4 +725,6 @@
     .nav-dialog[open] .nav-contact { opacity: 1; transition: opacity 500ms ease-out 700ms; }
     @starting-style { .nav-dialog[open] .nav-contact { opacity: 0; } }
   }
+
+  .not-found h1 { font-weight: var(--weight-light); }
 }
