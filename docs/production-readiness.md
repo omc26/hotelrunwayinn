@@ -2,13 +2,13 @@
 
 What stands between the staging site and an approved production launch.
 
-**Status 2026-12-03 (latest):** `npm run build:production` **passes** (8 pages, 0 blockers). The last blocker, the
-directions link, was resolved by the owner supplying the Google Maps directions URL (now Confirmed). Also resolved
-today: draft copy, Google Business Profile link and rating (4.1, static), Proposal 1 colours, the map (automatic
-embed of the confirmed address), legal pages (removed until the lawyer's review), domain (stays on GitHub Pages),
-Hindi (cancelled by the owner). Remaining before a public launch: real-device and screen-reader testing (Firefox,
-Safari, iOS, Android) and the owner's launch approval; the legal pages return after the lawyer's review. Older rows
-below are kept as the audit trail. Implementation and deployment checklists (domain, DNS, email continuity): `docs/launch-checklist.md`. Updated 2026-12-03, after the
+**Status 2026-12-04 (latest, after the owner's refinement round):** `npm run build:production` **passes** (8 pages,
+0 blockers). Suites: unit 36, site 104, prototype 90, QA 164; axe-core 0 violations (7 pages × 2 widths); Lighthouse
+mobile (local preview) Home 99 / Dine 94 performance, 100 accessibility, best practices and SEO. Remaining before a
+public launch: the owner's real-device testing (Firefox, Safari, iOS, Android, screen readers), the legal pages after
+the lawyer's review, a golden-hour Explore Varanasi photograph (optional), and the owner's launch approval. Owner
+notes still open: the hero photograph's "Pool Lounge" sign differs from the real "Food Lounge" sign. Older rows below
+are kept as the audit trail. Implementation and deployment checklists (domain, DNS, email continuity): `docs/launch-checklist.md`. Updated 2026-12-03, after the
 pre-production review. **Evidence** is something that was actually run or inspected. Documentation existing is never
 counted as evidence on its own. Testing so far is **Chromium only** unless stated.
 
