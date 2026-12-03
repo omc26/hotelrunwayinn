@@ -602,6 +602,8 @@ Format: date — decision.
     It replaces the earlier short link (never confirmed, never published). `location.mapsDirections` is Confirmed.
   - **Homepage rooms (owner, 2026-12-03):** the separate rows for Premium Economy and Junior Family Suite are removed;
     one "View all rooms" link follows the featured Business Class.
+  - **Guest facts (owner, 2026-12-03):** "Parking is available at the hotel." "Pets are not allowed." The merged menu's
+    notes (tax applicable on all items; optional 5% service charge) are confirmed for the dishes added from Satvik Bhoj.
   - **Refinement round (owner, 2026-12-03, evening):** one hero photograph only (owner-supplied, shown with its
     background throughout; no fade, bloom or cutout); less motion (the curtain and scroll-linked effects stay, no
     one-time animations); lighter display type and one spacing rhythm; Satvik Bhoj's menu is no longer shown separately:

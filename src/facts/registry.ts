@@ -17,6 +17,8 @@ export const facts = {
   'hotel.earlyCheckIn': { status: 'confirmed', label: 'Early check-in', value: 'Early check-in is subject to availability.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
   'hotel.checkOutTime': { status: 'confirmed', label: 'Check-out time', value: '12:00 PM', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Google Travel showed 11:00 AM on 2026-12-03; the owner-confirmed 12:00 PM is the website value.' },
   'hotel.earlyCheckOut': { status: 'confirmed', label: 'Early check-out', value: 'Early check-out is subject to availability.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
+  'hotel.parking': { status: 'confirmed', label: 'Parking', value: 'Parking is available at the hotel.', source: 'PROJECT_BRIEF.md §15 (owner, 2026-12-03: "parking present")' },
+  'hotel.pets': { status: 'confirmed', label: 'Pets', value: 'Pets are not allowed.', source: 'PROJECT_BRIEF.md §15 (owner, 2026-12-03: "pets no")' },
   'legal.entityName': { status: 'confirmed', label: 'Registered legal name', value: 'Hotel Runway Inn', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Owner: the exact name on the business registration documents; no company suffix or legal form.' },
 
   // ---------- Google trust element in the hero (brief §6; owner revision 2026-12-03, approval pack Decision 8) ----------

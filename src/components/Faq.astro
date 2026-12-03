@@ -1,8 +1,8 @@
 ---
 // Frequently asked questions (owner, 2026-12-03: "add written content, FAQs, whatever guests look for"). Every answer is
 // built only from Confirmed facts in the registry (<Fact>), never typed in, so nothing here can drift from the approved
-// record. Questions whose answers the owner has not confirmed (parking, pets, smoking, ID, airport transfers) are not
-// asked. Native <details> rows (keyboard and screen-reader native; open several at once).
+// record. Questions whose answers the owner has not confirmed (smoking, ID, airport transfers) are not
+// asked; parking and pets were confirmed by the owner on 2026-12-03. Native <details> rows (keyboard and screen-reader native; open several at once).
 import Fact from './Fact.astro';
 import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -23,6 +23,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         <div><p><Fact id="rooms.breakfast" /></p></div></details>
       <details class="faq-item"><summary>What is in the rooms? Is there Wi-Fi?</summary>
         <div><Fact id="rooms.amenities" class="faq-list" /></div></details>
+      <details class="faq-item"><summary>Is there parking?</summary>
+        <div><p><Fact id="hotel.parking" /></p></div></details>
+      <details class="faq-item"><summary>Can I bring my pet?</summary>
+        <div><p><Fact id="hotel.pets" /></p></div></details>
       <details class="faq-item"><summary>How do I book?</summary>
         <div><p>Online through <Fact id="booking.makeMyTrip" newTab /> or <Fact id="booking.bookingCom" newTab />, or contact the hotel: <Fact id="contact.mobile" />, <Fact id="contact.emailReservations" />.</p></div></details>
     </div>
