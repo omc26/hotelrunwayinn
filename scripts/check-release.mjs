@@ -43,9 +43,7 @@ const provisional = new Set();
 for (const f of css) for (const m of (await readFile(f, 'utf8')).matchAll(/var\((--provisional-[a-z0-9-]+)/g)) provisional.add(m[1]);
 if (provisional.size) fail('colour', `${provisional.size} provisional (unapproved) colour tokens still in use: ${[...provisional].sort().join(', ')}`);
 
-// Advisory: the production domain is TBC (brief §16.3); canonicals still point at the staging host.
-const astroConfig = await readFile('astro.config.mjs', 'utf8');
-if (/STAGING_SITE = 'https:\/\/omc26\.github\.io'/.test(astroConfig) && !process.env.SITE_URL) warnings.push('site is still the staging host (omc26.github.io); production domain and redirects are TBC (brief §12, §16.3)');
+// The site stays on its GitHub Pages address until the website is approved (owner, 2026-12-03): no domain check.
 
 for (const w of warnings) console.warn(`[release] WARNING ${w}`);
 if (failures.length) {

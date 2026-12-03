@@ -8,7 +8,6 @@
 // 25 named regions, several sharing a name across the two menus, would crowd the landmark list).
 import { formatPrice, groupsOf, RATINGS_QUALIFIER, type Menu, type MenuItem } from '../menus/rules.ts';
 import Fact from './Fact.astro';
-import Draft from './Draft.astro';
 
 interface Props { menu: Menu; title: string; fixture?: boolean }
 const { menu, title, fixture = false } = Astro.props;
@@ -72,9 +71,6 @@ const used = new Set(menu.categories.flatMap((c) => groupsOf(c).flatMap((g) => g
   <footer class="menu-footer">
     {menu.notes?.map((n) => <p class="menu-note" data-menu-note>{n}</p>)}
     {!fixture && <p class="menu-disclaimer" data-menu-disclaimer><Fact id="dine.menuDisclaimer" /></p>}
-    {!fixture && (used.has('star') || used.has('chef-hat')) && (
-      <Draft class="menu-legend">The {used.has('star') && used.has('chef-hat') ? 'star and chef’s hat symbols are' : used.has('star') ? 'star symbol is' : 'chef’s hat symbol is'} reproduced from the printed menu, which does not explain {used.has('star') && used.has('chef-hat') ? 'them' : 'it'}.</Draft>
-    )}
     {menu.pdf && <p><a class="onward" href={menu.pdf}>Download the menu (PDF)</a></p>}
   </footer>
 </section>

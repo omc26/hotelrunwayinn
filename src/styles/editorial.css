@@ -68,8 +68,10 @@
   }
   .hero-copy {
     left: max(var(--gutter), env(safe-area-inset-left)); right: max(var(--gutter), env(safe-area-inset-right));
-    bottom: clamp(9.5rem, 6rem + 8vh, 12rem); max-width: none;
+    bottom: clamp(3rem, 2rem + 4vh, 5rem); max-width: none; /* booking lives in the header only (owner, 2026-12-03) */
   }
+  /* A hero with a video control keeps the bottom-right corner clear for it (44px control + 16px inset + gap). */
+  .hero:has(.video-toggle) .hero-copy { right: calc(max(var(--gutter), env(safe-area-inset-right)) + 72px); }
   .hero-copy h1 {
     font-size: var(--text-hero-size); line-height: var(--text-hero-leading); letter-spacing: var(--text-hero-tracking);
     font-weight: var(--weight-semibold); max-width: 9ch; margin-block-end: var(--space-s);
@@ -347,14 +349,41 @@
   /* Cross-page navigation: a short cross-fade of the page body; the logo keeps its own shared transition. */
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); }
 
+  /* ---------- Menu opening (owner refinement 2026-12-03; Hotel 6000-informed): the black overlay fades in without any
+     scaling (a full-screen layer that zooms reads cheap), the links rise in an unhurried cascade and the preview
+     photograph settles. Opacity and transform only; closing is a quicker fade. Reduced motion: fade only. ---------- */
+  .nav-dialog { transition: opacity 320ms ease-out, overlay 320ms allow-discrete, display 320ms allow-discrete; }
+  .nav-dialog[open] { transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), overlay 480ms allow-discrete, display 480ms allow-discrete; }
+  @starting-style { .nav-dialog[open] { opacity: 0; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-dialog[open] .nav-links li { transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @starting-style { .nav-dialog[open] .nav-links li { opacity: 0; transform: translateY(24px); } }
+    .nav-dialog[open] .nav-links li:nth-child(1) { transition-delay: 80ms; }
+    .nav-dialog[open] .nav-links li:nth-child(2) { transition-delay: 125ms; }
+    .nav-dialog[open] .nav-links li:nth-child(3) { transition-delay: 170ms; }
+    .nav-dialog[open] .nav-links li:nth-child(4) { transition-delay: 215ms; }
+    .nav-dialog[open] .nav-links li:nth-child(5) { transition-delay: 260ms; }
+    .nav-dialog[open] .nav-links li:nth-child(6) { transition-delay: 305ms; }
+    .nav-dialog[open] .nav-links li:nth-child(7) { transition-delay: 350ms; }
+    .nav-dialog[open] .nav-preview { transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms; }
+    @starting-style { .nav-dialog[open] .nav-preview { opacity: 0; } }
+    .nav-dialog[open] .nav-preview-item img { transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @starting-style { .nav-dialog[open] .nav-preview-item img { transform: scale(1.06); } }
+    .nav-dialog[open] .nav-top, .nav-dialog[open] .nav-search { transition: opacity 600ms ease-out 300ms; }
+    @starting-style { .nav-dialog[open] .nav-top, .nav-dialog[open] .nav-search { opacity: 0; } }
+  }
+  /* Preview photographs cross-fade more slowly between pages (no hard cuts while moving down the list). */
+  .nav-preview-item { transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @media (prefers-reduced-motion: reduce) { .nav-preview-item { transition: none; } }
+
   /* ---------- Loader arrival (brief §5: charcoal, the unchanged logo centred, a restrained radial indicator) ---------- */
   /* The staged logo settles in rather than appearing; the ring draws continuously as real assets become ready. */
   @media (prefers-reduced-motion: no-preference) {
-    .js-loading.logo-staged .site-logo img { animation: logo-arrive 700ms var(--ease-out) both; }
-    .js-loading .loader-ring { animation: ring-arrive 600ms var(--ease-out) 120ms both; }
+    .js-loading.logo-staged .site-logo img { animation: logo-arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .js-loading .loader-ring { animation: ring-arrive 800ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
   }
   .loader-progress { transition: stroke-dashoffset var(--dur-spring) var(--ease-spring); }
-  @keyframes logo-arrive { from { opacity: 0; transform: scale(.94); } } /* no blur: the logo edge must stay seamless with the charcoal (poc test) */
+  @keyframes logo-arrive { from { opacity: 0; } } /* opacity only: scaling a raster logo shimmers; no blur (the edge must stay seamless with the charcoal) */
   @keyframes ring-arrive { from { opacity: 0; } }
 
   /* ---------- Motion preferences ---------- */

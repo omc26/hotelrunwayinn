@@ -78,11 +78,13 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
   </section>
 
   <div class="container footer-legal">
-    <nav aria-label={s.legalNav}>
-      <ul class="footer-legal-links" role="list">
-        {legalPages.map(link).map((p) => <li><a href={p.href} lang={p.lang} aria-current={p.current ? 'page' : undefined}>{p.label}</a></li>)}
-      </ul>
-    </nav>
+    {legalPages.length > 0 && (
+      <nav aria-label={s.legalNav}>
+        <ul class="footer-legal-links" role="list">
+          {legalPages.map(link).map((p) => <li><a href={p.href} lang={p.lang} aria-current={p.current ? 'page' : undefined}>{p.label}</a></li>)}
+        </ul>
+      </nav>
+    )}
     <p class="footer-copyright text-footnote">© {new Date().getFullYear()} <Fact id="legal.entityName" /></p>
   </div>
 </footer>

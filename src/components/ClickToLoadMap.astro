@@ -1,10 +1,12 @@
 ---
 // The one large interactive map (brief §6 Location & Contact; §11 privacy): nothing is requested from the map
-// provider until the visitor asks for it. Driven by the `location.map` fact, whose value must be a Google Maps
-// embed link once the location is verified. Until then the frame stays a visible TBC: no fabricated location.
+// provider until the visitor asks for it. Source: the `location.map` fact when the owner supplies an embed link;
+// otherwise (owner, 2026-12-03: "the interactive map should be added") Google's keyless place-search embed for the
+// hotel's name and its Confirmed street address. Checked 2026-12-03: it resolves to "Hotel Runway Inn Varanasi" at
+// 25.4447, 82.8555 (Babatpur). No API key, no paid service; nothing loads before the visitor's click.
 // Without JavaScript the visitor gets a plain link to open the map instead.
 import Fact from './Fact.astro';
-import { presentFact, type FactLink } from '../facts';
+import { presentFact, requireConfirmed, type FactLink } from '../facts';
 
 interface Props {
   /** Test fixtures only: an explicit, harmless embed source instead of the registry value. */
@@ -13,7 +15,9 @@ interface Props {
 const { fixtureSrc } = Astro.props;
 const shown = presentFact('location.map');
 const link = shown.kind === 'placeholder' ? null : (shown.value as FactLink);
-const src = fixtureSrc ?? link?.href ?? null;
+const placeQuery = `${requireConfirmed('hotel.name')}, ${requireConfirmed('hotel.streetAddress')}`;
+const addressEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${encodeURIComponent(placeQuery).replace(/%20/g, '+')}`;
+const src = fixtureSrc ?? link?.href ?? addressEmbed;
 // Only genuine Google Maps embeds may be framed (or the fixture's about:blank).
 if (src && !fixtureSrc && !/^https:\/\/www\.google\.com\/maps\/embed\?/.test(src)) {
   throw new Error(`location.map must be a Google Maps embed link (https://www.google.com/maps/embed?…), got "${src}"`);
@@ -23,7 +27,7 @@ const directions = presentFact('location.mapsDirections');
 const directionsHref = directions.kind === 'value' ? (directions.value as FactLink).href : null;
 ---
 {src ? (
-  <figure class="map-frame media-frame click-map" style="--ratio: 16 / 9" data-map-src={src} data-fact="location.map" data-fact-status={fixtureSrc ? 'fixture' : shown.kind === 'value' ? 'confirmed' : 'verify'}>
+  <figure class="map-frame media-frame click-map" style="--ratio: 16 / 9" data-map-src={src} data-fact={link ? 'location.map' : 'hotel.streetAddress'} data-fact-status={fixtureSrc ? 'fixture' : 'confirmed'}>
     <div class="click-map-consent">
       <p class="text-footnote">The map is provided by Google Maps. Showing it loads content from Google.</p>
       <button class="button click-map-load" type="button">Show the map</button>

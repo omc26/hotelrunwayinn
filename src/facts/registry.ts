@@ -21,11 +21,11 @@ export const facts = {
 
   // ---------- Google trust element in the hero (brief §6; owner revision 2026-12-03, approval pack Decision 8) ----------
   // A static "View us on Google" link to the hotel's Google Business Profile. No rating, no review count and no live
-  // or fetched data (the former google.rating and google.reviewCount facts were removed by the owner). When the
-  // profile URL is verified on a device, set status 'confirmed' and value { text: 'View us on Google', href }.
+  // or fetched data (the former google.rating and google.reviewCount facts were removed by the owner).
   'google.profile': {
-    status: 'tbc', label: 'Google Business Profile link', source: 'PROJECT_BRIEF.md §15 (2026-12-03, Decision 8 revision)',
-    note: 'Candidate: the owner-provided share link https://maps.app.goo.gl/t9U5QwQU57xqKirn8, not yet opened on a device. Never link it until it is confirmed to open Hotel Runway Inn\'s own Business Profile.',
+    status: 'confirmed', label: 'Google Business Profile link', value: { text: 'View us on Google', href: 'https://maps.app.goo.gl/t9U5QwQU57xqKirn8' },
+    source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package; owner confirmation 2026-12-03)',
+    note: 'Owner-provided Business Profile share link; the owner confirmed it is the link to use (2026-12-03: "business profile link is already given").',
   },
 
   // ---------- Contact (brief §7; every number uses an E.164 tel: link) ----------

@@ -6,7 +6,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
-import Draft from '../components/Draft.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getPhoto } from '../photos';
 import { requireConfirmed, type FactId } from '../facts';
@@ -33,7 +32,7 @@ const roomPhotos = await Promise.all(rooms.map(async (r) => Promise.all(r.more.m
 ---
 <BaseLayout lang="en" path="rooms/" title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: three room categories for up to three guests, booked through MakeMyTrip and Booking.com.`}>
   <PageIntro eyebrow="Stay" title="Rooms & Suites">
-    <Draft>Three room categories. Open one to see its occupancy, beds and amenities.</Draft>
+    <p>Three room categories. Open one to see its occupancy, beds and amenities.</p>
   </PageIntro>
 
   <section class="section container" aria-labelledby="rooms-heading">

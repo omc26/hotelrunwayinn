@@ -627,7 +627,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           && JSON.stringify(f.mail) === JSON.stringify([reg('contact.emailGeneral'), reg('contact.emailReservations')])
           && JSON.stringify(f.wa) === JSON.stringify([reg('contact.whatsapp')]) && !f.tel.includes(reg('contact.managerOperations'));
         check('7 Shared structure', 'footer contacts: main mobile, WhatsApp, both landlines, both emails, from the registry (no Manager Operations)', ok, JSON.stringify(f));
-        check('7 Shared structure', 'footer: booking links at #booking, legal links, confirmed address, directions visibly flagged Verify, copyright from the registry', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.length === 0 && f.address === facts['hotel.streetAddress'].value && f.directions === 'verify' && f.copyright === `© ${new Date().getFullYear()} ${facts['legal.entityName'].value}`, JSON.stringify(f));
+        check('7 Shared structure', 'footer: booking links at #booking, legal links (none while removed), confirmed address, directions visibly flagged Verify, copyright from the registry', f.booking && JSON.stringify(f.legal) === JSON.stringify(FX.legalPages.map((r) => `/hotelrunwayinn/${r}`)) && f.tbc.length === 0 && f.address === facts['hotel.streetAddress'].value && f.directions === 'verify' && f.copyright === `© ${new Date().getFullYear()} ${facts['legal.entityName'].value}`, JSON.stringify(f));
         check('7 Shared structure', 'landmarks: one banner, one contentinfo, distinctly named navigation regions', f.landmarks.banner === 1 && f.landmarks.contentinfo === 1 && new Set(f.landmarks.navs).size === f.landmarks.navs.length && f.landmarks.navs.every(Boolean), JSON.stringify(f.landmarks));
         await c.close();
       }
@@ -751,26 +751,28 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await l.route(FX.heroImage, async (r) => { await new Promise((x) => setTimeout(x, 900)); r.continue(); });
       const q = await l.newPage();
       await q.goto(BASE, { waitUntil: 'domcontentloaded' });
-      const during = await q.$eval('.hero-media', (e) => getComputedStyle(e).clipPath);
+      // Owner refinement 2026-12-03: the opening is compositor-only (transform), so it cannot stutter: the framed
+      // photograph grows from scale .86 to full bleed.
+      const during = await q.$eval('.hero-media', (e) => getComputedStyle(e).transform);
       await q.waitForFunction(() => document.documentElement.classList.contains('loader-done'), null, { timeout: 8000 });
-      const after = await q.$eval('.hero-media', (e) => ({ clip: getComputedStyle(e).clipPath, anims: e.getAnimations().length }));
-      check('8 Pages', 'homepage opening: hero imagery opens from an inset to full bleed as the logo settles (first visit)', /inset/.test(during) && after.clip === 'none' && after.anims === 0, `${during} → ${JSON.stringify(after)}`);
+      const after = await q.$eval('.hero-media', (e) => ({ transform: getComputedStyle(e).transform, clip: getComputedStyle(e).clipPath, anims: e.getAnimations().length }));
+      check('8 Pages', 'homepage opening: framed hero grows to full bleed as the logo settles (first visit; transform only)', /^matrix\(0\.86, 0, 0, 0\.86/.test(during) && after.transform === 'none' && after.clip === 'none' && after.anims === 0, `${during} → ${JSON.stringify(after)}`);
       await l.close();
       const rm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
       const r = await rm.newPage();
       await r.goto(BASE, { waitUntil: 'domcontentloaded' });
-      const rmClip = await r.$eval('.hero-media', (e) => getComputedStyle(e).clipPath);
+      const rmClip = await r.$eval('.hero-media', (e) => (getComputedStyle(e).transform === 'none' ? getComputedStyle(e).clipPath : 'transformed'));
       await r.waitForLoadState('load');
       // Redesign 2026-12-03: the Explore Varanasi parallax image was replaced by a typographic section; the scroll-linked
       // cinematic layer (hero settle and recede, Aqua Lounge stage depth) must be absent under reduced motion.
       const rmState = await r.evaluate(() => ({ ready: document.documentElement.classList.contains('reveal-ready'),
-        scrollLinked: ['.hero-media picture', '.hero-copy', '.hero-aside', '.home-aqua-stage > .media-frame img'].map((q) => document.querySelector(q)).filter(Boolean).map((e) => getComputedStyle(e).animationName) }));
-      check('8 Pages', '[reduced motion] no opening clip, no scroll reveal, no scroll-linked motion', rmClip === 'none' && !rmState.ready && rmState.scrollLinked.length === 4 && rmState.scrollLinked.every((a) => a === 'none'), JSON.stringify({ rmClip, ...rmState }));
+        scrollLinked: ['.hero-media picture', '.hero-copy', '.home-aqua-stage > .media-frame img'].map((q) => document.querySelector(q)).filter(Boolean).map((e) => getComputedStyle(e).animationName) }));
+      check('8 Pages', '[reduced motion] no opening clip, no scroll reveal, no scroll-linked motion', rmClip === 'none' && !rmState.ready && rmState.scrollLinked.length === 3 && rmState.scrollLinked.every((a) => a === 'none'), JSON.stringify({ rmClip, ...rmState }));
       await rm.close();
       const nj = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
       const n = await nj.newPage();
       await n.goto(BASE, { waitUntil: 'load' });
-      const njClip = await n.$$eval('.hero-media, .reveal', (els) => els.filter((e) => getComputedStyle(e).clipPath !== 'none').length);
+      const njClip = await n.$$eval('.hero-media, .reveal', (els) => els.filter((e) => getComputedStyle(e).clipPath !== 'none' || getComputedStyle(e).transform !== 'none').length);
       check('8 Pages', '[no JavaScript] homepage fully visible: no clipped hero or media', njClip === 0, `${njClip} clipped`);
       await nj.close();
     }
@@ -786,8 +788,14 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const after = await mp.evaluate(() => { const f = document.querySelector('.click-map iframe'); return { iframe: !!f, title: f?.title, focused: document.activeElement === f, consent: !!document.querySelector('.click-map-consent') }; });
       check('8 Pages', 'map: nothing is framed or requested before the visitor asks; "Show the map" loads it, titled, with focus moved to it',
         before.iframes === 0 && before.button && after.iframe && after.focused && !after.consent && /Hotel Runway Inn/.test(after.title || ''), JSON.stringify({ before, after }));
-      const location = await (await mc.newPage()).goto(BASE + 'location/').then((r) => r.frame().page().evaluate(() => ({ tbc: !!document.querySelector('.map-frame [data-fact="location.map"][data-fact-status="tbc"]'), iframes: document.querySelectorAll('iframe').length })));
-      check('8 Pages', 'Location & Contact: map stays a visible TBC until the location is verified; no iframe, no fabricated location', location.tbc && location.iframes === 0, JSON.stringify(location));
+      // Owner, 2026-12-03: the interactive map is added. It is Google's keyless place embed for the hotel's name and its
+      // Confirmed address; nothing is framed until the visitor asks, then it loads with a descriptive title.
+      const lp = await mc.newPage(); await lp.goto(BASE + 'location/');
+      const lBefore = await lp.evaluate(() => ({ iframes: document.querySelectorAll('iframe').length, src: document.querySelector('.click-map')?.dataset.mapSrc, tbc: !!document.querySelector('.map-frame .fact-tbc') }));
+      await lp.click('.click-map-load'); await lp.waitForTimeout(200);
+      const lAfter = await lp.evaluate(() => ({ iframes: document.querySelectorAll('.click-map iframe').length, title: document.querySelector('.click-map iframe')?.title }));
+      check('8 Pages', 'Location & Contact: click-to-load Google map for the confirmed address (no iframe before the click, no TBC frame); loads on request with a title',
+        lBefore.iframes === 0 && !lBefore.tbc && /^https:\/\/www\.google\.com\/maps\/embed\?/.test(lBefore.src || '') && /Hotel\+Runway\+Inn/.test(lBefore.src || '') && /Babatpur/.test(decodeURIComponent(lBefore.src || '')) && lAfter.iframes === 1 && /Hotel Runway Inn/.test(lAfter.title || ''), JSON.stringify({ lBefore, lAfter }));
       // Menu: sticky category bar, category links reach their section and are marked current.
       await mp.$eval('.menu-book', (e) => e.scrollIntoView({ block: 'start' }));
       await mp.mouse.wheel(0, 600); await mp.waitForTimeout(500);

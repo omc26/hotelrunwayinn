@@ -597,6 +597,18 @@ Format: date — decision.
     contact details. The official restaurant name is "Satvik Bhoj", not "Satvik Bhojan", in every public-facing use
     (headings, navigation, copy, SEO metadata, structured data). The banner and poster stay unchanged as approved
     final artwork although they read "Satvik Bhojan".
+  - **Launch preparation (owner, 2026-12-03):**
+    - Google Business Profile link: confirmed by the owner ("business profile link is already given"):
+      https://maps.app.goo.gl/t9U5QwQU57xqKirn8, shown as the static "View us on Google" link.
+    - Draft copy: delegated to Claude ("the draft copy is your decision now"); final wording states confirmed facts
+      only. The menu-symbol note is removed (symbols shown as printed).
+    - Homepage: Book a Stay stays in the header (top right); the two booking buttons in the hero are removed.
+    - Legal pages: removed for now; they return after the Indian lawyer's review.
+    - Domain: the site stays on its GitHub Pages address until the website is approved.
+    - Colours: the charcoal, champagne and white system (approval pack Proposal 1) is approved.
+    - Interactive map added: Google's keyless click-to-load embed for the hotel's name and Confirmed address.
+    - Photographs: edited further for one consistent look; low-resolution photographs upscaled carefully.
+    - Loading and menu animations refined (slower, smoother), informed by Casa Momo, Red Dot Tours and Hotel 6000.
   - **Booking links open in a new tab (owner, 2026-12-03):** "make book now links open in a new tab". MakeMyTrip and
     Booking.com, wherever they appear, open in a new tab (`rel="noopener noreferrer"`, announced to screen readers).
     Supersedes the Step 2 same-tab rule; the footer-only rule for the other nine platforms is unchanged.

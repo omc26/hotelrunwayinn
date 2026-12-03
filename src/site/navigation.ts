@@ -26,12 +26,9 @@ export const mainPages: PageEntry[] = [
   { key: 'location', route: 'location/', label: 'Location & Contact', preview: 'exterior-02-front-facade-dusk-event-context' },
 ];
 
-/** Required legal pages (brief §11). Content and the Indian lawyer's review are TBC (§16.14). */
-export const legalPages: PageEntry[] = [
-  { key: 'privacy', route: 'privacy/', label: 'Privacy Policy', preview: null },
-  { key: 'cookies', route: 'cookies/', label: 'Cookie Policy', preview: null },
-  { key: 'terms', route: 'terms/', label: 'Terms & Conditions', preview: null },
-];
+/** Legal pages (brief §11). Removed for now by the owner (2026-12-03: "for now legal pages should be deleted"); they
+ *  return here, with the footer links, once their content has the Indian lawyer's review (§16.14). */
+export const legalPages: PageEntry[] = [];
 
 export const allPages = [...mainPages, ...legalPages];
 

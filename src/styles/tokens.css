@@ -7,9 +7,8 @@
    - The approved palette is charcoal #2B2A28 and champagne gold #D7B56D (sampled from the logo) plus white,
      and black #000000 for the full-screen menu overlay only (owner decision, Step 2). Only these four hex
      values may appear in the APPROVED block.
-   - Every other colour still in use is a prototype grey carried over from the proof of concept. Each one
-     stays in the PROVISIONAL block with its value unchanged, until the owner approves a replacement
-     (red and any further tokens are TBC). Never "fix" a provisional value by guessing a new one.
+   - Every other colour is one of those approved colours at a fixed opacity (the --brand-* block: owner-approved
+     Proposal 1, 2026-12-03). Red and any new hue are not approved. Never introduce a colour outside this rule.
    - Components use SEMANTIC tokens only, never primitives or literal colours (tests/tokens.cjs enforces it).
    ===================================================================================================== */
 
@@ -20,60 +19,60 @@
   --ri-white: #FFFFFF;
   --ri-black: #000000;    /* menu overlay only (brief §4 "full-screen black overlay"; owner-approved, Step 2) */
 
-  /* ---------- Colour: PROVISIONAL values (NOT approved; owner decision pending, §16.5) ---------- */
-  /* Redesign 2026-12-03: every provisional value is now the approved charcoal, champagne or white, used solid or at a
-     fixed opacity (approval pack §4, Proposal 1). No new hue exists. They stay PROVISIONAL, and the production gate
-     keeps refusing them, until the owner approves the palette. */
-  --provisional-canvas: var(--ri-charcoal);          /* page background: the logo's own charcoal */
-  --provisional-band: rgb(255 255 255 / .035);       /* secondary background: white 3.5% over charcoal */
-  --provisional-raised: rgb(43 42 40 / .92);         /* raised material (popovers): charcoal 92%, blurred */
-  --provisional-text: var(--ri-white);               /* primary text */
-  --provisional-muted: rgb(255 255 255 / .72);       /* secondary text: 8.2:1 on charcoal */
-  --provisional-field: rgb(255 255 255 / .06);       /* search field */
-  --provisional-preview-a: rgb(255 255 255 / .05);   /* empty frame (TBC) */
-  --provisional-scrim-header: rgb(43 42 40 / .62);   /* legibility under text over photographs */
-  --provisional-scrim-control: rgb(43 42 40 / .4);
-  --provisional-scrim-media: rgb(43 42 40 / .6);
-  --provisional-line-faint: rgb(255 255 255 / .1);
-  --provisional-line: rgb(255 255 255 / .16);
-  --provisional-line-medium: rgb(255 255 255 / .2);
-  --provisional-line-strong: rgb(255 255 255 / .48); /* control boundaries: 4.5:1 */
-  --provisional-line-control: rgb(255 255 255 / .48);
-  --provisional-line-media: rgb(255 255 255 / .48);
-  --provisional-hover: rgb(255 255 255 / .08);
-  --provisional-gold-track: rgb(215 181 109 / .14); /* the approved gold at 14% opacity: loader ring track */
-  --provisional-gold-rule: rgb(215 181 109 / .55);  /* hairline accents (decorative, non-text) */
+  /* ---------- Colour: APPROVED derived values (owner, 2026-12-03: "the approved charcoal, champagne and white colour
+     system (Proposal 1)"; launch instruction the same day) ---------- */
+  /* Every value is the approved charcoal, champagne or white, used solid or at a fixed opacity. No other hue exists
+     (tests/unit/tokens.test.mjs enforces it). */
+  --brand-canvas: var(--ri-charcoal);          /* page background: the logo's own charcoal */
+  --brand-band: rgb(255 255 255 / .035);       /* secondary background: white 3.5% over charcoal */
+  --brand-raised: rgb(43 42 40 / .92);         /* raised material (popovers): charcoal 92%, blurred */
+  --brand-text: var(--ri-white);               /* primary text */
+  --brand-muted: rgb(255 255 255 / .72);       /* secondary text: 8.2:1 on charcoal */
+  --brand-field: rgb(255 255 255 / .06);       /* search field */
+  --brand-preview-a: rgb(255 255 255 / .05);   /* empty frame (TBC) */
+  --brand-scrim-header: rgb(43 42 40 / .62);   /* legibility under text over photographs */
+  --brand-scrim-control: rgb(43 42 40 / .4);
+  --brand-scrim-media: rgb(43 42 40 / .6);
+  --brand-line-faint: rgb(255 255 255 / .1);
+  --brand-line: rgb(255 255 255 / .16);
+  --brand-line-medium: rgb(255 255 255 / .2);
+  --brand-line-strong: rgb(255 255 255 / .48); /* control boundaries: 4.5:1 */
+  --brand-line-control: rgb(255 255 255 / .48);
+  --brand-line-media: rgb(255 255 255 / .48);
+  --brand-hover: rgb(255 255 255 / .08);
+  --brand-gold-track: rgb(215 181 109 / .14); /* the approved gold at 14% opacity: loader ring track */
+  --brand-gold-rule: rgb(215 181 109 / .55);  /* hairline accents (decorative, non-text) */
 
   /* ---------- Colour: SEMANTIC roles (the only colour tokens components may use) ---------- */
-  --color-canvas: var(--provisional-canvas);
-  --color-text: var(--provisional-text);
-  --color-text-muted: var(--provisional-muted);
-  --color-raised: var(--provisional-raised);
+  --color-canvas: var(--brand-canvas);
+  --color-text: var(--brand-text);
+  --color-text-muted: var(--brand-muted);
+  --color-raised: var(--brand-raised);
   --color-overlay: var(--ri-black);          /* full-screen menu and its backdrop: approved black */
   --color-overlay-text: var(--ri-white);
-  --color-field: var(--provisional-field);
+  --color-field: var(--brand-field);
   --color-brand: var(--ri-charcoal);          /* loader background: matches the logo's own background */
   --color-accent: var(--ri-gold);             /* active navigation underline, loading indicator, highlights */
-  --color-accent-track: var(--provisional-gold-track);
+  --color-accent-track: var(--brand-gold-track);
   --color-on-accent: var(--ri-charcoal);      /* text on a gold fill (7.3:1) */
   --color-on-brand: var(--ri-white);          /* text on charcoal (14.3:1) */
   --color-focus: var(--ri-white);
-  --color-line-faint: var(--provisional-line-faint);
-  --color-line: var(--provisional-line);
-  --color-line-medium: var(--provisional-line-medium);
-  --color-line-strong: var(--provisional-line-strong);
-  --color-line-control: var(--provisional-line-control);
-  --color-line-media: var(--provisional-line-media);
-  --color-hover: var(--provisional-hover);
-  --color-scrim-header: var(--provisional-scrim-header);
-  --color-scrim-control: var(--provisional-scrim-control);
-  --color-scrim-media: var(--provisional-scrim-media);
+  --color-line-faint: var(--brand-line-faint);
+  --color-line: var(--brand-line);
+  --color-line-medium: var(--brand-line-medium);
+  --color-line-strong: var(--brand-line-strong);
+  --color-line-control: var(--brand-line-control);
+  --color-line-media: var(--brand-line-media);
+  --color-hover: var(--brand-hover);
+  --color-scrim-header: var(--brand-scrim-header);
+  --color-scrim-control: var(--brand-scrim-control);
+  --color-scrim-media: var(--brand-scrim-media);
   --color-media-mat: var(--ri-white);
-  --color-band: var(--provisional-band);      /* secondary background (alternating sections) */
-  --color-rule: var(--provisional-gold-rule); /* champagne hairlines and index marks (decorative) */
+  --color-band: var(--brand-band);      /* secondary background (alternating sections) */
+  --color-rule: var(--brand-gold-rule); /* champagne hairlines and index marks (decorative) */
   --color-paper: var(--ri-white);             /* light editorial surface (Satvik Bhoj), approved white */
   --color-on-paper: var(--ri-charcoal);       /* text on white: 14.3:1 */         /* mat behind contained artwork (the Satvik Bhoj banner has a white ground) */
-  --color-preview-a: var(--provisional-preview-a);
+  --color-preview-a: var(--brand-preview-a);
   /* Never use gold as text or a fill behind text on white: 1.96:1 fails WCAG AA. */
 
   /* ---------- Typography ---------- */

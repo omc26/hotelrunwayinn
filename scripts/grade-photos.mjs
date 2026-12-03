@@ -74,40 +74,98 @@ async function measure(input) {
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-async function grade(src, out) {
-  const s = await measure(src);
-  // 1. White balance: 60% of the way to grey-world, then a shared warm-neutral signature (+3.5% R, −4% B).
-  const grey = (s.R + s.G + s.B) / 3;
-  const wb = [s.R, s.G, s.B].map((c) => clamp((grey / c) ** 0.6, 0.85, 1.18));
-  const gains = [wb[0] * 1.035, wb[1] * 1.005, wb[2] * 0.96];
-  // 2. Exposure: 65% of the way (in log terms) towards the target mid-tone; night scenes keep a darker target.
-  const target = s.L < 0.28 ? 0.32 : 0.48;
-  const exposure = clamp((target / Math.max(s.L, 0.05)) ** 0.65, 0.85, 1.3);
-  // 3. Tone: contrast +8% around mid-grey with lifted blacks: out = in·(1.08·k) + offset.
-  const contrast = 1.08, lift = 8; // lift: +8/255 at black, fading out by the highlights (via the linear offset)
-  // 4. Saturation: 70% of the way to a shared level, −25% to +10%.
-  const satScale = clamp((0.32 / Math.max(s.sat, 0.05)) ** 0.7, 0.75, 1.1);
-  const k = exposure * contrast;
-  const a = gains.map((g) => g * k);
-  const b = gains.map(() => -128 * (contrast - 1) * exposure + lift);
-  const meta = await sharp(src).metadata();
-  const long = Math.max(meta.width, meta.height);
-  let img = sharp(src).rotate();
-  const id = path.basename(src).replace(/\.[a-z]+$/, '');
-  const cropTop = WATERMARKED.has(id) ? await watermarkBottom(src) : 0;
-  if (cropTop) {
-    const top = Math.round(meta.height * cropTop);
-    img = sharp(await img.extract({ left: 0, top, width: meta.width, height: meta.height - top }).toBuffer());
+// ---------- Colour science: sRGB <-> CIE Lab (D65), for statistical colour transfer ----------
+const toLin = new Float64Array(256).map((_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+const fLab = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+const fInv = (t) => (t > 0.206893 ? t * t * t : (t - 16 / 116) / 7.787);
+const toSrgb = (c) => { c = c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; return Math.round(Math.min(1, Math.max(0, c)) * 255); };
+function rgbToLab(data) {
+  const n = data.length / 3, out = new Float32Array(n * 3);
+  for (let i = 0, j = 0; i < data.length; i += 3, j += 3) {
+    const r = toLin[data[i]], g = toLin[data[i + 1]], b = toLin[data[i + 2]];
+    const x = fLab((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), y = fLab(0.2126 * r + 0.7152 * g + 0.0722 * b), z = fLab((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+    out[j] = 116 * y - 16; out[j + 1] = 500 * (x - y); out[j + 2] = 200 * (y - z);
   }
-  if (long > MAX_EDGE) img = img.resize({ width: meta.width >= meta.height ? MAX_EDGE : undefined, height: meta.height > meta.width ? MAX_EDGE : undefined });
-  await img
-    .removeAlpha()
-    .linear(a, b)                                   // white balance + exposure + contrast, per channel
-    .modulate({ saturation: satScale })             // saturation towards the shared level
-    .sharpen({ sigma: 0.6, m1: 0.6, m2: 1.4 })      // light output sharpening
+  return out;
+}
+function labToRgb(lab, data) {
+  for (let j = 0; j < lab.length; j += 3) {
+    const fy = (lab[j] + 16) / 116, fx = fy + lab[j + 1] / 500, fz = fy - lab[j + 2] / 200;
+    const x = fInv(fx) * 0.95047, y = fInv(fy), z = fInv(fz) * 1.08883;
+    data[j] = toSrgb(3.2406 * x - 1.5372 * y - 0.4986 * z);
+    data[j + 1] = toSrgb(-0.9689 * x + 1.8758 * y + 0.0415 * z);
+    data[j + 2] = toSrgb(0.0557 * x - 0.2040 * y + 1.0570 * z);
+  }
+}
+const labStats = (lab) => {
+  const n = lab.length / 3, m = [0, 0, 0], v = [0, 0, 0];
+  for (let j = 0; j < lab.length; j += 3) for (let c = 0; c < 3; c++) m[c] += lab[j + c];
+  for (let c = 0; c < 3; c++) m[c] /= n;
+  for (let j = 0; j < lab.length; j += 3) for (let c = 0; c < 3; c++) v[c] += (lab[j + c] - m[c]) ** 2;
+  return { mean: m, sd: v.map((x) => Math.sqrt(x / n)) };
+};
+async function sampleLab(input) {
+  const { data } = await sharp(input).rotate().resize(160, 160, { fit: 'inside' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  return labStats(rgbToLab(data));
+}
+const median = (v) => { const s = [...v].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+
+/** The house look: the median Lab statistics of the set (day and night separately for lightness). */
+async function houseTargets(files) {
+  const st = await Promise.all(files.map(sampleLab));
+  const night = st.filter((x) => x.mean[0] < 32), day = st.filter((x) => x.mean[0] >= 32);
+  const pick = (arr, c, k) => median(arr.map((x) => x[k][c]));
+  return {
+    day: { L: pick(day, 0, 'mean'), Lsd: pick(day, 0, 'sd') },
+    night: { L: night.length ? pick(night, 0, 'mean') : 26, Lsd: night.length ? pick(night, 0, 'sd') : 22 },
+    a: pick(st, 1, 'mean'), b: pick(st, 2, 'mean'), asd: pick(st, 1, 'sd'), bsd: pick(st, 2, 'sd'),
+  };
+}
+
+let HOUSE = null;
+async function grade(src, out) {
+  const meta = await sharp(src).metadata();
+  const id = path.basename(src).replace(/\.[a-z]+$/, '');
+  // Geometry: the watermark crop (ceiling only), then the delivery size. Photographs below 2400px on the long edge are
+  // upscaled carefully (Lanczos 3, never more than 2x) so they hold up on large and high-density screens.
+  let img = sharp(src).rotate();
+  const cropTop = WATERMARKED.has(id) ? await watermarkBottom(src) : 0;
+  let w = meta.width, h = meta.height;
+  if (cropTop) { const top = Math.round(h * cropTop); img = sharp(await img.extract({ left: 0, top, width: w, height: h - top }).toBuffer()); h -= top; }
+  const long = Math.max(w, h), targetLong = Math.min(MAX_EDGE, Math.round(long * 2));
+  const scale = long > MAX_EDGE ? MAX_EDGE / long : targetLong / long;
+  const upscaled = scale > 1.01;
+  img = img.resize(Math.round(w * scale), Math.round(h * scale), { kernel: 'lanczos3' });
+  const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+
+  // Colour transfer (Reinhard et al.) in Lab towards the house statistics: lightness mean and spread move 70% / 50%
+  // of the way (night scenes towards the night target); colour cast 60% (capped) and colourfulness 30%. Global and identical
+  // for every photograph: it changes how the camera rendered the scene, never what is in it.
+  const lab = rgbToLab(data), s = labStats(lab), H = HOUSE;
+  const isNight = s.mean[0] < 32, Lt = isNight ? H.night : H.day;
+  const mix = (from, to, k) => from + (to - from) * k;
+  // Colour moves at most 6 Lab units: enough to remove a camera's white-balance cast, never enough to repaint a
+  // venue whose colour is real (Simply Benares' red ceiling, the pool's blue, the rooftop's coloured lighting).
+  const capShift = (from, to, k, max) => from + Math.max(-max, Math.min(max, (to - from) * k));
+  const tm = [mix(s.mean[0], Lt.L, 0.7), capShift(s.mean[1], H.a, 0.6, 6), capShift(s.mean[2], H.b, 0.6, 6)];
+  const ts = [mix(s.sd[0], Lt.Lsd, 0.5), mix(s.sd[1], H.asd, 0.3), mix(s.sd[2], H.bsd, 0.3)];
+  const gain = [0, 1, 2].map((c) => Math.min(1.35, Math.max(0.7, ts[c] / Math.max(s.sd[c], 1e-3))));
+  // House signature: a hint of warmth (b* +2, a* +0.6), matte blacks (L* floor 3), a soft highlight shoulder.
+  for (let j = 0; j < lab.length; j += 3) {
+    let L = (lab[j] - s.mean[0]) * gain[0] + tm[0];
+    L = 3 + L * 0.97; if (L > 88) L = 88 + (L - 88) * 0.6;
+    lab[j] = Math.min(100, Math.max(0, L));
+    lab[j + 1] = (lab[j + 1] - s.mean[1]) * gain[1] + tm[1] + 0.6;
+    lab[j + 2] = (lab[j + 2] - s.mean[2]) * gain[2] + tm[2] + 2;
+  }
+  labToRgb(lab, data);
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: 3 } })
+    .sharpen(upscaled ? { sigma: 0.9, m1: 0.8, m2: 2 } : { sigma: 0.6, m1: 0.6, m2: 1.4 })
     .webp({ quality: 90, effort: 5 })
     .toFile(out);
-  return { cropTop, before: s, settings: { gains: gains.map((g) => +g.toFixed(3)), exposure: +exposure.toFixed(3), contrast, lift, saturation: +satScale.toFixed(3) } };
+  const r = (v) => +v.toFixed(1);
+  return { cropTop, upscaled: upscaled ? `${long}px → ${Math.round(long * scale)}px` : null,
+    settings: { night: isNight, from: { L: r(s.mean[0]), a: r(s.mean[1]), b: r(s.mean[2]) }, to: { L: r(tm[0]), a: r(tm[1]), b: r(tm[2]) }, gain: gain.map(r) } };
 }
 
 const spread = (rows, k) => {
@@ -130,21 +188,23 @@ if (process.argv.includes('--stats')) {
 }
 
 fs.mkdirSync(path.join(LIB, 'derivatives'), { recursive: true });
+HOUSE = await houseTargets(eligible.map((r) => path.join(LIB, r.file)));
+console.log('[grade] house targets', JSON.stringify(HOUSE, (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v)));
 const today = new Date().toISOString().slice(0, 10);
 const kept = manifest.derivatives.filter((d) => !d.id.endsWith(`--${TAG}`));
 for (const r of eligible) {
   const id = `${r.id}--${TAG}`;
   const file = `derivatives/${id}.webp`;
-  const { settings, cropTop } = await grade(path.join(LIB, r.file), path.join(LIB, file));
+  const { settings, cropTop, upscaled } = await grade(path.join(LIB, r.file), path.join(LIB, file));
   const sha256 = createHash('sha256').update(fs.readFileSync(path.join(LIB, file))).digest('hex');
   kept.push({
     id, file, sha256, derivedFrom: r.id,
-    edits: ['white-balance', 'exposure', 'contrast', 'colour-grading', 'sharpening', ...(cropTop ? ['cropping'] : [])],
+    edits: ['white-balance', 'exposure', 'contrast', 'colour-grading', 'sharpening', ...(cropTop ? ['cropping'] : []), ...(upscaled ? ['upscaling'] : [])],
     aiAssisted: false,
-    editedBy: 'Claude, scripts/grade-photos.mjs (uniform global grade; no local edits)',
+    editedBy: 'Claude, scripts/grade-photos.mjs (Lab colour transfer to one house look; no local edits)',
     date: today,
     preservesProperty: true,
-    notes: `Global adjustments only, identical method for every photograph: ${JSON.stringify(settings)}.${cropTop ? ` Top ${(cropTop * 100).toFixed(1)}% cropped to remove the corner watermark (ceiling only; no pixels painted).` : ''} Long edge capped at ${MAX_EDGE}px for delivery.`,
+    notes: `Global colour transfer to the house look (identical method for every photograph): ${JSON.stringify(settings)}.${cropTop ? ` Top ${(cropTop * 100).toFixed(1)}% cropped to remove the corner watermark (ceiling only; no pixels painted).` : ''}${upscaled ? ` Upscaled ${upscaled} (Lanczos 3, ≤2x).` : ''} Long edge ≤ ${MAX_EDGE}px.`,
     alt: r.alt,
     approval: { status: 'approved', by: 'Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)', date: today },
   });

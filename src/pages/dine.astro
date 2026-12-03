@@ -8,7 +8,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
-import Draft from '../components/Draft.astro';
 import { requireConfirmed } from '../facts';
 import MenuBook from '../components/MenuBook.astro';
 import { approvedMenu } from '../menus';
@@ -25,7 +24,7 @@ const menuSets = [
 ---
 <BaseLayout lang="en" path="dine/" title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
   <PageIntro eyebrow="Dine" title="Dine">
-    <Draft>Two restaurants under one roof: <Fact id="dine.simplyBenares.name" /> and <Fact id="dine.satvikBhoj.name" />.</Draft>
+    <p>Two restaurants at the hotel: <Fact id="dine.simplyBenares.name" /> and <Fact id="dine.satvikBhoj.name" />.</p>
   </PageIntro>
 
   <section class="section container" id="simply-benares" aria-labelledby="sb-heading">
@@ -47,7 +46,7 @@ const menuSets = [
           <li>WhatsApp <Fact id="contact.whatsapp" /></li>
         </ul>
         <h3 class="text-label">Zomato and Swiggy</h3>
-        <Draft>On Zomato and Swiggy, <Fact id="dine.simplyBenares.name" /> is listed as “<Fact id="hotel.name" />”.</Draft>
+        <p>On Zomato and Swiggy, <Fact id="dine.simplyBenares.name" /> is listed as “<Fact id="hotel.name" />”.</p>
         <ul class="plain-list platform-links" role="list">
           <li><span class="platform">Zomato</span> <Fact id="dine.zomato" /></li>
           <li><span class="platform">Swiggy</span> <Fact id="dine.swiggy" /></li>
@@ -81,7 +80,7 @@ const menuSets = [
       <div class="section-head">
         <p class="eyebrow">Menus</p>
         <h2 id="menus-heading">Browse the menus</h2>
-        <Draft>The full menus of both restaurants, as printed. Choose a category to jump to it.</Draft>
+        <p>The full menus of both restaurants, as printed. Choose a category to jump to it.</p>
       </div>
       {menuSets.map(({ id, name, menu }) => (
         <div class="menu-restaurant" id={`${id}-menu`}>

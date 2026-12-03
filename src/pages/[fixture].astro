@@ -9,6 +9,12 @@ import type { Menu } from '../menus/rules.ts';
 import Lightbox from '../components/Lightbox.astro';
 import Hero from '../components/Hero.astro';
 import placeholder from '../assets/placeholder-hero.jpg';
+import { siteStage } from '../site.config';
+
+// Built on staging only: production builds contain no test fixture (owner, 2026-12-03: launch-ready build).
+export function getStaticPaths() {
+  return siteStage === 'production' ? [] : [{ params: { fixture: 'sample' } }];
+}
 
 // The neutral placeholder graphic (not a photograph) as lightbox test slides.
 const fixtureSlides = [1, 2, 3, 4, 5, 6].map((n) => ({ image: placeholder, alt: `Test slide ${n} (placeholder graphic)` }));

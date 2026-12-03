@@ -8,7 +8,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getPhoto } from '../photos';
-import Draft from '../components/Draft.astro';
 import Tbc from '../components/Tbc.astro';
 import { requireConfirmed } from '../facts';
 import { galleryPhotos } from '../site/gallery';
@@ -20,7 +19,7 @@ const photos = await Promise.all(galleryPhotos.map((id) => getPhoto(id, 'gallery
 ---
 <BaseLayout lang="en" path="gallery/" title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
   <PageIntro eyebrow="Gallery" title="Gallery">
-    <Draft>The hotel, its rooms, its restaurants and Aqua Lounge, in photographs.</Draft>
+    <p>The hotel, its rooms, its restaurants and Aqua Lounge, in photographs.</p>
   </PageIntro>
 
   <section class="section container" aria-labelledby="photos-heading">

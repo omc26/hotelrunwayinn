@@ -24,7 +24,7 @@
   }
   .site-header.header-ready::before { transition: opacity var(--dur-short) var(--ease-out); }
   /* Overlay state, only while the header script runs: transparent over the opening imagery, with a
-     legibility scrim (provisional colour), until the page scrolls. */
+     legibility scrim (charcoal at 62%), until the page scrolls. */
   .header-live .site-header[data-header="overlay"] { background: linear-gradient(var(--color-scrim-header), transparent); }
   .header-live .site-header[data-header="overlay"]:not(.is-scrolled)::before { opacity: 0; }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -116,7 +116,7 @@
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; }
   .hero-media, .hero-media picture, .hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hero-media img, .hero-media video { object-fit: cover; object-position: var(--hero-focus, 50% 50%); }
-  /* Legibility scrim under the hero copy: a daylight photograph needs it (same provisional scrim token as the header). */
+  /* Legibility scrim under the hero copy: a daylight photograph needs it (same scrim token as the header). */
   .hero-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--color-scrim-header) 0%, var(--color-scrim-header) 22%, transparent 62%); }
   .hero-media video { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
   .hero-media.video-on video { opacity: 1; }

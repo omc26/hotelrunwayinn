@@ -4,13 +4,12 @@
 // two linked: owner); Aqua Lounge; dining (Simply Benares prominent, Satvik Bhoj secondary with its own surface);
 // Explore Varanasi (typographic: no licensed destination photograph exists, so no empty frame is shown); footer.
 // Every fact comes from the registry; every photograph is owner-approved (getPhoto via MediaFrame). Editorial copy
-// written by Claude stays in <Draft> until the owner approves it. No new claims were added in the redesign.
+// is the owner-delegated final copy (2026-12-03: "the draft copy is your decision now"); it states only confirmed facts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import GoogleTrust from '../components/GoogleTrust.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
-import Draft from '../components/Draft.astro';
 import { presentFact, requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
@@ -36,23 +35,14 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
   <Hero lang="en" heading={name} photo="exterior-01-main-facade-daylight" focus="20% 50%">
     <p class="hero-place"><Fact id="hotel.locality" /></p>
     <GoogleTrust />
-    <Fragment slot="aside">
-      <div class="hero-book" aria-labelledby="hero-book-label">
-        <p class="kicker" id="hero-book-label">Book a Stay</p>
-        <ul class="hero-book-links" role="list">
-          <li><Fact id="booking.makeMyTrip" linkClass="hero-book-link" newTab /></li>
-          <li><Fact id="booking.bookingCom" linkClass="hero-book-link" newTab /></li>
-        </ul>
-      </div>
-    </Fragment>
   </Hero>
 
   <!-- Introduction: the owner-requested statement (56–76px desktop), set against an architectural detail. -->
   <section class="container home-intro" aria-labelledby="intro-heading">
     <p class="eyebrow home-intro-eyebrow kicker"><span class="kicker-index" aria-hidden="true">01</span> Welcome</p>
-    <h2 id="intro-heading" class="home-statement"><Draft as="span"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></Draft></h2>
+    <h2 id="intro-heading" class="home-statement"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></h2>
     <div class="home-intro-aside">
-      <Draft class="home-intro-lead">Three room categories, two restaurants and a rooftop Aqua Lounge, all under one roof.</Draft>
+      <p class="home-intro-lead">Three room categories, two restaurants and the rooftop Aqua Lounge, all at one address.</p>
       <p class="home-intro-fact"><Fact id="location.airportWalkable" /></p>
       <a class="explore-cta" href="#featured-rooms" data-smooth-scroll>
         <span class="explore-cta-label">Explore the rooms</span>
@@ -150,7 +140,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       <p class="kicker"><span class="kicker-index" aria-hidden="true">05</span> Beyond the hotel</p>
       <h2 id="explore-heading" class="home-explore-title">Explore <span>Varanasi</span></h2>
       <div class="home-explore-copy">
-        <Draft class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</Draft>
+        <p class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</p>
         <div class="explore-tz">
           <h3 class="text-label">Travel Zone</h3>
           <p><Fact id="travelZone.relationship" /></p>

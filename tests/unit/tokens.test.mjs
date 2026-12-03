@@ -17,7 +17,7 @@ const resolve = (name, seen = []) => {
 const hexes = (s) => [...s.matchAll(/#([0-9a-f]{3}|[0-9a-f]{6})\b/gi)].map((m) => m[1].toUpperCase());
 
 test('approved block holds exactly the owner-approved colours: charcoal, champagne gold, white, menu-overlay black', () => {
-  const block = css.slice(css.indexOf('APPROVED primitives'), css.indexOf('PROVISIONAL prototype values'));
+  const block = css.slice(css.indexOf('APPROVED primitives'), css.indexOf('APPROVED derived values'));
   assert.deepEqual([...new Set(hexes(block))].sort(), ['000000', '2B2A28', 'D7B56D', 'FFFFFF']);
   assert.equal(resolve('--ri-charcoal'), '#2B2A28');
   assert.equal(resolve('--ri-gold'), '#D7B56D');
@@ -28,14 +28,19 @@ test('approved black is used for the menu overlay only', () => {
   const users = Object.entries(defs).filter(([, v]) => v.includes('var(--ri-black)')).map(([k]) => k);
   assert.deepEqual(users, ['--color-overlay']);
   assert.equal(resolve('--color-overlay'), '#000000');
-  assert.ok(!('--provisional-black' in defs), 'black must not also exist as a provisional token');
 });
 
-test('every colour value outside the approved block is a named provisional token', () => {
+test('every other colour is an approved colour (charcoal, champagne, white) at a fixed opacity: no new hue (owner, Proposal 1)', () => {
+  const approvedRgb = ['43 42 40', '215 181 109', '255 255 255'];
+  const bad = [];
   for (const [name, value] of Object.entries(defs)) {
     if (!/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(value)) continue;
-    assert.ok(name.startsWith('--ri-') || name.startsWith('--provisional-'), `${name}: ${value} is a raw colour outside the approved/provisional blocks`);
+    if (name.startsWith('--ri-')) continue;
+    const m = value.match(/^rgb\((\d+ \d+ \d+) \/ \.?\d+(?:\.\d+)?\)$/);
+    if (!name.startsWith('--brand-') || !m || !approvedRgb.includes(m[1])) bad.push(`${name}: ${value}`);
   }
+  assert.deepEqual(bad, []);
+  assert.ok(!Object.keys(defs).some((k) => k.startsWith('--provisional-')), 'no provisional colour tokens remain');
 });
 
 const srcFiles = readdirSync('src', { recursive: true }).map((f) => path.join('src', f)).filter((f) => /\.(css|astro)$/.test(f) && f !== path.normalize(TOKENS));
@@ -55,9 +60,9 @@ test('no colour literals anywhere in src/ except tokens.css', () => {
   assert.deepEqual(found, []);
 });
 
-test('components use semantic tokens only (never --ri-* or --provisional-* directly)', () => {
+test('components use semantic tokens only (never --ri-* or --brand-* directly)', () => {
   const found = [];
-  for (const f of srcFiles) for (const m of cssOf(f).matchAll(/var\((--(?:ri|provisional)-[a-z0-9-]+)/g)) found.push(`${f}: ${m[1]}`);
+  for (const f of srcFiles) for (const m of cssOf(f).matchAll(/var\((--(?:ri|brand)-[a-z0-9-]+)/g)) found.push(`${f}: ${m[1]}`);
   assert.deepEqual(found, []);
 });
 

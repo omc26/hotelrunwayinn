@@ -6,7 +6,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
-import Draft from '../components/Draft.astro';
 import { requireConfirmed } from '../facts';
 
 const name = requireConfirmed('hotel.name');
@@ -20,7 +19,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <MediaFrame photo="exterior-03-main-building-night" section="about" need="Photograph of the hotel exterior at night" ratio="21 / 9" focus="50% 12%" class="is-bleed" sizes="100vw" priority />
   </div>
   <PageIntro eyebrow="The hotel" title="About RI">
-    <Draft><Fact id="hotel.name" /> is in <Fact id="hotel.locality" />, where two restaurants, a rooftop Aqua Lounge and three room categories share one address.</Draft>
+    <p><Fact id="hotel.name" /> is in <Fact id="hotel.locality" />: three room categories, two restaurants and Aqua Lounge, at one address.</p>
   </PageIntro>
 
   <section class="section container" aria-labelledby="ri-heading">

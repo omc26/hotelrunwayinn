@@ -153,7 +153,7 @@ const structured = path === '' && lang === 'en'
         window.__pocLoaderBail = bail;
         setTimeout(bail, 4000);
         // Absolute ceiling: even if loader.ts took over and then failed or stalled, never keep the overlay.
-        setTimeout(function () { if (d.classList.contains('js-loading')) clear(); }, 6000);
+        setTimeout(function () { if (d.classList.contains('js-loading')) clear(); }, 7500);
         ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach(function (ev) {
           addEventListener(ev, bail, { once: true, passive: true, capture: true });
         });

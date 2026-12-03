@@ -51,15 +51,17 @@ function run() {
     if (!el || typeof el.animate !== 'function') return null;
     try { return el.animate(kf, opts); } catch { return null; }
   };
-  // Choreography (redesign 2026-12-03). One continuous hand-off, on the design system's critically damped spring
-  // (tokens.css --ease-spring; ease-out fallback where linear() easing is unsupported):
-  //   0ms     the ring dissolves (it has done its job: assets are ready)
-  //   80ms    the SAME logo travels to the header (spring, ~950ms); the charcoal veil lifts underneath it
-  //   80ms    the hero photograph opens from its inset and settles from a slight scale (spring, ~1150ms)
-  //   520ms+  the hero lines rise into place one after another; the booking block and header controls arrive last
+  // Choreography (owner refinement 2026-12-03: slower, smoother, no jitter; Casa Momo-informed glide). Everything
+  // animates transform and opacity only, so it runs on the compositor and cannot stutter when the main thread is busy
+  // (the hero reveal used to animate clip-path, which repaints every frame).
+  //   0ms      the completed ring fades (500ms)
+  //   250ms    the SAME logo glides to the header (1500ms, symmetric ease-in-out); the charcoal veil lifts beneath it
+  //   250ms    the hero opens: the framed photograph grows to full bleed (1900ms) while the image inside settles
+  //            from 1.14 (2400ms)
+  //   1100ms+  the hero lines rise one after another (110ms apart, 1000ms each); the header controls arrive last
   // Nothing waits on these: any input finishes every animation at once (see skip below).
-  const tokenSpring = getComputedStyle(root).getPropertyValue('--ease-spring').trim();
-  const spring = tokenSpring && typeof CSS !== 'undefined' && CSS.supports('animation-timing-function', tokenSpring) ? tokenSpring : 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const glide = 'cubic-bezier(0.65, 0, 0.35, 1)';   // symmetric ease-in-out: a calm, deliberate travel
+  const settle = 'cubic-bezier(0.22, 1, 0.36, 1)';  // long, soft ease-out: arrivals that come to rest gently
   const running: Animation[] = [];
   const track = (a: Animation | null) => { if (a) running.push(a); return a; };
   let exiting = false;
@@ -68,28 +70,25 @@ function run() {
     exiting = true;
     log('exit');
     try {
-      const fadeMs = reduced ? 300 : 700;
-      // Reduced motion: opacity only (no scale), like every other part of the reduced opening.
-      track(animate(document.querySelector('.loader-ring'), reduced
-        ? [{ opacity: 1 }, { opacity: 0 }]
-        : [{ opacity: 1, transform: 'rotate(-90deg) scale(1)' }, { opacity: 0, transform: 'rotate(-90deg) scale(1.04)' }], { duration: reduced ? 150 : 260, easing: 'ease-out', fill: 'forwards' }));
-      const fade = track(animate(document.querySelector('.loader'), [{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, delay: reduced ? 0 : 120, easing: 'ease-out', fill: 'forwards' }));
+      const fadeMs = reduced ? 400 : 1300;
+      track(animate(document.querySelector('.loader-ring'), [{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 200 : 500, easing: 'ease-out', fill: 'forwards' }));
+      const fade = track(animate(document.querySelector('.loader'), [{ opacity: 1 }, { opacity: 0 }], { duration: fadeMs, delay: reduced ? 0 : 350, easing: reduced ? 'ease-out' : glide, fill: 'forwards' }));
       const stage = window.__pocStage;
       const move = track(!reduced && stage
-        ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'none' }], { duration: 950, delay: 80, easing: spring, fill: 'both' })
+        ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'translate(0px, 0px) scale(1)' }], { duration: 1500, delay: 250, easing: glide, fill: 'both' })
         : null);
-      // Homepage: the hero opens from a rounded inset to full bleed while the logo travels, and the photograph inside
-      // settles from 1.12 to 1, so the reveal has depth rather than reading as a flat wipe. Never under reduced motion.
+      // Homepage: the framed photograph grows to full bleed while the logo travels, and the image inside settles, so
+      // the reveal has depth. Transform only (compositor). Never under reduced motion.
       const heroMedia = move ? document.querySelector<HTMLElement>('.hero-media') : null;
       const reveal = track(heroMedia
-        ? animate(heroMedia, [{ clipPath: 'inset(12% 9% round 28px)' }, { clipPath: 'inset(0% 0% round 0px)' }], { duration: 1150, delay: 80, easing: spring, fill: 'both' })
+        ? animate(heroMedia, [{ transform: 'scale(0.86)' }, { transform: 'scale(1)' }], { duration: 1900, delay: 250, easing: glide, fill: 'both' })
         : null);
-      if (heroMedia) track(animate(heroMedia.querySelector('img'), [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 1400, delay: 80, easing: spring, fill: 'backwards' }));
-      // Hero lines, then the booking block, then the header controls: a short cascade (60ms apart), 24px rise + fade.
+      if (heroMedia) track(animate(heroMedia.querySelector('img'), [{ transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 2400, delay: 250, easing: settle, fill: 'both' }));
+      // Hero lines, then the header controls: an unhurried cascade.
       if (move) {
-        const lines = [...document.querySelectorAll<HTMLElement>('.hero-copy > *, .hero-book')];
-        lines.forEach((el, i) => track(animate(el, [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 520 + i * 60, easing: spring, fill: 'backwards' })));
-        track(animate(document.querySelector('.site-header .header-actions'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 760, easing: 'ease-out', fill: 'backwards' }));
+        const lines = [...document.querySelectorAll<HTMLElement>('.hero-copy > *')];
+        lines.forEach((el, i) => track(animate(el, [{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'translateY(0px)' }], { duration: 1000, delay: 1100 + i * 110, easing: settle, fill: 'backwards' })));
+        track(animate(document.querySelector('.site-header .header-actions'), [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 1500, easing: 'ease-out', fill: 'backwards' }));
       }
       if (!move) { // reduced motion, no staging, or the animation could not start: static header
         if (logo) logo.style.transform = '';
@@ -99,7 +98,7 @@ function run() {
       const onResize = () => { log('resize-snap'); finishAll(); };
       addEventListener('resize', onResize, { once: true });
       // Animations that stall (paused timeline, throttled tab) must not hold the overlay: cap at the longest + 500ms.
-      const cap = new Promise((r) => setTimeout(r, (move ? 1400 : fadeMs) + 500));
+      const cap = new Promise((r) => setTimeout(r, (move ? 2650 : fadeMs + 350) + 500));
       Promise.race([Promise.all([move?.finished, fade?.finished, reveal?.finished]), cap])
         .then(() => { removeEventListener('resize', onResize); finishStatic(); }, () => { log('anim-failed'); finishAll(); });
     } catch {
@@ -116,8 +115,9 @@ function run() {
     addEventListener(ev, () => { if (root.classList.contains('js-loading') || running.some((a) => a.playState === 'running')) { log('skip'); finishAll(); } }, { once: true, passive: true, capture: true }));
 
   // Let the ring visibly complete (~250ms) once assets are actually ready. Inline failsafe caps everything at 6s.
-  Promise.all(tasks).then(() => setTimeout(exit, 250));
-  setTimeout(exit, 3500);
+  // The ring completes, then holds for a beat (550ms) so the hand-off never feels abrupt.
+  Promise.all(tasks).then(() => setTimeout(exit, 550));
+  setTimeout(exit, 3000);
 }
 
 run();

@@ -22,7 +22,7 @@ module.exports = {
   /** The seven site pages (brief §4) and the three legal pages (§11), with their approved URLs, in order. */
   mainPages: ['', 'rooms/', 'dine/', 'aqua-lounge/', 'gallery/', 'about/', 'location/'],
   mainLabels: ['Home', 'Rooms & Suites', 'Dine', 'Aqua Lounge', 'Gallery', 'About RI', 'Location & Contact'],
-  legalPages: ['privacy/', 'cookies/', 'terms/'],
+  legalPages: [], // removed for now (owner, 2026-12-03); they return after the lawyer's review
   /** Facts each finished page must render through <Fact> (checked by tests/site.cjs). Extend as pages grow. */
   pageFacts: {
     'rooms/': ['room.premiumEconomy.name', 'room.businessClass.name', 'room.juniorFamilySuite.name',
@@ -37,7 +37,7 @@ module.exports = {
     '': ['hotel.locality', 'google.profile', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name', 'room.juniorFamilySuite.name',
       'aqua.spaces', 'dine.simplyBenares.name', 'dine.satvikBhoj.name', 'travelZone.relationship'],
     'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],
-    'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.mapsDirections', 'contact.mobile', 'contact.whatsapp',
+    'location/': ['location.airportWalkable', 'hotel.streetAddress', 'location.mapsDirections', 'contact.mobile', 'contact.whatsapp',
       'contact.managerOperations', 'contact.landline1', 'contact.landline2', 'contact.emailGeneral', 'contact.emailReservations', 'aqua.airportTransfer'],
   },
   /** Current room categories in brief order (owner, 2026-12-02: three; the Maharaja Luxury Family Suite was removed). */
@@ -55,7 +55,7 @@ module.exports = {
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */
   expectedPages: {
     '': 'en', 'rooms/': 'en', 'dine/': 'en', 'aqua-lounge/': 'en', 'gallery/': 'en', 'about/': 'en', 'location/': 'en',
-    'privacy/': 'en', 'cookies/': 'en', 'terms/': 'en', 'sample/': 'en',
+    'sample/': 'en',
     ...(HINDI ? { 'hi/': 'hi', 'hi/sample/': 'hi' } : {}),
   },
   /** Routes that have a Hindi version in Phase 2 test builds (src/site/navigation.ts hindiRoutes). Only these
@@ -83,7 +83,7 @@ module.exports = {
       ['en', 'darshans', ['/hotelrunwayinn/about/']], // Travel Zone services: About only
       ['en', 'Manager', ['/hotelrunwayinn/location/']], // Manager Operations: Location & Contact only
       ['en', 'Maharaja', []], // withdrawn room category (owner, 2026-12-02): in no page and not in the index
-      ['en', 'TBC', []], // [TBC: …] markers stay out of the search index
+      ['en', 'TBC', { noText: 'TBC' }], // [TBC: …] markers never reach the search index (none remain on the site)
       ['en', 'बगीचा', []], // Hindi term must not leak into the English index
       ['hi', 'बगीचा', ['/hotelrunwayinn/hi/']],
       ['hi', 'नदी', ['/hotelrunwayinn/hi/sample/']],

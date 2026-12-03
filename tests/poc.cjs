@@ -137,6 +137,11 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
         }
         const got = await search(q);
         if (want === null) check('2 Search', `[${lang}] "${q}" (stemming probe)`, true, `results: ${JSON.stringify(got)}`);
+        else if (want.noText) {
+          // The text itself must not be in the index (no excerpt contains it); Pagefind may still return loose matches.
+          const excerpts = await page.$$eval('.nav-search-results li', (li) => li.map((x) => x.textContent));
+          check('2 Search', `[${lang}] "${q}": never in the search index`, excerpts.every((t) => !t.includes(want.noText)), `results: ${JSON.stringify(got)}`);
+        }
         else if (want.first) check('2 Search', `[${lang}] "${q}" → ${want.first} ranked first`, got[0] === want.first, `got ${JSON.stringify(got)}`);
         else check('2 Search', `[${lang}] "${q}" → ${JSON.stringify(want)}`, JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)}`);
       }

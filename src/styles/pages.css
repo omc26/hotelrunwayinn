@@ -222,7 +222,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .hero-google-arrow { transition: none; } }
   /* Opening reveal starts from this inset while the loader shows (first visit only; src/scripts/loader.ts). */
-  .js-loading:not(.rm) .hero-media { clip-path: inset(12% 9% round 28px); }
+  .js-loading:not(.rm) .hero-media { transform: scale(.86); } /* compositor-only reveal (square-edged, like all imagery) */
 
   .home-intro .section-head { margin-block-end: 0; }
 
