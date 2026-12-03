@@ -3,6 +3,10 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // Staging is a GitHub Pages project site, so every URL lives under /hotelrunwayinn/.
 // The production domain is TBC (PROJECT_BRIEF.md §16.3); `site` changes only at production migration (§12).
+// SITE_URL / SITE_BASE override both for a build published elsewhere (e.g. a separate public repository that hosts
+// only the built site: docs/github-pages-deployment.md). Unset, the defaults below apply; the tests use them.
+const STAGING_SITE = 'https://omc26.github.io';
+const STAGING_BASE = '/hotelrunwayinn';
 
 // Montserrat, self-hosted (src/assets/fonts/montserrat/README.md). Latin + latin-ext, upright + italic,
 // one variable file per subset and style. Only the latin upright file is preloaded; the others are
@@ -19,8 +23,8 @@ const face = (subset, style, range) => ({
 });
 
 export default defineConfig({
-  site: 'https://omc26.github.io',
-  base: '/hotelrunwayinn',
+  site: process.env.SITE_URL || STAGING_SITE,
+  base: process.env.SITE_BASE || STAGING_BASE,
   trailingSlash: 'always',
   output: 'static',
   build: { format: 'directory' },

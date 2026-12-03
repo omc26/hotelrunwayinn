@@ -45,7 +45,7 @@ if (provisional.size) fail('colour', `${provisional.size} provisional (unapprove
 
 // Advisory: the production domain is TBC (brief §16.3); canonicals still point at the staging host.
 const astroConfig = await readFile('astro.config.mjs', 'utf8');
-if (/site:\s*'https:\/\/omc26\.github\.io'/.test(astroConfig)) warnings.push('site is still the staging host (omc26.github.io); production domain and redirects are TBC (brief §12, §16.3)');
+if (/STAGING_SITE = 'https:\/\/omc26\.github\.io'/.test(astroConfig) && !process.env.SITE_URL) warnings.push('site is still the staging host (omc26.github.io); production domain and redirects are TBC (brief §12, §16.3)');
 
 for (const w of warnings) console.warn(`[release] WARNING ${w}`);
 if (failures.length) {

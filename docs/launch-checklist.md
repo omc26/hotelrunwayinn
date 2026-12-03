@@ -105,7 +105,7 @@ input listed in part C.
 | Area | State | Evidence |
 |---|---|---|
 | Code | Production candidate on `claude/ri-production-build` | Suites green; gate refuses only on owner-dependent items |
-| Hosting | GitHub Pages **not enabled**; repository `omc26/hotelrunwayinn` is **private** | GitHub API: `has_pages: false`, `visibility: private` |
+| Hosting | GitHub Pages **not enabled**; repository `omc26/hotelrunwayinn` is **private** (Pages needs a public repository on GitHub Free). Routes and owner clicks: `docs/github-pages-deployment.md` | GitHub API: `has_pages: false`, `visibility: private` |
 | Workflow | `.github/workflows/deploy-pages.yml`: manual trigger only; never run | File |
 | Site URL in build | `https://omc26.github.io/hotelrunwayinn/` (`astro.config.mjs` `site` and `base`) | File |
 | Domain | Undecided. The hotel already uses `hotelrunwayinn.com`: old website, the poster's www address, email info@hotelrunwayinn.com | Owner package |
