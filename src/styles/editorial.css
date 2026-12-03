@@ -715,4 +715,14 @@
   .menu-category-toggle::after { content: '+'; flex: none; color: var(--color-accent); font-weight: var(--weight-regular); font-size: 1.3em; line-height: 1; transition: transform var(--dur-short) var(--ease-out); }
   .menu-category-toggle[aria-expanded="true"]::after { transform: rotate(45deg); }
   @media (max-width: 639px) { .menu-category { padding-block: var(--space-2xs); border-top: var(--line-width) solid var(--color-line); } .menu-category h4 { margin: 0; } }
+
+  /* Menu: quick contact row under the page names. */
+  .nav-contact { list-style: none; margin: var(--space-xl) 0 0; padding: var(--space-m) 0 0; border-top: var(--line-width) solid var(--color-line-faint); display: grid; gap: var(--space-2xs); font-size: var(--text-footnote-size); color: var(--color-overlay-text); }
+  .nav-contact a { color: inherit; display: inline-block; padding-block: 4px; }
+  @media (min-width: 900px) { .nav-contact { grid-auto-flow: column; justify-content: start; column-gap: var(--space-xl); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-dialog .nav-contact { opacity: 0; transition: opacity 200ms ease-in; }
+    .nav-dialog[open] .nav-contact { opacity: 1; transition: opacity 500ms ease-out 700ms; }
+    @starting-style { .nav-dialog[open] .nav-contact { opacity: 0; } }
+  }
 }
