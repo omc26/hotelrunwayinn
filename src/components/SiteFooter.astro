@@ -9,12 +9,12 @@
 // block a production build.
 import Fact from './Fact.astro';
 import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
 import { t, type Lang } from '../i18n';
 import { mainPages, legalPages } from '../site/navigation';
 import { pageHref } from '../site/links';
 import { requireConfirmed } from '../facts';
 import { primaryBooking, moreBookingGroups } from '../site/booking';
-import logo from '../assets/brand/logo-derivatives.json';
 
 interface Props { lang: Lang; path: string | null }
 const { lang, path } = Astro.props;
@@ -22,21 +22,18 @@ const { lang, path } = Astro.props;
 const s = t.en;
 const langAttr = lang === 'en' ? undefined : 'en';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-// The two smallest faithful copies of the unmodified logo master (1x and 2x at the footer size).
-const [small, medium] = logo.files;
 const name = requireConfirmed('hotel.name');
 const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang, p.route), current: p.route === path });
 ---
 <footer class="site-footer" data-pagefind-ignore lang={langAttr}>
   <div class="container footer-main">
     <div class="footer-brand">
-      <img class="footer-logo" src={`${base}brand/derived/${small.name}`} srcset={`${base}brand/derived/${small.name} 1x, ${base}brand/derived/${medium.name} 2x`}
-        alt={name} width={small.width} height={small.height} loading="lazy" decoding="async" />
+      {/* No hotel logo in the footer (owner, 2026-12-03); the header carries it. */}
       <address class="footer-address">
         <h2 class="footer-heading">{s.address}</h2>
         <p class="with-icon"><Icon name="pin" /><span><Fact id="hotel.streetAddress" /></span></p>
         <p><Fact id="hotel.locality" /></p>
-        <p><Fact id="location.mapsDirections" /></p>
+        <p><Fact id="location.mapsDirections" brand="googlemaps" /></p>
       </address>
     </div>
 
@@ -44,7 +41,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
       <h2 class="footer-heading" id="footer-contact">{s.contact}</h2>
       <dl class="footer-contacts">
         <div><dt><Icon name="phone" />{s.mobile}</dt><dd><Fact id="contact.mobile" /></dd></div>
-        <div><dt><Icon name="chat" />{s.whatsapp}</dt><dd><Fact id="contact.whatsapp" /></dd></div>
+        <div><dt><BrandIcon brand="WhatsApp" />{s.whatsapp}</dt><dd><Fact id="contact.whatsapp" /></dd></div>
         <div><dt><Icon name="landline" />{s.landline}</dt><dd><Fact id="contact.landline1" /></dd><dd><Fact id="contact.landline2" /></dd></div>
         <div><dt><Icon name="mail" />{s.email}</dt><dd><Fact id="contact.emailGeneral" /></dd></div>
         <div><dt><Icon name="calendar" />{s.reservations}</dt><dd><Fact id="contact.emailReservations" /></dd></div>
@@ -61,7 +58,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
     <section class="footer-section" id="booking" aria-labelledby="footer-book">
       <h2 class="footer-heading" id="footer-book">{s.bookStay}</h2>
       <ul class="footer-links" role="list">
-        {primaryBooking.map((id) => <li><Fact id={id} newTab /></li>)}
+        {primaryBooking.map((id) => <li><Fact id={id} newTab brand /></li>)}
       </ul>
     </section>
   </div>
@@ -72,7 +69,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
       <div class="footer-more-group">
         <h3 class="footer-more-label" id={`footer-more-${g.key}`}>{s[g.key]}</h3>
         <ul class="footer-more-links" role="list" aria-labelledby={`footer-more-${g.key}`}>
-          {g.ids.map((id) => <li><Fact id={id} newTab newTabLabel={s.newTab} /></li>)}
+          {g.ids.map((id) => <li><Fact id={id} newTab newTabLabel={s.newTab} brand /></li>)}
         </ul>
       </div>
     ))}

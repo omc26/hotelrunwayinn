@@ -203,7 +203,7 @@ for (const f of pages) {
   if (!/^<p[^>]*>© \d{4} <span(?=[^>]*data-fact="legal\.entityName")(?=[^>]*data-fact-status="confirmed")[^>]*>Hotel Runway Inn<\/span><\/p>$/.test(copyright)) sIssues.push(`copyright line ${JSON.stringify(copyright)}`);
   const footerHrefs = hrefs(footer);
   for (const r of [...FX.mainPages, ...FX.legalPages]) if (lang === 'en' && !footerHrefs.includes(pageUrl(r))) sIssues.push(`footer has no link to /${r}`);
-  if (!/<footer[^>]*>[\s\S]*<img class="footer-logo"[^>]*alt="Hotel Runway Inn"/.test(footer)) sIssues.push('footer logo missing or without its name');
+  if (/<img class="footer-logo"/.test(footer)) sIssues.push('no hotel logo in the footer (owner, 2026-12-03)');
   check('8 Shared structure', `${tag} header state, Book a Stay, seven-page menu, footer contacts and legal links`, sIssues.length === 0, sIssues.join('; ') || 'ok');
 
   // More booking options (owner, 2026-12-02): footer only, in order, new tab with noopener noreferrer, no prices or
