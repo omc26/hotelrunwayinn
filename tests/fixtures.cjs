@@ -34,7 +34,7 @@ module.exports = {
     // form-only "Submitting it…" wording while the form is on hold.
     'aqua-lounge/': ['aqua.spaces', 'aqua.poolAccess', 'aqua.poolIncluded', 'aqua.poolHours', 'aqua.poolLifeguard', 'aqua.poolChildren',
       'aqua.enquiryResponseTime', 'contact.mobile', 'contact.whatsapp', 'contact.emailGeneral'],
-    '': ['hotel.locality', 'google.rating', 'google.reviewCount', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name', 'room.juniorFamilySuite.name',
+    '': ['hotel.locality', 'google.profile', 'location.airportWalkable', 'room.businessClass.name', 'room.premiumEconomy.name', 'room.juniorFamilySuite.name',
       'aqua.spaces', 'dine.simplyBenares.name', 'dine.satvikBhoj.name', 'travelZone.relationship'],
     'about/': ['hotel.name', 'location.airportWalkable', 'travelZone.relationship', 'travelZone.services', 'travelZone.phone', 'travelZone.whatsapp', 'travelZone.email'],
     'location/': ['location.airportWalkable', 'location.map', 'hotel.streetAddress', 'location.mapsDirections', 'contact.mobile', 'contact.whatsapp',
@@ -49,7 +49,7 @@ module.exports = {
   withdrawnFacts: ['room.maharajaSuite.name', 'room.maharajaSuite.area', 'room.premiumEconomy.area', 'room.businessClass.area', 'room.juniorFamilySuite.area'],
   withdrawnText: [/maharaja/i, /431\s*[–-]\s*518/, /150\s*[–-]\s*215/, /210\s*[–-]\s*240/, /144\s*[–-]\s*288/, /sq\.?\s*ft|square f(ee|oo)t/i],
   /** Removed by the owner (2026-12-03): never published (no airport walking distance or time). */
-  removedFactIds: ['location.airportWalkDistance', 'location.airportTransferEnquiry'],
+  removedFactIds: ['location.airportWalkDistance', 'location.airportTransferEnquiry', 'google.rating', 'google.reviewCount'],
   /** Pages whose header starts transparent over full-bleed opening imagery (owner decision, Step 2). */
   overlayHeaderPages: ['', 'aqua-lounge/'], // Aqua Lounge: full-bleed opening photo since 2026-12-03
   /** Every page the build must publish, with its language. Phase 2 adds the Hindi versions. */

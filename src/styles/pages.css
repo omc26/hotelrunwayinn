@@ -203,12 +203,24 @@
 
 /* ---------- Homepage (Step 3.4) ---------- */
 @layer components {
-  /* Hero copy: place line and the single understated Google trust line (Story Hero-informed placement:
-     one quiet line of text in the copy column, never a badge). */
+  /* Hero copy: place line and the single understated Google trust element (Story Hero-informed placement:
+     one quiet line in the copy column, never a badge). */
   .hero-place { font-size: var(--text-label-size); letter-spacing: var(--text-label-tracking); text-transform: uppercase; font-weight: var(--weight-semibold); margin-block: 0 var(--space-2xs); order: -1; }
   .hero-copy { display: flex; flex-direction: column; }
-  .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: .35em; margin-block-start: var(--space-s); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
-  .hero-trust-star { fill: var(--color-accent); flex: none; }
+  /* Google discovery link (Decision 8 revision): footnote-sized, white text over the photograph, champagne symbol;
+     a 44px target without growing visually; underline and a small arrow nudge on hover (fine pointers) and focus. */
+  .hero-google { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; margin-block-start: var(--space-xs); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
+  .hero-google-link { display: inline-flex; align-items: center; gap: .45em; min-height: var(--target-min); color: var(--color-text); text-decoration: none; font-weight: var(--weight-nav); }
+  .hero-google-mark, .hero-google-arrow { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-google-mark { color: var(--color-accent); }
+  .hero-google-arrow { transition: translate var(--dur-short) var(--ease-out); }
+  .hero-google-link:focus-visible > span:first-of-type { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .3em; }
+  .hero-google-link:focus-visible .hero-google-arrow { translate: 2px -2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-google-link:hover > span:first-of-type { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .3em; }
+    .hero-google-link:hover .hero-google-arrow { translate: 2px -2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-google-arrow { transition: none; } }
   /* Opening reveal starts from this inset while the loader shows (first visit only; src/scripts/loader.ts). */
   .js-loading:not(.rm) .hero-media { clip-path: inset(12% 9% round 28px); }
 

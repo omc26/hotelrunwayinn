@@ -40,6 +40,8 @@ brief only when whole-project context is needed.
     Suite was removed by the owner (2026-12-02): its facts are `withdrawn` (audit record, never rendered). Never list it,
     count it, or describe it as sold out, unavailable or coming soon. Room areas, rates and the airport walking
     distance/time are not published (owner, 2026-12-03). Homepage featured room: Business Class only.
+  - **Google trust element:** a static "View us on Google" link to the verified Business Profile (new tab). No rating,
+    review count, live data, API, widget, scraping or paid service (owner, 2026-12-03). Placeholder until the URL is verified.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs, same tab). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`, new tab); never add them anywhere else.
   - Launch register: `docs/production-readiness.md`. Step 4 input formats: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and

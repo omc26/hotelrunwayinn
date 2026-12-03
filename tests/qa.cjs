@@ -721,13 +721,23 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const p = await c.newPage();
       await p.goto(BASE, { waitUntil: 'load' }); await seen(p); await p.reload({ waitUntil: 'load' });
+      // Owner revision 2026-12-03 (Decision 8): a static "View us on Google" link to the Business Profile. No rating,
+      // review count, stars or digits; no link at all until the profile URL is verified (visible TBC instead); once
+      // verified, a new-tab link with rel="noopener noreferrer" and its new-tab announcement.
       const trust = await p.evaluate(() => {
-        const t = document.querySelectorAll('.hero-trust'); const el = t[0]; const cs = getComputedStyle(el);
-        return { count: t.length, inHero: !!el.closest('.hero-copy'), bg: cs.backgroundColor, border: cs.borderStyle, size: parseFloat(cs.fontSize), h1: parseFloat(getComputedStyle(document.querySelector('.hero-copy h1')).fontSize), facts: [...el.querySelectorAll('[data-fact]')].map((f) => `${f.dataset.fact}:${f.dataset.factStatus}`) };
+        const t = document.querySelectorAll('.hero-google'); const el = t[0]; const cs = getComputedStyle(el); const a = el.querySelector('a');
+        const facts = [...el.querySelectorAll('[data-fact]')].map((f) => `${f.dataset.fact}:${f.dataset.factStatus}`);
+        const visible = el.cloneNode(true); visible.querySelectorAll('.fact-tbc, .visually-hidden').forEach((n) => n.remove());
+        return { count: t.length, inHero: !!el.closest('.hero-copy'), bg: cs.backgroundColor, border: cs.borderStyle, size: parseFloat(cs.fontSize), h1: parseFloat(getComputedStyle(document.querySelector('.hero-copy h1')).fontSize),
+          text: visible.textContent.replace(/\s+/g, ' ').trim(), facts, link: a ? { href: a.getAttribute('href'), target: a.target, rel: a.rel, name: a.textContent.replace(/\s+/g, ' ').trim(), h: a.getBoundingClientRect().height } : null,
+          oldFacts: !!document.querySelector('[data-fact="google.rating"], [data-fact="google.reviewCount"]') };
       });
-      check('8 Pages', 'homepage hero: one understated Google trust line (no badge, smaller than body), figures from the registry (TBC until verified)',
+      const pending = trust.facts.includes('google.profile:tbc');
+      check('8 Pages', 'homepage hero: one understated "View us on Google" element (no badge, smaller than body); no rating, review count, stars or figures; no link until the profile URL is verified, then a new-tab link',
         trust.count === 1 && trust.inHero && trust.bg === 'rgba(0, 0, 0, 0)' && trust.border === 'none' && trust.size <= 16 && trust.size < trust.h1 / 3
-        && JSON.stringify(trust.facts) === JSON.stringify(['google.rating:tbc', 'google.reviewCount:tbc']), JSON.stringify(trust));
+        && trust.text === 'View us on Google' && !/\d|★|☆|review|rating/i.test(trust.text) && !trust.oldFacts
+        && (pending ? trust.link === null : (trust.link && trust.link.target === '_blank' && /noopener/.test(trust.link.rel) && /noreferrer/.test(trust.link.rel) && /opens in a new tab/.test(trust.link.name) && trust.link.h >= 44)),
+        JSON.stringify(trust));
       // Reveals: everything visible once scrolled into view; nothing left clipped.
       for (let y = 0; y < 8000; y += 600) { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(60); }
       await p.waitForTimeout(800);

@@ -172,9 +172,9 @@ assets.** RI's brand rules (§2) always apply.
 
 ### Homepage, in this order
 1. **Full-screen hero.** A cinematic sequence of genuine hotel spaces if the footage is good enough,
-   otherwise the strongest exterior photograph. It contains one small Google rating and review-count
-   element that must not compete with the visual. The figures are *Verify*, taken from the live
-   Google Business Profile.
+   otherwise the strongest exterior photograph. It contains one small Google trust element that must not
+   compete with the visual: a static "View us on Google" link to the hotel's Google Business Profile, opening in
+   a new tab (owner revision 2026-12-03, §15). No rating, no review count, no live data.
 2. A short editorial introduction.
 3. A rooms showcase: **Business Class** as the featured room (owner, 2026-12-03, §15), with a link to all three
    rooms. Supersedes the earlier "two featured rooms" direction.
@@ -589,14 +589,21 @@ Format: date — decision.
   - **Photography:** 103 owner-supplied photographs in seven categories (exterior, three rooms, both restaurants,
     Aqua Lounge); originals preserved. Exact duplicates are flagged, not deleted. No video is approved (the
     available footage is low resolution).
-  - **Still open in the package:** the hotel's live Google rating and review count (a provisional indexed 4.1 /
-    1,476 is not used); the Google Business Profile short link check; whether the site is English-only or English
+  - **Still open in the package:** the Google Business Profile short link check (the live rating and review
+    count are no longer needed: see the Google trust element entry below); whether the site is English-only or English
     and Hindi (the package says this is undecided; Phase 2 Hindi stays gated off, so nothing changes now).
   - **Satvik Bhoj artwork and name (owner, 2026-12-03):** the Satvik Bhoj poster is approved for display exactly as
     supplied, including all text, artwork and printed phone numbers; the numbers are never links and never hotel
     contact details. The official restaurant name is "Satvik Bhoj", not "Satvik Bhojan", in every public-facing use
     (headings, navigation, copy, SEO metadata, structured data). The banner and poster stay unchanged as approved
     final artwork although they read "Satvik Bhojan".
+  - **Google trust element (owner revision 2026-12-03, approval pack Decision 8):** no live Google ratings or
+    review-count integration, and no paid service, API, subscription, third-party widget, scraping or external
+    data-fetching to obtain them. The element stays, as a static, text-and-symbol link: a Google-style symbol,
+    "View us on Google", a small external-link arrow; it opens the hotel's official Google Business Profile in a
+    new tab. Never a numerical rating, a review count, or anything implying live data. Only the verified profile
+    URL is linked; until then a clearly marked placeholder is shown. Understated, in the approved charcoal,
+    champagne and white.
 
 ## 16. Unresolved items (TBC)
 
@@ -613,7 +620,8 @@ Format: date — decision.
 6. ~~Junior Family Suite category name.~~ **Resolved 2026-12-03** (§15).
 7. ~~Airport walking distance and route.~~ **Resolved 2026-12-03:** not published (§15).
 8. ~~Simply Benares hours.~~ **Resolved 2026-12-03** (§15).
-9. **Google rating and review count** shown in the hero.
+9. ~~Google rating and review count.~~ **Superseded 2026-12-03:** no rating or count is shown (§15). Open: the
+   verified Google Business Profile URL for the static "View us on Google" link.
 10. **Approved media set** from the Google Business Profile, and whether the hero footage is good
     enough for a cinematic sequence.
 11. **Which major sections get cinematic transitions.**

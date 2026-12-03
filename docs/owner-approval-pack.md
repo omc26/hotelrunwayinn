@@ -1,6 +1,6 @@
 # Owner approval pack
 
-Prepared 2026-12-03 from the staging build at commit `265bebe` (branch `claude/ri-production-build`). Nothing here
+Prepared 2026-12-03 from the staging build at commit `265bebe`; section 6 revised the same day (Decision 8) (branch `claude/ri-production-build`). Nothing here
 changes the website. It gathers the decisions that are still yours, with the exact current content and screenshots
 of the real site. The evidence is in `docs/owner-approval-pack/`.
 
@@ -253,6 +253,10 @@ before anything else changes.
 
 **Current:** `exterior-01-main-facade-daylight` (`hero/current-exterior-01-desktop.jpg`, `-phone.jpg`).
 
+The hero screenshots in this section were taken before the Decision 8 revision, so they still show the old
+rating line under the name. That line is now replaced by "View us on Google" (section 6); the photographs are
+unaffected.
+
 **Resolution:**
 - The original is **1275 × 1020 px** (WebP, from the owner package). It cannot be made sharper without inventing
   detail.
@@ -287,32 +291,54 @@ your approval.
 
 ---
 
-## 6. Google trust element
+## 6. Google trust element (revised by the owner, 2026-12-03)
 
-**Status: cannot be verified from here, and nothing is shown as a figure.**
+**Your decision (Decision 8, revised):**
+- No live Google rating or review-count integration.
+- No paid service, API, subscription, third-party widget, scraping or external data-fetching.
+- The trust element stays, as a static discovery link.
 
-- **Source to use:** your Google Business Profile, via the share link you provided:
-  `https://maps.app.goo.gl/t9U5QwQU57xqKirn8` (recorded; not yet opened on a device).
-- **Most recent verifiable rating, count and date: none.**
-  - This environment's network policy blocks `maps.app.goo.gl`.
-  - Google pages only redirect here.
-  - So no rating, review count or date could be read. The figures 4.1 / 1,476 seen in old search results are
-    **not used**, and nothing replaces them.
-- **Current element:** a small line under the hotel name (`hero/trust-line-current-desktop.jpg`, `-phone.jpg`). It
-  shows a gold star, the rating, "on Google", a separator and the review count. Today both figures show visible TBC
-  markers.
+**Now implemented** (`src/components/GoogleTrust.astro`):
+- A single-colour, Google-style "G" symbol in champagne.
+- The words **"View us on Google"** (your wording), in white, footnote size, under the hotel name.
+- A small external-link arrow.
+- It opens the hotel's Google Business Profile **in a new tab**.
+- **No** star rating, review count, figures or anything implying live data. The former rating and review-count
+  facts are removed from the registry, and the tests fail if they ever return.
 
-**Recommendation for its appearance (no design change needed):**
-- Keep the existing placement and size: one footnote-sized line below the name, no Google logo, no badge, no
-  animation. It stays secondary to the photograph.
-- Final form: "★ 4.x on Google · 1,2xx reviews", with your real figures. Keep the date of reading in the fact
-  registry (not on the page).
+**Placeholder until the URL is verified:**
+- Today the element is not a link. It shows "View us on Google" with a visible **[TBC: Google Business Profile
+  link]** marker (`google/pending-state-current-desktop.jpg`, `-phone.jpg`).
+- The production build refuses the placeholder, so the site cannot launch with it.
+- No unverified URL is linked.
 
-**What you supply:**
-- Open the profile.
-- Send the rating and review count exactly as shown, with a dated screenshot.
+**How it will look once the URL is verified:** rendered in a temporary build with a dummy `https://example.com/`
+address, which was never committed (`google/linked-state-dummy-url-desktop.jpg`, `-phone.jpg`; keyboard focus:
+`google/linked-state-dummy-url-keyboard-focus-desktop.jpg`).
 
-**Alternative:** remove the trust line for launch. The brief requires it, so this is your decision.
+| Check | Result (Chromium) |
+|---|---|
+| Keyboard | Reachable by Tab; 3 px focus ring |
+| Hover and focus | Underline in champagne and a 2 px arrow nudge. Hover is on mouse/trackpad only; no motion under reduced motion |
+| Target size | 44 px tall |
+| Screen readers | Name: "View us on Google: Hotel Runway Inn on Google (opens in a new tab)" |
+| New tab | `target="_blank"`, `rel="noopener noreferrer"` |
+| axe-core | 0 violations in the hero, both states, desktop and phone |
+| QA suite | 188/188 in both states |
+
+**The symbol:**
+- It is a simple "G" drawn for this site, not Google's official multicolour logo.
+- The official logo uses red, blue, yellow and green, which are outside the approved palette (red is explicitly not
+  approved), and its use is governed by Google's brand terms.
+- If you want the official logo instead, that is a separate decision.
+
+**What you supply:** the verified profile URL. The candidate is the share link you provided,
+`https://maps.app.goo.gl/t9U5QwQU57xqKirn8`. Open it on a phone and confirm it opens Hotel Runway Inn's own
+Business Profile (section 7). Claude then sets the fact to Confirmed, and the element becomes the link.
+
+**Colour:** the element uses only the brand colours (white text, champagne symbol and underline). It fits the
+current site and Proposal 1 alike. Proposal 1 itself (section 4) has not been applied; that remains its own
+decision.
 
 ---
 
@@ -321,7 +347,7 @@ your approval.
 | Link | Where used | Status |
 |---|---|---|
 | `https://maps.app.goo.gl/ChyxZyH474ueMqEE8` (directions) | "Get directions" in the footer of every page and on Location & Contact (`location/address-and-directions-desktop.jpg`; map placeholder: `location/location-map-and-address-desktop.jpg`) | *Verify*. **Not verified.** It could not be opened from here (blocked host), and it is the first item the production build stops on |
-| `https://maps.app.goo.gl/t9U5QwQU57xqKirn8` (Business Profile share link) | Not used on the site | Recorded only (for section 6) |
+| `https://maps.app.goo.gl/t9U5QwQU57xqKirn8` (Business Profile share link) | Not linked yet: the candidate for "View us on Google" (section 6) | *Not verified* |
 
 **Check on your phone:** open each link.
 - **Directions link:**
@@ -331,7 +357,7 @@ your approval.
     221006.
   - The pin is at the hotel building, not the airport terminal.
   - "Directions" starts from your current location.
-- **Share link:** opens the hotel's own Business Profile (rating, reviews, photos), not a different business.
+- **Share link:** opens the hotel's own Business Profile (its name, address and photos), not a different business. This is the URL the hero's "View us on Google" link will use.
 - Reply "both correct", or send corrected links.
 
 **Map embed** (Location page; the map stays blank until a visitor chooses to open it):
@@ -443,7 +469,7 @@ Completed work is not repeated here.
 | 3 | Menu page-by-page check | Pending owner approval | Transcription matched 163/163 and 97 items by script | Someone at the hotel compares the Dine page with both PDFs | Owner / staff | Yes |
 | 4 | Explore Varanasi (section 3) | Pending owner approval | TBC frame | Choose A or B | Owner | Yes |
 | 5 | Colour system (section 4) | Pending owner approval | Gate: 17 provisional tokens | Choose Proposal 1 or 2 | Owner | Yes |
-| 6 | Google rating and count (section 6) | Pending external verification | TBC; not readable here | Send rating, count, dated screenshot, or drop the line | Owner | Yes |
+| 6 | Google Business Profile URL (section 6) | Pending external verification | Static link built and tested; placeholder shown (fact `google.profile` TBC) | Phone-check the share link; confirm it is the hotel's profile | Owner | Yes |
 | 7 | Directions link (section 7) | Pending external verification | *Verify*; first gate error | Phone check | Owner | Yes |
 | 8 | Map embed (section 7) | Pending external verification | TBC | Send the embed `src`, or approve launch without a map | Owner | Yes |
 | 9 | Legal pages (section 8) | Pending legal review | Shell pages; gate refuses them | Supply details; lawyer drafts/reviews | Owner + lawyer | Yes |
@@ -476,7 +502,7 @@ brief update.
 | 5 | Explore Varanasi | A (no photograph) for launch |
 | 6 | Colour system | Proposal 1 (charcoal, white, gold and their opacities only) |
 | 7 | Hero | Keep exterior-01; a new large daytime façade photo later |
-| 8 | Google trust line | Send rating, count and a dated screenshot, or drop the line |
+| 8 | Google trust element (revised) | Done as you directed: a static "View us on Google" link, no rating or count. You only verify the profile URL on a phone |
 | 9 | Maps | Phone-check both links; send the embed `src` |
 | 10 | Legal | Launch with no analytics and no form; instruct the lawyer |
 | 11 | Booking links | Re-check all 11 shortly before launch |

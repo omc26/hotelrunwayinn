@@ -19,9 +19,14 @@ export const facts = {
   'hotel.earlyCheckOut': { status: 'confirmed', label: 'Early check-out', value: 'Early check-out is subject to availability.', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)' },
   'legal.entityName': { status: 'confirmed', label: 'Registered legal name', value: 'Hotel Runway Inn', source: 'PROJECT_BRIEF.md §15 (2026-12-03 owner content package)', note: 'Owner: the exact name on the business registration documents; no company suffix or legal form.' },
 
-  // ---------- Google trust element in the hero (brief §6) ----------
-  'google.rating': { status: 'tbc', label: 'Google rating', source: 'PROJECT_BRIEF.md §6, §16.9', note: 'Take from the live Google Business Profile; then Verify.' },
-  'google.reviewCount': { status: 'tbc', label: 'Google review count', source: 'PROJECT_BRIEF.md §6, §16.9', note: 'Take from the live Google Business Profile; then Verify.' },
+  // ---------- Google trust element in the hero (brief §6; owner revision 2026-12-03, approval pack Decision 8) ----------
+  // A static "View us on Google" link to the hotel's Google Business Profile. No rating, no review count and no live
+  // or fetched data (the former google.rating and google.reviewCount facts were removed by the owner). When the
+  // profile URL is verified on a device, set status 'confirmed' and value { text: 'View us on Google', href }.
+  'google.profile': {
+    status: 'tbc', label: 'Google Business Profile link', source: 'PROJECT_BRIEF.md §15 (2026-12-03, Decision 8 revision)',
+    note: 'Candidate: the owner-provided share link https://maps.app.goo.gl/t9U5QwQU57xqKirn8, not yet opened on a device. Never link it until it is confirmed to open Hotel Runway Inn\'s own Business Profile.',
+  },
 
   // ---------- Contact (brief §7; every number uses an E.164 tel: link) ----------
   'contact.mobile': { status: 'confirmed', label: 'RI mobile (main, restaurant calls)', value: { text: '+91 93058 04900', href: 'tel:+919305804900' }, source: 'PROJECT_BRIEF.md §7' },

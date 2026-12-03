@@ -1,11 +1,34 @@
 ---
-// The single, understated Google trust element inside the homepage hero (brief §6). Story Hero-informed
-// placement only: one quiet line of text in the hero copy, no badge, pill, background or competing card. Figures
-// come only from the fact registry (taken from the live Google Business Profile, then Verify); until supplied they
-// are visibly TBC and a production build refuses them. No Trustpilot or other third-party branding is copied.
+// The Google trust element in the homepage hero (brief §6, owner revision 2026-12-03: approval pack Decision 8).
+// A static discovery link, "View us on Google", that opens the hotel's Google Business Profile in a new tab.
+// - No rating, no review count, no live or fetched data, no API, widget or paid service: nothing here changes
+//   unless the code changes.
+// - The symbol is a single-colour, Google-style "G" drawn for this site in the approved palette. It is not the
+//   official multicolour Google logo, whose red, blue, yellow and green fall outside the approved colours and whose
+//   use follows Google's brand terms (an owner decision if wanted).
+// - Until the profile URL is verified (fact `google.profile`), the element is not a link: it shows a visible TBC
+//   marker, and a production build refuses it. Never link an unverified URL.
+// Placement as before (Story Hero-informed): one quiet line in the hero copy, no badge or card.
 import Fact from './Fact.astro';
+import { presentFact, requireConfirmed } from '../facts';
+import type { FactLink } from '../facts';
+
+const shown = presentFact('google.profile');
+const link = shown.kind === 'value' ? (shown.value as FactLink) : null;
+const hotel = requireConfirmed('hotel.name');
+const label = 'View us on Google'; // owner-supplied wording (Decision 8 revision)
 ---
-<p class="hero-trust">
-  <svg class="hero-trust-star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg>
-  <Fact id="google.rating" /> <span>on Google</span> <span aria-hidden="true">·</span> <Fact id="google.reviewCount" />
-</p>
+{link ? (
+  <p class="hero-google">
+    <a class="hero-google-link" href={link.href} target="_blank" rel="noopener noreferrer" data-fact="google.profile" data-fact-status="confirmed">
+      <svg class="hero-google-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 12H12.5" /></svg>
+      <span>{label}</span><span class="visually-hidden">: {hotel} on Google (opens in a new tab)</span>
+      <svg class="hero-google-arrow" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 16L16 8M9.5 8H16v6.5" /></svg>
+    </a>
+  </p>
+) : (
+  <p class="hero-google is-pending">
+    <svg class="hero-google-mark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 12H12.5" /></svg>
+    <span>{label}</span> <Fact id="google.profile" />
+  </p>
+)}
