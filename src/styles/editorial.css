@@ -768,6 +768,15 @@
   .nav-contact { list-style: none; margin: var(--space-xl) 0 0; padding: var(--space-m) 0 0; border-top: var(--line-width) solid var(--color-line-faint); display: grid; gap: var(--space-2xs); font-size: var(--text-footnote-size); color: var(--color-overlay-text); }
   .nav-contact a { color: inherit; display: inline-block; padding-block: 4px; }
   .nav-contact li > span { white-space: nowrap; }
+  /* Desktop and tablets: no contact row in the menu (owner, 2026-12-04); phones keep it. */
+  @media (min-width: 640px) { .nav-contact { display: none; } }
+  /* Desktop menu fits the screen without scrolling (owner, 2026-12-04): the page names scale with the screen height and
+     the preview panel takes the remaining height instead of a fixed 60vh. (It can still scroll if the visitor zooms in.) */
+  @media (min-width: 640px) {
+    .nav-dialog .nav-links a { font-size: min(var(--text-nav-size), 5.4vh); padding-block: min(.55rem, 1.1vh); }
+    .nav-preview { min-height: 0; }
+    .nav-inner { min-height: 0; height: 100%; padding-block-end: var(--space-m); }
+  }
   .nav-book { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); font-size: var(--text-footnote-size); }
   .nav-book a { display: inline-flex; min-height: var(--target-min); align-items: center; color: var(--color-text); text-decoration: none; }
   @media (prefers-reduced-motion: no-preference) { .nav-dialog .nav-book { opacity: 0; transition: opacity 200ms ease-in; } .nav-dialog[open] .nav-book { opacity: 1; transition: opacity 500ms ease-out 700ms; } @starting-style { .nav-dialog[open] .nav-book { opacity: 0; } } }

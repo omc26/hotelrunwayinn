@@ -690,6 +690,10 @@ Format: date — decision.
   - **Header Book on phones (owner, 2026-12-04):** "Hide the header one". Below 640px the header shows only the logo
     and the menu button; booking is the action bar's Book. Desktop and tablets keep "Book now" in the header.
 
+  - **Desktop menu (owner, 2026-12-04):** "Remove call, email and WhatsApp from the desktop menu; it shouldn't be
+    scrollable; do not remove from mobile". From 640px the menu shows the page names and the two booking links only, and
+    fits the screen without scrolling (names scale with screen height). Phones keep the contact row.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
