@@ -1,0 +1,25 @@
+---
+// Menu category symbols (owner, 2026-12-04: "add symbols to easily identify different categories"). Paths from
+// Tabler Icons v3.55.0 (MIT licence, (c) 2020-2026 Paweł Kuna, https://tabler.io/icons), outline style, drawn at the
+// site's 1.5px stroke in champagne gold (licence text: docs/licences/tabler-icons-LICENSE.txt). Decorative: the category name beside it carries the meaning.
+interface Props { category: string; size?: number; class?: string }
+const { category, size = 24, class: className } = Astro.props;
+const byCategory: Record<string, string> = {"breakfast": "egg-fried", "all-day-dining": "tools-kitchen-2", "all-day": "tools-kitchen-2", "soup": "soup", "sizzler": "flame", "appetizers": "grill-fork", "appetizer": "grill-fork", "main-course": "cooker", "thali": "bowl-spoon", "indian-breads": "bread", "rice-and-noodles": "bowl-chopsticks", "accompaniments": "salad", "mocktails": "glass-cocktail", "dessert": "ice-cream-2", "desserts": "ice-cream-2", "beverages": "coffee"};
+const paths: Record<string, string> = {
+  'bowl-chopsticks': 'M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1 M19 7l-14 1 M19 2l-14 3',
+  'bowl-spoon': 'M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1 M8 7c1.657 0 3 -.895 3 -2s-1.343 -2 -3 -2s-3 .895 -3 2s1.343 2 3 2 M11 5h9',
+  'bread': 'M18 4a3 3 0 0 1 2 5.235v8.765a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-8.764a3 3 0 0 1 1.824 -5.231h12.176v-.005',
+  'coffee': 'M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1 M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2 M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2 M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5 M16.746 16.726a3 3 0 1 0 .252 -5.555',
+  'cooker': 'M12 7h.01 M15 7h.01 M9 7h.01 M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14 M9 15h6 M5 11h14',
+  'egg-fried': 'M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M14 3a5 5 0 0 1 4.872 6.13a3 3 0 0 1 .178 5.681a3 3 0 1 1 -4.684 3.626a5 5 0 1 1 -8.662 -5a5 5 0 1 1 4.645 -8.856a4.982 4.982 0 0 1 3.651 -1.585l0 .004',
+  'flame': 'M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235',
+  'glass-cocktail': 'M8 21h8 M12 15v6 M5 5a7 2 0 1 0 14 0a7 2 0 1 0 -14 0 M5 5v.388c0 .432 .126 .853 .362 1.206l5 7.509c.633 .951 1.88 1.183 2.785 .517c.191 -.141 .358 -.316 .491 -.517l5 -7.509c.236 -.353 .362 -.774 .362 -1.206v-.388',
+  'grill-fork': 'M5 5l11.5 11.5 M19.347 16.575l1.08 1.079a1.96 1.96 0 0 1 -2.773 2.772l-1.08 -1.079a1.96 1.96 0 0 1 2.773 -2.772 M3 7l3.05 3.15a2.9 2.9 0 0 0 4.1 -4.1l-3.15 -3.05',
+  'ice-cream-2': 'M17.657 11a6 6 0 1 0 -11.315 0 M6.342 11l5.658 11l5.657 -11l-11.315 0',
+  'salad': 'M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1 M18.5 11c.351 -1.017 .426 -2.236 .5 -3.714v-1.286h-2.256c-2.83 0 -4.616 .804 -5.64 2.076 M5.255 11.008a12.204 12.204 0 0 1 -.255 -2.008v-1h1.755c.98 0 1.801 .124 2.479 .35 M8 8l1 -4l4 2.5 M13 11v-.5a2.5 2.5 0 1 0 -5 0v.5',
+  'soup': 'M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1 M12 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2 M16 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2 M8 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2',
+  'tools-kitchen-2': 'M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12m0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3',
+};
+const d = paths[byCategory[category] ?? 'tools-kitchen-2'];
+---
+<svg class:list={['menu-icon', className]} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false"><path d={d} /></svg>

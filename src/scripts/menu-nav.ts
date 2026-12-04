@@ -33,7 +33,7 @@ document.querySelectorAll<HTMLElement>('.menu-book').forEach((book) => {
     const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
     const line = (nav.classList.contains('is-floating') ? header : Math.max(header, nav.getBoundingClientRect().bottom)) + 56;
     let index = 0;
-    sections.forEach((s, i) => { if (s!.getBoundingClientRect().top <= line) index = i; });
+    sections.forEach((s, i) => { if (s!.offsetParent !== null && s!.getBoundingClientRect().top <= line) index = i; }); // filtered-out categories are skipped
     // At the very end of the page the last categories can never reach the bar: take the last one on screen.
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
       sections.forEach((s, i) => { if (s!.getBoundingClientRect().top < innerHeight) index = Math.max(index, i); });

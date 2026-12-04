@@ -63,7 +63,8 @@ brief only when whole-project context is needed.
       gold (`BrandIcon.astro`: Simple Icons CC0, and the booking sites' own logos as masks, `public/marks/SOURCES.md`);
       logos only for the primary booking partners in the footer; current page = gold text.
     - Dine: one published menu (Simply Benares) with Satvik Bhoj's distinct dishes merged in once at its prices; the
-      Satvik Bhoj record is archived (`archivedMenus`). Chef's specials (the menu's own chef's-hat dishes), kitchen band.
+      Satvik Bhoj record is archived (`archivedMenus`). Chef's specials (the menu's own chef's-hat dishes), kitchen band. Veg/non-veg marks on every dish (`DietMark.astro`), category icons
+      (`MenuIcon.astro`, Tabler Icons MIT) and a "Veg only" filter (`src/scripts/menu-filter.ts`).
     - FAQ on Location & Contact (`Faq.astro`), answers from Confirmed facts only; parking available and no pets
       (owner-confirmed). Gallery filters. Explore Varanasi: one licensed golden-hour view of the ghats (`ev-ganges-ghats-sunset-001`, Rickard Törnblad, CC BY-SA 4.0,
       colour graded at the owner's request; unmodified copy `-source`); the Dashashwamedh photograph stays declined. Dine: every

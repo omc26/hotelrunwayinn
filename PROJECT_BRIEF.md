@@ -675,6 +675,11 @@ Format: date — decision.
     beside Chef's special names them. Colours, used for these marks only: veg green #008000 and the logo's own red
     #E31E25 (sampled from the master logo). The words remain for screen readers.
 
+  - **Menu category symbols and a Veg only filter (owner, 2026-12-04):** "Add symbols to easily identify different
+    categories ... And a only veg filter too". Each menu category has a gold line icon (Tabler Icons, MIT; licence in
+    docs/licences/) on its heading and in the category bar. A "Veg only" toggle above the bar hides every non-veg dish
+    (from the printed markers; nothing reclassified); the whole menu shows without JavaScript.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
