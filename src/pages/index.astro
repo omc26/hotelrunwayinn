@@ -31,7 +31,7 @@ const spacesFact = presentFact('aqua.spaces');
 const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
 <BaseLayout lang="en" path="" overlayHeader title={`${name} · ${locality}`} description={`${name}, ${locality}: rooms and suites, Simply Benares and Satvik Bhoj, and the rooftop Aqua Lounge, with the airport within walking distance.`}>
-  <Hero lang="en" heading={name} photo="exterior-14-owner-hero-facade" focus="45% 50%" hideHeading>
+  <Hero lang="en" heading={name} photo="exterior-14-owner-hero-facade" focus="45% 50%" hideHeading scrollTo="#welcome">
     <GoogleTrust />
   </Hero>
 
@@ -39,7 +39,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
   <div class="curtain">
 
   <!-- Introduction: the owner-requested statement (56–76px desktop), set against an architectural detail. -->
-  <section class="container home-intro" aria-labelledby="intro-heading">
+  <section class="container home-intro" id="welcome" aria-labelledby="intro-heading">
     <p class="eyebrow home-intro-eyebrow kicker"><span class="kicker-index" aria-hidden="true">01</span> Welcome</p>
     <h2 id="intro-heading" class="home-statement"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></h2>
     <div class="home-intro-aside">

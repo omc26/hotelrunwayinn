@@ -772,6 +772,57 @@
 
   .not-found h1 { font-weight: var(--weight-light); }
 
+  /* Phone action bar (owner, 2026-12-04 final pass): Call · WhatsApp · Book, fixed to the bottom on phones only. Sharp
+     liquid glass like the header bar; Book is the gold cell. The page keeps room for it at the bottom, and the Dine
+     category bar floats just above it. */
+  .action-bar { display: none; }
+  .action-book-menu { inset: auto max(var(--gutter), env(safe-area-inset-right)) calc(var(--action-bar-h) + 8px) auto; }
+  @media (max-width: 639px) {
+    body { padding-bottom: var(--action-bar-h); }
+    .action-bar {
+      display: block; position: fixed; z-index: var(--z-header); inset: auto 0 0 0; height: var(--action-bar-h);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--color-glass); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+      border-top: var(--line-width) solid var(--color-glass-edge); box-shadow: inset 0 1px 0 var(--color-glass-sheen);
+    }
+    .action-bar ul { list-style: none; margin: 0; padding: 0; height: 56px; display: grid; grid-template-columns: 1fr 1fr 1.15fr; }
+    .action-bar li { display: flex; min-width: 0; }
+    .action-bar li + li { border-inline-start: var(--line-width) solid var(--color-glass-edge); }
+    .action-bar a, .action-bar button {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 var(--space-2xs);
+      color: var(--color-text); text-decoration: none; font: inherit; font-size: var(--text-footnote-size); font-weight: var(--weight-medium);
+      letter-spacing: .02em; background: none; border: 0; border-radius: 0; cursor: pointer;
+    }
+    .action-bar .action-book { background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--weight-semibold); }
+    .action-bar a:active, .action-bar button:active { opacity: .8; }
+    html.js-loading .action-bar { visibility: hidden; }
+    .menu-nav.is-floating ul { bottom: calc(var(--action-bar-h) + 8px); }
+  }
+  @media (max-width: 639px) and ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
+    .action-bar { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+
+  /* Inner-page covers at three quarters of the screen (owner, 2026-12-04 final pass), so the first content peeks above
+     the fold; the homepage hero stays full-screen. */
+  .page-intro.page-cover { height: 75vh; height: 75svh; min-height: 440px; }
+
+  /* Static scroll cue on the homepage hero (owner, 2026-12-04 final pass): a sharp glass square with a gold arrow at
+     the foot of the photograph; no animation. It takes the visitor to the welcome. */
+  .hero-scroll {
+    position: absolute; z-index: 2; left: 50%; bottom: clamp(1.25rem, 3vh, 2.5rem); translate: -50% 0;
+    display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-accent);
+    background: var(--color-glass); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+    border: var(--line-width) solid var(--color-glass-edge); box-shadow: inset 0 1px 0 var(--color-glass-sheen);
+  }
+  @media (min-width: 900px) { .hero-scroll { bottom: calc(var(--space-2xl) + 2px); } }
+  .hero-scroll svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
+  @media (hover: hover) and (pointer: fine) { .hero-scroll:hover { border-color: var(--color-accent); } }
+  @media (max-width: 639px) {
+    /* Phones: the rating sits bottom-left, so the cue goes bottom-right, both clear of the action bar. */
+    .hero-copy { bottom: calc(clamp(3rem, 2rem + 4vh, 5rem) + var(--action-bar-h) - 2.25rem); }
+    .hero-scroll { left: auto; right: max(var(--gutter), env(safe-area-inset-right)); translate: none; bottom: calc(clamp(3rem, 2rem + 4vh, 5rem) + var(--action-bar-h) - 2.25rem); }
+  }
+
   /* Menu hierarchy (owner, 2026-12-04: "the menu heading and contents within it are hard to differentiate").
      Three clearly different levels: category = large, light, champagne-gold title over a gold rule; group (Veg /
      Non-veg) = small muted label; dish = smaller white medium-weight name with its price. The printed capitals stay. */

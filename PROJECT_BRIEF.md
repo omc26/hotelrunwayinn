@@ -680,6 +680,13 @@ Format: date — decision.
     docs/licences/) on its heading and in the category bar. A "Veg only" toggle above the bar hides every non-veg dish
     (from the printed markers; nothing reclassified); the whole menu shows without JavaScript.
 
+  - **Final pass (owner, 2026-12-04, chosen from Claude's proposals):** (1) a phone action bar fixed at the bottom on
+    phones only (Call, WhatsApp, Book; Book opens the two approved channels); (2) inner-page photo covers at about 75% of
+    the screen so content peeks above the fold (homepage hero stays full-screen); (3) a static scroll cue (sharp glass
+    square, gold arrow, no animation) at the foot of the homepage hero. Also in this pass: page curtain 550ms down / 800ms
+    up; "Plan your stay" closing band on the homepage; owner-confirmed check-in/out, pets, amenities and the Google
+    profile added to the Hotel structured data.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

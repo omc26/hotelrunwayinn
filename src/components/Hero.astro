@@ -22,8 +22,10 @@ interface Props {
 
   /** Keep the page heading for assistive technology and search, but show no text over the photograph. */
   hideHeading?: boolean;
+  /** In-page target of a static scroll cue at the foot of the photograph (owner, 2026-12-04), e.g. "#welcome". */
+  scrollTo?: string;
 }
-const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false } = Astro.props;
+const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false, scrollTo } = Astro.props;
 if (!photo && !fixture) throw new Error('Hero needs an owner-approved photo id');
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -61,4 +63,5 @@ const alt = shot ? shot.alt : '';
     <slot />
   </div>
   {Astro.slots.has('aside') && <div class="hero-aside"><slot name="aside" /></div>}
+  {scrollTo && <a class="hero-scroll" href={scrollTo} data-smooth-scroll aria-label="Scroll to the welcome"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>}
 </section>

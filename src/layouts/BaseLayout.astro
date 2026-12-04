@@ -5,6 +5,7 @@ import NavDialog from '../components/NavDialog.astro';
 import SiteFonts from '../components/SiteFonts.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import PhoneActionBar from '../components/PhoneActionBar.astro';
 import { hindiEnabled, siteStage } from '../site.config';
 import { allPages, hindiRoutes } from '../site/navigation';
 import { getImage } from 'astro:assets';
@@ -204,6 +205,7 @@ const structured = path === '' && lang === 'en'
     </script>
 
     <SiteFooter lang={lang} path={path} />
+    <PhoneActionBar />
 
     <script>
       import '../scripts/loader';

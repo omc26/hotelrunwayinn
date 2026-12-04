@@ -1,0 +1,29 @@
+---
+// Phone action bar (owner, 2026-12-04 final pass: "Phone action bar"). On phones only, a slim sharp liquid-glass bar
+// fixed to the bottom of the screen with the three things a guest most often wants: call the hotel, message it on
+// WhatsApp, or book. Best hotel sites keep booking and contact one tap away on mobile (Cloudbeds, Mediaboom, Baymard).
+// - Links come from the fact registry (no number is typed here): tel: and WhatsApp (new tab).
+// - Book opens a small popover above the bar with the two approved channels (MakeMyTrip, Booking.com; new tab).
+// - Hidden from 640px up (the header's Book now is always in reach there) and while the opening plays; the full-screen
+//   menu, lightbox and page curtain sit above it in the top layer.
+import Fact from './Fact.astro';
+import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { confirmedFact, type FactLink } from '../facts';
+
+const tel = (confirmedFact('contact.mobile') as FactLink | undefined)?.href;
+const wa = (confirmedFact('contact.whatsapp') as FactLink | undefined)?.href;
+---
+<nav class="action-bar" aria-label="Call, WhatsApp or book" lang="en">
+  <ul role="list">
+    {tel && <li><a href={tel}><Icon name="phone" /><span>Call</span></a></li>}
+    {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon brand="WhatsApp" /><span>WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></span></a></li>}
+    <li><button type="button" class="action-book" popovertarget="action-book-menu">Book</button></li>
+  </ul>
+</nav>
+<div id="action-book-menu" class="book-menu action-book-menu" popover lang="en">
+  <ul role="list">
+    <li><Fact id="booking.makeMyTrip" newTab brand /></li>
+    <li><Fact id="booking.bookingCom" newTab brand /></li>
+  </ul>
+</div>

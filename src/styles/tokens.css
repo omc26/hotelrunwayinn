@@ -190,6 +190,7 @@
   --z-header-loading: 25;
   --z-logo-loading: 26;
   --z-header: 30;
+  --action-bar-h: 0px;   /* height of the phone action bar (set below 640px in editorial.css; 0 elsewhere) */
   --z-overlay: 50;
   --z-skip: 100;
 
@@ -215,4 +216,9 @@
     --color-scrim-control: var(--color-canvas);
     --color-scrim-media: var(--color-canvas);
   }
+}
+
+/* Phone action bar height (src/components/PhoneActionBar.astro): phones only. */
+@media (max-width: 639px) {
+  :root { --action-bar-h: calc(56px + env(safe-area-inset-bottom)); }
 }
