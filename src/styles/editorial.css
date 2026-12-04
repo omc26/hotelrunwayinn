@@ -765,6 +765,9 @@
   .nav-contact { list-style: none; margin: var(--space-xl) 0 0; padding: var(--space-m) 0 0; border-top: var(--line-width) solid var(--color-line-faint); display: grid; gap: var(--space-2xs); font-size: var(--text-footnote-size); color: var(--color-overlay-text); }
   .nav-contact a { color: inherit; display: inline-block; padding-block: 4px; }
   .nav-contact li > span { white-space: nowrap; }
+  .nav-book { list-style: none; margin: var(--space-s) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); font-size: var(--text-footnote-size); }
+  .nav-book a { display: inline-flex; min-height: var(--target-min); align-items: center; color: var(--color-text); text-decoration: none; }
+  @media (prefers-reduced-motion: no-preference) { .nav-dialog .nav-book { opacity: 0; transition: opacity 200ms ease-in; } .nav-dialog[open] .nav-book { opacity: 1; transition: opacity 500ms ease-out 700ms; } @starting-style { .nav-dialog[open] .nav-book { opacity: 0; } } }
   .nav-contact .with-icon { align-items: center; }
   @media (min-width: 900px) { .nav-contact { grid-auto-flow: column; justify-content: start; column-gap: var(--space-xl); } }
   @media (prefers-reduced-motion: no-preference) {

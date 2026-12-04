@@ -71,6 +71,12 @@ const current = links.find((l) => l.route === path)?.key ?? 'home';
         <li class="with-icon"><BrandIcon brand="WhatsApp" /><span>WhatsApp <Fact id="contact.whatsapp" newTab /></span></li>
         <li class="with-icon"><Icon name="mail" /><span>Email <Fact id="contact.emailGeneral" /></span></li>
       </ul>
+      <!-- Booking inside the menu (2026-12-04): on phones the open menu covers the action bar, so the two approved
+           channels are here too (new tab). -->
+      <ul class="nav-book" role="list" aria-label="Book a stay" lang="en">
+        <li><Fact id="booking.makeMyTrip" newTab brand /></li>
+        <li><Fact id="booking.bookingCom" newTab brand /></li>
+      </ul>
     </div>
   </div>
 </dialog>
