@@ -50,7 +50,8 @@ const logoSizes = 'min(31.3vmin, 161px)';
 // homepage's; a 1200px JPEG, the size social platforms expect. Test fixtures get none.
 const siteName = requireConfirmed('hotel.name');
 const shareId = kind === 'fixture' ? null : (allPages.find((p) => p.route === path)?.preview ?? allPages[0].preview);
-const sharePhoto = canonical && shareId ? await getPhoto(shareId, 'navigation') : null;
+// The homepage shares the owner's hero photograph (2026-12-04 final pass); other pages share their menu preview.
+const sharePhoto = canonical && shareId ? (path === '' ? await getPhoto('exterior-14-owner-hero-facade', 'home') : await getPhoto(shareId, 'navigation')) : null;
 const shareImage = sharePhoto ? await getImage({ src: sharePhoto.image, width: 1200, format: 'jpeg', quality: 80 }) : null;
 const homeAbsolute = getAbsoluteLocaleUrl('en', '');
 const structured = path === '' && lang === 'en'
