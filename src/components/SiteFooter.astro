@@ -30,8 +30,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
       {/* No hotel logo in the footer (owner, 2026-12-03); the header carries it. */}
       <address class="footer-address">
         <h2 class="footer-heading">{s.address}</h2>
-        <p class="with-icon"><Icon name="pin" /><span><Fact id="hotel.streetAddress" /></span></p>
-        <p><Fact id="hotel.locality" /></p>
+        <p class="with-icon"><Icon name="pin" /><span><Fact id="hotel.streetAddress" /><br /><Fact id="hotel.locality" /></span></p>
         <p><Fact id="location.mapsDirections" /></p>
       </address>
     </div>

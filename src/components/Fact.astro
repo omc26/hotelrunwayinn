@@ -33,6 +33,8 @@ const isList = Array.isArray(value);
 const brandKey = (b: string) => b.toLowerCase().replace(/[^a-z]/g, '');
 const link = value && !isList && typeof value === 'object' ? (value as FactLink) : null;
 const external = link?.href.startsWith('https://');
+// An email address may wrap before its @ (never mid-word) in a narrow column; <wbr> adds no text.
+const mail = link?.href.startsWith('mailto:') && link.text.includes('@') ? [link.text.slice(0, link.text.indexOf('@')), link.text.slice(link.text.indexOf('@') + 1)] : null;
 const Wrapper = isList ? 'div' : 'span';
 ---
 {shown.kind === 'placeholder' ? (
@@ -45,7 +47,7 @@ const Wrapper = isList ? 'div' : 'span';
       newTab && external ? (
         <a href={link.href} class:list={[linkClass, brand && 'has-brand']} target="_blank" rel="noopener noreferrer">{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{brand && WORDMARKS.has(brandKey(typeof brand === 'string' ? brand : link.text)) ? <span class="visually-hidden">{link.text}</span> : link.text}<span class="visually-hidden"> {newTabLabel}</span></a>
       ) : (
-        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} {...(external ? { rel: 'noopener' } : {})}>{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{brand && WORDMARKS.has(brandKey(typeof brand === 'string' ? brand : link.text)) ? <span class="visually-hidden">{link.text}</span> : link.text}</a>
+        <a href={link.href} class:list={[linkClass, brand && 'has-brand']} {...(external ? { rel: 'noopener' } : {})}>{brand && <BrandIcon brand={typeof brand === 'string' ? brand : link.text} />}{brand && WORDMARKS.has(brandKey(typeof brand === 'string' ? brand : link.text)) ? <span class="visually-hidden">{link.text}</span> : mail ? <>{mail[0]}<wbr />@{mail[1]}</> : link.text}</a>
       )
     ) : link ? link.text : value}
     {status === 'verify' && <span class="fact-flag" data-pagefind-ignore>Verify<span class="visually-hidden">: to be checked before launch</span></span>}

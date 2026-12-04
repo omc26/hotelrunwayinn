@@ -36,7 +36,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <ul class="space-strip" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
       {spaces.map((space, i) => (
         <li class="space-item">
-          <MediaFrame photo={spacePhotos[space] ?? null} section="aqua-lounge" need={`Photograph: ${space}`} ratio={i % 2 ? '4 / 5' : '3 / 4'} sizes="(min-width: 1024px) 24vw, 46vw" class="reveal" />
+          <MediaFrame photo={spacePhotos[space] ?? null} section="aqua-lounge" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 1024px) 40vw, 46vw" class="reveal" />
           <h3 class="space-name">{space}</h3>
         </li>
       ))}

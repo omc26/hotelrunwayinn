@@ -160,7 +160,7 @@
 @layer components {
   /* Contact links in lists: at least 24px tall with spacing (WCAG 2.5.8), and long addresses wrap. */
   .details dd a, .plain-list a { display: inline-block; padding-block: var(--space-3xs); }
-  .details dd { overflow-wrap: anywhere; }
+  .details dd { overflow-wrap: break-word; }
 }
 
 /* ---------- About, Location & Contact, Gallery (Step 3.3) ---------- */
