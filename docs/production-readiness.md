@@ -3,8 +3,8 @@
 What stands between the staging site and an approved production launch.
 
 **Status 2026-12-04, final pass (latest):** `npm run build:production` **passes** (8 pages, 0 blockers). Suites:
-unit 37, site 104, prototype 90, QA 164. Lighthouse mobile (local preview): Home 98, Dine 95, Rooms 98, Gallery 98,
-Aqua Lounge 98 performance; 100 accessibility, best practices and SEO; CLS 0. At 360px and 1280px on all 7 pages: no
+unit 37, site 104, prototype 90, QA 164. Lighthouse mobile (local preview, after the phone-sharpness fix that loads
+larger hero/cover files on portrait screens): Home 95, Dine 90, Rooms 95, Location 99, Gallery 98, Aqua Lounge 98 performance; 100 accessibility, best practices and SEO; CLS 0. At 360px and 1280px on all 7 pages: no
 horizontal overflow, no tap target under 24px, no text under 12px; 40 keyboard stops on Home all show a 3px focus ring.
 Live GitHub Pages routing **passed** (see §4). The golden-hour Explore Varanasi photograph is in place (licensed). Still
 open: real-device and screen-reader testing, the legal pages after the lawyer's review, the hero's "Pool Lounge" sign
