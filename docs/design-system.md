@@ -314,3 +314,21 @@ hero's booking links.
 **Photographs.** A house grade (`scripts/grade-photos.mjs`) applies a uniform global white balance, exposure, contrast,
 colour and sharpening as derivatives, and crops away the corner watermark on 13 room photographs. Originals are
 unchanged. The brand artwork is never graded.
+
+## Final pass (2026-12-04): components and rules added on the owner's instructions
+
+| Component | Where | Rules |
+|---|---|---|
+| `PhoneActionBar.astro` | every page, below 640px | Call · WhatsApp · Book, sharp liquid glass, fixed bottom; `--action-bar-h` (tokens.css, 0 above 640px) reserves room at the page foot; Book opens `#action-book-menu` (MakeMyTrip, Booking.com, new tab), or links to `#booking` without the Popover API. The header's Book is hidden below 640px. |
+| `DietMark.astro` | Dine menu | Printed Indian veg/non-veg mark (square on white; green dot / red triangle). `--color-veg` #008000 and `--color-nonveg` #E31E25 (logo red) are used by `.diet-mark` only (tokens test). Word kept for screen readers. |
+| `MenuIcon.astro` | Dine menu headings and category bar | One gold line icon per category; Tabler Icons v3.55.0 paths (MIT, `docs/licences/`). Decorative. |
+| `src/scripts/menu-filter.ts` | Dine menu | "Veg only" toggle (`aria-pressed`): hides `[data-diet="non-veg"]` dishes and groups; polite count; hidden without JavaScript. |
+| `.home-plan` | homepage end | "Plan your stay": the two booking channels and Call / WhatsApp, from the registry. |
+| `.hero-scroll` | homepage hero | Static sharp glass square with a gold arrow (no animation) to `#welcome`; bottom-right on phones, clear of the rating and the bar. |
+
+- Inner-page covers: 75svh (min 440px); the homepage hero stays 100svh.
+- Page curtain: 550ms down, 800ms up (`src/scripts/page-curtain.ts`); first-visit hold 1.1s (`loader.ts`).
+- Link hover: never an underline; text links turn champagne gold and grow to 1.05 (springing back), solid buttons grow
+  to 1.04; colour only under reduced motion. Resting underlines on inline links in sentences stay (WCAG 1.4.1).
+- Menu hierarchy: category = light gold display title over a gold rule; Veg/Non-veg group = a quiet gap; dish =
+  footnote-size medium white with a gold price.
