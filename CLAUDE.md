@@ -65,7 +65,9 @@ brief only when whole-project context is needed.
     - Dine: one published menu (Simply Benares) with Satvik Bhoj's distinct dishes merged in once at its prices; the
       Satvik Bhoj record is archived (`archivedMenus`). Chef's specials (the menu's own chef's-hat dishes), kitchen band.
     - FAQ on Location & Contact (`Faq.astro`), answers from Confirmed facts only; parking available and no pets
-      (owner-confirmed). Gallery filters. No Explore Varanasi photograph (the licensed one was declined by the owner).
+      (owner-confirmed). Gallery filters. Explore Varanasi: one licensed golden-hour view of the ghats (`ev-ganges-ghats-sunset-001`, Rickard Törnblad, CC BY-SA 4.0,
+      colour graded at the owner's request; unmodified copy `-source`); the Dashashwamedh photograph stays declined. Dine: every
+      chef's-hat dish is a chef's special (owner, 2026-12-04).
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs). Every booking link
     opens in a **new tab** with `noopener noreferrer` (owner, 2026-12-03; the earlier same-tab rule is superseded). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`); never add them anywhere else.

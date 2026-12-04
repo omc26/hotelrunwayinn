@@ -4338,6 +4338,58 @@
         "by": "Owner (instruction 2026-12-03: \"some images of varanasi ... high quality high res\"; licensed under the Explore Varanasi imagery policy, brief §6)",
         "date": "2026-12-03"
       }
+    },
+    {
+      "id": "ev-ganges-ghats-sunset-001",
+      "file": "external/explore-varanasi/ev-ganges-ghats-sunset-001.jpg",
+      "sha256": "398e8edd53335664fbf759cd0b45f8405925db314644734bf9b4590fa3933f15",
+      "section": "explore-varanasi",
+      "place": "The ghats along the Ganga, Varanasi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_Ganges_ghats,_Varanasi,_India_-_October_2014.jpg",
+      "creator": "Rickard Törnblad",
+      "licence": "CC BY-SA 4.0",
+      "proofOfLicence": "licences/ev-ganges-ghats-sunset-001.txt",
+      "aiGenerated": false,
+      "approval": {
+        "status": "approved",
+        "by": "Owner (2026-12-03/04: \"a photo with a much broader view of multiple ghats and at the golden hour, more stylized\"; \"get it from some other site\"; licensed under the Explore Varanasi imagery policy, brief §6)",
+        "date": "2026-12-04"
+      },
+      "attribution": "Photo: Rickard Törnblad, CC BY-SA 4.0, via Wikimedia Commons (colour graded)",
+      "edits": [
+        "white-balance",
+        "colour-grading",
+        "contrast",
+        "resizing",
+        "cropping"
+      ],
+      "alt": {
+        "en": "The long line of ghats along the Ganga in Varanasi at sunset, with rowing boats moored below the steps and the far bank on the horizon"
+      }
+    },
+    {
+      "id": "ev-ganges-ghats-sunset-001-source",
+      "file": "external/explore-varanasi/ev-ganges-ghats-sunset-001-source.jpg",
+      "sha256": "2c1c9b9921bc4287f8b74a5e2a78ace5da657652caeeaa1bd0925b59a7f841be",
+      "section": "explore-varanasi",
+      "place": "The ghats along the Ganga, Varanasi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_Ganges_ghats,_Varanasi,_India_-_October_2014.jpg",
+      "creator": "Rickard Törnblad",
+      "licence": "CC BY-SA 4.0",
+      "proofOfLicence": "licences/ev-ganges-ghats-sunset-001.txt",
+      "aiGenerated": false,
+      "approval": {
+        "status": "approved",
+        "by": "Owner (2026-12-03/04: \"a photo with a much broader view of multiple ghats and at the golden hour, more stylized\"; \"get it from some other site\"; licensed under the Explore Varanasi imagery policy, brief §6)",
+        "date": "2026-12-04"
+      },
+      "attribution": "Photo: Rickard Törnblad, CC BY-SA 4.0, via Wikimedia Commons",
+      "edits": [
+        "resizing"
+      ],
+      "alt": {
+        "en": "The long line of ghats along the Ganga in Varanasi at sunset, with rowing boats moored below the steps and the far bank on the horizon"
+      }
     }
   ]
 }

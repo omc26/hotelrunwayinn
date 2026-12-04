@@ -653,6 +653,12 @@ Format: date — decision.
     Simply Benares dish printed with the chef's hat is presented as a chef's special on the Dine page (all of them, in
     menu order); the full menu labels the hat "Chef's special". No dish is added to or removed from that set.
 
+  - **Explore Varanasi photograph (owner, 2026-12-03/04):** "a much broader view of multiple ghats and at the golden
+    hour, more stylized"; "get it from some other site". Used: "Sunset over the Ganges ghats, Varanasi, India - October
+    2014" by Rickard Törnblad, CC BY-SA 4.0 (Wikimedia Commons), with a golden-hour colour grade (ordinary editing only;
+    nothing added or removed), credited with links to the source and the licence; record in
+    `src/assets/photos/licences/ev-ganges-ghats-sunset-001.txt`.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

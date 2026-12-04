@@ -1,0 +1,17 @@
+Proof of licence: ev-ganges-ghats-sunset-001 (and its unmodified copy ev-ganges-ghats-sunset-001-source)
+Retrieved 2026-12-04 from https://commons.wikimedia.org/wiki/File:Sunset_over_the_Ganges_ghats,_Varanasi,_India_-_October_2014.jpg
+Metadata retrieved through the Wikimedia Commons API (prop=imageinfo, extmetadata) on 2026-12-04:
+  Title: File:Sunset over the Ganges ghats, Varanasi, India - October 2014.jpg
+  Description: The sun setting over the Ganges ghats in Varanasi, October 2014.
+  Author (Artist): Rickard Törnblad. Credit: Own work. Uploaded by: Rt26.
+  Date taken: 2014-10-02 17:52:50
+  Licence: CC BY-SA 4.0 (Creative Commons Attribution-Share Alike 4.0), https://creativecommons.org/licenses/by-sa/4.0
+  Attribution required: true. Copyrighted: true.
+  Original: 4128 x 2322, sha1 dd8b56071e5dc83ade4d5582ae2d703221a09516
+Copy stored: Wikimedia's own 3840 x 2160 rendition of the original (resized by Wikimedia; the full-size original
+was rate-limited at retrieval), kept unmodified as ev-ganges-ghats-sunset-001-source.jpg.
+Use on the RI website (ev-ganges-ghats-sunset-001.jpg): ordinary editing only, at the owner's request for a golden-hour,
+"more stylized" look (2026-12-03): global white balance, colour grading, contrast and a gentle edge darkening. Nothing
+added, removed or moved; the place is shown as it is. Resized and cropped to frame by the image pipeline. Credited beside
+the image with links to the source page and the licence. The edited version is shared under the same licence
+(CC BY-SA 4.0), as the licence requires.
