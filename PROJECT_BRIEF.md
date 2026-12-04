@@ -263,7 +263,8 @@ assets.** RI's brand rules (§2) always apply.
   - Call: +91 94153 02919 (`tel:+919415302919`)
   - WhatsApp: https://wa.me/919415302919
   - Email: travelzonetours@gmail.com (`mailto:travelzonetours@gmail.com`)
-- **Do not link Travel Zone's current website** anywhere on the RI site.
+- ~~**Do not link Travel Zone's current website** anywhere on the RI site.~~ **Superseded 2026-12-04** (§15): link its
+  owner-confirmed website.
 - **No numerical claims about Travel Zone.** No years, trip counts, client numbers or similar.
 
 ### Location & Contact
@@ -661,6 +662,12 @@ Format: date — decision.
 
   - **Travel Zone wording (owner, 2026-12-04):** "add that it is a sister brand"; the earlier sentence did not read well.
     Text under the Travel Zone heading (Home, About, FAQ): "Travel Zone is Hotel Runway Inn’s sister brand. The same owners run both, and Travel Zone was their first venture." Copy above it is unchanged.
+
+  - **Travel Zone logo and website (owner, 2026-12-04):** "Add travel zone logo wherever u feel is right and their website
+    link too", superseding the earlier no-website rule. Website confirmed by the owner: https://www.travelzonevaranasi.com/
+    (its own pages list the same email, travelzonetours@gmail.com, and phone, +91 94153 02919). Shown as travelzonevaranasi.com,
+    opening in a new tab, on Home (Travel Zone block), About and the FAQ. Logo: Travel Zone's own logo from that site, shown
+    as a gold mask (red is not an approved UI colour), beside the Travel Zone text on Home and About.
 
 ## 16. Unresolved items (TBC)
 

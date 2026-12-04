@@ -160,8 +160,9 @@ tracking, leading and hierarchy rules to Montserrat instead.
   source-derived ranges are `withdrawn` audit records only.
 - **Bookings:** enquiries are never presented as confirmed bookings.
 - **Restrictions:** the pool and airport transfer restrictions are published as approved.
-- **Travel Zone:** no numerical claims. Never link its current website. Offer direct phone,
-  WhatsApp and email contact only.
+- **Travel Zone (sister brand):** no numerical claims. Link only its owner-confirmed website
+  (`travelZone.website`, https://www.travelzonevaranasi.com/, new tab; owner, 2026-12-04, superseding "never link"), with
+  direct phone, WhatsApp and email. Its logo appears in gold only (`BrandIcon` mask `public/marks/travelzone.png`).
 - **Ordering:** no ordering system on RI's site. Only external Zomato/Swiggy links for Simply
   Benares, labelled "Hotel Runway Inn" as listed there. No delivery disclaimer, and never advertise
   or imply guaranteed delivery.

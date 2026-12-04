@@ -11,6 +11,7 @@ import GoogleTrust from '../components/GoogleTrust.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
 import Icon from '../components/Icon.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import { presentFact, requireConfirmed, type FactId } from '../facts';
 
 const name = requireConfirmed('hotel.name');
@@ -162,9 +163,9 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         <p class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</p>
         <p class="text-muted">Take a boat out on the river at first light, walk the long line of ghats from one end to the other, or join the crowds at Dashashwamedh Ghat as the boats gather for the evening aarti.</p>
         <div class="explore-tz">
-          <h3 class="text-label with-icon"><Icon name="compass" size={16} /><span>Travel Zone</span></h3>
+          <h3 class="tz-mark"><BrandIcon brand="Travel Zone" size={28} /><span class="visually-hidden">Travel Zone</span></h3>
           <p><Fact id="travelZone.relationship" /></p>
-          <p><a class="onward" href={`${base}about/#travel-zone`}>Services<span class="visually-hidden"> of Travel Zone</span></a></p>
+          <p class="tz-links"><a class="onward" href={`${base}about/#travel-zone`}>Services<span class="visually-hidden"> of Travel Zone</span></a><Fact id="travelZone.website" linkClass="onward" newTab /></p>
         </div>
       </div>
     </div>

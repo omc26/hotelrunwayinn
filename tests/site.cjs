@@ -151,8 +151,8 @@ for (const f of pages) {
   if (/deliver|guarantee/i.test(visible)) rIssues.push('delivery or guarantee wording');
   // Room sizes as approximate ranges only, never length × width.
   if (/\d+\s*(?:ft|feet|m)?\s*[x×]\s*\d+/i.test(visible)) rIssues.push('length × width dimensions');
-  // Travel Zone: direct contact only, never a link to its website.
-  if ([...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].some((m) => /^https?:\/\/(?!wa\.me)[^/]*travel/i.test(m[1]))) rIssues.push('link to a Travel Zone website');
+  // Travel Zone: only its owner-confirmed website (owner, 2026-12-04), never any other travel site.
+  if ([...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].some((m) => /^https?:\/\/(?!wa\.me)[^/]*travel/i.test(m[1]) && m[1] !== 'https://www.travelzonevaranasi.com/')) rIssues.push('link to an unconfirmed Travel Zone website');
   // Draft copy is always visibly labelled.
   const drafts = (html.match(/data-copy-status="draft"/g) ?? []).length;
   const draftFlags = (html.match(/class="draft-flag"/g) ?? []).length;
@@ -162,7 +162,7 @@ for (const f of pages) {
   const wantFacts = FX.pageFacts[route0] ?? [];
   const missingFacts = wantFacts.filter((id) => !html.includes(`data-fact="${id}"`));
   if (wantFacts.length) check('10 Page content', `${tag} renders its ${wantFacts.length} required facts from the registry`, missingFacts.length === 0, missingFacts.join(', ') || 'all present');
-  check('9 Content rules', `${tag} no prices, delivery claims, room dimensions or Travel Zone website link; drafts labelled (${drafts})`, rIssues.length === 0, rIssues.join('; ') || 'ok');
+  check('9 Content rules', `${tag} no prices, delivery claims, room dimensions or unconfirmed Travel Zone link; drafts labelled (${drafts})`, rIssues.length === 0, rIssues.join('; ') || 'ok');
 
   // ---------- Shared structure (Step 2): header, Book a Stay, menu, footer ----------
   const section = (re) => html.match(re)?.[0] ?? '';

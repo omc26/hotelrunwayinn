@@ -7,6 +7,7 @@ import PageIntro from '../components/PageIntro.astro';
 import MediaFrame from '../components/MediaFrame.astro';
 import Fact from '../components/Fact.astro';
 import Icon from '../components/Icon.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import { requireConfirmed } from '../facts';
 
 const name = requireConfirmed('hotel.name');
@@ -45,6 +46,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   <section class="section is-band" id="travel-zone" aria-labelledby="tz-heading">
     <div class="container split">
       <div class="section-head">
+        <p class="tz-mark" aria-hidden="true"><BrandIcon brand="Travel Zone" size={40} /></p>
         <h2 id="tz-heading">Travel Zone</h2>
         <p class="text-lead"><Fact id="travelZone.relationship" /></p>
       </div>
@@ -56,6 +58,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           <li>Call <Fact id="travelZone.phone" /></li>
           <li>WhatsApp <Fact id="travelZone.whatsapp" /></li>
           <li>Email <Fact id="travelZone.email" /></li>
+          <li>Website <Fact id="travelZone.website" newTab /></li>
         </ul>
       </div>
     </div>

@@ -27,6 +27,7 @@ const masks: Record<string, { w: number; h: number; wordmark: boolean }> = {
   bookingdotcom: { w: 98, h: 96, wordmark: false }, skyscanner: { w: 152, h: 96, wordmark: false },
   makemytrip: { w: 302, h: 96, wordmark: true }, agoda: { w: 186, h: 95, wordmark: true },
   goibibo: { w: 317, h: 96, wordmark: true }, ixigo: { w: 197, h: 96, wordmark: true },
+  travelzone: { w: 298, h: 91, wordmark: true }, // sister brand (owner, 2026-12-04): its own logo from its website
 };
 const mask = d ? null : masks[key];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;

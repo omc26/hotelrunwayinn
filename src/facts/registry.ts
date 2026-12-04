@@ -151,6 +151,7 @@ export const facts = {
   'travelZone.phone': { status: 'confirmed', label: 'Travel Zone phone', value: { text: '+91 94153 02919', href: 'tel:+919415302919' }, source: 'PROJECT_BRIEF.md §6 About RI, §7' },
   'travelZone.whatsapp': { status: 'confirmed', label: 'Travel Zone WhatsApp', value: { text: '+91 94153 02919', href: 'https://wa.me/919415302919' }, source: 'PROJECT_BRIEF.md §6 About RI, §7' },
   'travelZone.email': { status: 'confirmed', label: 'Travel Zone email', value: { text: 'travelzonetours@gmail.com', href: 'mailto:travelzonetours@gmail.com' }, source: 'PROJECT_BRIEF.md §6 About RI' },
+  'travelZone.website': { status: 'confirmed', label: 'Travel Zone website', value: { text: 'travelzonevaranasi.com', href: 'https://www.travelzonevaranasi.com/' }, source: 'PROJECT_BRIEF.md §15 (owner, 2026-12-04)' },
 } as const satisfies Record<string, Fact>;
 
 export type FactId = keyof typeof facts;
