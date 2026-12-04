@@ -437,6 +437,8 @@
 
   /* ---------- Map (shown automatically): keyboard focus visible and never under the fixed header ---------- */
   .map-frame { max-height: calc(100vh - var(--header-h) - 2rem); max-height: calc(100svh - var(--header-h) - 2rem); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  /* Desktop: a wide, low map so the contact details follow soon after (final pass, 2026-12-04). */
+  @media (min-width: 900px) { .map-frame.click-map { aspect-ratio: 21 / 9; max-height: 60vh; max-height: 60svh; } }
   .map-open { margin-block-start: var(--space-s); }
 
   /* ---------- Motion preferences ---------- */
