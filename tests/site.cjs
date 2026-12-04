@@ -260,13 +260,14 @@ for (const f of pages) {
   for (const [f, raw] of ld) {
     let data; try { data = JSON.parse(raw); } catch { ldIssues.push(`${f}: invalid JSON`); continue; }
     const flat = JSON.stringify(data);
-    for (const k of ['openingHours', 'openingHoursSpecification', 'priceRange', 'aggregateRating', 'review', 'checkinTime', 'checkoutTime', 'geo', 'starRating', 'amenityFeature']) if (flat.includes(`"${k}"`)) ldIssues.push(`${f}: unverified property ${k}`);
+    // checkinTime, checkoutTime and amenityFeature are owner-confirmed since 2026-12-03 (checked against the registry below).
+    for (const k of ['openingHours', 'openingHoursSpecification', 'priceRange', 'aggregateRating', 'review', 'geo', 'starRating']) if (flat.includes(`"${k}"`)) ldIssues.push(`${f}: unverified property ${k}`);
     if (/\[TBC|Verify|Draft/i.test(flat)) ldIssues.push(`${f}: unresolved text`);
     if (data['@type'] !== 'Hotel' || data.name !== 'Hotel Runway Inn' || data.url !== SITE + BASE) ldIssues.push(`${f}: type/name/url`);
   }
   const registry = fs.readFileSync('src/facts/registry.ts', 'utf8');
-  for (const [, raw] of ld) { try { const d = JSON.parse(raw); for (const v of [d.name, d.telephone, d.email, d.address, ...(d.containsPlace || []).flatMap((r) => [r.name, r.servesCuisine])].filter(Boolean)) if (!registry.includes(v)) ldIssues.push(`value not in registry: ${v}`); } catch {} }
-  check('11 Search & crawlers', 'structured data: one Hotel block on the homepage, Confirmed registry values only (address as confirmed), no hours/price/rating until verified', ldIssues.length === 0, ldIssues.join('; ') || ld.map((x) => x[1]).join(''));
+  for (const [, raw] of ld) { try { const d = JSON.parse(raw); for (const v of [d.name, d.telephone, d.email, d.address, ...(d.containsPlace || []).flatMap((r) => [r.name, r.servesCuisine])].filter(Boolean)) if (!registry.includes(v)) ldIssues.push(`value not in registry: ${v}`); for (const a of d.amenityFeature || []) if (a.name !== 'Parking' && !registry.includes(`'${a.name}'`)) ldIssues.push(`amenity not in registry: ${a.name}`); const t12 = (t) => { if (!t) return null; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; }; for (const t of [d.checkinTime, d.checkoutTime].filter(Boolean)) if (!registry.includes(`'${t12(t)}'`)) ldIssues.push(`time not in registry: ${t}`); for (const u of d.sameAs || []) if (!registry.includes(u)) ldIssues.push(`sameAs not in registry: ${u}`); } catch {} }
+  check('11 Search & crawlers', 'structured data: one Hotel block on the homepage, Confirmed registry values only (address as confirmed), no hours/price/rating; check-in/out, amenities and profile from the registry', ldIssues.length === 0, ldIssues.join('; ') || ld.map((x) => x[1]).join(''));
   const ogMissing = pages.filter((f) => { const h = read(f); return f !== '404.html' && !noindex(h) && !['og:title', 'og:description', 'og:url', 'og:site_name'].every((k) => h.includes(`property="${k}"`)); });
   // Share image (2026-12-03): every indexable page has an absolute og:image under the site, with size and alt text,
   // and a large Twitter card; the noindex fixture and 404 have none.

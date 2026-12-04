@@ -4,6 +4,8 @@
 // open menu dialog too (a plain fixed element would be hidden behind the menu, which looked like a jump).
 // Arriving: the next page starts covered (set before first paint by the inline bootstrap in BaseLayout, .curtain-in);
 // once its main image is ready the curtain lifts upward and the hero photograph settles beneath it.
+// - Timing (2026-12-04 final pass): 550ms down, 800ms up, about 1.4s door to door instead of 2s; the best hotel
+//   sites keep a page change near a second, and the curtain should feel like a breath, not a wait.
 // - One element, one easing, transform only: no layout or paint work while it moves, so it cannot stutter.
 // - Never under reduced motion (navigation is then instant). Never blocks: pointer-events none; any input lifts it;
 //   a failsafe lifts it after 2.5s. Back/forward restores pages uncovered.
@@ -18,7 +20,7 @@ function lift() {
   if (!curtain || !root.classList.contains('curtain-in')) return;
   const finish = () => { root.classList.remove('curtain-in'); curtain.style.transform = ''; };
   try {
-    const a = curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1100, easing: EASE, fill: 'forwards' });
+    const a = curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 800, easing: EASE, fill: 'forwards' });
     a.finished.then(() => { finish(); a.cancel(); }, finish);
   } catch { finish(); }
 }
@@ -28,7 +30,7 @@ if (root.classList.contains('curtain-in')) {
   const img = document.querySelector<HTMLImageElement>('main img[fetchpriority="high"]');
   const ready = img && !img.complete ? img.decode().catch(() => undefined) : Promise.resolve();
   // A short, fixed hold so the arrival always reads as one deliberate motion, never a flicker.
-  Promise.all([Promise.race([ready, new Promise((r) => setTimeout(r, 700))]), new Promise((r) => setTimeout(r, 180))]).then(lift);
+  Promise.all([Promise.race([ready, new Promise((r) => setTimeout(r, 600))]), new Promise((r) => setTimeout(r, 100))]).then(lift);
   ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach((ev) => addEventListener(ev, () => root.classList.remove('curtain-in'), { once: true, passive: true }));
 }
 
@@ -50,9 +52,9 @@ document.addEventListener('click', (e) => {
   try {
     if (typeof curtain.showPopover === 'function') curtain.showPopover();
     root.classList.add('curtain-out');
-    curtain.animate([{ transform: 'translateY(-100%)' }, { transform: 'translateY(0)' }], { duration: 750, easing: EASE, fill: 'forwards' }).finished.then(go, go);
+    curtain.animate([{ transform: 'translateY(-100%)' }, { transform: 'translateY(0)' }], { duration: 550, easing: EASE, fill: 'forwards' }).finished.then(go, go);
   } catch { go(); }
-  setTimeout(go, 1400); // failsafe
+  setTimeout(go, 1100); // failsafe
 });
 
 addEventListener('pageshow', (e) => {

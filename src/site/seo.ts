@@ -1,6 +1,7 @@
 // Search and AI-crawler outputs (PROJECT_BRIEF.md §9), built only from Confirmed facts and the page structure.
 // Never add a property the registry cannot back with a Confirmed value. The owner-confirmed street address is
-// included as recorded (2026-12-03); no opening hours, price range, rating, geo or check-in times.
+// included as recorded (2026-12-03); no opening hours, price range, rating or geo. Check-in/out times, the pet policy,
+// parking and the room amenities are owner-confirmed (2026-12-03) and included (final pass, 2026-12-04).
 import { confirmedFact, factText, type FactId, type FactLink } from '../facts';
 import { allPages } from './navigation';
 
@@ -19,6 +20,13 @@ export function hotelStructuredData(homeUrl: string, logoUrl: string) {
     { name: text('dine.simplyBenares.name'), servesCuisine: text('dine.simplyBenares.cuisine') },
     { name: text('dine.satvikBhoj.name') },
   ].filter((r) => r.name).map((r) => ({ '@type': 'Restaurant', ...r }));
+  // "2:00 PM" → "14:00" (schema.org Time), from the Confirmed value only.
+  const to24 = (v?: string) => { const m = v?.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i); if (!m) return undefined; let h = Number(m[1]) % 12; if (/pm/i.test(m[3])) h += 12; return `${String(h).padStart(2, '0')}:${m[2]}`; };
+  const checkin = to24(text('hotel.checkInTime'));
+  const checkout = to24(text('hotel.checkOutTime'));
+  const amenities = (confirmedFact('rooms.amenities') as readonly string[] | undefined) ?? [];
+  const feature = (name: string) => ({ '@type': 'LocationFeatureSpecification', name, value: true });
+  const profile = linkHref('google.profile');
   return {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
@@ -29,6 +37,11 @@ export function hotelStructuredData(homeUrl: string, logoUrl: string) {
     ...(email ? { email } : {}),
     ...(address ? { address } : {}),
     ...(restaurants.length ? { containsPlace: restaurants } : {}),
+    ...(checkin ? { checkinTime: checkin } : {}),
+    ...(checkout ? { checkoutTime: checkout } : {}),
+    ...(text('hotel.pets') ? { petsAllowed: false } : {}),
+    ...(amenities.length || text('hotel.parking') ? { amenityFeature: [...amenities.map(feature), ...(text('hotel.parking') ? [feature('Parking')] : [])] } : {}),
+    ...(profile ? { sameAs: [profile] } : {}),
   };
 }
 

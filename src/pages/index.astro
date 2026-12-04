@@ -175,5 +175,28 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       <MediaFrame photo="ev-ganges-ghats-sunset-001" section="explore-varanasi" need="Golden-hour view of the ghats" ratio="21 / 9" sizes="(min-width: 1280px) 1200px, 100vw" />
     </div>
   </section>
+
+  <!-- Plan your stay (final pass, 2026-12-04): the page ends on the next step, as the best hotel sites do. Booking
+       through the two approved channels (new tab) or straight to the hotel by phone or WhatsApp; all from the registry. -->
+  <section class="section container home-plan" aria-labelledby="plan-heading">
+    <p class="kicker"><span class="kicker-index" aria-hidden="true">06</span> Your stay</p>
+    <h2 id="plan-heading" class="home-plan-title">Plan your stay</h2>
+    <div class="home-plan-grid">
+      <div class="home-plan-col">
+        <h3 class="text-label">Book online</h3>
+        <div class="actions">
+          <Fact id="booking.makeMyTrip" linkClass="button" newTab />
+          <Fact id="booking.bookingCom" linkClass="button is-quiet" newTab />
+        </div>
+      </div>
+      <div class="home-plan-col">
+        <h3 class="text-label">Talk to the hotel</h3>
+        <ul class="home-plan-contact" role="list">
+          <li class="with-icon"><Icon name="landline" /><span>Call <Fact id="contact.mobile" /></span></li>
+          <li class="with-icon"><BrandIcon brand="WhatsApp" /><span>WhatsApp <Fact id="contact.whatsapp" newTab /></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
   </div>
 </BaseLayout>

@@ -231,6 +231,14 @@
   .home-explore-title span { display: block; margin-block-start: .15em; font-size: clamp(3.5rem, 1rem + 11vw, 12rem); line-height: .9; letter-spacing: -.05em; color: var(--color-accent); }
   .home-explore-copy { display: grid; gap: var(--space-l); max-width: 36rem; }
   .home-explore .explore-tz { margin: 0; }
+  /* Plan your stay: the homepage's closing step. */
+  .home-plan { border-top: var(--line-width) solid var(--color-line); }
+  .home-plan-title { margin: var(--space-s) 0 var(--space-xl); font-weight: var(--weight-light); font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); line-height: 1.05; letter-spacing: -.02em; }
+  .home-plan-grid { display: grid; gap: var(--space-xl); }
+  .home-plan-col { display: grid; gap: var(--space-s); align-content: start; }
+  .home-plan-contact .with-icon { align-items: center; }
+  .home-plan-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--text-lead-size); }
+  @media (min-width: 900px) { .home-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3xl); } }
   /* Travel Zone, the sister brand (owner, 2026-12-04): its own logo in gold, and its website beside Services. */
   .tz-mark { margin: 0 0 var(--space-xs); line-height: 0; color: var(--color-accent); }
   .tz-links { display: flex; flex-wrap: wrap; column-gap: var(--space-l); }
@@ -826,7 +834,9 @@
      Inline links inside sentences keep their resting underline (links must not rely on colour alone, WCAG 1.4.1) and
      simply change colour (inline text cannot scale). Photograph links, menu links and buttons keep their own responses. */
   @media (hover: hover) and (pointer: fine) {
-    a:not(.btn, .book-button, .hero-book-link, .feature-link, .space-link, .lightbox-thumb, .nav-links a, .room-index-link):hover { color: var(--color-accent); text-decoration-color: currentColor; }
+    a:not(.btn, .button, .book-button, .hero-book-link, .feature-link, .space-link, .lightbox-thumb, .nav-links a, .room-index-link, .book-menu a):hover { color: var(--color-accent); text-decoration-color: currentColor; }
+    /* Solid buttons keep their own colours and grow a little instead. */
+    .button { transition: scale 300ms cubic-bezier(0.34, 1.4, 0.64, 1), background-color var(--dur-short) var(--ease-out); }
     .onward, .site-footer a, .footer-more-links a, .media-credit a, .not-found-home, .hero-google-link, .explore-cta, .glance-faq a, .details dd a, .plain-list a {
       transform-origin: left center; transition: color var(--dur-short) var(--ease-out), scale 300ms cubic-bezier(0.34, 1.4, 0.64, 1);
     }
@@ -835,5 +845,6 @@
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     :is(.onward, .site-footer a, .footer-more-links a, .media-credit a, .not-found-home, .hero-google-link, .explore-cta, .glance-faq a, .details dd a, .plain-list a):hover { scale: 1.05; }
+    .button:hover { scale: 1.04; }
   }
 }

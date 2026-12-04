@@ -76,10 +76,10 @@ function run() {
       const veil = document.querySelector('.loader');
       const lift = track(reduced
         ? animate(veil, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-out', fill: 'forwards' })
-        : animate(veil, [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1200, delay: 200, easing: curtain, fill: 'forwards' }));
+        : animate(veil, [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1200, delay: 150, easing: curtain, fill: 'forwards' }));
       const stage = window.__pocStage;
       const move = track(!reduced && stage
-        ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'translate(0px, 0px) scale(1)' }], { duration: 1200, delay: 200, easing: curtain, fill: 'both' })
+        ? animate(logo, [{ transform: `translate(${stage.dx}px, ${stage.dy}px) scale(${stage.scale})` }, { transform: 'translate(0px, 0px) scale(1)' }], { duration: 1200, delay: 150, easing: curtain, fill: 'both' })
         : null);
       // Homepage: the photograph beneath the curtain settles as it is uncovered. Never under reduced motion.
       // Less motion (owner, 2026-12-03): only the curtain moves; the photograph and the header appear as they are.
@@ -108,9 +108,9 @@ function run() {
   ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach((ev) =>
     addEventListener(ev, () => { if (root.classList.contains('js-loading') || running.some((a) => a.playState === 'running')) { log('skip'); finishAll(); } }, { once: true, passive: true, capture: true }));
 
-  // Once assets are ready the hairline completes, then holds: the logo is shown for at least 1.4s in all, so a fast
+  // Once assets are ready the hairline completes, then holds: the logo is shown for at least 1.1s in all, so a fast
   // connection never makes the opening feel rushed. Hard limit 3s; the inline failsafe caps everything at 7.5s.
-  Promise.all(tasks).then(() => setTimeout(exit, Math.max(450, 1400 - (performance.now() - started))));
+  Promise.all(tasks).then(() => setTimeout(exit, Math.max(400, 1100 - (performance.now() - started))));
   setTimeout(exit, 3000);
 }
 
