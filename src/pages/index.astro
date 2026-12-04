@@ -50,7 +50,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
         <span class="explore-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
       </a>
     </div>
-    <MediaFrame photo="exterior-07-entrance-signature-structure" section="home" need="Architectural detail" ratio="4 / 5" sizes="(min-width: 1024px) 26vw, 60vw" class="home-intro-photo reveal" />
+    <MediaFrame photo="exterior-11-canopy-flags-and-lighting-detail" section="home" need="Architectural detail" ratio="3 / 4" sizes="(min-width: 1024px) 26vw, 60vw" class="home-intro-photo reveal" />
   </section>
 
   <!-- At a glance: the practical facts guests ask first, straight from the registry. -->
@@ -103,19 +103,21 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       </div>
     </div>
     <div class="container home-aqua-body">
-      <ul class="space-strip" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
-        {spaces.map((space, i) => (
-          <li class:list={['space-item', `is-${i + 1}`]}>
-            <MediaFrame photo={spacePhotos[space] ?? null} section="home" need={`Photograph: ${space}`} ratio={i % 2 ? '4 / 5' : '3 / 4'} sizes="(min-width: 1024px) 22vw, 45vw" class="reveal" />
-            <span class="space-name">{space}</span>
-          </li>
-        ))}
-      </ul>
       <div class="home-aqua-notes">
         <p class="text-lead">The roof is where the day slows down: a swim in the afternoon, dinner under the canopy as the lights come on, or a celebration with friends and family.</p>
         <p class="text-muted with-icon"><Icon name="waves" /><span><Fact id="aqua.poolAccess" /></span></p>
         <p><a class="onward" href={`${base}aqua-lounge/`}>Discover<span class="visually-hidden"> Aqua Lounge</span></a></p>
       </div>
+      <ul class="space-strip" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
+        {spaces.map((space, i) => (
+          <li class:list={['space-item', `is-${i + 1}`]}>
+            <a class="space-link" href={`${base}aqua-lounge/`}>
+              <MediaFrame photo={spacePhotos[space] ?? null} section="home" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 1024px) 26vw, 78vw" />
+              <span class="space-name"><span class="space-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{space}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

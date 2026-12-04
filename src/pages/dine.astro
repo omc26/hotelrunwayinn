@@ -14,6 +14,8 @@ import { requireConfirmed } from '../facts';
 import MenuBook from '../components/MenuBook.astro';
 import { approvedMenu } from '../menus';
 import { itemsOf, formatPrice } from '../menus/rules';
+import Lightbox from '../components/Lightbox.astro';
+import { getPhoto } from '../photos';
 
 const name = requireConfirmed('hotel.name');
 const locality = requireConfirmed('hotel.locality');
@@ -26,6 +28,7 @@ const menu = approvedMenu('simply-benares');
 const specials = menu ? menu.categories.flatMap(itemsOf).filter((i) => i.symbols?.includes('chef-hat')) : [];
 // "From the kitchen": owner-approved food and kitchen photographs (no dish is named from a photograph).
 const kitchen = ['simply-benares-12-plated-assorted-starters', 'simply-benares-26-chef-working-at-kitchen-station', 'simply-benares-20-plated-food-assortment', 'simply-benares-13-colourful-drinks-in-stemmed-glasses'];
+const kitchenPhotos = await Promise.all(kitchen.map(async (id) => { const p = await getPhoto(id, 'dine'); return { image: p.image, alt: p.alt }; }));
 ---
 <BaseLayout lang="en" path="dine/" overlayHeader title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
   <PageIntro eyebrow="Dine" title="Dine" photo="simply-benares-18-shared-food-and-drinks-table" section="dine">
@@ -82,11 +85,7 @@ const kitchen = ['simply-benares-12-plated-assorted-starters', 'simply-benares-2
   )}
 
   <section class="dine-kitchen" aria-label="From the kitchen">
-    <ul class="kitchen-band" role="list">
-      {kitchen.map((id, k) => (
-        <li><MediaFrame photo={id} section="dine" need="Photograph from the kitchen" ratio={k % 2 ? '4 / 5' : '3 / 4'} sizes="(min-width: 900px) 25vw, 50vw" /></li>
-      ))}
-    </ul>
+    <Lightbox items={kitchenPhotos} label="From the kitchen" id="kitchen-photos" layout="band" />
   </section>
 
   <!-- Satvik Bhoj: its own white surface (its artwork has a white ground); banner and poster shown whole, as supplied. -->
