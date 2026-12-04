@@ -799,7 +799,9 @@
       color: var(--color-text); text-decoration: none; font: inherit; font-size: var(--text-footnote-size); font-weight: var(--weight-medium);
       letter-spacing: .02em; background: none; border: 0; border-radius: 0; cursor: pointer;
     }
-    .action-bar .action-book { background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--weight-semibold); }
+    .action-bar .action-book-fallback { display: none; }
+    @supports not selector(:popover-open) { .action-bar .action-book { display: none; } .action-bar .action-book-fallback { display: inline-flex; } }
+    .action-bar :is(.action-book, .action-book-fallback) { background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--weight-semibold); }
     .action-bar a:active, .action-bar button:active { opacity: .8; }
     html.js-loading .action-bar { visibility: hidden; }
     .menu-nav.is-floating ul { bottom: calc(var(--action-bar-h) + 8px); }

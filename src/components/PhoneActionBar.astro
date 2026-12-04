@@ -4,6 +4,7 @@
 // WhatsApp, or book. Best hotel sites keep booking and contact one tap away on mobile (Cloudbeds, Mediaboom, Baymard).
 // - Links come from the fact registry (no number is typed here): tel: and WhatsApp (new tab).
 // - Book opens a small popover above the bar with the two approved channels (MakeMyTrip, Booking.com; new tab).
+// - Browsers without the Popover API get a plain link to the footer's booking links instead (as the header does).
 // - Hidden from 640px up (the header's Book now is always in reach there) and while the opening plays; the full-screen
 //   menu, lightbox and page curtain sit above it in the top layer.
 import Fact from './Fact.astro';
@@ -18,7 +19,7 @@ const wa = (confirmedFact('contact.whatsapp') as FactLink | undefined)?.href;
   <ul role="list">
     {tel && <li><a href={tel}><Icon name="phone" /><span>Call</span></a></li>}
     {wa && <li><a href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon brand="WhatsApp" /><span>WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></span></a></li>}
-    <li><button type="button" class="action-book" popovertarget="action-book-menu">Book</button></li>
+    <li><button type="button" class="action-book" popovertarget="action-book-menu">Book</button><a class="action-book-fallback" href="#booking">Book</a></li>
   </ul>
 </nav>
 <div id="action-book-menu" class="book-menu action-book-menu" popover lang="en">
