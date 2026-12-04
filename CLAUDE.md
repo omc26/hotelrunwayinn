@@ -58,7 +58,8 @@ brief only when whole-project context is needed.
       only. No one-time animations, no paragraph fades. Inertial wheel scroll; eased floating header (`--hp`) that
       shrinks into a sharp liquid-glass bar.
     - Every inner page opens on a photograph cover at about 75% of the screen (`PageIntro` with `photo`; owner, 2026-12-04).
-    - Phones: a fixed bottom action bar (`PhoneActionBar.astro`: Call, WhatsApp, Book). Homepage hero: a static scroll cue
+    - Phones: a fixed bottom action bar (`PhoneActionBar.astro`: Call, WhatsApp, Book); the header's Book is hidden below
+      640px (owner, 2026-12-04), desktop keeps "Book now" in the header. Homepage hero: a static scroll cue
       and a closing "Plan your stay" band. Page curtain 550ms down / 800ms up.
     - Visual system: no rounded or circular elements (all radius tokens 0); secondary controls are sharp liquid glass;
       display type Montserrat Light, section titles Regular; one line-icon set (`Icon.astro`); third-party marks in

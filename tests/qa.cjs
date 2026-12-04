@@ -145,7 +145,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           if (f.hidden || f.offscreen) obscured.push(f.id);
         }
         const header = order.slice(0, order.indexOf('menu-button') + 1).join(',');
-        check('2 Keyboard', `[${label}] /${r} tab order`, header === 'skip-link,site-logo,book-button,menu-button' || header === 'skip-link,site-logo,lang-button,book-button,menu-button', order.join(' → ')); // lang-button exists in Phase 2 only
+        check('2 Keyboard', `[${label}] /${r} tab order`, header === 'skip-link,site-logo,book-button,menu-button' || header === 'skip-link,site-logo,lang-button,book-button,menu-button' || header === 'skip-link,site-logo,menu-button' /* phones: Book is in the action bar (owner, 2026-12-04) */, order.join(' → ')); // lang-button exists in Phase 2 only
         check('2 Keyboard', `[${label}] /${r} every focused element shows a visible focus ring`, noRing.length === 0, noRing.join(', ') || `${order.length} stops`);
         check('2 Keyboard', `[${label}] /${r} focus never hidden behind the fixed header (WCAG 2.4.11)`, obscured.length === 0, obscured.join(', ') || 'none hidden');
       }
@@ -531,39 +531,40 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       }
 
       // 7b. Book a Stay: label, keyboard, links from the registry, new tab (owner, 2026-12-03), light dismiss, menu interplay.
-      for (const [name, opts, visible] of [
-        ['desktop', { viewport: { width: 1440, height: 900 } }, 'Book now'],
-        ['320px phone', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, 'Book'],
+      // Phones (owner, 2026-12-04): the header's Book is hidden; the phone action bar's Book opens the same two links.
+      for (const [name, opts, visible, B, M, accName] of [
+        ['desktop', { viewport: { width: 1440, height: 900 } }, 'Book now', '.book-button', '#book-menu', 'Book now'],
+        ['320px phone', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }, 'Book', '.action-book', '#action-book-menu', 'Book'],
       ]) {
         const c = await browser.newContext(opts);
         const p = await open(c, 'rooms/');
         // Visible text: " a Stay" is clipped (visually hidden) on narrow screens but stays in the accessible name.
-        const btn = await p.$eval('.book-button', (b) => { const r = b.getBoundingClientRect(); const rest = b.querySelector('.book-label-rest'); const hidden = getComputedStyle(rest).clipPath === 'inset(50%)'; return { text: hidden ? b.firstChild.textContent.trim() : b.textContent.trim(), w: r.width, h: r.height }; });
-        const snap = await p.locator('.book-button').ariaSnapshot();
-        check('7 Shared structure', `[${name}] Book a Stay: visible "${visible}", accessible name "Book now", ≥44px`, btn.text === visible && /button "Book now"/.test(snap) && btn.w >= 44 && btn.h >= 44, `${JSON.stringify(btn)} ${snap}`);
-        await p.focus('.book-button');
+        const btn = await p.$eval(B, (b) => { const r = b.getBoundingClientRect(); const rest = b.querySelector('.book-label-rest'); const hidden = rest && getComputedStyle(rest).clipPath === 'inset(50%)'; return { text: hidden ? b.firstChild.textContent.trim() : b.textContent.trim(), w: r.width, h: r.height }; });
+        const snap = await p.locator(B).ariaSnapshot();
+        check('7 Shared structure', `[${name}] Book a Stay: visible "${visible}", accessible name "${accName}", ≥44px`, btn.text === visible && snap.includes(`button "${accName}"`) && btn.w >= 44 && btn.h >= 44, `${JSON.stringify(btn)} ${snap}`);
+        await p.focus(B);
         await p.keyboard.press('Enter');
-        await p.waitForFunction(() => document.querySelector('.book-button').getAttribute('aria-expanded') === 'true', null, { timeout: 1000 }).catch(() => {});
-        const opened = await p.evaluate(() => ({ open: document.querySelector('#book-menu').matches(':popover-open'), expanded: document.querySelector('.book-button').getAttribute('aria-expanded') }));
+        await p.waitForFunction((B) => document.querySelector(B).getAttribute('aria-expanded') === 'true', B, { timeout: 1000 }).catch(() => {});
+        const opened = await p.evaluate(([B, M]) => ({ open: document.querySelector(M).matches(':popover-open'), expanded: document.querySelector(B).getAttribute('aria-expanded') }), [B, M]);
         await p.keyboard.press('Tab');
-        const inside = await p.evaluate(() => document.activeElement.closest('#book-menu') ? document.activeElement.textContent.replace(/\s*\(opens in a new tab\)$/, '').trim() : null);
-        const links = await p.$$eval('#book-menu a', (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target') })));
+        const inside = await p.evaluate((M) => document.activeElement.closest(M) ? document.activeElement.textContent.replace(/\s*\(opens in a new tab\)$/, '').trim() : null, M);
+        const links = await p.$$eval(M + ' a', (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target') })));
         await p.keyboard.press('Escape');
         await p.waitForTimeout(100);
-        const closed = await p.evaluate(() => ({ open: document.querySelector('#book-menu').matches(':popover-open'), focus: document.activeElement.className, expanded: document.querySelector('.book-button').getAttribute('aria-expanded') }));
+        const closed = await p.evaluate(([B, M]) => ({ open: document.querySelector(M).matches(':popover-open'), focus: document.activeElement.className, expanded: document.querySelector(B).getAttribute('aria-expanded') }), [B, M]);
         const want = ['booking.makeMyTrip', 'booking.bookingCom'].map((id) => ({ text: `${facts[id].value.text} (opens in a new tab)`, href: facts[id].value.href, target: '_blank' }));
-        check('7 Shared structure', `[${name}] Book a Stay by keyboard: Enter opens (expanded), Tab enters, Escape closes and returns focus`, opened.open && opened.expanded === 'true' && inside === 'MakeMyTrip' && !closed.open && closed.focus === 'book-button' && closed.expanded === 'false', `${JSON.stringify(opened)} → in: ${inside} → ${JSON.stringify(closed)}`);
+        check('7 Shared structure', `[${name}] Book a Stay by keyboard: Enter opens (expanded), Tab enters, Escape closes and returns focus`, opened.open && opened.expanded === 'true' && inside === 'MakeMyTrip' && !closed.open && closed.focus === B.slice(1) && closed.expanded === 'false', `${JSON.stringify(opened)} → in: ${inside} → ${JSON.stringify(closed)}`);
         check('7 Shared structure', `[${name}] booking links match the fact registry and open in a new tab (owner, 2026-12-03)`, JSON.stringify(links) === JSON.stringify(want), JSON.stringify(links));
         if (opts.hasTouch) {
-          await p.tap('.book-button');
+          await p.tap(B);
           await p.touchscreen.tap(160, 600);
           await p.waitForTimeout(100);
-          check('7 Shared structure', `[${name}] tap outside closes Book a Stay`, !(await p.$eval('#book-menu', (m) => m.matches(':popover-open'))));
+          check('7 Shared structure', `[${name}] tap outside closes Book a Stay`, !(await p.$eval(M, (m) => m.matches(':popover-open'))));
         }
-        await p.click('.book-button');
+        await p.click(B);
         await p.click('.menu-button');
         await p.waitForTimeout(150);
-        const both = await p.evaluate(() => ({ popover: document.querySelector('#book-menu').matches(':popover-open'), dialog: document.querySelector('#site-nav').open }));
+        const both = await p.evaluate((M) => ({ popover: document.querySelector(M).matches(':popover-open'), dialog: document.querySelector('#site-nav').open }), M);
         check('7 Shared structure', `[${name}] opening the menu closes Book a Stay (never both)`, !both.popover && both.dialog, JSON.stringify(both));
         await c.close();
       }

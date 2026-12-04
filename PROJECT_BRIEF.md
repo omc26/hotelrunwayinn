@@ -687,6 +687,9 @@ Format: date — decision.
     up; "Plan your stay" closing band on the homepage; owner-confirmed check-in/out, pets, amenities and the Google
     profile added to the Hotel structured data.
 
+  - **Header Book on phones (owner, 2026-12-04):** "Hide the header one". Below 640px the header shows only the logo
+    and the menu button; booking is the action bar's Book. Desktop and tablets keep "Book now" in the header.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

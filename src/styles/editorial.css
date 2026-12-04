@@ -797,6 +797,8 @@
     .action-bar a:active, .action-bar button:active { opacity: .8; }
     html.js-loading .action-bar { visibility: hidden; }
     .menu-nav.is-floating ul { bottom: calc(var(--action-bar-h) + 8px); }
+    /* The bar's Book replaces the header's on phones (owner, 2026-12-04: "Hide the header one"). */
+    .header-actions .book-button, .header-actions .book-fallback, #book-menu { display: none; }
   }
   @media (max-width: 639px) and ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
     .action-bar { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; }
