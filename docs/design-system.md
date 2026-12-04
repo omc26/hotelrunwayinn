@@ -337,6 +337,5 @@ unchanged. The brand artwork is never graded.
 
 | Piece | Where | Rules |
 |---|---|---|
-| `gl-hover.ts` (OGL) | Photo links: room feature, Aqua Lounge tiles, gallery, room strips, kitchen band | One fixed canvas (z-index 20, below the header), drawn with the photo's own object-fit and position; ripple, colour split and lean-in from the cursor; CSS hover zoom is off while it runs. Fine pointer, motion allowed and WebGL only. |
 | `specials-3d.ts` (GSAP) | Dine, chef's specials, at 1024px and wider | The section pins and centres; cards turn from −28° to 0° to 28° in a 1400px perspective as they cross; scroll-linked (scrub). No opacity change. |
 

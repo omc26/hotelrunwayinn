@@ -707,6 +707,9 @@ Format: date — decision.
     GSAP + ScrollTrigger (3D chef's-specials carousel on Dine). Both are desktop-only, lazy-loaded, off under reduced motion
     and never on the homepage hero, which stays unchanged. Audit: `docs/motion-3d-audit.md`.
 
+  - **Photo hover ripple removed (owner, 2026-12-04):** "remove the photo hover ripple". The OGL WebGL hover and the OGL
+    dependency are gone; photo links keep their gentle CSS lean-in on hover. The 3D specials carousel stays.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

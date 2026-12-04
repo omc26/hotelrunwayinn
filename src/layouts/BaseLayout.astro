@@ -214,8 +214,6 @@ const structured = path === '' && lang === 'en'
       import '../scripts/header';
       import '../scripts/smooth-anchor';
       import '../scripts/smooth-scroll';
-      // WebGL photo hover: loaded only on mouse/trackpad devices without reduced motion, as its own small chunk.
-      if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) import('../scripts/gl-hover');
       import '../scripts/page-curtain';
       import '../scripts/nav';
       import '../scripts/video';

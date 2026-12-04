@@ -1,5 +1,8 @@
 # 3D and animation audit (owner, 2026-12-04)
 
+> **Update, same day:** the owner removed the WebGL photo hover ("remove the photo hover ripple"). OGL is no longer a
+> dependency; item 1 below is kept as history only.
+
 Owner instruction: "do a full website audit for applying 3D libraries and animation; change the brief if you want to apply
 it to the existing website now; keep the hero same as before". This records what was considered for each part of the site,
 what was applied, and why the rest was not.
