@@ -24,9 +24,8 @@ const d = paths[alias[key] ?? key];
 // The companies' own logos as single-colour masks (public/marks/SOURCES.md), shown in gold through CSS mask.
 // Wordmarks carry the name themselves, so the link's text is then kept for screen readers only (see Fact.astro).
 const masks: Record<string, { w: number; h: number; wordmark: boolean }> = {
-  bookingdotcom: { w: 98, h: 96, wordmark: false }, skyscanner: { w: 152, h: 96, wordmark: false },
-  makemytrip: { w: 302, h: 96, wordmark: true }, agoda: { w: 186, h: 95, wordmark: true },
-  goibibo: { w: 317, h: 96, wordmark: true }, ixigo: { w: 197, h: 96, wordmark: true },
+  bookingdotcom: { w: 98, h: 96, wordmark: false },
+  makemytrip: { w: 302, h: 96, wordmark: true },
   travelzone: { w: 298, h: 91, wordmark: true }, // sister brand (owner, 2026-12-04): its own logo from its website
 };
 const mask = d ? null : masks[key];

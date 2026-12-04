@@ -50,7 +50,7 @@ export function hotelStructuredData(homeUrl: string, logoUrl: string) {
 export function robotsTxt(sitemapUrl: string) {
   const allowSearch = ['Googlebot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User'];
   // Brief §9 names GPTBot, ClaudeBot and Google-Extended, "and other training crawlers". The others listed here
-  // are documented AI-training crawlers; the list is recorded for owner review in docs/step4-owner-inputs.md.
+  // are documented AI-training crawlers; the list is recorded for owner review in docs/step4-owner-inputs.md (removed 2026-12-04; in git history at 63253d5).
   const blockTraining = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'anthropic-ai', 'CCBot', 'Applebot-Extended', 'Bytespider', 'meta-externalagent'];
   return [
     '# Hotel Runway Inn. robots.txt is a voluntary signal: compliant crawlers follow it; it is not enforcement.',

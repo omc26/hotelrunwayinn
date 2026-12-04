@@ -262,13 +262,13 @@ Not animated, deliberately: search results, facts, contact details, and anything
 |---|---|---|---|
 | `ClickToLoadMap.astro` | Nothing loads from Google until "Show the map" is pressed; a notice names Google Maps first. The iframe is titled and receives focus. Only `https://www.google.com/maps/embed?…` values are accepted. TBC frame until `location.map` is Confirmed. | None | Without JavaScript the button is hidden; the directions link (once Confirmed) still works |
 | `MenuBook.astro` + `menu-nav.ts` | Sticky category bar (`aria-current` on the section in view; a clicked category stays current until the visitor scrolls). Prices only in `.menu-price`, only from approved menus (`src/menus/`). | Smooth scroll to a category | Instant jump; plain anchor links |
-| `Lightbox.astro` + `lightbox.ts` | Modal `<dialog>`, counter "n of N" (live region), 44px close/previous/next, arrows/Home/End, wrap-around, focus returned on close. Swipe tracks 1:1 with rubber-band at the ends; commits at 25% width or 0.5 px/ms. Comparison with PhotoSwipe: `docs/lightbox-evaluation.md`. | Settle with `--ease-out` | Instant change (tracking stays); without JavaScript thumbnails link to the full image |
+| `Lightbox.astro` + `lightbox.ts` | Modal `<dialog>`, counter "n of N" (live region), 44px close/previous/next, arrows/Home/End, wrap-around, focus returned on close. Swipe tracks 1:1 with rubber-band at the ends; commits at 25% width or 0.5 px/ms. Comparison with PhotoSwipe: `docs/lightbox-evaluation.md` (removed 2026-12-04; in git history at 63253d5). | Settle with `--ease-out` | Instant change (tracking stays); without JavaScript thumbnails link to the full image |
 | Footer "More booking options" | Footer only (`SiteFooter.astro`, `src/site/booking.ts`). Heading in the footer label style, then two compact wrapped rows (muted group label + text links). Links open in a new tab and say so to screen readers; ≥24px targets; no badges or prices. | None | Plain links |
 
 ## Redesign (2026-12-03): luxury editorial × contemporary interaction × Indian hospitality
 
 Implemented in `src/styles/editorial.css`, which loads last in the components layer and refines the earlier rules
-without `!important`. Before/after screenshots: `docs/redesign/before/`, `docs/redesign/after/` (desktop 1440, phone
+without `!important`. Before/after screenshots (`docs/redesign/`, (removed 2026-12-04; in git history at 63253d5)) (desktop 1440, phone
 390).
 
 **Colour.** Every provisional token is now one of the three brand colours (charcoal `#2B2A28`, champagne `#D7B56D`,

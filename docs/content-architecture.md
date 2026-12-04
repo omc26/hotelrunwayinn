@@ -131,4 +131,4 @@ with at most two decimals. Prices are the one price exception the brief allows (
 approved Simply Benares and Satvik Bhoj menu prices). They render only inside `.menu-price` within an approved menu;
 `tests/site.cjs` fails on any other `₹`. Until a menu is supplied, Dine shows its TBC.
 
-Owner inputs still needed for every TBC and Verify fact, with formats: `docs/step4-owner-inputs.md`.
+Owner inputs still needed for every TBC and Verify fact, with formats: `docs/step4-owner-inputs.md` (removed 2026-12-04; in git history at 63253d5).

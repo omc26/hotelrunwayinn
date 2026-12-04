@@ -1,6 +1,6 @@
 # Launch checklist: implementation, owner decisions and deployment
 
-Prepared 2026-12-03 on `claude/ri-production-build`. It builds on `docs/owner-approval-pack.md` (decisions and
+Prepared 2026-12-03 on `claude/ri-production-build`. It builds on `docs/owner-approval-pack.md` (removed 2026-12-04; in git history at 63253d5) (decisions and
 evidence) and `docs/production-readiness.md` (launch register). Nothing here is deployed, merged or changed in DNS.
 
 All results are from Chromium only.

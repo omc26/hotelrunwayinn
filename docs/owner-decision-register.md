@@ -51,7 +51,7 @@ Each is a single, easily changed choice. None changes a fact, the brand or a bus
 | ~~Homepage features Business Class and Premium Economy~~ Superseded by the owner (2026-12-03): Business Class only. | `src/pages/index.astro` | Now an owner rule (§1). |
 | Rooms accordion opens with the first room expanded. | `src/pages/rooms.astro` | Shows the common path first (apple-design §16). |
 | Aqua Lounge party enquiry shows direct contacts (mobile, WhatsApp, general email) until the form exists. | `src/pages/aqua-lounge.astro` | Avoids a form that cannot be sent. The form's fields and Basin endpoint are TBC. |
-| Gallery lightbox: native `<dialog>` adopted over PhotoSwipe after the required comparison (Step 4). | `Lightbox.astro`, `docs/lightbox-evaluation.md` | Both meet brief §6. Native has true modal semantics, honours reduced motion, is ~1/20 of the size and adds no dependency. PhotoSwipe's zoom is not required; it remains the fallback if zoom is wanted. |
+| Gallery lightbox: native `<dialog>` adopted over PhotoSwipe after the required comparison (Step 4). | `Lightbox.astro`, `docs/lightbox-evaluation.md` (removed 2026-12-04; in git history at 63253d5) | Both meet brief §6. Native has true modal semantics, honours reduced motion, is ~1/20 of the size and adds no dependency. PhotoSwipe's zoom is not required; it remains the fallback if zoom is wanted. |
 | Menu close control is icon-only, in the menu button's position. Menu links get a 30ms staggered entrance. | `NavDialog.astro`, `pages.css` | Spatial consistency (Hotel 6000-informed); no motion under reduced motion. |
 | Easing tokens changed to the `animate` skill's sanctioned curves. | `tokens.css` | The skill's rule: no hand-rolled curves. The Step 1 values were hand-picked. |
 | Loader logo travel keeps its approved timing (900ms `ease-in-out`); the hero reveal matches it. | `loader.ts` | The loader is owner-approved and tested; the reveal joins it rather than changing it. |
@@ -85,4 +85,4 @@ airport transfer contact, Aqua Lounge fields and response time.
 | Licensed Explore Varanasi photographs with licence records (optional) | Explore Varanasi imagery | §6 |
 | Launch stage: legal pages and the lawyer's review; tracking inventory and consent; the Basin form (**on hold**); 17 provisional colour tokens; production domain; robots.txt review; real-browser and screen-reader testing | Production | §16 |
 
-The complete launch register (status, evidence, owner, whether it blocks launch) is `docs/production-readiness.md`. The Step 4 input formats are in `docs/step4-owner-inputs.md`.
+The complete launch register (status, evidence, owner, whether it blocks launch) is `docs/production-readiness.md`. The Step 4 input formats are in `docs/step4-owner-inputs.md` (removed 2026-12-04; in git history at 63253d5).

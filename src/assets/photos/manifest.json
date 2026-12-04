@@ -17,6 +17,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-03-main-building-night.jpg"
       }
     },
     {
@@ -35,6 +39,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-08-entrance-canopy-flags-and-reception.webp"
       }
     },
     {
@@ -53,6 +61,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-04-daytime-facade-aqua-lounge-signage.webp"
       }
     },
     {
@@ -71,6 +83,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-05-entrance-wayfinding-and-bench.webp"
       }
     },
     {
@@ -89,6 +105,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-01-main-facade-daylight.webp"
       }
     },
     {
@@ -107,6 +127,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-07-entrance-signature-structure.webp"
       }
     },
     {
@@ -125,6 +149,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-06-wayfinding-sign-portrait.webp"
       }
     },
     {
@@ -143,6 +171,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-02-front-facade-dusk-event-context.webp"
       }
     },
     {
@@ -161,6 +193,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-11-canopy-flags-and-lighting-detail.webp"
       }
     },
     {
@@ -179,6 +215,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-09-entrance-canopy-detail.webp"
       }
     },
     {
@@ -197,6 +237,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-10-wayfinding-sign-g20-event-context.webp"
       }
     },
     {
@@ -215,6 +259,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-07-bathroom-vanity-and-shower.webp"
       }
     },
     {
@@ -233,6 +281,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-01-room-entry-desk-and-bed-view.webp"
       }
     },
     {
@@ -251,6 +303,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-02-bedroom-full-bed-view.webp"
       }
     },
     {
@@ -269,6 +325,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-04-bedroom-window-and-bed-view.jpg"
       }
     },
     {
@@ -287,6 +347,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-05-in-room-kettle-tea-and-water-station.webp"
       }
     },
     {
@@ -305,6 +369,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-08-bed-and-headboard-detail.webp"
       }
     },
     {
@@ -323,6 +391,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-06-bedroom-window-side-layout.jpg"
       }
     },
     {
@@ -341,6 +413,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-03-bathroom-white-tile-shower.webp"
       }
     },
     {
@@ -359,6 +435,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-09-bedroom-tv-and-work-desk-view.webp"
       }
     },
     {
@@ -377,6 +457,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/premium-economy-10-wardrobe-tv-and-entry-side-view.jpg"
       }
     },
     {
@@ -395,6 +479,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-11-bedroom-wide-angle-entry-and-bed.jpg"
       }
     },
     {
@@ -413,6 +501,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-20-wardrobe-safe-and-ironing-facilities.jpg"
       }
     },
     {
@@ -431,6 +523,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-09-bedroom-and-sitting-area-overview.webp"
       }
     },
     {
@@ -449,6 +545,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-04-bed-and-patterned-feature-wall.jpg"
       }
     },
     {
@@ -467,6 +567,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-02-window-side-bedroom-and-workspace.jpg"
       }
     },
     {
@@ -485,6 +589,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-17-entry-side-tv-and-workspace-alternate.jpg"
       }
     },
     {
@@ -503,6 +611,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-08-bathroom-vanity-shower-and-toilet.jpg"
       }
     },
     {
@@ -521,6 +633,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-05-blue-floral-feature-wall-room.jpg"
       }
     },
     {
@@ -539,6 +655,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-06-workspace-tv-and-window-view.jpg"
       }
     },
     {
@@ -557,6 +677,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-12-window-side-workspace-and-bed-detail.jpg"
       }
     },
     {
@@ -575,6 +699,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-13-pattern-wall-bedroom-and-sofa-alternate.jpg"
       }
     },
     {
@@ -593,6 +721,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-18-bed-and-blue-rug-sitting-area-alternate.jpg"
       }
     },
     {
@@ -611,6 +743,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-03-full-room-bed-sofa-and-workspace.jpg"
       }
     },
     {
@@ -629,6 +765,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-16-room-layout-tv-and-seating-alternate.jpg"
       }
     },
     {
@@ -647,6 +787,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-14-bed-and-headboard-close-view.jpg"
       }
     },
     {
@@ -665,6 +809,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-10-patterned-rug-room-and-sitting-area.jpg"
       }
     },
     {
@@ -683,6 +831,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-19-tea-station-alternate.webp"
       }
     },
     {
@@ -701,6 +853,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-01-primary-room-overview-daylight.jpg"
       }
     },
     {
@@ -719,6 +875,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-15-portrait-bedroom-and-sitting-area.webp"
       }
     },
     {
@@ -737,6 +897,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/business-class-07-in-room-kettle-tea-and-water-station.jpg"
       }
     },
     {
@@ -755,6 +919,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-10-double-bed-orange-headboard-and-floral-wall.webp"
       }
     },
     {
@@ -773,6 +941,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-11-bathroom-stone-tile-vanity-and-shower.webp"
       }
     },
     {
@@ -791,6 +963,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-01-two-bed-room-wide-angle.webp"
       }
     },
     {
@@ -809,6 +985,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-14-bathroom-shower-and-vanity-wide-view.webp"
       }
     },
     {
@@ -827,6 +1007,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-02-two-bed-room-overview.jpg"
       }
     },
     {
@@ -845,6 +1029,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-15-two-bed-room-wide-window-view.jpg"
       }
     },
     {
@@ -863,6 +1051,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-06-two-bed-room-window-and-seating.jpg"
       }
     },
     {
@@ -881,6 +1073,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-07-bathroom-beige-tile-and-turquoise-mirror.jpg"
       }
     },
     {
@@ -899,6 +1095,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-09-bedroom-blue-floral-wall-and-window-angle.jpg"
       }
     },
     {
@@ -917,6 +1117,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-16-double-bed-and-sitting-area.webp"
       }
     },
     {
@@ -935,6 +1139,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-03-double-bed-blue-floral-feature-wall.webp"
       }
     },
     {
@@ -953,6 +1161,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-17-bathroom-shower-and-toilet-detail.webp"
       }
     },
     {
@@ -971,6 +1183,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-04-two-bed-layout-and-sitting-area.jpg"
       }
     },
     {
@@ -989,6 +1205,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-12-window-side-sofa-and-workspace.webp"
       }
     },
     {
@@ -1007,6 +1227,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/junior-family-suite-13-bedroom-tv-window-and-sitting-area.webp"
       }
     },
     {
@@ -1025,6 +1249,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-24-food-lounge-entrance-and-branding.webp"
       }
     },
     {
@@ -1043,6 +1271,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-01-chicken-sizzler-food-photograph.webp"
       }
     },
     {
@@ -1061,6 +1293,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-29-colour-lit-dining-area-wide-view.webp"
       }
     },
     {
@@ -1079,6 +1315,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-18-shared-food-and-drinks-table.webp"
       }
     },
     {
@@ -1097,6 +1337,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-04-red-drink-in-mason-jar.webp"
       }
     },
     {
@@ -1115,6 +1359,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-26-chef-working-at-kitchen-station.webp"
       }
     },
     {
@@ -1133,6 +1381,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-10-partitioned-dining-booth.webp"
       }
     },
     {
@@ -1151,6 +1403,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-05-warm-lit-restaurant-interior.webp"
       }
     },
     {
@@ -1169,6 +1425,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-28-decorative-lantern-closeup.webp"
       }
     },
     {
@@ -1187,6 +1447,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-02-daylight-dining-interior-wide.webp"
       }
     },
     {
@@ -1205,6 +1469,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-06-simply-benares-wall-sign-and-table.webp"
       }
     },
     {
@@ -1223,6 +1491,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-27-wall-certificates-and-interior-display.webp"
       }
     },
     {
@@ -1241,6 +1513,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-07-decorative-wall-clock-and-motorcycle-art.webp"
       }
     },
     {
@@ -1259,6 +1535,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-11-full-restaurant-interior-and-service-area.webp"
       }
     },
     {
@@ -1277,6 +1557,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-12-plated-assorted-starters.webp"
       }
     },
     {
@@ -1295,6 +1579,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-13-colourful-drinks-in-stemmed-glasses.webp"
       }
     },
     {
@@ -1313,6 +1601,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-14-plated-food-selection-on-counter.webp"
       }
     },
     {
@@ -1331,6 +1623,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-08-simply-benares-sign-and-booth-seating.webp"
       }
     },
     {
@@ -1349,6 +1645,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-19-orange-citrus-drink.webp"
       }
     },
     {
@@ -1367,6 +1667,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-09-logo-wall-and-table-setting-closeup.webp"
       }
     },
     {
@@ -1385,6 +1689,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-15-colourful-bar-and-dining-interior.webp"
       }
     },
     {
@@ -1403,6 +1711,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-20-plated-food-assortment.webp"
       }
     },
     {
@@ -1421,6 +1733,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-21-restaurant-entrance-and-display-shelf.webp"
       }
     },
     {
@@ -1439,6 +1755,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-22-red-ceiling-dining-room-interior.webp"
       }
     },
     {
@@ -1457,6 +1777,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-16-dining-table-and-booth-seating.webp"
       }
     },
     {
@@ -1475,6 +1799,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-23-decorative-pendant-lighting-detail.webp"
       }
     },
     {
@@ -1493,6 +1821,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/simply-benares-17-colour-lit-dining-area.webp"
       }
     },
     {
@@ -1551,6 +1883,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-01-rooftop-dining-area-colourful-canopy-night.jpg"
       }
     },
     {
@@ -1569,6 +1905,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-02-rooftop-dining-area-wide-night-view.jpg"
       }
     },
     {
@@ -1587,6 +1927,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-03-swimming-pool-under-colourful-canopy-day.webp"
       }
     },
     {
@@ -1605,6 +1949,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-04-swimming-pool-and-seating-area-day.avif"
       }
     },
     {
@@ -1623,6 +1971,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-05-rooftop-seating-under-shade-day.webp"
       }
     },
     {
@@ -1641,6 +1993,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-08-rooftop-bar-and-dining-area-night.webp"
       }
     },
     {
@@ -1659,6 +2015,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-09-rooftop-dining-area-canopy-night-alternate.jpg"
       }
     },
     {
@@ -1677,6 +2037,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-10-rooftop-lounge-and-pool-night.webp"
       }
     },
     {
@@ -1695,6 +2059,10 @@
         "status": "approved",
         "by": "Owner (content package 2026-12-03, approved photography; confirmed in conversation 2026-12-03)",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/aqua-lounge-12-swimming-pool-garden-edge-day.webp"
       }
     },
     {
@@ -1712,6 +2080,10 @@
         "status": "approved",
         "by": "Owner (conversation 2026-12-03: \"use this as hero image; I have uploaded both with and without background\")",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-12-owner-edited-facade-blue-sky.webp"
       }
     },
     {
@@ -1729,6 +2101,10 @@
         "status": "approved",
         "by": "Owner (conversation 2026-12-03: \"use this as hero image; I have uploaded both with and without background\")",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-13-owner-edited-facade-cutout.webp"
       }
     },
     {
@@ -1746,6 +2122,10 @@
         "status": "approved",
         "by": "Owner (conversation 2026-12-03: \"I'm uploading a picture to be used in hero, only one hero picture is to be used\")",
         "date": "2026-12-03"
+      },
+      "archived": {
+        "on": "2026-12-04",
+        "note": "Unused on the site; file removed from the repository on the owner's instruction (2026-12-04). Restore with: git checkout 63253d5 -- src/assets/photos/originals/exterior-14-owner-hero-facade.webp"
       }
     }
   ],
@@ -2804,33 +3184,6 @@
       "notes": "Global colour transfer to the house look (identical method for every photograph): {\"night\":false,\"from\":{\"L\":53.4,\"a\":3.7,\"b\":14},\"to\":{\"L\":51.4,\"a\":5,\"b\":14.6},\"gain\":[0.9,1.2,1.2]}. Upscaled 1020px → 2040px (Lanczos 3, ≤2x). Long edge ≤ 2400px.",
       "alt": {
         "en": "Bedroom and adjacent sitting area, in a Business Class room."
-      },
-      "approval": {
-        "status": "approved",
-        "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
-        "date": "2026-12-03"
-      }
-    },
-    {
-      "id": "business-class-07-in-room-kettle-tea-and-water-station--grade-v1",
-      "file": "derivatives/business-class-07-in-room-kettle-tea-and-water-station--grade-v1.webp",
-      "sha256": "d5816c26d3a4bfc3137a52581e8fdffc40d54a010545f17306834a210e334c05",
-      "derivedFrom": "business-class-07-in-room-kettle-tea-and-water-station",
-      "edits": [
-        "white-balance",
-        "exposure",
-        "contrast",
-        "colour-grading",
-        "sharpening",
-        "upscaling"
-      ],
-      "aiAssisted": false,
-      "editedBy": "Claude, scripts/grade-photos.mjs (Lab colour transfer to one house look; no local edits)",
-      "date": "2026-12-03",
-      "preservesProperty": true,
-      "notes": "Global colour transfer to the house look (identical method for every photograph): {\"night\":false,\"from\":{\"L\":42.5,\"a\":-0.4,\"b\":-7.1},\"to\":{\"L\":48.2,\"a\":3.4,\"b\":-1.1},\"gain\":[1,1,1.1]}. Upscaled 2048px → 2400px (Lanczos 3, ≤2x). Long edge ≤ 2400px.",
-      "alt": {
-        "en": "Close-up of electric kettle, cups, tea and coffee sachets and bottled water, in a Business Class room."
       },
       "approval": {
         "status": "approved",
@@ -4220,28 +4573,6 @@
       }
     },
     {
-      "id": "exterior-04-daytime-facade-aqua-lounge-signage--upscale-esrgan",
-      "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--upscale-esrgan.webp",
-      "sha256": "f944a5966caba1ebcdb72968ef18bca5fad6f013f4fe249d054d52c0bc1b90b4",
-      "derivedFrom": "exterior-04-daytime-facade-aqua-lounge-signage",
-      "edits": [
-        "upscaling"
-      ],
-      "aiAssisted": true,
-      "editedBy": "Claude: ESRGAN-thick 2x super-resolution (UpscalerJS @upscalerjs/esrgan-thick, MIT; TensorFlow.js node), whole image, no local edits",
-      "date": "2026-12-03",
-      "preservesProperty": true,
-      "notes": "Hero source (owner, 2026-12-03: \"upscale the hero image\"). 1360x907 original upscaled 2x to 2720x1814; checked side by side against a Lanczos enlargement: signage, mural, tiles and windows unchanged, nothing added or removed. Input to the house grade (scripts/grade-photos.mjs) for this photograph.",
-      "alt": {
-        "en": "Daylight view of the façade with Hotel Runway Inn and Aqua Lounge rooftop signage."
-      },
-      "approval": {
-        "status": "approved",
-        "by": "Owner (instruction 2026-12-03: \"upscale the hero image\"; AI-assisted upscaling permitted, brief §2)",
-        "date": "2026-12-03"
-      }
-    },
-    {
       "id": "exterior-04-daytime-facade-aqua-lounge-signage--grade-v1",
       "file": "derivatives/exterior-04-daytime-facade-aqua-lounge-signage--grade-v1.webp",
       "sha256": "9e358745d9b2d59bb96590d1d07806aa3a26558bc7fef63be94bef5157847a1e",
@@ -4265,28 +4596,6 @@
       "approval": {
         "status": "approved",
         "by": "Owner (instruction 2026-12-03: grade the photographs uniformly, as hotel-brand editors do, without modifying any element)",
-        "date": "2026-12-03"
-      }
-    },
-    {
-      "id": "exterior-12-owner-edited-facade-blue-sky--upscale-esrgan",
-      "file": "derivatives/exterior-12-owner-edited-facade-blue-sky--upscale-esrgan.webp",
-      "sha256": "053878746acd5f2b4fbc264a68e4a58bf533868a0a177c47064aa536a3b92520",
-      "derivedFrom": "exterior-12-owner-edited-facade-blue-sky",
-      "edits": [
-        "upscaling"
-      ],
-      "aiAssisted": true,
-      "editedBy": "Claude: ESRGAN-thick 2x super-resolution (UpscalerJS, TensorFlow.js node), whole image, no local edits",
-      "date": "2026-12-03",
-      "preservesProperty": true,
-      "notes": "Hero (owner, 2026-12-03). 1535x1024 owner-edited image upscaled 2x to 3070x2048 for large and high-density screens. No grade applied.",
-      "alt": {
-        "en": "The Hotel Runway Inn building with its Aqua Lounge rooftop signage under a blue sky."
-      },
-      "approval": {
-        "status": "approved",
-        "by": "Owner (instruction 2026-12-03: hero image; earlier instruction to upscale the hero)",
         "date": "2026-12-03"
       }
     },
@@ -4315,31 +4624,6 @@
   ],
   "external": [
     {
-      "id": "ev-dashashwamedh-ghat-boats-001",
-      "file": "external/explore-varanasi/ev-dashashwamedh-ghat-boats-001.jpg",
-      "sha256": "0b05b95c98b0ffd6d51b88cfe6b6fd6adec1aba262f8322fce9967e6c8729704",
-      "section": "explore-varanasi",
-      "place": "Dashashwamedh Ghat, Varanasi",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assembly_of_boats_in_Dasashwamedh_Ghat_in_the_evening_before_Arati,_Varanasi.jpg",
-      "creator": "Sujay25",
-      "licence": "CC BY-SA 4.0",
-      "attribution": "Photo: Sujay25, CC BY-SA 4.0, via Wikimedia Commons (resized)",
-      "proofOfLicence": "licences/ev-dashashwamedh-ghat-boats-001.txt",
-      "aiGenerated": false,
-      "edits": [
-        "resizing",
-        "cropping"
-      ],
-      "alt": {
-        "en": "Boats gathered on the Ganga below Dashashwamedh Ghat in the evening, with the ghat steps and riverside buildings of Varanasi behind"
-      },
-      "approval": {
-        "status": "approved",
-        "by": "Owner (instruction 2026-12-03: \"some images of varanasi ... high quality high res\"; licensed under the Explore Varanasi imagery policy, brief §6)",
-        "date": "2026-12-03"
-      }
-    },
-    {
       "id": "ev-ganges-ghats-sunset-001",
       "file": "external/explore-varanasi/ev-ganges-ghats-sunset-001.jpg",
       "sha256": "398e8edd53335664fbf759cd0b45f8405925db314644734bf9b4590fa3933f15",
@@ -4362,30 +4646,6 @@
         "contrast",
         "resizing",
         "cropping"
-      ],
-      "alt": {
-        "en": "The long line of ghats along the Ganga in Varanasi at sunset, with rowing boats moored below the steps and the far bank on the horizon"
-      }
-    },
-    {
-      "id": "ev-ganges-ghats-sunset-001-source",
-      "file": "external/explore-varanasi/ev-ganges-ghats-sunset-001-source.jpg",
-      "sha256": "2c1c9b9921bc4287f8b74a5e2a78ace5da657652caeeaa1bd0925b59a7f841be",
-      "section": "explore-varanasi",
-      "place": "The ghats along the Ganga, Varanasi",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_Ganges_ghats,_Varanasi,_India_-_October_2014.jpg",
-      "creator": "Rickard Törnblad",
-      "licence": "CC BY-SA 4.0",
-      "proofOfLicence": "licences/ev-ganges-ghats-sunset-001.txt",
-      "aiGenerated": false,
-      "approval": {
-        "status": "approved",
-        "by": "Owner (2026-12-03/04: \"a photo with a much broader view of multiple ghats and at the golden hour, more stylized\"; \"get it from some other site\"; licensed under the Explore Varanasi imagery policy, brief §6)",
-        "date": "2026-12-04"
-      },
-      "attribution": "Photo: Rickard Törnblad, CC BY-SA 4.0, via Wikimedia Commons",
-      "edits": [
-        "resizing"
       ],
       "alt": {
         "en": "The long line of ghats along the Ganga in Varanasi at sunset, with rowing boats moored below the steps and the far bank on the horizon"

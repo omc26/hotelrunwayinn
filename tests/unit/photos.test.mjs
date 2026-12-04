@@ -61,3 +61,11 @@ test('usage: approval required in every stage; external only in Explore Varanasi
   assert.match(usable({ ...original, alt: undefined }, 'home'), /no English alt text/);
   assert.equal(usable({ ...original, alt: { en: '' } }, 'home'), null); // explicitly decorative
 });
+
+test('archived originals: record kept, file absent, needs date and note', () => {
+  const arch = { ...original, archived: { on: '2026-12-04', note: 'removed; in git history' } };
+  const noOrig = new Map([[derivative.file, H('b')], [external.file, H('c')]]);
+  assert.doesNotMatch(run(manifest({ originals: [arch] }), noOrig), /original "/);
+  assert.match(run(manifest({ originals: [{ ...arch, archived: { on: 'x', note: '' } }] }), noOrig), /archived needs/);
+  assert.match(run(manifest({ originals: [arch] })), /archived, but .* still on disk/);
+});

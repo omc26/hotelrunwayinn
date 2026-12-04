@@ -694,11 +694,18 @@ Format: date — decision.
     scrollable; do not remove from mobile". From 640px the menu shows the page names and the two booking links only, and
     fits the screen without scrolling (names scale with screen height). Phones keep the contact row.
 
+  - **Repository clean-up (owner, 2026-12-04):** "remove anything from the repo that isn't in use". Removed: the unused
+    `Draft` component; four booking-site logos never shown (Agoda, Goibibo, ixigo, Skyscanner); the working documents
+    `docs/redesign/`, `docs/owner-approval-pack/` (+ `.md`), `docs/step4-owner-inputs.md`, `docs/lightbox-evaluation.md`; 95 unedited
+    originals not shown on the site (records kept as `archived`), three unused derivatives and two unused external photos
+    (the declined Dashashwamedh photo and the unmodified copy of the ghats photo). This overrides the earlier "preserve every
+    original" rule for those files. Everything is recoverable from git history at `63253d5`.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to
    be tested: Pagefind's Hindi quality and native popover/dialog accessibility with real screen readers.
-   Gallery lightbox: compared in Chromium and the native dialog adopted (`docs/lightbox-evaluation.md`).
+   Gallery lightbox: compared in Chromium and the native dialog adopted (`docs/lightbox-evaluation.md` (removed 2026-12-04; in git history at 63253d5)).
 2. ~~Registered legal entity.~~ **Resolved 2026-12-03:** "Hotel Runway Inn" (§15). Data fiduciary wording for the lawyer.
 3. **Production domain** and the redirect method for production migration. The GitHub Pages
    build method is resolved: GitHub Actions (§15).
@@ -755,7 +762,7 @@ content is placeholder.
 - **Still to decide before production:** real content (§16), the Devanagari font, colour tokens beyond
   charcoal, gold and white (the page background, text greys, menu overlay, lines and scrims still use the
   prototype values, kept as named provisional tokens; a production build fails while they are in use), and
-  the gallery lightbox was decided in Step 4 (native dialog; `docs/lightbox-evaluation.md`). Montserrat is now
+  the gallery lightbox was decided in Step 4 (native dialog; `docs/lightbox-evaluation.md` (removed 2026-12-04; in git history at 63253d5)). Montserrat is now
   self-hosted (Step 1).
 
 ### Browser support (from MDN browser-compat-data 8.1.11; only Chromium actually tested)

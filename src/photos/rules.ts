@@ -17,6 +17,9 @@ export interface OriginalPhoto {
   subject: string;           // what it shows, factually
   alt?: AltText;
   approval: Approval;
+  /** The file was removed from the repository (owner, 2026-12-04: unused originals); the record stays for provenance.
+   *  The file is recoverable from git history at the commit named in `note`. */
+  archived?: { on: string; note: string };
 }
 
 /** An AI-assisted or manually edited version of an original. A separate file; the original stays untouched. */
@@ -89,7 +92,7 @@ export function validatePhotos(m: PhotoManifest, files: Map<string, string>): st
     if (!a || !['pending', 'approved', 'rejected'].includes(a.status)) p.push(`${where}: approval.status must be pending, approved or rejected`);
     else if (a.status === 'approved' && (!filled(a.by) || !DATE.test(a.date ?? ''))) p.push(`${where}: an approval needs "by" and a YYYY-MM-DD "date"`);
   };
-  const common = (where: string, r: { id: string; file: string; sha256: string }, dir: string, exts: string[], idPattern = ID) => {
+  const common = (where: string, r: { id: string; file: string; sha256: string; archived?: { on: string; note: string } }, dir: string, exts: string[], idPattern = ID) => {
     if (!idPattern.test(r.id ?? '')) p.push(`${where}: id must be lowercase kebab-case${idPattern === DERIVED_ID ? ' in the form <original id>--<edit-tag>' : ''}`);
     if (ids.has(r.id)) p.push(`${where}: duplicate id`);
     ids.add(r.id);
@@ -99,6 +102,7 @@ export function validatePhotos(m: PhotoManifest, files: Map<string, string>): st
     if (!SHA.test(r.sha256 ?? '')) p.push(`${where}: sha256 missing or malformed`);
     registered.add(r.file);
     const onDisk = files.get(r.file);
+    if (r.archived) { if (!DATE.test(r.archived.on ?? '') || !filled(r.archived.note)) p.push(`${where}: archived needs an "on" date and a note`); if (onDisk !== undefined) p.push(`${where}: archived, but ${r.file} is still on disk`); return; }
     if (onDisk === undefined) p.push(`${where}: file ${r.file} is missing. Registered photos are never deleted or discarded.`);
     else if (onDisk !== r.sha256) p.push(`${where}: ${r.file} has changed (sha256 ${onDisk}). ${dir === 'originals' ? 'Originals are never modified or overwritten: restore it, and save any edit as a derivative.' : 'Save a changed edit as a new derivative version instead of overwriting.'}`);
   };

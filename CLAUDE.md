@@ -28,14 +28,14 @@ brief only when whole-project context is needed.
   - Native menu, dialog and dropdown keyboard interactions passed Chromium testing. Screen-reader
     behaviour is still unverified.
   - **Redesign (2026-12-03):** editorial visual system in `src/styles/editorial.css` (documented in `docs/design-system.md`),
-    house photo grade via `scripts/grade-photos.mjs` (derivatives; originals untouched), before/after in `docs/redesign/`.
+    house photo grade via `scripts/grade-photos.mjs` (derivatives; originals untouched), before/after screenshots were in `docs/redesign/` (removed 2026-12-04; in git history at 63253d5).
   - Latest results (pre-production review, 2026-12-03): see the commit message and `docs/production-readiness.md`
     (the launch register: every remaining blocker with evidence and owner). axe-core: 0 violations on 10 pages at
     two widths. Lighthouse (local preview): Accessibility, Best Practices and SEO 100; CLS ≤ 0.001.
     `npm run build:production` passes (since the owner confirmed the directions link). Chromium only.
   - **Owner content package (2026-12-03)** is the latest source of truth: unchanged copy in `docs/owner-package/`,
     reconciliation and open conflicts in `docs/owner-package-audit.md`. Its photographs are owner-approved (94 distinct,
-    registered in `manifest.json`); **no video** (homepage hero is a photograph; the placeholder clip is fixture-only).
+    registered in `manifest.json`; unused originals archived 2026-12-04: record kept, file in git history); **no video** (homepage hero is a photograph; the placeholder clip is fixture-only).
     Both menus are transcribed exactly in `src/menus/index.ts`; never transfer prices or notes between them, never
     correct their spelling.
   - **Rooms:** three categories only (Premium Economy, Business Class, Junior Family Suite). The Maharaja Luxury Family
@@ -75,14 +75,14 @@ brief only when whole-project context is needed.
   - **Booking links:** MakeMyTrip and Booking.com are the only primary options (Book a Stay, CTAs). Every booking link
     opens in a **new tab** with `noopener noreferrer` (owner, 2026-12-03; the earlier same-tab rule is superseded). Other
     platforms are **footer only** ("More booking options", `src/site/booking.ts`); never add them anywhere else.
-  - Launch register: `docs/production-readiness.md`. Step 4 input formats: `docs/step4-owner-inputs.md`. Aqua Lounge form (Basin) requirements and
+  - Launch register: `docs/production-readiness.md`. Step 4 input formats: `docs/step4-owner-inputs.md` (removed 2026-12-04; in git history at 63253d5). Aqua Lounge form (Basin) requirements and
     owner steps: `docs/basin-form-setup.md`. **On hold (owner):** not built; no Basin plan or live form without approval.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
   - Outstanding: Firefox, Safari/WebKit, real devices and real screen-reader accessibility testing. Live GitHub Pages
     routing on staging passed (2026-12-04; `docs/production-readiness.md`). Never assume native APIs alone meet every interaction requirement.
   - Gallery lightbox: PhotoSwipe compared against a native `<dialog>` lightbox in Chromium (Step 4); the native
-    lightbox was adopted (`docs/lightbox-evaluation.md`). Firefox, Safari and real devices are untested.
+    lightbox was adopted (`docs/lightbox-evaluation.md` (removed 2026-12-04; in git history at 63253d5)). Firefox, Safari and real devices are untested.
 - **Production implementation: Step 1 (foundations) authorised and completed** (owner, 2026-12-02), on branch
   `claude/ri-production-build` (from the POC at `66a38c1`). In place: design tokens and layered CSS
   (`docs/design-system.md`), self-hosted Montserrat, the fact registry with its staging/production gate and
@@ -94,8 +94,7 @@ brief only when whole-project context is needed.
   at the permanent URLs (`src/site/navigation.ts`).
 - **Step 3 (the seven pages): authorised** (owner, 2026-12-02), with implementation autonomy for routine design
   and technical decisions and checkpoint commits and pushes to this branch. No merge, deployment, force-push or
-  hosting change. All seven pages are built from the fact registry. Editorial copy Claude writes is wrapped in
-  `<Draft>` (visibly labelled; blocks production) until the owner approves it. Legal pages stay shells pending
+  hosting change. All seven pages are built from the fact registry. All editorial copy is owner-approved (the `<Draft>` component was removed 2026-12-04, as no draft copy remains). Legal pages stay shells pending
   content and legal review. Register of owner rules, defaults and pending inputs: `docs/owner-decision-register.md`.
 - Installed references: `apple-design`, `animate` (+ `RECIPES.md`), `gestures`, `pick-ui-library` and others in §4.
   **Not installed:** `learn-taste`, `animate-expo` and the UI Cheatsheet. Never invent their contents.
@@ -152,6 +151,8 @@ tracking, leading and hierarchy rules to Montserrat instead.
   - **Originals and derivatives:** preserve every original, unedited RI photograph; never
     overwrite, replace or discard it. Save every AI-assisted or manually edited photograph as a
     separate derivative, distinguishable by clear filenames or documented references. These rules
+    **Owner decision 2026-12-04:** originals not shown on the site were removed from the repository; their manifest
+    records stay (marked `archived`, with checksum) and the files are recoverable from git history at `63253d5`.
     apply to RI-owned photographs and never replace owner approval.
   - **Explore Varanasi only:** properly licensed, genuine external photographs of real places,
     with a per-image record (source URL, creator, licence type, attribution requirements, proof of
