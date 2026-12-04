@@ -710,6 +710,13 @@ Format: date — decision.
   - **Photo hover ripple removed (owner, 2026-12-04):** "remove the photo hover ripple". The OGL WebGL hover and the OGL
     dependency are gone; photo links keep their gentle CSS lean-in on hover. The 3D specials carousel stays.
 
+  - **Phone hero video (owner, 2026-12-04):** the owner supplied the hotel's vertical promotional reel ("for mobile only";
+    "yes do it"). It plays in the homepage hero below 640px, muted and looping, after the page and photograph have loaded,
+    with a pause control, a soft shadow at the foot for the rating, and no autoplay under reduced motion or Save-Data.
+    Desktop keeps the photograph and never requests the file. Source record: `public/media/SOURCES.md`. Open: the file is
+    360×640 (soft on modern phones); a higher-resolution original would replace it under the same name. Please confirm
+    every clip is at Hotel Runway Inn and the people shown agreed to appear.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

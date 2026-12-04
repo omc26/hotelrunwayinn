@@ -33,7 +33,10 @@ if (wrap && video && button) {
     if (video.paused) video.play().catch(() => undefined); else video.pause();
   });
 
+  // Phone-only video (data-video-phone-only): larger screens keep the photograph and never request the file.
+  const phoneOnly = wrap.hasAttribute('data-video-phone-only');
   const start = () => {
+    if (phoneOnly && !matchMedia('(max-width: 639px)').matches) return;
     button.hidden = false;
     label();
     if (reduce.matches || saveData) return; // still frame only; the user can still press play

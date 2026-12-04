@@ -946,4 +946,14 @@
   .dine-specials.is-3d > p:last-child { margin-top: var(--space-m); }
   .dine-specials.is-3d .specials-grid { display: flex; flex-wrap: nowrap; width: max-content; gap: var(--space-m); border: 0; background: none; transform-style: preserve-3d; padding-inline-end: 10vw; }
   .dine-specials.is-3d .special-card { width: 20rem; flex: none; border: var(--line-width) solid var(--color-line); min-height: 16rem; backface-visibility: hidden; will-change: transform; }
+
+  /* Phone-only hero video (owner, 2026-12-04): the hotel's vertical reel fills the hero on phones; the photograph stays
+     on larger screens. A soft shadow at the foot keeps the rating readable over bright clips (video only). */
+  @media (min-width: 640px) { .hero-media[data-video-phone-only] video, .hero-media[data-video-phone-only] ~ .video-toggle, .hero-media[data-video-phone-only] .video-toggle { display: none !important; } }
+  @media (max-width: 639px) {
+    .hero-media[data-video-phone-only] video { object-fit: cover; object-position: 50% 50%; }
+    .hero-media[data-video-phone-only] .video-toggle { bottom: calc(var(--action-bar-h) + 4.5rem); }
+    .hero-media[data-video-phone-only].video-on::after { content: ''; position: absolute; inset: auto 0 0 0; height: 45%; pointer-events: none; z-index: 1;
+      background: linear-gradient(to top, var(--color-scrim-header) 0%, transparent 100%); }
+  }
 }

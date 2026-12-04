@@ -15,8 +15,11 @@ interface Props {
   photo?: string;
   /** Test fixture only: the neutral placeholder graphic instead of a photograph. */
   fixture?: boolean;
-  /** Path under the site base of an approved hero video; omitted on real pages (no approved footage). */
+  /** Path under the site base of an approved hero video. */
   video?: string;
+  /** Play the video on phones only (below 640px); larger screens keep the photograph and never request the video
+   *  (owner, 2026-12-04: the hotel's vertical promotional reel). */
+  videoPhoneOnly?: boolean;
   /** CSS object-position keeping the subject in view when the photograph is cropped (e.g. on phones). */
   focus?: string;
 
@@ -25,7 +28,7 @@ interface Props {
   /** In-page target of a static scroll cue at the foot of the photograph (owner, 2026-12-04), e.g. "#welcome". */
   scrollTo?: string;
 }
-const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false, scrollTo } = Astro.props;
+const { lang, heading, lede, photo, fixture = false, video, focus, hideHeading = false, scrollTo, videoPhoneOnly = false } = Astro.props;
 if (!photo && !fixture) throw new Error('Hero needs an owner-approved photo id');
 const s = t[lang];
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -37,7 +40,7 @@ const heroSizes = `(orientation: portrait) ${Math.round((100 * hero.width) / her
 const alt = shot ? shot.alt : '';
 ---
 <section class="hero" style={focus ? `--hero-focus: ${focus}` : undefined}>
-  <div class="hero-media">
+  <div class="hero-media" data-video-phone-only={videoPhoneOnly && video ? '' : undefined}>
     <Picture
       src={hero}
       alt={alt}

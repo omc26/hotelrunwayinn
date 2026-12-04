@@ -10,7 +10,7 @@ const PORT = 4329;
 const ORIGIN = `http://localhost:${PORT}`;
 const BASE = `${ORIGIN}/hotelrunwayinn/`;
 const HERO = BASE + FX.routes.hero; // page with the hero image (loader readiness is measured there)
-const VIDEO = BASE + FX.routes.heroVideo; // test fixture whose hero keeps the placeholder clip (no real page has video)
+const VIDEO = BASE + FX.routes.heroVideo; // test fixture whose hero keeps the placeholder clip (the homepage reel is phone-only)
 const results = [];
 const check = (area, name, ok, detail = '') => results.push({ area, name, ok: !!ok, detail });
 
@@ -315,8 +315,19 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       await page.waitForTimeout(1500);
       const prio = await page.$eval('.hero-media img', (i) => ({ fp: i.getAttribute('fetchpriority'), loading: i.loading, chosen: i.currentSrc.split('/').pop(), alt: i.alt, natural: i.naturalWidth }));
       check('4 Image & video', 'homepage hero: the approved exterior photograph, fetchpriority=high, eager, modern format, with alt text', FX.heroImageName.test(prio.chosen) && prio.fp === 'high' && prio.loading === 'eager' && /\.avif$/.test(prio.chosen) && prio.alt.length > 10 && prio.natural > 0, JSON.stringify(prio));
-      const homeVideo = await page.evaluate(() => ({ video: document.querySelectorAll('.hero video').length, control: document.querySelectorAll('.video-toggle').length }));
-      check('4 Image & video', 'homepage hero has no video and no video control (owner: no footage supplied), and requests no video', homeVideo.video === 0 && homeVideo.control === 0 && homeMp4.length === 0, JSON.stringify({ ...homeVideo, mp4: homeMp4.length }));
+      // Owner, 2026-12-04: the hotel's reel plays on phones only; desktop keeps the photograph and never requests it.
+      const homeVideo = await page.evaluate(() => ({ phoneOnly: document.querySelector('.hero-media')?.hasAttribute('data-video-phone-only'), shown: [...document.querySelectorAll('.hero video, .hero .video-toggle')].filter((e) => getComputedStyle(e).display !== 'none').length }));
+      check('4 Image & video', 'homepage hero (desktop): photograph only; the phone-only video is hidden and never requested', homeVideo.phoneOnly && homeVideo.shown === 0 && homeMp4.length === 0, JSON.stringify({ ...homeVideo, mp4: homeMp4.length }));
+      {
+        const pc = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        const pp = await pc.newPage();
+        await pp.goto(HERO, { waitUntil: 'load' });
+        await pp.waitForFunction(() => document.querySelector('.hero-media')?.classList.contains('video-on'), null, { timeout: 8000 }).catch(() => {});
+        const pv = await pp.$eval('.hero-media video', (v) => ({ muted: v.muted, paused: v.paused, src: v.currentSrc.split('/').pop(), on: v.closest('.hero-media').classList.contains('video-on') }));
+        const pb = await pp.$eval('.video-toggle', (b) => ({ hidden: b.hidden, label: b.getAttribute('aria-label') }));
+        check('4 Image & video', 'homepage hero (phone): the reel plays muted after load, with a pause control', pv.muted && !pv.paused && pv.on && /hero-reel-mobile\.mp4$/.test(pv.src) && !pb.hidden && /Pause/.test(pb.label), JSON.stringify({ ...pv, ...pb }));
+        await pc.close();
+      }
       // Deferred-video mechanism, on the test fixture (placeholder graphic and clip, noindex).
       const log = [];
       page.on('request', (r) => { if (FX.videoHeroImageName.test(r.url())) log.push({ t: Date.now(), kind: r.url().endsWith('.mp4') ? 'video-req' : 'img-req', u: r.url().split('/').pop() }); });
