@@ -35,7 +35,7 @@ const shot = photo ? await getPhoto(photo, section) : null;
   {shot?.credit && (
     <figcaption class="media-credit">
       {shot.sourceUrl ? <a href={shot.sourceUrl} target="_blank" rel="noopener noreferrer">{shot.credit}<span class="visually-hidden"> (source, opens in a new tab)</span></a> : shot.credit}
-      {shot.licenceUrl && <> · <a href={shot.licenceUrl} target="_blank" rel="noopener noreferrer">Licence<span class="visually-hidden"> (opens in a new tab)</span></a></>}
+      {shot.licenceUrl && <span class="media-credit-licence"> · <a href={shot.licenceUrl} target="_blank" rel="noopener noreferrer">Licence<span class="visually-hidden"> (opens in a new tab)</span></a></span>}
     </figcaption>
   )}
 </figure>

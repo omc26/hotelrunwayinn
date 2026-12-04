@@ -79,8 +79,8 @@ brief only when whole-project context is needed.
     owner steps: `docs/basin-form-setup.md`. **On hold (owner):** not built; no Basin plan or live form without approval.
   - In place: progressive-enhancement fallbacks (menu, accordion, viewport units), minimum browser
     versions, one URL convention and a custom 404 under `/hotelrunwayinn/` (brief §17).
-  - Outstanding: Firefox, Safari/WebKit, real devices, real screen-reader accessibility testing and
-    live GitHub Pages routing checks. Never assume native APIs alone meet every interaction requirement.
+  - Outstanding: Firefox, Safari/WebKit, real devices and real screen-reader accessibility testing. Live GitHub Pages
+    routing on staging passed (2026-12-04; `docs/production-readiness.md`). Never assume native APIs alone meet every interaction requirement.
   - Gallery lightbox: PhotoSwipe compared against a native `<dialog>` lightbox in Chromium (Step 4); the native
     lightbox was adopted (`docs/lightbox-evaluation.md`). Firefox, Safari and real devices are untested.
 - **Production implementation: Step 1 (foundations) authorised and completed** (owner, 2026-12-02), on branch

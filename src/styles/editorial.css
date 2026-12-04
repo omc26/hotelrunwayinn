@@ -30,6 +30,8 @@
   }
   .kicker-index { color: var(--color-accent); font-variant-numeric: tabular-nums; letter-spacing: .08em; }
   .kicker-index::after { content: ''; display: inline-block; vertical-align: middle; width: 2.5rem; height: 1px; margin-inline-start: .9em; background: var(--color-rule); }
+  .kicker-index:empty::after { margin-inline-start: 0; } /* a rule without a number: no gap before it */
+  .page-cover-copy .kicker-index::after { background: var(--color-accent); } /* visible over the photograph */
   .eyebrow { letter-spacing: var(--text-kicker-tracking); font-weight: var(--weight-medium); }
 
   /* Onward links: text with a short champagne dash beneath; on hover the text turns gold and grows slightly (no underline). */
@@ -511,6 +513,7 @@
   .home-explore-media .media-frame { aspect-ratio: auto; overflow: visible; border-radius: 0; background: none; }
   .home-explore-media .media-frame picture { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-m); }
   @media (min-width: 900px) { .home-explore-media .media-frame picture { aspect-ratio: 21 / 9; } }
+  .media-credit-licence { white-space: nowrap; }
   .home-explore-media .media-credit { position: static; display: block; margin-block-start: var(--space-xs); padding: 0; background: none; color: var(--color-text-muted); }
   .media-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: .2em; }
   /* Credit links: inline text, but a 24px target (WCAG 2.5.8). */
