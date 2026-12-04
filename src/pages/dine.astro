@@ -21,8 +21,9 @@ const simply = requireConfirmed('dine.simplyBenares.name');
 const satvik = requireConfirmed('dine.satvikBhoj.name');
 // One menu (owner, 2026-12-03): Simply Benares, with the Satvik Bhoj dishes it did not already list merged in.
 const menu = approvedMenu('simply-benares');
-// Chef's specials: the dishes the printed menu itself marks with the chef's hat (no selection of our own).
-const specials = menu ? menu.categories.flatMap(itemsOf).filter((i) => i.symbols?.includes('chef-hat')).slice(0, 8) : [];
+// Chef's specials (owner, 2026-12-04): every dish the printed menu marks with the chef's hat is a chef's special. All of
+// them are shown, in menu order; no selection of our own.
+const specials = menu ? menu.categories.flatMap(itemsOf).filter((i) => i.symbols?.includes('chef-hat')) : [];
 // "From the kitchen": owner-approved food and kitchen photographs (no dish is named from a photograph).
 const kitchen = ['simply-benares-12-plated-assorted-starters', 'simply-benares-26-chef-working-at-kitchen-station', 'simply-benares-20-plated-food-assortment', 'simply-benares-13-colourful-drinks-in-stemmed-glasses'];
 ---
@@ -62,9 +63,9 @@ const kitchen = ['simply-benares-12-plated-assorted-starters', 'simply-benares-2
   {specials.length > 0 && (
     <section class="section container dine-specials" aria-labelledby="specials-heading">
       <div class="section-head">
-        <p class="kicker with-icon"><Icon name="chef-hat" size={16} /><span>Chef’s specials</span></p>
-        <h2 id="specials-heading">From the chef’s side of the menu</h2>
-        <p class="home-section-lead">The dishes the menu marks with the chef’s hat.</p>
+        <p class="kicker with-icon"><Icon name="chef-hat" size={16} /><span>Simply Benares</span></p>
+        <h2 id="specials-heading">Chef’s specials</h2>
+        <p class="home-section-lead">Every dish marked with the chef’s hat on the menu is a chef’s special. Look for the hat in the full menu below.</p>
       </div>
       <ul class="specials-grid" role="list" tabindex="0" aria-label="Chef’s specials">
         {specials.map((i) => (

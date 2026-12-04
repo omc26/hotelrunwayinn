@@ -649,6 +649,10 @@ Format: date — decision.
     URL is linked; until then a clearly marked placeholder is shown. Understated, in the approved charcoal,
     champagne and white.
 
+  - **Chef's specials (owner, 2026-12-04):** "the dishes [the] menu marks as chef's hat are chef's specials". Every
+    Simply Benares dish printed with the chef's hat is presented as a chef's special on the Dine page (all of them, in
+    menu order); the full menu labels the hat "Chef's special". No dish is added to or removed from that set.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

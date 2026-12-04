@@ -379,6 +379,8 @@
   .menu-tag { display: inline-block; margin-inline-start: .45em; font-size: .75em; font-weight: var(--weight-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); border: var(--line-width) solid currentColor; padding: 0 .4em; }
   .menu-note { margin-block-start: var(--space-s); }
   .menu-footer { display: grid; gap: var(--space-2xs); margin-block-start: var(--space-m); }
+  .menu-legend { margin: 0 0 var(--space-s); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
+  .menu-legend .menu-symbol { margin-inline: 0 .35em; }
   .menu-footer .menu-legend { font-size: var(--text-footnote-size); color: var(--color-text-muted); }
   .menu-book.is-capitals .menu-item-name { text-transform: uppercase; } /* the printed menu sets dish names in capitals; descriptions are sentence case */
 }

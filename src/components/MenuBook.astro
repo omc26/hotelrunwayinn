@@ -31,6 +31,9 @@ const used = new Set(menu.categories.flatMap((c) => groupsOf(c).flatMap((g) => g
       )}
     </div>
   )}
+  {used.has('chef-hat') && (
+    <p class="menu-legend" data-menu-legend><span class="menu-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 19h10v-4.2a4 4 0 1 0-2.1-7.4 3.5 3.5 0 0 0-5.8 0A4 4 0 1 0 7 14.8Z M7 16.5h10" /></svg></span> Chef’s special</p>
+  )}
   <nav class="menu-nav" aria-label={`${title} menu categories`}>
     <ul role="list">
       {menu.categories.map((c) => <li><a href={`#${prefix}-${c.id}`}>{c.title}</a></li>)}
@@ -50,7 +53,7 @@ const used = new Set(menu.categories.flatMap((c) => groupsOf(c).flatMap((g) => g
                     {i.name}
                     {i.symbols?.includes('star') && <span class="menu-symbol" role="img" aria-label="star symbol" data-menu-symbol="star">☆</span>}
                     {i.symbols?.includes('chef-hat') && (
-                      <span class="menu-symbol" role="img" aria-label="chef’s hat symbol" data-menu-symbol="chef-hat">
+                      <span class="menu-symbol" role="img" aria-label="Chef’s special" title="Chef’s special" data-menu-symbol="chef-hat">
                         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M7 19h10v-4.2a4 4 0 1 0-2.1-7.4 3.5 3.5 0 0 0-5.8 0A4 4 0 1 0 7 14.8Z M7 16.5h10" /></svg>
                       </span>
                     )}
