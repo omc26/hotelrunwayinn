@@ -396,6 +396,7 @@ const logoBox = () => { const r = document.querySelector('.site-logo').getBoundi
       check('5 Navigation & a11y', `${tag} preview placement (${vp.name === 'desktop' ? 'right of links' : 'above links'})`, vp.name === 'desktop' ? layout.previewRight : layout.previewAbove, JSON.stringify(layout));
 
       await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('#site-nav').open, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(80); // animated close (curtain lifts first)
       const after = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, exp: document.querySelector('.menu-button').getAttribute('aria-expanded'), label: document.querySelector('.menu-button').getAttribute('aria-label'), focus: document.activeElement.className }));
       check('5 Navigation & a11y', `${tag} trigger label returns to "Open menu" after closing`, after.label === 'Open menu', after.label);
       check('5 Navigation & a11y', `${tag} Escape closes, focus returns to menu button, aria-expanded=false`, !after.open && after.exp === 'false' && after.focus === 'menu-button', JSON.stringify(after));

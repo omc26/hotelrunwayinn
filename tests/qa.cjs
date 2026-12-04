@@ -167,7 +167,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.keyboard.press('Tab');
       const link = await page.evaluate(() => document.activeElement.textContent.trim());
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(100);
+      await page.waitForFunction(() => !document.querySelector('#site-nav').open, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(80); // animated close (curtain lifts first)
       const s2 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, focus: document.activeElement.className }));
       check('2 Keyboard', `[${label}] Space opens menu; Escape closes and returns focus`, s1.open && s1.focus === 'nav-close' && !s2.open && s2.focus === 'menu-button', `${JSON.stringify(s1)} → ${JSON.stringify(s2)} (passed through "${link}")`);
       await page.keyboard.press('Enter');
@@ -180,6 +180,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await page.focus('.menu-button'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
       const noSearch = await page.evaluate(() => !document.querySelector('#site-nav input, #site-nav [role="search"]'));
       await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('#site-nav').open, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(80); // animated close (curtain lifts first)
       const e2 = await page.evaluate(() => ({ open: document.querySelector('#site-nav').open, focus: document.activeElement.className }));
       check('2 Keyboard', `[${label}] menu has no search field (owner); Escape closes it and focus returns`, noSearch && !e2.open && e2.focus === 'menu-button', JSON.stringify({ noSearch, ...e2 }));
       // Video control by keyboard (test fixture: no real page has a video).
@@ -234,6 +235,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       const dlg = await page.$eval('#site-nav', (d) => ({ open: d.open, transform: getComputedStyle(d).transform }));
       check('3 Reduced motion', 'menu opens without scale/slide', dlg.open && dlg.transform === 'none', JSON.stringify(dlg));
       await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.querySelector('#site-nav').open, null, { timeout: 2500 }).catch(() => {}); await page.waitForTimeout(80); // animated close (curtain lifts first)
       await page.goto(VIDEO, { waitUntil: 'load' });
       await page.waitForTimeout(1500);
       const vid = await page.$eval('.hero-media video', (v) => ({ paused: v.paused, src: !!v.currentSrc }));
@@ -407,6 +409,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
           const navOk = await p404.$eval('#site-nav', (d) => d.open);
           check('5 Pages paths', '404 page: menu works', navOk);
           await p404.keyboard.press('Escape');
+          await p404.waitForFunction(() => !document.querySelector('#site-nav').open, null, { timeout: 2500 }).catch(() => {}); await p404.waitForTimeout(80); // animated close (curtain lifts first)
           await p404.click('.not-found-home');
           await p404.waitForURL(BASE); // after the page curtain drops
           check('5 Pages paths', '404 page: "Go to the homepage" reaches the homepage', p404.url() === BASE, p404.url());

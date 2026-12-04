@@ -28,9 +28,31 @@ if (dialog && opener) {
   };
   if (!nativeCommands || !nativeModal) {
     opener.addEventListener('click', open);
-    closer?.addEventListener('click', close);
+    if (!nativeModal) closer?.addEventListener('click', close); // with showModal, the animated close below handles it
   }
   if (!nativeModal) addEventListener('keydown', (e) => { if (e.key === 'Escape' && dialog.open) close(); });
+  // Animated close in every browser (owner, 2026-12-04: "close menu doesn't play the curtain animation"). Safari cannot
+  // keep a closing <dialog> on screen for a CSS exit transition, so the menu stays open while .is-closing lifts the
+  // curtain (CSS), then closes for real. The close button and Escape both go through it; instant under reduced motion.
+  if (nativeModal) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let closing = false;
+    const animatedClose = () => {
+      if (!dialog.open || closing) return;
+      if (reduce.matches) { dialog.close(); return; }
+      closing = true;
+      dialog.classList.add('is-closing');
+      setTimeout(() => {
+        dialog.classList.add('no-exit');   // the curtain is already up: no second exit transition
+        dialog.close();
+        dialog.classList.remove('is-closing');
+        requestAnimationFrame(() => requestAnimationFrame(() => dialog.classList.remove('no-exit')));
+        closing = false;
+      }, 760);
+    };
+    closer?.addEventListener('click', (e) => { e.preventDefault(); animatedClose(); }); // preventDefault stops the native close command
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); animatedClose(); }); // Escape
+  }
   // Arriving with #site-nav in the URL (e.g. from the no-JS fallback): use the proper menu instead.
   if (location.hash === '#site-nav') { history.replaceState(null, '', location.pathname + location.search); open(); }
 
