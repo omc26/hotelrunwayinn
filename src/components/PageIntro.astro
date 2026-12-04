@@ -12,11 +12,13 @@ const { eyebrow: label, title, id, photo, section = 'home', focus } = Astro.prop
 // An eyebrow that only repeats the title adds noise (Dine, Gallery, About RI, Location & Contact): omit it.
 const eyebrow = label && label.trim().toLowerCase() !== title.trim().toLowerCase() ? label : undefined;
 const shot = photo ? await getPhoto(photo, section) : null;
+// Covers are 75svh tall: on portrait screens they render at 75vh x the photo's ratio wide (sharp on phones).
+const coverSizes = shot ? `(orientation: portrait) ${Math.round((75 * shot.image.width) / shot.image.height)}vh, 100vw` : '100vw';
 ---
 {shot ? (
   <header class="page-intro page-cover" id={id} style={focus ? `--cover-focus: ${focus}` : undefined}>
     <div class="page-cover-media">
-      <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2400]} sizes="100vw"
+      <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2400]} sizes={coverSizes}
         loading="eager" decoding="async" fetchpriority="high" />
     </div>
     <div class="page-cover-copy container">
