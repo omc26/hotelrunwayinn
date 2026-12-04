@@ -659,6 +659,9 @@ Format: date — decision.
     nothing added or removed), credited with links to the source and the licence; record in
     `src/assets/photos/licences/ev-ganges-ghats-sunset-001.txt`.
 
+  - **Travel Zone wording (owner, 2026-12-04):** "add that it is a sister brand"; the earlier sentence did not read well.
+    Text under the Travel Zone heading (Home, About, FAQ): "Travel Zone is Hotel Runway Inn’s sister brand. The same owners run both, and Travel Zone was their first venture." Copy above it is unchanged.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

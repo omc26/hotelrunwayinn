@@ -132,8 +132,8 @@ export const facts = {
   // ---------- Travel Zone (brief §6 About RI; direct contact only, never its website, no numerical claims) ----------
   'travelZone.relationship': {
     status: 'confirmed', label: 'Travel Zone and Hotel Runway Inn',
-    value: 'The same owners run both businesses, and Travel Zone was their first venture.',
-    source: 'PROJECT_BRIEF.md §6 About RI',
+    value: 'Travel Zone is Hotel Runway Inn’s sister brand. The same owners run both, and Travel Zone was their first venture.',
+    source: 'PROJECT_BRIEF.md §15 (owner, 2026-12-04: sister brand)',
   },
   'travelZone.services': {
     status: 'confirmed', label: 'Travel Zone services',
