@@ -12,6 +12,7 @@ import { mainPages, hindiRoutes } from '../site/navigation';
 import { getPhoto, type Photo } from '../photos';
 import Fact from './Fact.astro';
 import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
 
 interface Props { lang: Lang; path: string | null }
 const { lang, path } = Astro.props;
@@ -66,9 +67,9 @@ const current = links.find((l) => l.route === path)?.key ?? 'home';
       </nav>
       {/* Quick contact (owner, 2026-12-03: refine): the hotel's own confirmed numbers, one tap away from the menu. */}
       <ul class="nav-contact" role="list" aria-label="Contact the hotel" lang="en">
-        <li class="with-icon"><Icon name="phone" /><span><Fact id="contact.mobile" /></span></li>
-        <li class="with-icon"><Icon name="chat" /><span>WhatsApp <Fact id="contact.whatsapp" /></span></li>
-        <li class="with-icon"><Icon name="mail" /><span><Fact id="contact.emailGeneral" /></span></li>
+        <li class="with-icon"><Icon name="phone" /><span>Call <Fact id="contact.mobile" /></span></li>
+        <li class="with-icon"><BrandIcon brand="WhatsApp" /><span>WhatsApp <Fact id="contact.whatsapp" newTab /></span></li>
+        <li class="with-icon"><Icon name="mail" /><span>Email <Fact id="contact.emailGeneral" /></span></li>
       </ul>
     </div>
   </div>

@@ -16,12 +16,12 @@ const { items, label, id = 'lightbox', layout = 'masonry' } = Astro.props;
 const thumbSizes = layout === 'strip'
   ? '(min-width: 1024px) 160px, 24vw'
   : layout === 'band' ? '(min-width: 900px) 25vw, 50vw'
-  : '(min-width: 1280px) 300px, (min-width: 1000px) 410px, (min-width: 640px) 48vw, 48vw';
+  : '(min-width: 1280px) 300px, (min-width: 1000px) 410px, (min-width: 640px) 48vw, calc(50vw - 20px)';
 const prepared = await Promise.all(items.map(async (it) => {
   const full = await getImage({ src: it.image, width: Math.min(it.image.width, 2400), format: 'webp' });
   // Thumbnails at 480 and 800px: the masonry column is ~405px on desktop, so one 800px file per thumbnail sent twice
   // the pixels needed at 1x (2.3MB first view, Lighthouse desktop); 2x and phone screens still get the 800px file.
-  const widths = [...new Set([480, 800].map((w) => Math.min(it.image.width, w)))];
+  const widths = [...new Set([320, 480, 800].map((w) => Math.min(it.image.width, w)))]; // 320 for phone columns (final pass)
   const thumbs = await Promise.all(widths.map((w) => getImage({ src: it.image, width: w, format: 'webp' })));
   const thumb = thumbs[thumbs.length - 1];
   const srcset = thumbs.map((t, k) => `${t.src} ${widths[k]}w`).join(', ');

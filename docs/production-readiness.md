@@ -2,7 +2,15 @@
 
 What stands between the staging site and an approved production launch.
 
-**Status 2026-12-04 (latest, after the owner's refinement round):** `npm run build:production` **passes** (8 pages,
+**Status 2026-12-04, final pass (latest):** `npm run build:production` **passes** (8 pages, 0 blockers). Suites:
+unit 37, site 104, prototype 90, QA 164. Lighthouse mobile (local preview): Home 98, Dine 95, Rooms 98, Gallery 98,
+Aqua Lounge 98 performance; 100 accessibility, best practices and SEO; CLS 0. At 360px and 1280px on all 7 pages: no
+horizontal overflow, no tap target under 24px, no text under 12px; 40 keyboard stops on Home all show a 3px focus ring.
+Live GitHub Pages routing **passed** (see §4). The golden-hour Explore Varanasi photograph is in place (licensed). Still
+open: real-device and screen-reader testing, the legal pages after the lawyer's review, the hero's "Pool Lounge" sign
+note, and the owner's launch approval.
+
+**Earlier status 2026-12-04 (after the owner's refinement round):** `npm run build:production` **passes** (8 pages,
 0 blockers). Suites: unit 36, site 104, prototype 90, QA 164; axe-core 0 violations (7 pages × 2 widths); Lighthouse
 mobile (local preview) Home 99 / Dine 94 performance, 100 accessibility, best practices and SEO. Remaining before a
 public launch: the owner's real-device testing (Firefox, Safari, iOS, Android, screen readers), the legal pages after
@@ -75,7 +83,7 @@ currently lists 53 blockers.
 | Sitemap, `llms.txt` | Complete | Generated from navigation and Confirmed facts. Site audit | None | — | No |
 | robots.txt crawler policy | Complete (content); **Pending owner approval** (list) | Allows Googlebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot and Claude-User. Blocks GPTBot, ClaudeBot, Google-Extended and five further training crawlers. Claims no enforcement | Review the five added crawler names. It only takes effect at a domain root | Owner | No |
 | Production domain, DNS, redirects, canonical switch | Pending owner approval | The release audit warns the host is still `omc26.github.io` | Choose the domain and redirect method (brief §16.3) | Owner | Yes |
-| Live GitHub Pages routing (404, trailing slashes) | Pending external verification | Not deployed (no deployment authorised) | Check after an authorised deployment | Developer | Yes |
+| Live GitHub Pages routing (404, trailing slashes) | **Passed (staging, 2026-12-04)** | Chromium against https://omc26.github.io/hotelrunwayinn/: the 7 pages answer 200; an unknown path serves the custom 404 (status 404); `/rooms` redirects to `/rooms/`; 100 internal links, none broken | Re-check on the production domain after migration | Developer | No |
 
 ## 5. Booking and external links
 
