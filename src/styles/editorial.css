@@ -698,7 +698,7 @@
   .page-intro h1, .hero-copy h1, .home-statement, .home-aqua-title h2, .home-explore-title, .home-explore-title span,
   .home-section-head h2, .text-display, .about-hotel h2 { font-weight: var(--weight-light); }
   main h2 { font-weight: var(--weight-regular); }
-  main h3, .room-index-link, .glance-list dd, .special-name, .aqua-spaces .space-name, .menu-category-title { font-weight: var(--weight-medium); }
+  main h3, .room-index-link, .glance-list dd, .special-name, .aqua-spaces .space-name { font-weight: var(--weight-medium); }
   .home-statement { letter-spacing: -.02em; }
   .home-glance { padding-block: 0 var(--space-section); }
   .home-section-head, .section-head { margin-block-end: var(--space-xl); }
@@ -761,6 +761,26 @@
   }
 
   .not-found h1 { font-weight: var(--weight-light); }
+
+  /* Menu hierarchy (owner, 2026-12-04: "the menu heading and contents within it are hard to differentiate").
+     Three clearly different levels: category = large, light, champagne-gold title over a gold rule; group (Veg /
+     Non-veg) = small muted label; dish = smaller white medium-weight name with its price. The printed capitals stay. */
+  .menu-category { padding-block: var(--space-2xl) var(--space-s); }
+  .menu-category:first-of-type { padding-block-start: var(--space-l); }
+  .menu-category h4.menu-category-title {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs);
+    margin: 0 0 var(--space-m); padding-block-start: var(--space-s); border-top: var(--line-width) solid var(--color-accent);
+    color: var(--color-accent); font-weight: var(--weight-light);
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); line-height: 1.1; letter-spacing: .04em;
+  }
+  .menu-category-title .menu-marker-tag { font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); color: var(--color-text-muted); }
+  .menu-group-title { margin-block: var(--space-m) var(--space-2xs); color: var(--color-text-muted); font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); font-weight: var(--weight-medium); }
+  .menu-item-name { font-size: var(--text-footnote-size); font-weight: var(--weight-medium); letter-spacing: .05em; color: var(--color-text); }
+  .menu-item .menu-price { font-size: var(--text-footnote-size); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+  @media (max-width: 639px) {
+    .menu-category, .menu-category:first-of-type { padding-block: var(--space-2xs); }
+    .menu-category h4.menu-category-title { margin: 0; padding-block-start: 0; border-top: 0; font-size: var(--text-title-3-size); }
+  }
 
   /* Link hover (owner, 2026-12-04): no underline ever appears on hover. Text links turn champagne gold and grow a little,
      settling back to their size when the pointer leaves. Mouse and trackpad only; colour only under reduced motion.

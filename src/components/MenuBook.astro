@@ -41,7 +41,7 @@ const used = new Set(menu.categories.flatMap((c) => groupsOf(c).flatMap((g) => g
   </nav>
   {menu.categories.map((c) => (
     <div class="menu-category" id={`${prefix}-${c.id}`}>
-      <h4 id={`${prefix}-${c.id}-h`} class="text-title-3 menu-category-title">{c.title}{!!c.markers?.length && <span class="menu-marker-tag" data-menu-marker>{c.markers.join(' · ')}</span>}</h4>
+      <h4 id={`${prefix}-${c.id}-h`} class="menu-category-title">{c.title}{!!c.markers?.length && <span class="menu-marker-tag" data-menu-marker>{c.markers.join(' · ')}</span>}</h4>
       {groupsOf(c).map((g) => (
         <>
           {g.title && <h5 class="menu-group-title text-label">{g.title}{!!g.markers?.length && <span class="visually-hidden"> ({g.markers.join(', ')})</span>}</h5>}
