@@ -911,4 +911,22 @@
     :is(.onward, .site-footer a, .footer-more-links a, .media-credit a, .not-found-home, .hero-google-link, .explore-cta, .glance-faq a, .details dd a, .plain-list a):hover { scale: 1.05; }
     .button:hover { scale: 1.04; }
   }
+
+  /* Print (2026-12-04 final pass): guests print the menu or the directions. Browsers drop background colours, so the
+     site's white-on-charcoal would print near-invisible: print charcoal on white, hide the site's controls and the
+     opening photographs, and unfold the menu categories. The veg/non-veg marks keep their colours. */
+  @media print {
+    html, body, main, .section, .site-footer, .is-band, .paper { background: var(--color-print-paper) !important; color: var(--color-print-ink) !important; }
+    body * { color: var(--color-print-ink) !important; text-shadow: none !important; box-shadow: none !important; animation: none !important; }
+    body { padding-bottom: 0 !important; }
+    .site-header, .action-bar, .action-book-menu, .book-menu, .page-curtain, .nav-dialog, .loader, .skip-link, .menu-filter,
+    .menu-nav, .hero-scroll, .hero-media, .page-cover-media, .lightbox, .dine-kitchen, .video-toggle, .menu-category-toggle::after,
+    .map-frame, .map-open { display: none !important; }
+    .hero, .page-intro.page-cover { height: auto !important; min-height: 0 !important; }
+    .hero-copy, .hero-aside { position: static !important; }
+    .menu-category-body { display: block !important; content-visibility: visible !important; }
+    .menu-item, .special-card, .faq-item { break-inside: avoid; }
+    .menu-category-title { border-color: var(--color-print-ink) !important; }
+    a { text-decoration: underline; }
+  }
 }

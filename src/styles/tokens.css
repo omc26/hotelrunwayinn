@@ -64,6 +64,8 @@
   --color-accent: var(--ri-gold);             /* active navigation underline, loading indicator, highlights */
   --color-accent-track: var(--brand-gold-track);
   --color-on-accent: var(--ri-charcoal);      /* text on a gold fill (7.3:1) */
+  --color-print-ink: var(--ri-charcoal);      /* print: charcoal text */
+  --color-print-paper: var(--ri-white);       /* print: white paper */
   --color-on-brand: var(--ri-white);          /* text on charcoal (14.3:1) */
   --color-focus: var(--ri-white);
   --color-line-faint: var(--brand-line-faint);
