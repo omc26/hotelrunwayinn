@@ -24,10 +24,23 @@ interface Props {
 }
 const { photo = null, section, need, ratio = '3 / 2', sizes = '100vw', priority = false, class: className, fit = 'cover', focus } = Astro.props;
 const shot = photo ? await getPhoto(photo, section) : null;
+// A cover-fit photograph in a narrower frame (e.g. a landscape photo in a 4:5 tile) is cropped at the sides and renders
+// wider than the frame: scale each length in `sizes` by that factor (at most 2) so the browser fetches a sharp enough
+// file (final pass, 2026-12-04). Contained artwork and frames wider than the photo are left as given.
+const [rw, rh] = ratio.split('/').map((n) => Number(n.trim()));
+const crop = shot && fit === 'cover' && rw > 0 && rh > 0 ? (shot.image.width / shot.image.height) / (rw / rh) : 1;
+const k = Math.min(2, crop);
+const scaledSizes = k > 1.05
+  ? sizes.split(',').map((part) => {
+      const t = part.trim();
+      const at = t.lastIndexOf('calc(') >= 0 && t.endsWith(')') ? t.lastIndexOf('calc(') : t.lastIndexOf(' ') + 1;
+      return `${t.slice(0, at)}calc(${t.slice(at)} * ${k.toFixed(2)})`;
+    }).join(', ')
+  : sizes;
 ---
 <figure class:list={['media-frame', !shot && 'is-placeholder', fit === 'contain' && 'is-contain', className]} style={`--ratio: ${ratio}${focus ? `; --focus: ${focus}` : ''}`}>
   {shot ? (
-    <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600, 2400]} sizes={sizes}
+    <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600, 2400]} sizes={scaledSizes}
       loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
   ) : (
     <Tbc label={need} />
