@@ -18,6 +18,8 @@
   --ri-gold: #D7B56D;     /* sampled champagne gold */
   --ri-white: #FFFFFF;
   --ri-black: #000000;    /* menu overlay only (brief §4 "full-screen black overlay"; owner-approved, Step 2) */
+  --ri-red: #E31E25;      /* sampled from the logo's red; non-veg menu mark ONLY (owner, 2026-12-04) */
+  --ri-veg-green: #008000; /* veg menu mark ONLY (owner, 2026-12-04: "green and red"; the conventional veg-mark green) */
 
   /* ---------- Colour: APPROVED derived values (owner, 2026-12-03: "the approved charcoal, champagne and white colour
      system (Proposal 1)"; launch instruction the same day) ---------- */
@@ -53,6 +55,9 @@
   --color-text-muted: var(--brand-muted);
   --color-raised: var(--brand-raised);
   --color-overlay: var(--ri-black);          /* full-screen menu and its backdrop: approved black */
+  --color-veg: var(--ri-veg-green);    /* veg menu mark only */
+  --color-nonveg: var(--ri-red);       /* non-veg menu mark only */
+  --color-mark-ground: var(--ri-white); /* the white tile the marks sit on, as printed */
   --color-overlay-text: var(--ri-white);
   --color-field: var(--brand-field);
   --color-brand: var(--ri-charcoal);          /* loader background: matches the logo's own background */

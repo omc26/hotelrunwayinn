@@ -1,0 +1,17 @@
+---
+// Veg / Non-veg mark (owner, 2026-12-04: "don't add veg/non-veg text, add their symbols in green and red"). The
+// familiar Indian food mark the printed menus use: a square outline on white with a filled dot (veg, green) or a
+// filled triangle (non-veg, red). Shape differs as well as colour, so it never relies on colour alone (WCAG 1.4.1);
+// the word stays available to assistive technology through role="img" and its label.
+interface Props { marker: string; class?: string; /** Beside its own word (the key): hidden from assistive technology. */ decorative?: boolean }
+const { marker, class: className, decorative = false } = Astro.props;
+const kind = /^non[\s-]?veg$/i.test(marker.trim()) ? 'non-veg' : /^veg$/i.test(marker.trim()) ? 'veg' : null;
+---
+{kind ? (
+  <span class:list={['diet-mark', `is-${kind}`, className]} {...(decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': kind === 'veg' ? 'Veg' : 'Non-veg', title: kind === 'veg' ? 'Veg' : 'Non-veg' })} data-menu-marker={marker}>
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+      <rect x="0.75" y="0.75" width="14.5" height="14.5" />
+      {kind === 'veg' ? <circle cx="8" cy="8" r="3.6" /> : <path d="M8 3.6l4.4 7.8H3.6z" />}
+    </svg>
+  </span>
+) : <span class:list={['menu-marker-text', className]} data-menu-marker={marker}>{marker}</span>}

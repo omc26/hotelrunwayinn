@@ -135,7 +135,9 @@ tracking, leading and hierarchy rules to Montserrat instead.
 - **Colour:** only colours sampled from the logo, plus white. Approved: charcoal `#2B2A28`, champagne
   gold `#D7B56D`; black `#000000` for the full-screen menu overlay only (owner, Step 2); others TBC. Never
   invent hex values. Red is not approved as a UI colour: never
-  introduce a red interface token (the logo itself is unchanged).
+  introduce a red interface token (the logo itself is unchanged). **One exception (owner, 2026-12-04):** the Dine menu's
+  veg/non-veg marks (`DietMark.astro`) use veg green `#008000` and the logo's sampled red `#E31E25`, through
+  `--color-veg`/`--color-nonveg` only, never elsewhere (tokens test enforces it).
 - **Imagery:** only genuine, owner-approved RI media from the Google Business Profile. Full rules:
   brief §2 Photography policy and §6 Explore Varanasi imagery policy.
   - **RI photographs:** AI-assisted post-production is allowed (exposure, white balance, colour

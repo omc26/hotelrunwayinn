@@ -775,6 +775,21 @@
   }
   .menu-category-title .menu-marker-tag { font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); color: var(--color-text-muted); }
   .menu-group-title { margin-block: var(--space-m) var(--space-2xs); color: var(--color-text-muted); font-size: var(--text-kicker-size); letter-spacing: var(--text-kicker-tracking); font-weight: var(--weight-medium); }
+  /* Veg / Non-veg marks (owner, 2026-12-04): the printed green and red marks on their white tile, in place of the words. */
+  .diet-mark { display: inline-flex; flex: none; vertical-align: -.15em; line-height: 0; }
+  .diet-mark svg rect { fill: var(--color-mark-ground); stroke-width: 1.5; }
+  .diet-mark.is-veg svg rect { stroke: var(--color-veg); }
+  .diet-mark.is-veg svg circle { fill: var(--color-veg); }
+  .diet-mark.is-non-veg svg rect { stroke: var(--color-nonveg); }
+  .diet-mark.is-non-veg svg path { fill: var(--color-nonveg); }
+  .diet-mark.is-large svg { width: 18px; height: 18px; }
+  .menu-item-mark { margin-inline-end: .55em; }
+  .menu-item-name:has(.menu-item-mark) { display: block; padding-inline-start: calc(14px + .55em); text-indent: calc(-14px - .55em); }
+  .menu-marker-marks { display: inline-flex; gap: .35em; align-self: center; }
+  .menu-group-title.is-mark { line-height: 0; }
+  .menu-legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); align-items: center; }
+  .menu-legend-item { display: inline-flex; align-items: center; gap: .45em; }
+  .menu-legend-item .menu-symbol { margin: 0; }
   .menu-item-name { font-size: var(--text-footnote-size); font-weight: var(--weight-medium); letter-spacing: .05em; color: var(--color-text); }
   .menu-item .menu-price { font-size: var(--text-footnote-size); color: var(--color-accent); font-variant-numeric: tabular-nums; }
   @media (max-width: 639px) {

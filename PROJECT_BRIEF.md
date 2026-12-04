@@ -669,6 +669,12 @@ Format: date — decision.
     opening in a new tab, on Home (Travel Zone block), About and the FAQ. Logo: Travel Zone's own logo from that site, shown
     as a gold mask (red is not an approved UI colour), beside the Travel Zone text on Home and About.
 
+  - **Veg / non-veg marks (owner, 2026-12-04):** "Dont add veg nonveg text add their symbols in green and red so it can
+    be easily differentiated". Every dish on the Dine menu carries the printed Indian food mark (square on white: green
+    dot = veg, red triangle = non-veg) instead of the words; the Veg/Non-veg group headings become the same marks; a key
+    beside Chef's special names them. Colours, used for these marks only: veg green #008000 and the logo's own red
+    #E31E25 (sampled from the master logo). The words remain for screen readers.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

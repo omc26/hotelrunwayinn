@@ -18,10 +18,18 @@ const hexes = (s) => [...s.matchAll(/#([0-9a-f]{3}|[0-9a-f]{6})\b/gi)].map((m) =
 
 test('approved block holds exactly the owner-approved colours: charcoal, champagne gold, white, menu-overlay black', () => {
   const block = css.slice(css.indexOf('APPROVED primitives'), css.indexOf('APPROVED derived values'));
-  assert.deepEqual([...new Set(hexes(block))].sort(), ['000000', '2B2A28', 'D7B56D', 'FFFFFF']);
+  assert.deepEqual([...new Set(hexes(block))].sort(), ['000000', '008000', '2B2A28', 'D7B56D', 'E31E25', 'FFFFFF']);
   assert.equal(resolve('--ri-charcoal'), '#2B2A28');
   assert.equal(resolve('--ri-gold'), '#D7B56D');
   assert.equal(resolve('--ri-black'), '#000000');
+});
+
+test('veg green and logo red are used for the menu veg/non-veg marks only (owner, 2026-12-04)', () => {
+  const users = (t) => Object.entries(defs).filter(([, v]) => v.includes(`var(${t})`)).map(([k]) => k);
+  assert.deepEqual(users('--ri-veg-green'), ['--color-veg']);
+  assert.deepEqual(users('--ri-red'), ['--color-nonveg']);
+  const comp = readFileSync('src/styles/editorial.css', 'utf8');
+  for (const t of ['--color-veg', '--color-nonveg']) for (const line of comp.split('\n').filter((l) => l.includes(`var(${t})`))) assert.match(line, /diet-mark/, `${t} outside the diet marks: ${line.trim()}`);
 });
 
 test('approved black is used for the menu overlay only', () => {
