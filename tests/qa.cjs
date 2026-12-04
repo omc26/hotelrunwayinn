@@ -70,6 +70,8 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
             let sc = el.parentElement, inScroller = false;
             while (sc && sc !== document.body) { const o = getComputedStyle(sc).overflowX; if (o === 'auto' || o === 'scroll') { inScroller = true; break; } sc = sc.parentElement; }
             if (inScroller) continue;
+            // The chef's-specials 3D carousel (owner, 2026-12-04): cards wait off-screen and scroll in with the page.
+            if (el.closest('.dine-specials.is-3d .specials-grid')) continue;
             if (r.right > vw + 1 || r.left < -1) out.push(`${el.tagName.toLowerCase()}.${el.className} outside viewport (${Math.round(r.left)}–${Math.round(r.right)})`);
           }
           // Project rule: 44×44 for buttons/summaries/logo link. Text links follow WCAG 2.5.8 (24px, or a

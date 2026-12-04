@@ -701,6 +701,12 @@ Format: date — decision.
     (the declined Dashashwamedh photo and the unmodified copy of the ghats photo). This overrides the earlier "preserve every
     original" rule for those files. Everything is recoverable from git history at `63253d5`.
 
+  - **3D and animation libraries (owner, 2026-12-04):** "do a full website audit for applying 3D libraries and animation;
+    change the brief if you want to apply it to the existing website now; keep the hero same as before". The earlier rule
+    against GSAP and other animation libraries is relaxed for two approved uses: OGL (WebGL photo hover on photo links) and
+    GSAP + ScrollTrigger (3D chef's-specials carousel on Dine). Both are desktop-only, lazy-loaded, off under reduced motion
+    and never on the homepage hero, which stays unchanged. Audit: `docs/motion-3d-audit.md`.
+
 ## 16. Unresolved items (TBC)
 
 1. ~~Architecture/technology stack.~~ **Resolved 2026-12-02:** Astro static site (§15). Still to

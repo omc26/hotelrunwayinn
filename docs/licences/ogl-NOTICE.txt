@@ -1,0 +1,1 @@
+OGL 1.0.11 (ogl npm package, https://github.com/oframe/ogl) is released under "The Unlicense" (public domain), as declared in its package.json.

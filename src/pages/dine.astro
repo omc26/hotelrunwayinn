@@ -124,3 +124,7 @@ const kitchenPhotos = await Promise.all(kitchen.map(async (id) => { const p = aw
     </div>
   </section>
 </BaseLayout>
+<script>
+  // Loaded only where it runs (desktop, motion allowed), so phones never download GSAP.
+  if (matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) import('../scripts/specials-3d');
+</script>

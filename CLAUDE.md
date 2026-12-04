@@ -20,8 +20,10 @@ brief only when whole-project context is needed.
   - Search: Pagefind.
   - Images: Astro's optimised image pipeline for approved local photographs. Video is handled
     separately and never blocks usability.
-- **No React, Base UI, GSAP or additional animation libraries** without a demonstrated need and
-  the owner's approval.
+- **No React, Base UI or other UI/animation libraries** without a demonstrated need and the owner's approval.
+  **Approved (owner, 2026-12-04):** OGL 1.0.11 (WebGL photo hover, `src/scripts/gl-hover.ts`) and GSAP 3.15.0 +
+  ScrollTrigger (3D chef's-specials carousel, `src/scripts/specials-3d.ts`), both desktop-only and lazy-loaded; never
+  on phones, under reduced motion or on the homepage hero. Audit and rationale: `docs/motion-3d-audit.md`.
 - **Validation status** (brief §17):
   - Hindi search: partially tested in Chromium, using Pagefind's `exactDiacritics`. Final Hindi
     search quality stays unverified until Phase 2 testing with real content.
@@ -54,8 +56,8 @@ brief only when whole-project context is needed.
       regraded), shown with its background throughout: no fade, bloom, cutout or zoom. No overlaid name, no scrim; the
       static Google rating mark (4.1 ★ Google; no review count, no live data). Its "Pool Lounge" sign differs from the
       real "Food Lounge" sign (flagged to the owner).
-    - Motion: the curtain (first-visit opening, page changes as a top-layer popover, menu) and scroll-linked effects
-      only. No one-time animations, no paragraph fades. Inertial wheel scroll; eased floating header (`--hp`) that
+    - Motion: the curtain (first-visit opening, page changes as a top-layer popover, menu) and scroll-linked effects,
+      plus (2026-12-04) the WebGL photo hover and the 3D specials carousel on desktop. No one-time animations, no paragraph fades. Inertial wheel scroll; eased floating header (`--hp`) that
       shrinks into a sharp liquid-glass bar.
     - Every inner page opens on a photograph cover at about 75% of the screen (`PageIntro` with `photo`; owner, 2026-12-04).
     - Phones: a fixed bottom action bar (`PhoneActionBar.astro`: Call, WhatsApp, Book); the header's Book is hidden below

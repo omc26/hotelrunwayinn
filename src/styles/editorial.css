@@ -940,4 +940,17 @@
     .menu-category-title { border-color: var(--color-print-ink) !important; }
     a { text-decoration: underline; }
   }
+
+  /* WebGL photo hover (scripts/gl-hover.ts): one fixed canvas placed over the hovered photo; below the header. While
+     it runs, the CSS lean-in on photo links is off (the shader does it), so the two never disagree. */
+  .gl-hover { position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity 250ms ease-out; }
+  .gl-hover.is-on { opacity: 1; }
+  .gl-hover-on :is(.feature-link, .space-link, .lightbox-thumb):hover img { transform: none !important; }
+  @media print { .gl-hover { display: none !important; } }
+
+  /* Chef's specials 3D carousel (scripts/specials-3d.ts, desktop): one long row in perspective while the section pins. */
+  .dine-specials.is-3d { overflow: visible; perspective: 1400px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--header-pill-h) + 1.5rem) 2rem; box-sizing: border-box; }
+  .dine-specials.is-3d > p:last-child { margin-top: var(--space-m); }
+  .dine-specials.is-3d .specials-grid { display: flex; flex-wrap: nowrap; width: max-content; gap: var(--space-m); border: 0; background: none; transform-style: preserve-3d; padding-inline-end: 10vw; }
+  .dine-specials.is-3d .special-card { width: 20rem; flex: none; border: var(--line-width) solid var(--color-line); min-height: 16rem; backface-visibility: hidden; will-change: transform; }
 }
