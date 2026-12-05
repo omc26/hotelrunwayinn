@@ -720,6 +720,9 @@ Format: date — decision.
     same façade frame (`exterior-15-owner-hero-dusk`; evening sky, lit signs) replaces the daytime edit as the hero
     photograph, shown through a 2× ESRGAN derivative with no grade. Phones keep the reel over it. The daytime derivative
     was removed (git history at bcf2395); its original stays archived. The "Pool Lounge" sign is still in this edit.
+    Same day: "replace the hero image with this image, there were some inconsistencies". The owner's corrected version
+    (`exterior-16-owner-hero-dusk-wide`, 1920×1080) replaces it, through a 2× ESRGAN derivative; exterior-15 is archived
+    (git history at f25e5af). The "Pool Lounge" sign is still in this version.
 
 ## 16. Unresolved items (TBC)
 

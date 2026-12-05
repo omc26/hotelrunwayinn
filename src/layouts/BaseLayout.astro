@@ -51,7 +51,7 @@ const logoSizes = 'min(31.3vmin, 161px)';
 const siteName = requireConfirmed('hotel.name');
 const shareId = kind === 'fixture' ? null : (allPages.find((p) => p.route === path)?.preview ?? allPages[0].preview);
 // The homepage shares the owner's hero photograph (2026-12-04 final pass); other pages share their menu preview.
-const sharePhoto = canonical && shareId ? (path === '' ? await getPhoto('exterior-15-owner-hero-dusk', 'home') : await getPhoto(shareId, 'navigation')) : null;
+const sharePhoto = canonical && shareId ? (path === '' ? await getPhoto('exterior-16-owner-hero-dusk-wide', 'home') : await getPhoto(shareId, 'navigation')) : null;
 const shareImage = sharePhoto ? await getImage({ src: sharePhoto.image, width: 1200, format: 'jpeg', quality: 80 }) : null;
 const homeAbsolute = getAbsoluteLocaleUrl('en', '');
 const structured = path === '' && lang === 'en'

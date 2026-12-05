@@ -2143,6 +2143,27 @@
         "status": "approved",
         "by": "Owner (conversation 2026-12-05: \"make this the hero image for desktop\")",
         "date": "2026-12-05"
+      },
+      "archived": {
+        "on": "2026-12-05",
+        "note": "Replaced as hero the same day by the owner's corrected version (exterior-16); file removed from the repository. Restore with: git checkout f25e5af -- src/assets/photos/originals/exterior-15-owner-hero-dusk.webp"
+      }
+    },
+    {
+      "id": "exterior-16-owner-hero-dusk-wide",
+      "file": "originals/exterior-16-owner-hero-dusk-wide.webp",
+      "sha256": "f11783aa7c6dacbe43780a3a2b293fcf176a3270981c1d8bdf79ccffe2a8020e",
+      "source": "Owner (supplied in the conversation, 2026-12-05)",
+      "sourceRef": "Owner's corrected dusk edit of the hero photograph (1920x1080, wider frame, softened edges); supersedes exterior-15 ('there were some inconsistencies'). The shop sign under the canopy still reads 'Pool Lounge' in this edit.",
+      "receivedOn": "2026-12-05",
+      "subject": "exterior: the Hotel Runway Inn façade at dusk with its lit Hotel Runway Inn and Aqua Lounge signs (owner-edited)",
+      "alt": {
+        "en": "The Hotel Runway Inn building at dusk, its Hotel Runway Inn and Aqua Lounge signs lit."
+      },
+      "approval": {
+        "status": "approved",
+        "by": "Owner (conversation 2026-12-05: \"replace the hero image with this image there were some inconsistencies\"; \"add this\")",
+        "date": "2026-12-05"
       }
     }
   ],
@@ -4617,10 +4638,10 @@
       }
     },
     {
-      "id": "exterior-15-owner-hero-dusk--upscale-esrgan",
-      "file": "derivatives/exterior-15-owner-hero-dusk--upscale-esrgan.webp",
-      "sha256": "2142e7540dbfd70f354f0a9d032d3f8501892628b98da0fb28e3622865a6ab30",
-      "derivedFrom": "exterior-15-owner-hero-dusk",
+      "id": "exterior-16-owner-hero-dusk-wide--upscale-esrgan",
+      "file": "derivatives/exterior-16-owner-hero-dusk-wide--upscale-esrgan.webp",
+      "sha256": "12b74eabaa62b44608bc0cb88d7a64cedd7b4a1850a9e4dd2868c5d1fc060554",
+      "derivedFrom": "exterior-16-owner-hero-dusk-wide",
       "edits": [
         "upscaling"
       ],
@@ -4628,13 +4649,13 @@
       "editedBy": "Claude: ESRGAN-thick 2x super-resolution (UpscalerJS, TensorFlow.js node), whole image, no local edits",
       "date": "2026-12-05",
       "preservesProperty": true,
-      "notes": "Hero (owner, 2026-12-05). 1535x1024 owner photograph upscaled 2x to 3070x2048. No grade applied. Replaces the exterior-14 hero derivative (removed; in git history at bcf2395).",
+      "notes": "Hero (owner, 2026-12-05). 1920x1080 owner photograph upscaled 2x to 3840x2160. No grade applied. Replaces the exterior-15 derivative (in git history at f25e5af).",
       "alt": {
         "en": "The Hotel Runway Inn building at dusk, its Hotel Runway Inn and Aqua Lounge signs lit."
       },
       "approval": {
         "status": "approved",
-        "by": "Owner (2026-12-05: \"make this the hero image for desktop\"; earlier instruction to upscale the hero)",
+        "by": "Owner (2026-12-05: hero image; earlier instruction to upscale the hero)",
         "date": "2026-12-05"
       }
     }
