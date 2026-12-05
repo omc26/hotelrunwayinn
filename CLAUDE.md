@@ -53,8 +53,8 @@ brief only when whole-project context is needed.
     Confirmed (owner-supplied Google Maps URL). `npm run build:production` passes.
   - **Later owner changes (2026-12-03), current state:**
     - Hindi/translation cancelled (no language indicator).
-    - Hero: one owner-supplied photograph (`exterior-14-owner-hero-facade`, ESRGAN-upscaled derivative, never
-      regraded); on phones the owner's reel (`hero-reel-mobile.mp4`, muted loop, pause control, soft foot shadow for the
+    - Hero: one owner-supplied photograph (`exterior-15-owner-hero-dusk`, the owner's dusk edit, 2026-12-05;
+      ESRGAN-upscaled derivative, never regraded); on phones the owner's reel (`hero-reel-mobile.mp4`, muted loop, pause control, soft foot shadow for the
       rating) plays over it after load (owner, 2026-12-04). The photograph is shown with its background throughout: no fade, bloom, cutout or zoom. No overlaid name, no scrim; the
       static Google rating mark (4.1 ★ Google; no review count, no live data). Its "Pool Lounge" sign differs from the
       real "Food Lounge" sign (flagged to the owner).

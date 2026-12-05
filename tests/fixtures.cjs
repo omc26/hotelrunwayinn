@@ -64,9 +64,9 @@ module.exports = {
   /** Hindi pages that must NOT exist in Phase 1. */
   hindiPages: ['hi/', 'hi/sample/'],
   /** The hero's priority image, as requested (any optimised format) and as a finished optimised file. */
-  heroImage: /exterior-14-owner-hero-facade.*\.(avif|webp|jpg)$/,
-  heroImageOptimised: /exterior-14-owner-hero-facade(?:--grade-v\d+)?\.[^.]+_.*\.(avif|webp|jpg)$/,
-  heroImageName: /exterior-14-owner-hero-facade/,
+  heroImage: /exterior-15-owner-hero-dusk.*\.(avif|webp|jpg)$/,
+  heroImageOptimised: /exterior-15-owner-hero-dusk(?:--grade-v\d+)?\.[^.]+_.*\.(avif|webp|jpg)$/,
+  heroImageName: /exterior-15-owner-hero-dusk/,
   /** Hero image and clip on the video fixture page (heroVideo). */
   videoHeroImageName: /placeholder-hero/,
   videoHeroImageOptimised: /placeholder-hero\.[^.]+_.*\.(avif|webp|jpg)$/,

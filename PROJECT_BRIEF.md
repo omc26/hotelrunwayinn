@@ -716,6 +716,10 @@ Format: date — decision.
     Desktop keeps the photograph and never requests the file. Source record: `public/media/SOURCES.md`. Open: the file is
     360×640 (soft on modern phones); a higher-resolution original would replace it under the same name. Please confirm
     every clip is at Hotel Runway Inn and the people shown agreed to appear.
+  - **Dusk hero photograph (owner, 2026-12-05):** "make this the hero image for desktop". The owner's dusk edit of the
+    same façade frame (`exterior-15-owner-hero-dusk`; evening sky, lit signs) replaces the daytime edit as the hero
+    photograph, shown through a 2× ESRGAN derivative with no grade. Phones keep the reel over it. The daytime derivative
+    was removed (git history at bcf2395); its original stays archived. The "Pool Lounge" sign is still in this edit.
 
 ## 16. Unresolved items (TBC)
 
