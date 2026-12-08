@@ -17,7 +17,7 @@ const coverSizes = shot ? `(orientation: portrait) ${Math.round((75 * shot.image
 ---
 {shot ? (
   <header class="page-intro page-cover" id={id} style={focus ? `--cover-focus: ${focus}` : undefined}>
-    <div class="page-cover-media">
+    <div class="page-cover-media" data-parallax-frame="hero">
       <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2400]} sizes={coverSizes}
         loading="eager" decoding="async" fetchpriority="high" />
     </div>

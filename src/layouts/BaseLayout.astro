@@ -122,6 +122,8 @@ const structured = path === '' && lang === 'en'
         d.classList.add('js');
         // Header overlay state (src/scripts/header.ts) is decided before first paint, so it never flashes.
         if ('IntersectionObserver' in window) d.classList.add('header-live');
+        // Inner parallax (src/scripts/parallax.ts): the photo overscan is in place before first paint, so it never shifts.
+        if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('px-on');
         // Logo replay (owner request): a plain click on the RI logo stores the time of the click (SiteHeader.astro).
         // The flag is removed on every page load, whatever its state, so it is consumed exactly once, and it replays
         // the opening only on the homepage and only within 10 seconds of the click. Expired or malformed flags (for
@@ -214,6 +216,7 @@ const structured = path === '' && lang === 'en'
       import '../scripts/header';
       import '../scripts/smooth-anchor';
       import '../scripts/smooth-scroll';
+      import '../scripts/parallax';
       import '../scripts/page-curtain';
       import '../scripts/nav';
       import '../scripts/video';

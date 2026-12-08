@@ -30,6 +30,10 @@ const shot = photo ? await getPhoto(photo, section) : null;
 const [rw, rh] = ratio.split('/').map((n) => Number(n.trim()));
 const crop = shot && fit === 'cover' && rw > 0 && rh > 0 ? (shot.image.width / shot.image.height) / (rw / rh) : 1;
 const k = Math.min(2, crop);
+// Inner parallax (src/scripts/parallax.ts): cover photographs only, never contained artwork or placeholders. With a
+// credit (licensed photographs) the picture is the window, so the caption beneath stays outside it.
+const pxFrame = shot && fit === 'cover';
+const pxOnPicture = pxFrame && !!shot?.credit;
 const scaledSizes = k > 1.05
   ? sizes.split(',').map((part) => {
       const t = part.trim();
@@ -38,10 +42,11 @@ const scaledSizes = k > 1.05
     }).join(', ')
   : sizes;
 ---
-<figure class:list={['media-frame', !shot && 'is-placeholder', fit === 'contain' && 'is-contain', className]} style={`--ratio: ${ratio}${focus ? `; --focus: ${focus}` : ''}`}>
+<figure class:list={['media-frame', !shot && 'is-placeholder', fit === 'contain' && 'is-contain', className]} data-parallax-frame={pxFrame && !pxOnPicture ? '' : undefined} style={`--ratio: ${ratio}${focus ? `; --focus: ${focus}` : ''}`}>
   {shot ? (
     <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600, 2400]} sizes={scaledSizes}
-      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" />
+      loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async"
+      pictureAttributes={pxOnPicture ? { 'data-parallax-frame': '' } : undefined} />
   ) : (
     <Tbc label={need} />
   )}

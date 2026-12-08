@@ -31,7 +31,7 @@ const links = await Promise.all(mainPages.map(async (p) => {
 }));
 const current = links.find((l) => l.route === path)?.key ?? 'home';
 ---
-<dialog id="site-nav" class="nav-dialog" aria-label={s.menu} data-pagefind-ignore>
+<dialog id="site-nav" class="nav-dialog" aria-label={s.menu} data-pagefind-ignore data-parallax="off">
   <div class="nav-inner">
     <div class="nav-top">
       <!-- Icon-only, in the menu button's exact position; the accessible name is "Close menu". -->

@@ -2,6 +2,9 @@
 
 > **Update, same day:** the owner removed the WebGL photo hover ("remove the photo hover ripple"). OGL is no longer a
 > dependency; item 1 below is kept as history only.
+>
+> **Update, 2026-12-08:** the owner added an inner parallax to every content photograph (`src/scripts/parallax.ts`, plain
+> JavaScript, no library; brief §15). GSAP was not used for it: it remains approved only for the Dine carousel on desktop.
 
 Owner instruction: "do a full website audit for applying 3D libraries and animation; change the brief if you want to apply
 it to the existing website now; keep the hero same as before". This records what was considered for each part of the site,

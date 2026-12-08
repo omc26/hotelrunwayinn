@@ -28,7 +28,7 @@ const prepared = await Promise.all(items.map(async (it) => {
   return { ...it, full: full.src, thumb: thumb.src, srcset, w: it.image.width, h: it.image.height };
 }));
 ---
-<ul class:list={[layout === 'strip' ? 'thumb-strip' : layout === 'band' ? 'kitchen-band' : 'masonry', 'lightbox-grid']} role="list" data-lightbox={id}>
+<ul class:list={[layout === 'strip' ? 'thumb-strip' : layout === 'band' ? 'kitchen-band' : 'masonry', 'lightbox-grid']} role="list" data-lightbox={id} data-parallax="off">
   {prepared.map((it, i) => (
     <li data-group={it.group}>
       <a class="lightbox-thumb" href={it.full} data-index={i} data-full={it.full} data-alt={it.alt} data-credit={it.credit} data-w={it.w} data-h={it.h}>

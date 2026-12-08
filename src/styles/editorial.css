@@ -138,10 +138,10 @@
   .feature-link h3 { margin: 0; font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); }
   .feature-arrow { display: grid; place-items: center; flex: none; }
   .feature-arrow svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
-  .feature-link .media-frame img { transition: transform var(--dur-long) var(--ease-out); }
+  .feature-link .media-frame img { transition: scale var(--dur-long) var(--ease-out); }
   .feature-link:active { transform: scale(.995); }
   @media (hover: hover) and (pointer: fine) {
-    .feature-link:hover .media-frame img { transform: scale(1.025); }
+    .feature-link:hover .media-frame img { scale: 1.025; }
     .feature-link:hover .feature-arrow svg { transform: translateX(4px); }
     .feature-link:hover h3 { text-decoration: none; }
   }
@@ -452,7 +452,7 @@
   @media (prefers-reduced-motion: reduce) {
     .onward, .hero-book-link, .feature-arrow svg, .feature-link .media-frame img, .header-actions .book-button, .header-actions .menu-button { transition: none; }
     .onward:active, .hero-book-link:active, .feature-link:active, .header-actions .book-button:active, .header-actions .menu-button:active { transform: none; }
-    .feature-link:hover .media-frame img { transform: none; }
+    .feature-link:hover .media-frame img { scale: none; }
   }
 
   /* ---------- Reactive layer (owner, 2026-12-03: text and images react to scroll, hover and click, with taste) ----------
@@ -468,10 +468,8 @@
      animation-timeline support or under reduced motion: everything is then simply shown. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      /* Photographs: the frame grows to full size as it enters; inside it, the image travels against the scroll
-         (parallax depth). Posters, artwork and the map are never moved or cropped. */
-      main .media-frame:not(.is-contain):not(.click-map):not(.is-bleed) { animation: frame-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-      main .media-frame:not(.is-contain):not(.click-map) img { animation: frame-parallax linear both; animation-timeline: view(); animation-range: cover; }
+      /* Photographs: inner parallax in src/scripts/parallax.ts (owner, 2026-12-08), which replaced the CSS frame-grow
+         and frame-parallax here: the frame no longer scales. */
       /* Text: headings, kickers and paragraphs rise into place as they enter, by how far they have entered. */
       main :is(h2, .kicker):not(.hero *):not(.page-cover *):not(.visually-hidden) { animation: text-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
       /* Display type: lines slide against each other across the screen (horizontal parallax). */
@@ -484,15 +482,13 @@
   }
   /* Sideways drift never causes sideways scrolling (clip, unlike hidden, keeps the sticky hero working). */
   main { overflow-x: clip; }
-  @keyframes frame-grow { from { scale: .94; } to { scale: 1; } }
-  @keyframes frame-parallax { from { scale: 1.08; translate: 0 -3%; } to { scale: 1.08; translate: 0 3%; } }
   @keyframes text-rise { from { opacity: .25; translate: 0 1.5rem; } to { opacity: 1; translate: 0 0; } }
     @keyframes drift-right { from { translate: -2.5% 0; } to { translate: 2.5% 0; } }
   @keyframes drift-left { from { translate: 2.5% 0; } to { translate: -2.5% 0; } }
   @keyframes title-lift { to { translate: 0 -30%; opacity: .25; } }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    a .media-frame img, button .media-frame img { transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
-    a:hover .media-frame img, button:hover .media-frame img { transform: scale(1.04); }
+    a .media-frame img, button .media-frame img { transition: scale 1200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    a:hover .media-frame img, button:hover .media-frame img { scale: 1.04; }
     main a:not(.onward):not(.btn):not(.feature-link):not(.room-index-link) { transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -650,11 +646,9 @@
   }
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .page-cover-media img { animation: cover-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
       .page-cover-copy { animation: hero-recede linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     }
   }
-  @keyframes cover-drift { from { scale: 1; } to { scale: 1.08; translate: 0 6%; } }
 
   /* Transparent header over a photograph (owner, 2026-12-03): a soft shadow lifts the logo, Book now and the menu
      button off the image; it fades as the header forms into the glass bar, which needs none. */
@@ -962,5 +956,23 @@
     .hero-media[data-video-phone-only] .video-toggle { bottom: calc(var(--action-bar-h) + 4.5rem); }
     .hero-media[data-video-phone-only].video-on::after { content: ''; position: absolute; inset: auto 0 0 0; height: 45%; pointer-events: none; z-index: 1;
       background: linear-gradient(to top, var(--color-scrim-header) 0%, transparent 100%); }
+  }
+
+  /* ---------- Inner parallax (owner, 2026-12-08; src/scripts/parallax.ts) ----------
+     The frame keeps its size, position and aspect ratio and clips; the photograph inside is overscanned by
+     --px-strength (set per frame by the script from its presets) above and below, and the script moves it within that
+     margin as the page scrolls. Presets: tokens.css (--parallax-*). .px-on is set before first paint (BaseLayout) when
+     motion is allowed, so the overscan never causes a layout shift; otherwise photographs sit exactly as before. */
+  [data-parallax-frame] { position: relative; overflow: hidden; --px-strength: var(--parallax-strength); }
+  [data-parallax-frame="hero"] { --px-strength: var(--parallax-hero-strength); }
+  picture[data-parallax-frame] { display: block; }
+  .hero-media[data-parallax-frame], .page-cover-media[data-parallax-frame] { position: absolute; }
+  @media (prefers-reduced-motion: no-preference) {
+    .px-on [data-parallax-frame] img {
+      position: absolute; inset: auto; left: 0; width: 100%;
+      top: calc(-1 * var(--px-strength) * 100%);
+      height: calc(100% + 2 * var(--px-strength) * 100%);
+      max-width: none; object-fit: cover; will-change: transform;
+    }
   }
 }

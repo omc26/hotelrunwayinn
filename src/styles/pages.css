@@ -247,12 +247,6 @@
   .parallax { overflow: hidden; border-radius: var(--radius-m); }
   /* Below the two-column layout a portrait 4:5 frame fills most of a phone screen before the copy: landscape there. */
   @media (max-width: 899px) { .home-explore .parallax > .media-frame { aspect-ratio: 3 / 2; } }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .parallax > .media-frame { scale: 1 1.12; border-radius: 0; animation: parallax-drift linear both; animation-timeline: view(); animation-range: cover; }
-    }
-  }
-  @keyframes parallax-drift { from { translate: 0 -5%; } to { translate: 0 5%; } }
 }
 @layer components {
   /* Placeholder frames stay legible on any background (e.g. the charcoal band): a faint dashed outline. */

@@ -723,6 +723,13 @@ Format: date — decision.
     Same day: "replace the hero image with this image, there were some inconsistencies". The owner's corrected version
     (`exterior-16-owner-hero-dusk-wide`, 1920×1080) replaces it, through a 2× ESRGAN derivative; exterior-15 is archived
     (git history at f25e5af). The "Pool Lounge" sign is still in this version.
+  - **Inner parallax (owner, 2026-12-08):** every content photograph slides vertically inside its frame while the page
+    scrolls; the frame itself never moves or changes size. Hero and page covers: strength 0.08, no zoom; all others: 0.11
+    with a 0.03 starting zoom (presets in `src/styles/tokens.css`). Excluded: the gallery and every lightbox strip or band
+    (`data-parallax="off"`), the menu, contained artwork (Satvik Bhoj banner and poster), placeholders, the hero video, the
+    map and photos under 200px tall. Plain JavaScript (`src/scripts/parallax.ts`): GSAP stays limited to the Dine carousel
+    on desktop. It replaces the earlier CSS photo drift (frame-grow, frame-parallax, cover-drift); hover lean-ins now use
+    the `scale` property so they combine with it. Off under reduced motion. Checks: CLS 0, performance unchanged.
 
 ## 16. Unresolved items (TBC)
 
