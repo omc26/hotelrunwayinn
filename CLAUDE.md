@@ -61,9 +61,10 @@ brief only when whole-project context is needed.
     - Motion: the curtain (first-visit opening, page changes as a top-layer popover, menu) and scroll-linked effects,
       plus (2026-12-04) the 3D specials carousel on desktop (the WebGL photo hover was removed the same day). No one-time animations, no paragraph fades. Inertial wheel scroll; eased floating header (`--hp`) that
       shrinks into a sharp liquid-glass bar.
-    - **Inner parallax (owner, 2026-12-08):** every content photograph (hero, page covers, `MediaFrame` photos) slides
-      inside its unchanged frame on scroll (`src/scripts/parallax.ts`, plain JS; presets in `tokens.css` `--parallax-*`:
-      hero/covers 0.08 and no zoom, others 0.11 with zoom 0.03; per-frame `data-parallax-strength`/`-zoom`). Opt-out
+    - **Inner parallax (owner, 2026-12-08):** every content photograph (page covers, `MediaFrame` photos) slides
+      inside its unchanged frame on scroll (`src/scripts/parallax.ts`, plain JS; presets in `tokens.css` `--parallax-*`,
+      doubled the same day: covers 0.16 and no zoom, others 0.22 with zoom 0.03; per-frame `data-parallax-strength`/`-zoom`).
+      **Never on the homepage hero** (owner: "revert any changes made to the hero"; `Hero.astro` as at 258947f). Opt-out
       `data-parallax="off"` (gallery, lightbox strips/bands, menu). Never contained artwork, placeholders, video or photos
       under 200px tall; none under reduced motion. It replaced the CSS frame-grow/frame-parallax/cover-drift effects.
     - Every inner page opens on a photograph cover at about 75% of the screen (`PageIntro` with `photo`; owner, 2026-12-04).

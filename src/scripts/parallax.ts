@@ -28,8 +28,8 @@ const num = (v: string | undefined | null, fallback: number) => {
 const presets = () => {
   const cs = getComputedStyle(root);
   return {
-    hero: { strength: num(cs.getPropertyValue('--parallax-hero-strength'), 0.08), zoom: num(cs.getPropertyValue('--parallax-hero-zoom'), 0) },
-    standard: { strength: num(cs.getPropertyValue('--parallax-strength'), 0.11), zoom: num(cs.getPropertyValue('--parallax-zoom'), 0.03) },
+    hero: { strength: num(cs.getPropertyValue('--parallax-hero-strength'), 0.16), zoom: num(cs.getPropertyValue('--parallax-hero-zoom'), 0) },
+    standard: { strength: num(cs.getPropertyValue('--parallax-strength'), 0.22), zoom: num(cs.getPropertyValue('--parallax-zoom'), 0.03) },
   };
 };
 

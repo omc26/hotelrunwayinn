@@ -195,9 +195,9 @@
   --action-bar-h: 0px;   /* height of the phone action bar (set below 640px in editorial.css; 0 elsewhere) */
   /* Inner parallax presets (owner, 2026-12-08; src/scripts/parallax.ts reads these): strength = the share of the frame's
      height the photo travels each way; zoom = the extra scale at the start. Change the numbers here only. */
-  --parallax-hero-strength: 0.08;  /* homepage hero and page covers */
+  --parallax-hero-strength: 0.16;  /* page covers (doubled, owner 2026-12-08; the homepage hero has no parallax) */
   --parallax-hero-zoom: 0;
-  --parallax-strength: 0.11;       /* every other photograph */
+  --parallax-strength: 0.22;       /* every other photograph (doubled, owner 2026-12-08) */
   --parallax-zoom: 0.03;
   --px-strength: 0;                /* per frame, from the presets above or data-parallax-strength */
   --z-overlay: 50;

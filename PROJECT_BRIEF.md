@@ -730,6 +730,9 @@ Format: date — decision.
     map and photos under 200px tall. Plain JavaScript (`src/scripts/parallax.ts`): GSAP stays limited to the Dine carousel
     on desktop. It replaces the earlier CSS photo drift (frame-grow, frame-parallax, cover-drift); hover lean-ins now use
     the `scale` property so they combine with it. Off under reduced motion. Checks: CLS 0, performance unchanged.
+    Same day: "increase strength by 2 to all photos that has already applied to and revert any changes made to the hero
+    until the last photo change". Strengths doubled (covers 0.16, others 0.22; zooms unchanged), and the homepage hero
+    has no parallax again (`Hero.astro` as at 258947f, the dusk photograph commit).
 
 ## 16. Unresolved items (TBC)
 
