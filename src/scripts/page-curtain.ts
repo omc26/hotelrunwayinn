@@ -21,6 +21,7 @@ function lift() {
   const finish = () => { root.classList.remove('curtain-in'); curtain.style.transform = ''; };
   try {
     const a = curtain.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 800, easing: EASE, fill: 'forwards' });
+    document.dispatchEvent(new CustomEvent('ri:uncover')); // the page entrance starts 200ms from now (enter.ts)
     a.finished.then(() => { finish(); a.cancel(); }, finish);
   } catch { finish(); }
 }

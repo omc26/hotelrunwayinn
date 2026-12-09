@@ -742,6 +742,13 @@ Format: date — decision.
     browser kept painting the previous file until the next one had downloaded. The previous photograph is now hidden at
     once (a thin champagne loading line shows), the next one appears only when loaded and decoded, and the neighbouring
     photographs are fetched ahead so most steps are instant (`src/scripts/lightbox.ts`).
+  - **Page entrance (owner, 2026-12-09):** every page opens with its headline rising word by word out of a mask (1s,
+    cubic-bezier(.16,1,.3,1), first word at 0.10s, then min(70ms, 280ms / (words - 1)) apart), the intro drifting up
+    (0.56s) and the opening photograph revealed from the bottom (1.2s, cubic-bezier(.76,0,.24,1), 0.51s), timed from
+    200ms after the page curtain or loader veil begins to lift. Built into the shared Hero and PageIntro (and the 404).
+    This supersedes the earlier "photograph shown as it is throughout" rule for the homepage hero to the extent of the
+    bottom-up reveal; the homepage h1 stays visually hidden (no name over the photograph), so there are no words there.
+    Never under reduced motion; never permanently hidden if the script fails (4s failsafe).
 
 ## 16. Unresolved items (TBC)
 

@@ -124,6 +124,12 @@ const structured = path === '' && lang === 'en'
         if ('IntersectionObserver' in window) d.classList.add('header-live');
         // Inner parallax (src/scripts/parallax.ts): the photo overscan is in place before first paint, so it never shifts.
         if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) d.classList.add('px-on');
+        // Page entrance (src/scripts/enter.ts): the headline, intro and opening photograph start hidden before first
+        // paint, only when motion is allowed. If the script never runs, everything is shown after 4s.
+        if ('requestAnimationFrame' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          d.classList.add('enter-wait');
+          setTimeout(function () { if (!d.classList.contains('enter-ran')) d.classList.remove('enter-wait'); }, 4000);
+        }
         // Logo replay (owner request): a plain click on the RI logo stores the time of the click (SiteHeader.astro).
         // The flag is removed on every page load, whatever its state, so it is consumed exactly once, and it replays
         // the opening only on the homepage and only within 10 seconds of the click. Expired or malformed flags (for
@@ -212,6 +218,7 @@ const structured = path === '' && lang === 'en'
     <PhoneActionBar />
 
     <script>
+      import '../scripts/enter';
       import '../scripts/loader';
       import '../scripts/header';
       import '../scripts/smooth-anchor';

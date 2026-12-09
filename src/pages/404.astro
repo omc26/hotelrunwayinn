@@ -9,8 +9,8 @@ const home = getRelativeLocaleUrl('en', '');
 <BaseLayout lang="en" path={null} loader={false} title="Page not found · Hotel Runway Inn" description="This page isn't available.">
   <section class="not-found" aria-labelledby="nf-title">
     <p class="not-found-code" aria-hidden="true">404</p>
-    <h1 id="nf-title">This page isn’t available</h1>
-    <p>The link may be out of date, or the address may have been typed incorrectly.</p>
+    <h1 id="nf-title" data-enter="words">This page isn’t available</h1>
+    <p data-enter="fade">The link may be out of date, or the address may have been typed incorrectly.</p>
     <p><a class="not-found-home" href={home}>Go to the homepage</a></p>
   </section>
 </BaseLayout>

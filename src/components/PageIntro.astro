@@ -17,20 +17,20 @@ const coverSizes = shot ? `(orientation: portrait) ${Math.round((75 * shot.image
 ---
 {shot ? (
   <header class="page-intro page-cover" id={id} style={focus ? `--cover-focus: ${focus}` : undefined}>
-    <div class="page-cover-media" data-parallax-frame="hero">
+    <div class="page-cover-media" data-parallax-frame="hero" data-enter="clip">
       <Picture src={shot.image} alt={shot.alt} formats={['avif', 'webp']} widths={[640, 960, 1280, 1920, 2400]} sizes={coverSizes}
         loading="eager" decoding="async" fetchpriority="high" />
     </div>
     <div class="page-cover-copy container">
       {eyebrow && <p class="kicker eyebrow"><span class="kicker-index" aria-hidden="true"></span>{eyebrow}</p>}
-      <h1 class="text-display">{title}</h1>
-      {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
+      <h1 class="text-display" data-enter="words">{title}</h1>
+      {Astro.slots.has('default') && <div class="page-intro-lead" data-enter="fade"><slot /></div>}
     </div>
   </header>
 ) : (
   <header class="page-intro container" id={id}>
     {eyebrow && <p class="kicker eyebrow"><span class="kicker-index" aria-hidden="true"></span>{eyebrow}</p>}
-    <h1 class="text-display">{title}</h1>
-    {Astro.slots.has('default') && <div class="page-intro-lead"><slot /></div>}
+    <h1 class="text-display" data-enter="words">{title}</h1>
+    {Astro.slots.has('default') && <div class="page-intro-lead" data-enter="fade"><slot /></div>}
   </header>
 )}

@@ -200,6 +200,17 @@
   --parallax-strength: 0.22;       /* every other photograph (doubled, owner 2026-12-08) */
   --parallax-zoom: 0.03;
   --px-strength: 0;                /* per frame, from the presets above or data-parallax-strength */
+  /* Page entrance (owner, 2026-12-09; src/scripts/enter.ts, editorial.css "Page entrance"). Delays count from the
+     moment the page is uncovered. The gap between words is set per headline by enter.ts: min(70ms, 280ms / (n - 1)). */
+  --enter-ease: cubic-bezier(.16, 1, .3, 1);       /* headline words and intro */
+  --enter-word-dur: 1s;
+  --enter-word-start: .1s;                          /* first word */
+  --enter-fade-delay: .56s;                         /* intro text (opacity .8s, rise .9s) */
+  --enter-clip-dur: 1.2s;                           /* opening photograph, bottom-up */
+  --enter-clip-ease: cubic-bezier(.76, 0, .24, 1);
+  --enter-clip-delay: .51s;
+  --i: 0;                                           /* word index, set per word by enter.ts */
+  --step: 70ms;                                     /* gap between words, set per headline by enter.ts */
   --z-overlay: 50;
   --z-skip: 100;
 

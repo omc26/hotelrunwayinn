@@ -74,6 +74,8 @@ function run() {
     try {
       track(animate(document.querySelector('.loader-line'), [{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 200 : 400, easing: 'ease-out', fill: 'forwards' }));
       const veil = document.querySelector('.loader');
+      // The page entrance (enter.ts) starts 200ms after the veil begins to lift (its lift has a 150ms delay).
+      setTimeout(() => document.dispatchEvent(new CustomEvent('ri:uncover')), reduced ? 0 : 150);
       const lift = track(reduced
         ? animate(veil, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-out', fill: 'forwards' })
         : animate(veil, [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 1200, delay: 150, easing: curtain, fill: 'forwards' }));

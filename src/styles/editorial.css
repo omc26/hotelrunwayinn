@@ -975,4 +975,34 @@
       max-width: none; object-fit: cover; will-change: transform;
     }
   }
+
+  /* ---------- Page entrance (owner, 2026-12-09; src/scripts/enter.ts) ----------
+     The headline rises word by word out of a mask, the intro drifts up, the opening photograph opens like a blind.
+     Start states apply only while html.enter-wait (set before first paint when motion is allowed) and the page container
+     (body) is not yet .is-in. Timing is measured from the moment the page is uncovered. TO TUNE: the --enter-* tokens in
+     tokens.css (the word step itself is computed per headline in enter.ts: min(70ms, 280ms / (words - 1))). */
+  [data-enter="words"] .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  [data-enter="words"] .wi { display: inline-block; }
+  .enter-wait [data-enter="words"]:not([data-split]) { visibility: hidden; } /* before the split: no flash of the whole line */
+  .enter-wait body:not(.is-in) [data-enter="words"] .wi { transform: translateY(115%) rotate(4deg); transform-origin: 0 100%; }
+  .enter-wait body:not(.is-in) [data-enter="fade"] { opacity: 0; transform: translateY(24px); }
+  .enter-wait body:not(.is-in) [data-enter="clip"] { clip-path: inset(100% 0 0 0 round var(--radius-m, 0)); }
+  .enter-wait body.is-in [data-enter="words"] .wi {
+    transform: none; transform-origin: 0 100%;
+    transition: transform var(--enter-word-dur) var(--enter-ease);
+    transition-delay: calc(var(--enter-word-start) + var(--i) * var(--step));
+  }
+  .enter-wait body.is-in [data-enter="fade"] {
+    opacity: 1; transform: none;
+    transition: opacity .8s var(--enter-ease) var(--enter-fade-delay), transform .9s var(--enter-ease) var(--enter-fade-delay);
+  }
+  .enter-wait body.is-in [data-enter="clip"] {
+    clip-path: inset(0 0 0 0 round var(--radius-m, 0));
+    transition: clip-path var(--enter-clip-dur) var(--enter-clip-ease) var(--enter-clip-delay);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enter-wait [data-enter="words"] .wi, .enter-wait [data-enter="fade"] { transform: none !important; opacity: 1 !important; transition: none !important; }
+    .enter-wait [data-enter="clip"] { clip-path: none !important; transition: none !important; }
+    .enter-wait [data-enter="words"] { visibility: visible !important; }
+  }
 }
