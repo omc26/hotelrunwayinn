@@ -26,7 +26,7 @@ const spacePhotos: Record<string, string> = {
 const spacesFact = presentFact('aqua.spaces');
 const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as readonly string[]);
 ---
-<BaseLayout lang="en" path="aqua-lounge/" overlayHeader={opening !== null} title={`Aqua Lounge · ${name}`} description={`Aqua Lounge at ${name}, ${locality}: rooftop, swimming pool, dining, and parties and celebrations.`}>
+<BaseLayout lang="en" path="aqua-lounge/" overlayHeader={opening !== null} title={`Aqua Lounge: Rooftop Pool & Dining · ${name}, Varanasi`} description={`The rooftop at ${name}, by Varanasi airport: a swimming pool, dining, and parties and celebrations. ${requireConfirmed('aqua.poolHours')}`}>
   <PageIntro eyebrow="Rooftop" title="Aqua Lounge" photo={opening ?? undefined} section="aqua-lounge">
     <p>The hotel’s rooftop: a swimming pool, a dining area, and space for parties and celebrations.</p>
   </PageIntro>

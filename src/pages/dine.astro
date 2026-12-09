@@ -30,7 +30,7 @@ const specials = menu ? menu.categories.flatMap(itemsOf).filter((i) => i.symbols
 const kitchen = ['simply-benares-12-plated-assorted-starters', 'simply-benares-26-chef-working-at-kitchen-station', 'simply-benares-20-plated-food-assortment', 'simply-benares-13-colourful-drinks-in-stemmed-glasses'];
 const kitchenPhotos = await Promise.all(kitchen.map(async (id) => { const p = await getPhoto(id, 'dine'); return { image: p.image, alt: p.alt }; }));
 ---
-<BaseLayout lang="en" path="dine/" overlayHeader title={`Dine · ${name}`} description={`${simply} and ${satvik} at ${name}, ${locality}.`}>
+<BaseLayout lang="en" path="dine/" overlayHeader title={`Restaurants: ${simply} & ${satvik} · ${name}`} description={`Two restaurants at ${name}, by Varanasi airport: ${simply} (${requireConfirmed('dine.simplyBenares.cuisine').toLowerCase()}) and ${satvik} (${requireConfirmed('dine.satvikBhoj.diet').toLowerCase()}). The full menu with prices.`}>
   <PageIntro eyebrow="Dine" title="Dine" photo="simply-benares-18-shared-food-and-drinks-table" section="dine">
     <p>Two restaurants at the hotel: <Fact id="dine.simplyBenares.name" /> and <Fact id="dine.satvikBhoj.name" />.</p>
   </PageIntro>

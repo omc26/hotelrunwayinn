@@ -30,7 +30,7 @@ const roomPhotos = await Promise.all(rooms.map(async (r) => Promise.all(r.more.m
   const p = await getPhoto(id, 'rooms'); return { image: p.image, alt: p.alt };
 }))));
 ---
-<BaseLayout lang="en" path="rooms/" overlayHeader title={`Rooms & Suites · ${name}`} description={`Rooms and suites at ${name}, ${locality}: three room categories for up to three guests, booked through MakeMyTrip and Booking.com.`}>
+<BaseLayout lang="en" path="rooms/" overlayHeader title={`Rooms & Suites near Varanasi Airport · ${name}`} description={`${requireConfirmed('room.premiumEconomy.name')}, ${requireConfirmed('room.businessClass.name')} and ${requireConfirmed('room.juniorFamilySuite.name')} at ${name}, by Varanasi airport. Maximum occupancy ${requireConfirmed('rooms.occupancy')}; check-in ${requireConfirmed('hotel.checkInTime')}, check-out ${requireConfirmed('hotel.checkOutTime')}.`}>
   <PageIntro eyebrow="Stay" title="Rooms & Suites" photo="business-class-04-bed-and-patterned-feature-wall" section="rooms">
     <p>Three room categories. Open one to see its occupancy, beds and amenities.</p>
   </PageIntro>

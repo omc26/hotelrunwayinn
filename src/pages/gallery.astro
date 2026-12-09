@@ -22,7 +22,7 @@ const groupOf = (id: string) => (id.startsWith('exterior-') ? 'hotel'
 const photos = await Promise.all(galleryPhotos.map(async (id) => ({ ...(await getPhoto(id, 'gallery')), group: groupOf(id) })));
 const groups = [['all', 'All'], ['hotel', 'The hotel'], ['rooms', 'Rooms'], ['dining', 'Dining'], ['aqua', 'Aqua Lounge']];
 ---
-<BaseLayout lang="en" path="gallery/" overlayHeader title={`Gallery · ${name}`} description={`Photographs of ${name}, ${locality}.`}>
+<BaseLayout lang="en" path="gallery/" overlayHeader title={`Photo Gallery · ${name}, Varanasi Airport`} description={`Photographs of ${name}, Babatpur, Varanasi: the building, the rooms, the ${requireConfirmed('dine.simplyBenares.name')} and ${requireConfirmed('dine.satvikBhoj.name')} restaurants, and the rooftop Aqua Lounge.`}>
   <PageIntro eyebrow="Gallery" title="Gallery" photo="aqua-lounge-01-rooftop-dining-area-colourful-canopy-night" section="gallery">
     <p>The hotel, its rooms, its restaurants and Aqua Lounge, in photographs.</p>
   </PageIntro>
