@@ -28,13 +28,13 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
 ---
 <BaseLayout lang="en" path="aqua-lounge/" overlayHeader={opening !== null} title={`Aqua Lounge · ${name}`} description={`Aqua Lounge at ${name}, ${locality}: rooftop, swimming pool, dining, and parties and celebrations.`}>
   <PageIntro eyebrow="Rooftop" title="Aqua Lounge" photo={opening ?? undefined} section="aqua-lounge">
-    <p>The rooftop, the swimming pool, dining, and parties and celebrations: one place to unwind or to gather.</p>
+    <p>The hotel’s rooftop: a swimming pool, a dining area, and space for parties and celebrations.</p>
   </PageIntro>
 
   <section class="section container aqua-spaces" aria-labelledby="spaces-heading">
     <h2 class="visually-hidden" id="spaces-heading">Spaces</h2>
     <ul class="space-strip" role="list" data-fact="aqua.spaces" data-fact-status={spacesFact.kind === 'value' ? 'confirmed' : 'verify'}>
-      {spaces.map((space, i) => (
+      {spaces.map((space) => (
         <li class="space-item">
           <MediaFrame photo={spacePhotos[space] ?? null} section="aqua-lounge" need={`Photograph: ${space}`} ratio="4 / 5" sizes="(min-width: 1024px) 40vw, 46vw" class="reveal" />
           <h3 class="space-name">{space}</h3>

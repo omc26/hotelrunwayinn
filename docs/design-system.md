@@ -102,7 +102,8 @@ visitor's text size and zoom.
 
 - Use the heading level the document outline needs, and a `.text-*` class when the visual size should
   differ. Exactly one `h1` per page; never skip levels (tested in `tests/site.cjs`).
-- Running text stays within `--measure` (65ch).
+- Running text stays within `--measure` (65ch). Since 2026-12-09 this includes menu dish descriptions, menu notes and
+  disclaimers, and `.notice` boxes, which ran to 120–140 characters on wide screens.
 - `.tabular` gives aligned figures for prices, hours and phone numbers.
 - **Devanagari (Phase 2):** no letter-spacing and no case transforms, line-height 1.75. The companion font is
   TBC (§16.4); until it is chosen, Devanagari glyphs come from the system font.
@@ -338,4 +339,22 @@ unchanged. The brand artwork is never graded.
 | Piece | Where | Rules |
 |---|---|---|
 | `specials-3d.ts` (GSAP) | Dine, chef's specials, at 1024px and wider | The section pins and centres; cards turn from −28° to 0° to 28° in a 1400px perspective as they cross; scroll-linked (scrub). No opacity change. |
+
+## Design and copy audit (2026-12-09)
+
+- **One icon line weight:** every line icon uses `stroke-width: var(--icon-stroke)` (1.5). Before, five weights were in use
+  (1.2, 1.5, 1.6, 1.75, 2).
+- **Insets follow the scale:** the Book menu and hero copy sit on the page margin (`--gutter`, with the safe area); the
+  hero video control keeps its owner-set 16px inset (`--space-s`). Fixed spacing values equal to a scale step use the
+  token; values between steps (.55rem, .6rem, 1.2rem, .7rem) are deliberate optical adjustments and stay.
+- **Stylesheets consolidated:** 416 declarations that never changed a computed value (always overridden by a later
+  rule, or matching no element anywhere) were removed from base, layout, components, pages, editorial and utilities
+  CSS. Method: every rule was tagged, each declaration removed in the browser and the computed values compared on every
+  page at 13 widths in desktop, touch, reduced-motion, high-contrast and print configurations; removals were then
+  re-verified together (duplicates), and the result checked pixel-for-pixel (24 full-page screenshots and 12 states:
+  menu, booking popovers, lightbox, scrolled header, accordion, FAQ, veg filter, hover, focus) and with all test suites.
+  Kept on purpose: rules inside `@supports` (other browsers' fallbacks), declarations on dialogs and popovers themselves
+  (the browser adds styles when they open), and rules for classes still used in markup or scripts.
+- **Homepage section labels removed** (owner: "01 Welcome, 02 Stay … as I have seen this on many generic AI
+  websites"). Each section keeps its own heading. Inner-page eyebrows are unchanged.
 

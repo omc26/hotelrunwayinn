@@ -16,7 +16,8 @@ const { fixtureSrc } = Astro.props;
 // The owner's own embed link is used only once Confirmed; otherwise (TBC) the address embed is used and the TBC fact is
 // never looked up, so a production build does not depend on it.
 const mapFact = facts['location.map'] as { status: string; value?: unknown };
-const link = mapFact.status === 'confirmed' ? (presentFact('location.map').value as FactLink) : null;
+const mapShown = mapFact.status === 'confirmed' ? presentFact('location.map') : null;
+const link = mapShown && mapShown.kind !== 'placeholder' ? (mapShown.value as FactLink) : null;
 const placeQuery = `${requireConfirmed('hotel.name')}, ${requireConfirmed('hotel.streetAddress')}`;
 const addressEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${encodeURIComponent(placeQuery).replace(/%20/g, '+')}`;
 const src = fixtureSrc ?? link?.href ?? addressEmbed;

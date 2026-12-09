@@ -63,7 +63,6 @@ function run() {
   //   1000ms+  the hero line rises (900ms); the header controls fade in last
   // Transform and opacity only (compositor), so nothing stutters on a busy main thread. Any input finishes it at once.
   const curtain = 'cubic-bezier(0.76, 0, 0.24, 1)'; // in-out: unhurried start, decisive middle, soft landing
-  const settle = 'cubic-bezier(0.22, 1, 0.36, 1)';  // long, soft ease-out: arrivals that come to rest gently
   const running: Animation[] = [];
   const track = (a: Animation | null) => { if (a) running.push(a); return a; };
   let exiting = false;
@@ -85,7 +84,6 @@ function run() {
         : null);
       // Homepage: the photograph beneath the curtain settles as it is uncovered. Never under reduced motion.
       // Less motion (owner, 2026-12-03): only the curtain moves; the photograph and the header appear as they are.
-      const reveal: Animation | null = null;
       if (!move) { // reduced motion, no staging, or the animation could not start: static header
         if (logo) logo.style.transform = '';
         if (!lift) return finishStatic();
@@ -95,7 +93,7 @@ function run() {
       addEventListener('resize', onResize, { once: true });
       // Animations that stall (paused timeline, throttled tab) must not hold the overlay: cap at the longest + 500ms.
       const cap = new Promise((r) => setTimeout(r, (move ? 2000 : 600) + 500));
-      Promise.race([Promise.all([move?.finished, lift?.finished, reveal?.finished]), cap])
+      Promise.race([Promise.all([move?.finished, lift?.finished]), cap])
         .then(() => { removeEventListener('resize', onResize); finishStatic(); }, () => { log('anim-failed'); finishAll(); });
     } catch {
       log('anim-failed');

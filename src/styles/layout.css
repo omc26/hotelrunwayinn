@@ -3,7 +3,6 @@
 @layer layout {
   /* Centred content column with the page gutter; honours the notch / safe areas. */
   .container {
-    width: 100%;
     max-width: calc(var(--container) + 2 * var(--gutter));
     margin-inline: auto;
     padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
@@ -12,20 +11,16 @@
   .container[data-width="text"] { max-width: calc(var(--measure) + 2 * var(--gutter)); }
 
   /* Vertical rhythm for running content: each child is spaced from the one before it. */
-  .flow > * + * { margin-block-start: var(--flow-space, var(--space-s)); }
   .flow[data-space="xs"] { --flow-space: var(--space-xs); }
   .flow[data-space="m"] { --flow-space: var(--space-m); }
   .flow[data-space="l"] { --flow-space: var(--space-l); }
   .flow[data-space="xl"] { --flow-space: var(--space-xl); }
   /* Headings get more space above than below, so they group with the content they introduce. */
-  .flow > :is(h2, h3) + * { margin-block-start: var(--space-xs); }
-  .flow > * + :is(h2, h3) { margin-block-start: var(--space-xl); }
 
   /* A page section: consistent vertical rhythm between sections. */
   .section { padding-block: var(--space-section); }
 
   /* Inline group that wraps (buttons, links, tags). */
-  .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cluster-space, var(--space-s)); }
 
   /* Responsive grid: as many columns of at least --grid-min as fit. No media queries needed. */
   .grid {
@@ -36,7 +31,6 @@
 
   /* Limit running text to a readable line length. */
   .measure { max-width: var(--measure); }
-  .measure-narrow { max-width: var(--measure-narrow); }
 
   /* Full-bleed imagery: place it outside .container (a section is full width by default). Never use
      100vw, which overflows sideways wherever a classic scrollbar takes up width. */

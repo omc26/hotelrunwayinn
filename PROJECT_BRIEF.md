@@ -760,6 +760,12 @@ Format: date — decision.
   - **Business Class link (owner, 2026-12-09):** "it opens the rooms tab but it is already scrolled down". The homepage
     card links to `rooms/?room=business-class` (was `#business-class`): Rooms opens at the top (cover and entrance as
     usual) with the Business Class panel already open.
+  - **Design, copy and UX audit (owner, 2026-12-09: "apply all"):** homepage numbered section labels (01 Welcome … 06 Your
+    stay) removed; four softer lines rewritten plainly (homepage rooms lead, Aqua Lounge and Explore Varanasi leads, Aqua
+    Lounge page intro); one icon line weight; long notes and dish descriptions held to the 65ch measure; insets and exact
+    spacing values on tokens; 416 unused CSS declarations removed (no visual change, verified pixel for pixel); type
+    checking added (`tsconfig.json`, dev dependencies `@astrojs/check` 0.9.12 and `typescript` 6.0.3, `npm run check`, part
+    of `npm test`), with the errors it found fixed. Details: `docs/design-system.md`.
 
 ## 16. Unresolved items (TBC)
 

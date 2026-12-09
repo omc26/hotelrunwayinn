@@ -13,7 +13,8 @@
     "build:phase2": "npm run prebuild:checks && PUBLIC_ENABLE_HINDI=true astro build",
     "build:production": "npm run prebuild:checks && PUBLIC_SITE_STAGE=production astro build && node scripts/check-release.mjs",
     "preview": "astro preview",
-    "test": "npm run test:unit && npm run build && npm run test:site && npm run test:poc && npm run test:qa",
+    "check": "astro check",
+    "test": "npm run check && npm run test:unit && npm run build && npm run test:site && npm run test:poc && npm run test:qa",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",
     "test:site": "node tests/site.cjs",
     "test:poc": "node tests/poc.cjs",
@@ -26,5 +27,9 @@
   "dependencies": {
     "astro": "7.4.12",
     "gsap": "3.15.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3"
   }
 }

@@ -35,6 +35,8 @@ brief only when whole-project context is needed.
     (the launch register: every remaining blocker with evidence and owner). axe-core: 0 violations on 10 pages at
     two widths. Lighthouse (local preview): Accessibility, Best Practices and SEO 100; CLS ≤ 0.001.
     `npm run build:production` passes (since the owner confirmed the directions link). Chromium only.
+  - Type checking (owner, 2026-12-09): `npm run check` (`astro check`, strict `tsconfig.json`) runs first in `npm test`;
+    `@astrojs/check` and `typescript` are approved dev dependencies. Keep it at 0 errors and 0 warnings.
   - **Owner content package (2026-12-03)** is the latest source of truth: unchanged copy in `docs/owner-package/`,
     reconciliation and open conflicts in `docs/owner-package-audit.md`. Its photographs are owner-approved (94 distinct,
     registered in `manifest.json`; unused originals archived 2026-12-04: record kept, file in git history). **Video:** the hotel's vertical

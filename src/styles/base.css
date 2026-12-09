@@ -8,12 +8,8 @@
     background: var(--color-canvas);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: var(--text-body-size);
     line-height: var(--text-body-leading);
-    letter-spacing: var(--text-body-tracking);
-    font-weight: var(--weight-body);
     font-kerning: normal;
-    font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
   }
   img, video, svg, picture { display: block; max-width: 100%; }
@@ -24,11 +20,9 @@
 
   /* Headings: size, leading and tracking move together (apple-design §15). Pages may restyle a heading
      with a .text-* class when the visual level differs from the document outline. */
-  h1, h2, h3, h4 { font-weight: var(--weight-heading); text-wrap: balance; }
+  h1, h2, h3, h4 { text-wrap: balance; }
   h1 { font-size: var(--text-title-1-size); line-height: var(--text-title-1-leading); letter-spacing: var(--text-title-1-tracking); }
-  h2 { font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); letter-spacing: var(--text-title-2-tracking); }
   h3 { font-size: var(--text-title-3-size); line-height: var(--text-title-3-leading); letter-spacing: var(--text-title-3-tracking); }
-  h4 { font-size: var(--text-body-size); line-height: var(--text-body-leading); letter-spacing: var(--text-body-tracking); }
   p, li { text-wrap: pretty; }
   strong, b { font-weight: var(--weight-semibold); }
   small { font-size: var(--text-footnote-size); }

@@ -12,7 +12,6 @@ import Icon from './Icon.astro';
 import { t, type Lang } from '../i18n';
 import { mainPages, legalPages } from '../site/navigation';
 import { pageHref } from '../site/links';
-import { requireConfirmed } from '../facts';
 import { primaryBooking, moreBookingGroups } from '../site/booking';
 
 interface Props { lang: Lang; path: string | null }
@@ -20,8 +19,6 @@ const { lang, path } = Astro.props;
 // Footer labels: Hindi wording is TBC (Phase 2), so they stay in English, marked as such.
 const s = t.en;
 const langAttr = lang === 'en' ? undefined : 'en';
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const name = requireConfirmed('hotel.name');
 const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang, p.route), current: p.route === path });
 ---
 <footer class="site-footer" data-pagefind-ignore lang={langAttr}>

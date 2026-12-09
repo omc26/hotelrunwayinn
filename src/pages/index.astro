@@ -40,7 +40,6 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
 
   <!-- Introduction: the owner-requested statement (56–76px desktop), set against an architectural detail. -->
   <section class="container home-intro" id="welcome" aria-labelledby="intro-heading">
-    <p class="eyebrow home-intro-eyebrow kicker"><span class="kicker-index" aria-hidden="true">01</span> Welcome</p>
     <h2 id="intro-heading" class="home-statement"><span class="line">A calm stay</span> <span class="line">at the edge</span> <span class="line">of Varanasi</span></h2>
     <div class="home-intro-aside">
       <p class="home-intro-lead">Three room categories, two restaurants and the rooftop Aqua Lounge, all at one address.</p>
@@ -74,9 +73,8 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
 
   <section class="section container home-rooms" id="featured-rooms" aria-labelledby="rooms-heading">
     <div class="home-section-head">
-      <p class="kicker"><span class="kicker-index" aria-hidden="true">02</span> Stay</p>
       <h2 id="rooms-heading">Rooms &amp; Suites</h2>
-      <p class="home-section-lead">Three categories, from <Fact id="room.premiumEconomy.name" /> to the <Fact id="room.juniorFamilySuite.name" />, each furnished for a restful night and a calm morning. Maximum occupancy: <Fact id="rooms.occupancy" />.</p>
+      <p class="home-section-lead">Three categories, from <Fact id="room.premiumEconomy.name" /> to the <Fact id="room.juniorFamilySuite.name" />. Maximum occupancy: <Fact id="rooms.occupancy" />.</p>
     </div>
     <div class="feature-single">
       <a class="feature-link feature-card is-lead" href={`${base}rooms/?room=${featured.key}`}>
@@ -99,13 +97,12 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
     <div class="home-aqua-stage">
       <MediaFrame photo="aqua-lounge-12-swimming-pool-garden-edge-day" section="home" need="Photograph of the rooftop swimming pool" ratio="21 / 9" class="is-bleed" sizes="(max-width: 639px) 188vw, 100vw" />
       <div class="container home-aqua-title">
-        <p class="kicker"><span class="kicker-index" aria-hidden="true">03</span> Rooftop</p>
         <h2 id="aqua-heading" class="text-display">Aqua Lounge</h2>
       </div>
     </div>
     <div class="container home-aqua-body">
       <div class="home-aqua-notes">
-        <p class="text-lead">The roof is where the day slows down: a swim in the afternoon, dinner under the canopy as the lights come on, or a celebration with friends and family.</p>
+        <p class="text-lead">On the roof: a swimming pool, a dining area under a canopy, and space for parties and celebrations.</p>
         <p class="text-muted with-icon"><Icon name="waves" /><span><Fact id="aqua.poolAccess" /></span></p>
         <p><a class="onward" href={`${base}aqua-lounge/`}>Discover<span class="visually-hidden"> Aqua Lounge</span></a></p>
       </div>
@@ -124,7 +121,6 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
 
   <section class="section container home-dine" aria-labelledby="dine-heading">
     <div class="home-section-head">
-      <p class="kicker"><span class="kicker-index" aria-hidden="true">04</span> Dine</p>
       <h2 id="dine-heading">Two restaurants</h2>
       <p class="home-section-lead">Breakfast, lunch and dinner at both.</p>
     </div>
@@ -157,10 +153,9 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
        credited with links; never implying RI). Travel Zone stays secondary. -->
   <section class="section is-band home-explore" aria-labelledby="explore-heading">
     <div class="container home-explore-grid">
-      <p class="kicker"><span class="kicker-index" aria-hidden="true">05</span> Beyond the hotel</p>
       <h2 id="explore-heading" class="home-explore-title">Explore <span>Varanasi</span></h2>
       <div class="home-explore-copy">
-        <p class="text-lead">From here, Varanasi opens up: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region beyond.</p>
+        <p class="text-lead">Beyond the hotel: the ghats along the Ganga, the temples and lanes of the old city, and the wider Purvanchal region.</p>
         <p class="text-muted">Take a boat out on the river at first light, walk the long line of ghats from one end to the other, or join the crowds at Dashashwamedh Ghat as the boats gather for the evening aarti.</p>
         <div class="explore-tz">
           <h3 class="tz-mark"><BrandIcon brand="Travel Zone" size={28} /><span class="visually-hidden">Travel Zone</span></h3>
@@ -179,7 +174,6 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
   <!-- Plan your stay (final pass, 2026-12-04): the page ends on the next step, as the best hotel sites do. Booking
        through the two approved channels (new tab) or straight to the hotel by phone or WhatsApp; all from the registry. -->
   <section class="section container home-plan" aria-labelledby="plan-heading">
-    <p class="kicker"><span class="kicker-index" aria-hidden="true">06</span> Your stay</p>
     <h2 id="plan-heading" class="home-plan-title">Plan your stay</h2>
     <div class="home-plan-grid">
       <div class="home-plan-col">

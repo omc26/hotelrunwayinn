@@ -14,7 +14,6 @@ const root = document.documentElement;
 const curtain = document.querySelector<HTMLElement>('.page-curtain');
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
-const SETTLE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 function lift() {
   if (!curtain || !root.classList.contains('curtain-in')) return;

@@ -1,21 +1,18 @@
 /* Page building blocks (Step 3). Components layer; tokens only. Docs: docs/design-system.md "Pages". */
 @layer components {
   /* ---------- Page opening (no full-bleed imagery) ---------- */
-  .page-intro {
-    padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-2xl);
-    display: grid; gap: var(--space-s); justify-items: start;
+  .page-intro { gap: var(--space-s); justify-items: start;
   }
-  .page-intro-lead { max-width: var(--measure); font-size: var(--text-lead-size); line-height: var(--text-lead-leading); letter-spacing: var(--text-lead-tracking); color: var(--color-text-muted); }
+  .page-intro-lead { letter-spacing: var(--text-lead-tracking); color: var(--color-text-muted); }
   .eyebrow {
-    font-size: var(--text-label-size); line-height: var(--text-label-leading); letter-spacing: var(--text-label-tracking);
-    font-weight: var(--weight-semibold); text-transform: uppercase; color: var(--color-accent);
+    font-size: var(--text-label-size); line-height: var(--text-label-leading); text-transform: uppercase; color: var(--color-accent);
   }
 
   /* ---------- Sections ---------- */
   .section + .section { padding-block-start: 0; }
   /* A charcoal band (approved colour) to separate a chapter of the page. */
   .section.is-band { background: var(--color-brand); padding-block: var(--space-section); }
-  .section-head { display: grid; gap: var(--space-xs); max-width: var(--measure); margin-block-end: var(--space-xl); }
+  .section-head { display: grid; gap: var(--space-xs); max-width: var(--measure); }
   .section-head.is-centred { margin-inline: auto; text-align: center; justify-items: center; }
   .section-head p:not(.eyebrow) { color: var(--color-text-muted); }
 
@@ -33,7 +30,7 @@
   /* Press feedback (animate RECIPES "Button press"): instant, on :active, scale 0.97. */
   .button {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs);
-    min-height: var(--target-min); padding: 0 var(--space-m); border-radius: var(--radius-pill);
+    min-height: var(--target-min); padding: 0 var(--space-m);
     font-size: var(--text-footnote-size); font-weight: var(--weight-button); letter-spacing: var(--text-footnote-tracking);
     text-decoration: none; color: var(--color-on-accent); background: var(--color-accent);
     border: var(--line-width) solid var(--color-accent);
@@ -47,9 +44,7 @@
   @media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:active { transform: none; } }
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
   /* A text link that leads onward ("All rooms and suites"). */
-  .onward {
-    display: inline-flex; align-items: center; min-height: var(--target-min); gap: var(--space-2xs);
-    font-weight: var(--weight-semibold); color: var(--color-text); text-decoration: underline;
+  .onward { color: var(--color-text); text-decoration: underline;
     text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: .3em;
   }
 
@@ -62,31 +57,21 @@
   .media-frame.is-contain { background: var(--color-media-mat); }
   .media-frame.is-contain picture, .media-frame.is-contain img { object-fit: contain; }
   .media-frame.satvik-poster { border-radius: 0; } /* owner: shown exactly as supplied, so not even the corners are trimmed */
-  .media-credit {
-    position: absolute; inset: auto var(--space-xs) var(--space-xs) auto; padding: 0 var(--space-2xs);
-    font-size: var(--text-caption-size); color: var(--color-overlay-text); background: var(--color-scrim-media); border-radius: var(--radius-s);
+  .media-credit { inset: auto var(--space-xs) var(--space-xs) auto;
+    font-size: var(--text-caption-size); color: var(--color-overlay-text);
   }
 
   /* ---------- Draft copy (src/components/Draft.astro; staging only) ---------- */
   .draft { text-decoration: none; }
-  .draft-flag {
-    display: inline-block; margin-inline-start: .25em; padding: 0 .4em; vertical-align: .15em; white-space: nowrap;
-    border: var(--line-width) dashed var(--color-line-control); border-radius: var(--radius-s);
-    font-size: var(--text-label-size); font-weight: var(--weight-semibold); letter-spacing: var(--text-label-tracking);
-    text-transform: uppercase; color: var(--color-text-muted); font-style: normal;
-  }
 
   /* ---------- Detail lists (label / value pairs) ---------- */
   .details { display: grid; gap: var(--space-s) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); margin: 0; }
   .details dt { font-size: var(--text-label-size); letter-spacing: var(--text-label-tracking); font-weight: var(--weight-semibold); text-transform: uppercase; color: var(--color-text-muted); }
   .details dd { margin: var(--space-3xs) 0 0; }
   .plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
-  .rule-list { list-style: none; margin: 0; padding: 0; }
-  .rule-list > li { padding-block: var(--space-s); border-top: var(--line-width) solid var(--color-line); }
-  .rule-list > li:last-child { border-bottom: var(--line-width) solid var(--color-line); }
 
   /* Notices: approved restrictions and enquiry status, stated plainly (brief §6, §8). */
-  .notice { padding: var(--space-m); border-inline-start: 2px solid var(--color-accent); background: var(--color-brand); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+  .notice { padding: var(--space-m); border-inline-start: 2px solid var(--color-accent); }
   .notice + .notice { margin-block-start: var(--space-s); }
 
   /* ---------- Exclusive accordion motion (Rooms & Suites) ---------- */
@@ -106,7 +91,6 @@
 @layer components {
   /* Full-bleed opening imagery. Below a charcoal header it starts under the header; once an approved
      photograph exists the header overlays it (is-under-header). */
-  .page-opening { padding-block-start: var(--header-h); }
   .page-opening.is-under-header { padding-block-start: 0; }
   .page-opening .media-frame { max-height: 78vh; max-height: 78svh; width: 100%; }
   .page-opening + .page-intro { padding-block-start: var(--space-2xl); }
@@ -115,14 +99,12 @@
   .room-list details { border-top: var(--line-width) solid var(--color-line); }
   .room-list details:last-child { border-bottom: var(--line-width) solid var(--color-line); }
   .room-list summary {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2xs) var(--space-m);
-    min-height: var(--target-min); padding-block: var(--space-m); cursor: pointer; list-style: none;
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2xs) var(--space-m); list-style: none;
   }
   .room-list summary::-webkit-details-marker { display: none; }
-  .room-index { font-size: var(--text-footnote-size); font-variant-numeric: tabular-nums; color: var(--color-accent); font-weight: var(--weight-semibold); }
-  .room-title { font-size: var(--text-title-2-size); line-height: var(--text-title-2-leading); letter-spacing: var(--text-title-2-tracking); font-weight: var(--weight-heading); }
+  .room-index { font-variant-numeric: tabular-nums; color: var(--color-accent); }
   .room-area { grid-column: 2; font-size: var(--text-footnote-size); color: var(--color-text-muted); }
-  .room-chevron { grid-column: 3; grid-row: 1 / span 2; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
+  .room-chevron { grid-column: 3; grid-row: 1 / span 2; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
   .room-list details[open] .room-chevron { transform: rotate(180deg); }
   @media (min-width: 640px) {
     .room-list summary { grid-template-columns: 3rem 1fr auto auto; }
@@ -136,13 +118,11 @@
   .room-notes .notice a { display: inline-block; padding-block: .2rem; }
 
   /* Dine */
-  .hours ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); font-variant-numeric: tabular-nums; }
-  .platform-links li { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: baseline; }
+  .hours ul { list-style: none; padding: 0; display: grid; gap: var(--space-3xs); font-variant-numeric: tabular-nums; }
+  .platform-links li { flex-wrap: wrap; gap: var(--space-xs); align-items: baseline; }
   .platform { min-width: 5.5rem; color: var(--color-text-muted); font-size: var(--text-footnote-size); }
 
   /* Aqua Lounge: four spaces */
-  .space-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
-  .space-card h3 { margin-block-start: var(--space-s); }
 }
 
 /* ---------- Rhythm refinements (visual review, Step 3.2) ---------- */
@@ -164,11 +144,10 @@
 
 /* ---------- About, Location & Contact, Gallery (Step 3.3) ---------- */
 @layer components {
-  .tz-services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+  .tz-services ul { list-style: none; padding: 0; display: grid; gap: var(--space-2xs) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
   .tz-services li { padding-block: var(--space-2xs); border-top: var(--line-width) solid var(--color-line); }
 
-  .map-frame { width: 100%; max-height: 70vh; max-height: 70svh; }
-  .map-note { margin-block-start: var(--space-s); max-width: var(--measure); }
+  .map-frame { width: 100%; }
 
   /* Editorial masonry: CSS columns keep each photograph's own proportions (brief §6 Gallery). */
   .masonry { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: var(--space-m); }
@@ -176,8 +155,8 @@
   /* Room photographs (Rooms & Suites): one row of square thumbnails under the room's main photograph; the full,
      uncropped photograph opens in the lightbox. */
   .room-media { display: grid; gap: var(--space-xs); align-content: start; }
-  .thumb-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
-  .thumb-strip .lightbox-thumb { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-s); }
+  .thumb-strip { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); }
+  .thumb-strip .lightbox-thumb { aspect-ratio: 1; }
   .thumb-strip .lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .masonry.is-preview { opacity: .6; }
   .gallery-empty { margin-block-end: var(--space-l); }
@@ -191,7 +170,6 @@
 @layer components {
   /* Hero copy: place line and the single understated Google trust element (Story Hero-informed placement:
      one quiet line in the copy column, never a badge). */
-  .hero-place { font-size: var(--text-label-size); letter-spacing: var(--text-label-tracking); text-transform: uppercase; font-weight: var(--weight-semibold); margin-block: 0 var(--space-2xs); order: -1; }
   .hero-copy { display: flex; flex-direction: column; }
   /* Google discovery link (Decision 8 revision): footnote-sized, white text over the photograph, champagne symbol;
      a 44px target without growing visually; underline and a small arrow nudge on hover (fine pointers) and focus. */
@@ -200,15 +178,12 @@
   /* Rating mark (owner, 2026-12-03; reference "4,8 ★★★★★ Google" in the RI theme): number, gold stars, the word. */
   .hero-google-link { gap: .75em; }
   .hero-google-rating { font-size: var(--text-lead-size); font-weight: var(--weight-semibold); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-  .hero-google-stars { flex: none; overflow: visible; filter: drop-shadow(0 1px 3px var(--color-text-halo)); }
+  .hero-google-stars { flex: none; overflow: visible; }
   .hero-google-stars-fill { fill: var(--color-accent); }
   .hero-google-stars-track { fill: var(--color-text); fill-opacity: .4; }
   .hero-google-word { font-size: var(--text-lead-size); font-weight: var(--weight-semibold); letter-spacing: -.01em; }
   .hero-google-link:focus-visible .hero-google-rating { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .3em; }
-  .hero-google-mark, .hero-google-arrow { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .hero-google-mark { color: var(--color-accent); }
   .hero-google-link .hero-google-mark { color: var(--color-text); }
-  .hero-google-arrow { transition: translate var(--dur-short) var(--ease-out); }
   .hero-google-link:focus-visible > span:first-of-type { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .3em; }
   .hero-google-link:focus-visible .hero-google-arrow { translate: 2px -2px; }
   @media (hover: hover) and (pointer: fine) {
@@ -221,24 +196,20 @@
   .home-intro .section-head { margin-block-end: 0; }
 
   /* Rooms showcase: one featured room (Business Class), the other two categories linked beneath. */
-  .feature-single { margin-block-end: var(--space-m); }
-  .feature-others { list-style: none; margin: 0 0 var(--space-s); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); }
-  .feature-link { display: block; color: inherit; text-decoration: none; }
-  .feature-link h3 { margin-block-start: var(--space-s); }
+  .feature-link { color: inherit; text-decoration: none; }
 
   /* Aqua Lounge: a full-bleed moment with large type beneath (Red Dot-informed pacing). */
   .home-aqua { padding-block: 0 var(--space-section); }
   .home-aqua > .media-frame { width: 100%; max-height: 70vh; max-height: 70svh; }
-  .home-aqua-copy { display: grid; gap: var(--space-s); justify-items: start; margin-block-start: var(--space-xl); }
-  .inline-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); color: var(--color-text-muted); }
+  .inline-list ul { flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); color: var(--color-text-muted); }
 
   /* Dining: Simply Benares prominent, Satvik Bhoj secondary. */
-  .dine-grid { display: grid; gap: var(--space-xl) var(--space-l); margin-block-end: var(--space-l); }
-  @media (min-width: 900px) { .dine-grid { grid-template-columns: 2fr 1fr; align-items: start; } }
+  .dine-grid { margin-block-end: var(--space-l); }
+  @media (min-width: 900px) { .dine-grid { align-items: start; } }
   .dine-grid article > * + * { margin-block-start: var(--space-xs); }
   .dine-grid .media-frame { margin-block-end: var(--space-s); }
 
-  .explore-tz { margin-block-start: var(--space-l); padding-block-start: var(--space-m); border-top: var(--line-width) solid var(--color-line); }
+  .explore-tz { padding-block-start: var(--space-m); border-top: var(--line-width) solid var(--color-line); }
 
   /* (One-time scroll reveals removed, owner 2026-12-03: scroll effects are continuous; editorial.css "Scroll-linked layer".) */
 
@@ -256,14 +227,11 @@
 /* ---------- Homepage introduction (owner refinement): an editorial statement with presence ---------- */
 @layer components {
   .home-intro {
-    display: grid; align-items: end; gap: var(--space-l) var(--space-2xl);
-    padding-block: clamp(6rem, 3.5rem + 9vw, 11rem);
+    display: grid; gap: var(--space-l) var(--space-2xl);
   }
-  .home-intro-eyebrow { margin: 0; }
   /* ~36px at 320px to ~72px at 1440px (--text-statement-*): weight, leading and tracking set together. */
   .home-statement {
-    font-size: var(--text-statement-size); line-height: var(--text-statement-leading); letter-spacing: var(--text-statement-tracking);
-    font-weight: var(--weight-heading); text-wrap: balance; max-width: 14ch;
+    font-size: var(--text-statement-size); line-height: var(--text-statement-leading); max-width: 14ch;
   }
   /* Deliberate line breaks once there is room; natural, balanced wrapping on phones. */
   @media (min-width: 640px) { .home-statement .line { display: block; } }
@@ -271,8 +239,6 @@
   .home-intro-lead, .home-intro-fact { font-size: var(--text-lead-size); line-height: var(--text-lead-leading); letter-spacing: var(--text-lead-tracking); }
   .home-intro-fact { color: var(--color-text-muted); }
   @media (min-width: 1024px) {
-    .home-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-    .home-intro-eyebrow { grid-column: 1 / -1; }
     .home-intro-aside { padding-block-end: .6em; } /* sits on the statement's last line, not its descender */
   }
 
@@ -280,8 +246,7 @@
      destination on hover / keyboard focus (fine pointers only for hover); press gives the recipe's 0.97 feedback. */
   .explore-cta {
     display: inline-flex; align-items: center; gap: var(--space-s); min-height: var(--target-min); margin-block-start: var(--space-s);
-    color: var(--color-text); text-decoration: none; font-weight: var(--weight-semibold);
-    font-size: var(--text-body-size); letter-spacing: .01em;
+    color: var(--color-text); text-decoration: none; font-weight: var(--weight-semibold); letter-spacing: .01em;
     transition: transform var(--dur-instant) var(--ease-out);
   }
   .explore-cta-label { position: relative; padding-block: var(--space-3xs); }
@@ -291,9 +256,9 @@
   }
   .explore-cta-icon {
     display: grid; place-items: center; width: var(--target-min); height: var(--target-min); flex: none;
-    border: var(--line-width) solid var(--color-line-control); border-radius: var(--radius-pill);
+    border: var(--line-width) solid var(--color-line-control);
   }
-  .explore-cta-icon svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
+  .explore-cta-icon svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
   .explore-cta:active { transform: scale(0.97); }
   .explore-cta:focus-visible .explore-cta-label::after { transform: scaleX(1); }
   .explore-cta:focus-visible .explore-cta-icon svg { transform: translateY(3px); }
@@ -315,7 +280,7 @@
   @media (min-width: 640px) { .home-statement .line:nth-last-child(2) { display: inline; } } /* the last line (the draft label follows it) */
   @media (min-width: 1024px) {
     /* minmax(0, max-content): the statement keeps its natural width but can shrink when text is enlarged (1.4.4). */
-    .home-intro { max-width: calc(70rem + 2 * var(--gutter)); grid-template-columns: minmax(0, max-content) minmax(min(18rem, 100%), 30rem); justify-content: space-between; }
+    .home-intro { max-width: calc(70rem + 2 * var(--gutter)); justify-content: space-between; }
     .home-statement { max-width: none; }
   }
 }
@@ -328,57 +293,49 @@
 
 /* ---------- Menus (Step 4.2): continuous menu with a sticky category bar ---------- */
 @layer components {
-  .menu-restaurant + .menu-restaurant { margin-block-start: var(--space-2xl); }
-  .menu-restaurant > h3 { margin-block-end: var(--space-s); color: var(--color-accent); }
   .menu-nav { padding-block: var(--space-2xs); border-bottom: var(--line-width) solid var(--color-line); }
   /* While the menu is being read the bar floats at the bottom of the screen (src/scripts/menu-nav.ts): sharp-cornered
      liquid glass, centred, scrolling sideways when the categories do not fit (owner, 2026-12-03). */
   .menu-nav.is-floating { border-bottom-color: transparent; }
   .menu-nav.is-floating ul {
-    position: fixed; z-index: var(--z-header); left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); translate: -50% 0;
+    position: fixed; z-index: var(--z-header); left: 50%; bottom: max(var(--space-s), env(safe-area-inset-bottom)); translate: -50% 0;
     width: max-content; max-width: min(760px, 100vw - 2 * var(--gutter)); padding: 6px;
     background: var(--color-glass); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
     border: var(--line-width) solid var(--color-glass-edge); box-shadow: inset 0 1px 0 var(--color-glass-sheen);
   }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .menu-nav.is-floating ul { background: var(--color-brand); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-  .menu-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; }
-  .menu-nav a {
-    display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 var(--space-s); white-space: nowrap;
-    border-radius: var(--radius-pill); text-decoration: none; font-size: var(--text-footnote-size); font-weight: var(--weight-nav); color: var(--color-text-muted);
+  .menu-nav ul { list-style: none; padding: 0; display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; }
+  .menu-nav a { min-height: var(--target-min); padding: 0 var(--space-s); white-space: nowrap; text-decoration: none; font-size: var(--text-footnote-size); font-weight: var(--weight-nav); color: var(--color-text-muted);
   }
   .menu-nav a[aria-current="true"] { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: .35em; }
   @media (hover: hover) and (pointer: fine) { .menu-nav a:hover { color: var(--color-text); } }
   /* The page's scroll-padding already clears the header; this adds only the sticky category bar. */
-  .menu-category { padding-block: var(--space-l) var(--space-s); scroll-margin-top: var(--space-s); }
-  .menu-category h4 { margin-block-end: var(--space-s); }
-  .menu-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-2xl); grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+  .menu-category { scroll-margin-top: var(--space-s); }
+  .menu-items { list-style: none; padding: 0; display: grid; gap: 0 var(--space-2xl); grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
   .menu-item { padding-block: var(--space-s); border-top: var(--line-width) solid var(--color-line); }
   .menu-item-head { display: flex; justify-content: space-between; gap: var(--space-s); align-items: baseline; }
-  .menu-item-name { font-weight: var(--weight-semibold); }
-  .menu-price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .menu-price { white-space: nowrap; }
   .menu-item-desc, .menu-item-markers { margin-block-start: var(--space-3xs); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
   .menu-intro { display: grid; gap: var(--space-xs); margin-block-end: var(--space-m); }
-  .menu-badge, .menu-marker-tag { display: inline-block; font-size: var(--text-footnote-size); font-weight: var(--weight-semibold); letter-spacing: .06em; text-transform: uppercase; border: var(--line-width) solid var(--color-line); padding: .1em .55em; }
-  .menu-badge { justify-self: start; }
-  .menu-marker-tag { margin-inline-start: var(--space-xs); vertical-align: middle; }
   .menu-statement { font-weight: var(--weight-semibold); }
   .menu-rating-source { font-weight: var(--weight-semibold); }
   .menu-qualifier, .menu-note, .menu-disclaimer { font-size: var(--text-footnote-size); color: var(--color-text-muted); }
-  .menu-group-title { margin-block: var(--space-m) var(--space-2xs); color: var(--color-accent); }
+  /* Line length (owner audit, 2026-12-09): long notes and dish descriptions stop at a comfortable measure. */
+  .menu-item-desc, .menu-note, .menu-disclaimer, .notice { max-width: var(--measure); }
+  .menu-group-title { color: var(--color-accent); }
   .menu-symbol { display: inline-flex; vertical-align: -.1em; margin-inline-start: .35em; color: var(--color-accent); }
-  .menu-symbol svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .menu-symbol svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linejoin: round; }
   .menu-tag { display: inline-block; margin-inline-start: .45em; font-size: .75em; font-weight: var(--weight-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); border: var(--line-width) solid currentColor; padding: 0 .4em; }
   .menu-note { margin-block-start: var(--space-s); }
   .menu-footer { display: grid; gap: var(--space-2xs); margin-block-start: var(--space-m); }
   .menu-legend { margin: 0 0 var(--space-s); font-size: var(--text-footnote-size); color: var(--color-text-muted); }
-  .menu-legend .menu-symbol { margin-inline: 0 .35em; }
   .menu-footer .menu-legend { font-size: var(--text-footnote-size); color: var(--color-text-muted); }
   .menu-book.is-capitals .menu-item-name { text-transform: uppercase; } /* the printed menu sets dish names in capitals; descriptions are sentence case */
 }
 
 /* ---------- Gallery lightbox (Step 4.3; native <dialog>) ---------- */
 @layer components {
-  .lightbox-thumb { display: block; border-radius: var(--radius-m); overflow: hidden; }
+  .lightbox-thumb { display: block; overflow: hidden; }
   .lightbox-thumb img { width: 100%; height: auto; transition: transform var(--dur-long) var(--ease-out); }
   /* Subtle hover zoom on mouse/trackpad only (brief §6 Gallery); touch opens with a tap. */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .lightbox-thumb:hover img { transform: scale(1.03); } }
@@ -389,7 +346,7 @@
   .lightbox::backdrop { background: var(--color-overlay); }
   .lightbox[open] { display: grid; grid-template: "stage" 1fr / 1fr; }
   .lightbox-stage { grid-area: stage; display: grid; place-items: center; overflow: hidden; touch-action: pan-y pinch-zoom; padding: var(--space-xl) var(--space-s); }
-  .lightbox-figure { margin: 0; display: grid; gap: var(--space-2xs); justify-items: center; max-height: 100%; will-change: transform; }
+  .lightbox-figure { display: grid; gap: var(--space-2xs); justify-items: center; max-height: 100%; will-change: transform; }
   .lightbox-image { max-width: 100%; max-height: calc(100svh - 9rem); width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; }
   .lightbox-caption { font-size: var(--text-caption-size); color: var(--color-text-muted); }
   /* While the next photograph loads (src/scripts/lightbox.ts): the previous one is hidden, never shown under the new
@@ -402,13 +359,13 @@
   }
   @keyframes lightbox-load { from { transform: scaleX(0); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .lightbox.is-loading .lightbox-stage::before { animation: none; opacity: .6; } }
-  .lightbox-counter { position: absolute; top: var(--space-s); left: max(var(--gutter), env(safe-area-inset-left)); margin: 0; font-size: var(--text-footnote-size); font-variant-numeric: tabular-nums; color: var(--color-text-muted); line-height: var(--target-min); }
+  .lightbox-counter { position: absolute; top: var(--space-s); left: max(var(--gutter), env(safe-area-inset-left)); font-size: var(--text-footnote-size); font-variant-numeric: tabular-nums; color: var(--color-text-muted); line-height: var(--target-min); }
   .lightbox-close, .lightbox-prev, .lightbox-next {
     position: absolute; display: grid; place-items: center; width: var(--target-min); height: var(--target-min); padding: 0;
-    color: var(--color-overlay-text); background: var(--color-scrim-media); border: var(--line-width) solid var(--color-line-control); border-radius: var(--radius-pill); cursor: pointer;
+    color: var(--color-overlay-text); background: var(--color-scrim-media); border: var(--line-width) solid var(--color-line-control); cursor: pointer;
     transition: transform var(--dur-instant) var(--ease-out);
   }
-  .lightbox-close svg, .lightbox-prev svg, .lightbox-next svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .lightbox-close svg, .lightbox-prev svg, .lightbox-next svg { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
   .lightbox-close { top: var(--space-s); right: max(var(--gutter), env(safe-area-inset-right)); }
   .lightbox-prev, .lightbox-next { top: 50%; translate: 0 -50%; }
   .lightbox-prev { left: max(var(--gutter), env(safe-area-inset-left)); }

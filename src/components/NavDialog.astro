@@ -17,7 +17,6 @@ import BrandIcon from './BrandIcon.astro';
 interface Props { lang: Lang; path: string | null }
 const { lang, path } = Astro.props;
 const s = t[lang];
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 // Hindi pages (Phase 2 tests only) link to the Hindi version where it exists, otherwise to the English page.
 // Page names stay English there until the Hindi wording is approved (§16.19).
 const links = await Promise.all(mainPages.map(async (p) => {
@@ -29,7 +28,6 @@ const links = await Promise.all(mainPages.map(async (p) => {
     photo: p.preview ? ((await getPhoto(p.preview, 'navigation')) as Photo) : null,
   };
 }));
-const current = links.find((l) => l.route === path)?.key ?? 'home';
 ---
 <dialog id="site-nav" class="nav-dialog" aria-label={s.menu} data-pagefind-ignore data-parallax="off">
   <div class="nav-inner">
