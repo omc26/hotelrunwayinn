@@ -423,7 +423,7 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       for (const f of [...routes.map((r) => path.join('dist', r, 'index.html')), 'dist/404.html']) {
         const html = fs.readFileSync(f, 'utf8');
         for (const m of html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
-          const h = m[1].split('#')[0]; // an in-page #fragment does not change the URL convention
+          const h = m[1].split('#')[0].split('?')[0]; // a #fragment or ?query after the path does not change the URL convention
           if (!h || /^(https?:|mailto:|tel:)/.test(h)) continue;
           if (!h.startsWith('/hotelrunwayinn/')) issues.push(`${f}: relative or off-base link "${h}"`);
           else if (!h.endsWith('/') && !/\.[a-z0-9]+$/i.test(h)) issues.push(`${f}: link without trailing slash "${h}"`);
