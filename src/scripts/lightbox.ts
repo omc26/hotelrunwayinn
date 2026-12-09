@@ -19,27 +19,64 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
 
   // Only the photographs currently shown in the grid (the gallery filter hides the others) are stepped through.
   const visible = () => thumbs.filter((t) => !t.closest('li')?.hidden);
-  const show = (i: number) => {
+  // Fetch a photograph ahead of time (decoded, so the swap is instant when it is needed).
+  const cache = new Map<string, Promise<void>>();
+  const preload = (url: string | undefined) => {
+    if (!url) return Promise.resolve();
+    let p = cache.get(url);
+    if (!p) {
+      const im = new Image();
+      im.decoding = 'async';
+      im.src = url;
+      p = (typeof im.decode === 'function' ? im.decode() : new Promise<void>((res, rej) => { im.onload = () => res(); im.onerror = rej; }))
+        .catch(() => { cache.delete(url); }); // a failed load is retried next time
+      cache.set(url, p);
+    }
+    return p;
+  };
+  // Show photograph i. The browser keeps painting the previous file until a new src has loaded, so the old photograph
+  // used to stay on screen under the new counter on slow connections (owner, 2026-12-09). Now the previous photograph is
+  // hidden at once, the new one is shown only when it has loaded and decoded, and its neighbours are fetched ahead.
+  let token = 0;
+  const show = (i: number): Promise<void> => {
     const list = visible();
     index = (i + list.length) % list.length;
     const t = list[index];
-    img.width = Number(t.dataset.w); img.height = Number(t.dataset.h); // intrinsic size: no layout jump
-    img.src = t.dataset.full!;
-    img.alt = t.dataset.alt ?? '';
-    caption.textContent = t.dataset.credit ?? '';
-    caption.hidden = !t.dataset.credit;
+    const url = t.dataset.full!;
+    const mine = ++token;
     counter.textContent = `${index + 1} of ${list.length}`;
     figure.style.transform = '';
+    const ready = preload(url);
+    const apply = () => {
+      if (mine !== token) return; // a later step has taken over
+      img.width = Number(t.dataset.w); img.height = Number(t.dataset.h); // intrinsic size: no layout jump
+      img.src = url;
+      img.alt = t.dataset.alt ?? '';
+      caption.textContent = t.dataset.credit ?? '';
+      caption.hidden = !t.dataset.credit;
+      dialog.classList.remove('is-loading');
+      dialog.removeAttribute('aria-busy');
+      // Neighbours next, so the following step is usually instant.
+      preload(list[(index + 1) % list.length]?.dataset.full);
+      preload(list[(index - 1 + list.length) % list.length]?.dataset.full);
+    };
+    if (img.getAttribute('src') !== url) {
+      dialog.classList.add('is-loading');
+      dialog.setAttribute('aria-busy', 'true');
+    }
+    return ready.then(apply);
   };
   // Slide out in the direction of travel, swap, slide in from the other side (or swap instantly under reduced motion).
   const go = (dir: 1 | -1, fromPx = 0) => {
     if (reduce.matches || typeof figure.animate !== 'function') return show(index + dir);
     const w = stage.clientWidth;
-    figure.animate([{ transform: `translateX(${fromPx}px)` }, { transform: `translateX(${-dir * w * 0.35}px)`, opacity: 0 }], { duration: 180, easing: EASE_OUT })
-      .finished.then(() => {
-        show(index + dir);
-        figure.animate([{ transform: `translateX(${dir * w * 0.35}px)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 220, easing: EASE_OUT });
-      }, () => show(index + dir));
+    const next = index + dir;
+    const out = figure.animate([{ transform: `translateX(${fromPx}px)` }, { transform: `translateX(${-dir * w * 0.35}px)`, opacity: 0 }], { duration: 180, easing: EASE_OUT, fill: 'forwards' });
+    // Slide in only once the new photograph is ready (it stays hidden off to the side until then).
+    out.finished.then(() => show(next), () => show(next)).then(() => {
+      out.cancel();
+      figure.animate([{ transform: `translateX(${dir * w * 0.35}px)`, opacity: 0 }, { transform: 'translateX(0)', opacity: 1 }], { duration: 220, easing: EASE_OUT });
+    });
   };
 
   thumbs.forEach((t) => t.addEventListener('click', (e) => {
@@ -58,7 +95,7 @@ document.querySelectorAll<HTMLUListElement>('[data-lightbox]').forEach((grid) =>
     else if (e.key === 'Home') { e.preventDefault(); show(0); }
     else if (e.key === 'End') { e.preventDefault(); show(visible().length - 1); }
   });
-  dialog.addEventListener('close', () => { img.removeAttribute('src'); opener?.focus(); });
+  dialog.addEventListener('close', () => { token++; img.removeAttribute('src'); dialog.classList.remove('is-loading'); dialog.removeAttribute('aria-busy'); opener?.focus(); });
   // A click on the dark area around the photograph closes the lightbox (but not a click on the photograph).
   stage.addEventListener('click', (e) => { if (e.target === stage) dialog.close(); });
 

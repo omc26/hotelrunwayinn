@@ -738,6 +738,10 @@ Format: date — decision.
     photo eases towards its target (0.18 per frame, snapping on entry) and the loop stops once everything has settled.
     No frame uses dvh. Strengths, zooms and reduced motion unchanged. GSAP is not used for the parallax, so its mobile
     settings do not apply.
+  - **Lightbox fix (owner, 2026-12-09):** "changing the image displays the same image and changes the number". The
+    browser kept painting the previous file until the next one had downloaded. The previous photograph is now hidden at
+    once (a thin champagne loading line shows), the next one appears only when loaded and decoded, and the neighbouring
+    photographs are fetched ahead so most steps are instant (`src/scripts/lightbox.ts`).
 
 ## 16. Unresolved items (TBC)
 
