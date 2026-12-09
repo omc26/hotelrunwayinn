@@ -72,8 +72,8 @@ brief only when whole-project context is needed.
     - **Page entrance (owner, 2026-12-09):** on every page the h1 rises word by word from a mask, the intro fades up and
       the opening photograph opens bottom-up (`src/scripts/enter.ts`; markers `data-enter="words|fade|clip"` in `Hero.astro`,
       `PageIntro.astro`, `404.astro`; timing tokens `--enter-*` in `tokens.css`). Starts 200ms after the curtain or loader
-      veil begins to lift (`ri:uncover`). The homepage h1 stays visually hidden, so the homepage plays the photograph
-      reveal only. Hidden start state only under `html.enter-wait` (pre-paint, motion allowed; 4s failsafe).
+      veil begins to lift (`ri:uncover`). **Nothing on the homepage hero** (owner, 2026-12-09: "remove it from the
+      homepage hero"): no photograph reveal, and its h1 stays visually hidden; the hero photograph is shown as it is. Hidden start state only under `html.enter-wait` (pre-paint, motion allowed; 4s failsafe).
     - Every inner page opens on a photograph cover at about 75% of the screen (`PageIntro` with `photo`; owner, 2026-12-04).
     - Phones: a fixed bottom action bar (`PhoneActionBar.astro`: Call, WhatsApp, Book); the header's Book is hidden below
       640px (owner, 2026-12-04), desktop keeps "Book now" in the header. Homepage hero: a static scroll cue

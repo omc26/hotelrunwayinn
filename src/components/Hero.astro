@@ -40,7 +40,7 @@ const heroSizes = `(orientation: portrait) ${Math.round((100 * hero.width) / her
 const alt = shot ? shot.alt : '';
 ---
 <section class="hero" style={focus ? `--hero-focus: ${focus}` : undefined}>
-  <div class="hero-media" data-enter="clip" data-video-phone-only={videoPhoneOnly && video ? '' : undefined}>
+  <div class="hero-media" data-video-phone-only={videoPhoneOnly && video ? '' : undefined}>
     <Picture
       src={hero}
       alt={alt}

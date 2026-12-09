@@ -749,6 +749,8 @@ Format: date — decision.
     This supersedes the earlier "photograph shown as it is throughout" rule for the homepage hero to the extent of the
     bottom-up reveal; the homepage h1 stays visually hidden (no name over the photograph), so there are no words there.
     Never under reduced motion; never permanently hidden if the script fails (4s failsafe).
+    Same day: "remove it from the homepage hero". The homepage hero photograph has no reveal again (shown as it is
+    throughout, as before); the entrance plays on the inner pages and the 404.
 
 ## 16. Unresolved items (TBC)
 
