@@ -55,7 +55,7 @@ brief only when whole-project context is needed.
     - Hindi/translation cancelled (no language indicator).
     - Hero: one owner-supplied photograph (`exterior-16-owner-hero-dusk-wide`, the owner's dusk edit, 2026-12-05;
       ESRGAN-upscaled derivative, never regraded); on phones the owner's reel (`hero-reel-mobile.mp4`, muted loop, pause control, soft foot shadow for the
-      rating) plays over it after load (owner, 2026-12-04). The photograph is shown with its background throughout: no fade, bloom, cutout or zoom. No overlaid name, no scrim; the
+      rating) plays over it after load (owner, 2026-12-04) and restarts by itself whenever the browser stops it; only the visitor's pause button keeps it paused (owner, 2026-12-09). The photograph is shown with its background throughout: no fade, bloom, cutout or zoom. No overlaid name, no scrim; the
       static Google rating mark (4.1 ★ Google; no review count, no live data). Its "Pool Lounge" sign differs from the
       real "Food Lounge" sign (flagged to the owner).
     - Motion: the curtain (first-visit opening, page changes as a top-layer popover, menu) and scroll-linked effects,

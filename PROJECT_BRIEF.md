@@ -751,6 +751,11 @@ Format: date — decision.
     Never under reduced motion; never permanently hidden if the script fails (4s failsafe).
     Same day: "remove it from the homepage hero". The homepage hero photograph has no reveal again (shown as it is
     throughout, as before); the entrance plays on the inner pages and the 404.
+  - **Phone hero video keeps playing (owner, 2026-12-09):** "should play automatically and shouldn't stop; even if it
+    does it should automatically start playing". It restarts by itself after any stop by the browser (tab hidden and
+    shown, off screen and back, back/forward, interruptions, stalls, errors; a 2s watchdog; the first touch if
+    autoplay is refused, e.g. iOS Low Power Mode). The pause button stays (WCAG 2.2.2) and is the only way to keep it
+    paused. Reduced motion and Save-Data still keep the still photograph (the visitor's own settings).
 
 ## 16. Unresolved items (TBC)
 
