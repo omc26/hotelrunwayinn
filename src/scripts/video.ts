@@ -1,11 +1,10 @@
 // Deferred hero video: never requested until the page has loaded and the priority image is decoded.
-// Muted, discreet pause/resume, no autoplay under reduced motion or Save-Data (poster/still frame stays).
+// Muted, discreet pause/resume, no autoplay under reduced motion (poster/still frame stays). Save-Data visitors get the
+// video too (owner, 2026-12-09: "data savers play video anyway").
 // Keep playing (owner, 2026-12-09: "should play automatically and shouldn't stop; even if it does it should
 // automatically start playing"): whenever the browser stops it (tab hidden and shown again, scrolled off screen and
 // back, back/forward restore, an interruption, Low Power Mode blocking autoplay, a stall), it starts again by itself.
 // Only the visitor's own pause button keeps it paused (WCAG 2.2.2 pause control), until they press play.
-type NavConn = { saveData?: boolean };
-
 const wrap = document.querySelector<HTMLElement>('.hero-media');
 const video = wrap?.querySelector<HTMLVideoElement>('video');
 const button = wrap?.querySelector<HTMLButtonElement>('.video-toggle');
@@ -13,7 +12,6 @@ const img = wrap?.querySelector<HTMLImageElement>('img');
 
 if (wrap && video && button) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const saveData = (navigator as Navigator & { connection?: NavConn }).connection?.saveData === true;
   let attached = false;
   let running = false;    // autoplay has been started for this page
   let userPaused = false; // the visitor pressed pause: respect it until they press play
@@ -66,7 +64,7 @@ if (wrap && video && button) {
     if (phoneOnly && !matchMedia('(max-width: 639px)').matches) return;
     button.hidden = false;
     label();
-    if (reduce.matches || saveData) return; // still frame only; the user can still press play
+    if (reduce.matches) return; // still frame only; the user can still press play
     attach();
     running = true;
     video.play().catch(() => label());

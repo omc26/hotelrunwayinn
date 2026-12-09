@@ -755,7 +755,8 @@ Format: date — decision.
     does it should automatically start playing". It restarts by itself after any stop by the browser (tab hidden and
     shown, off screen and back, back/forward, interruptions, stalls, errors; a 2s watchdog; the first touch if
     autoplay is refused, e.g. iOS Low Power Mode). The pause button stays (WCAG 2.2.2) and is the only way to keep it
-    paused. Reduced motion and Save-Data still keep the still photograph (the visitor's own settings).
+    paused. Reduced motion keeps the still photograph. Save-Data: plays anyway (owner, same day: "data savers play
+    video anyway").
 
 ## 16. Unresolved items (TBC)
 
