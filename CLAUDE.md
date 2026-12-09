@@ -67,6 +67,8 @@ brief only when whole-project context is needed.
       **Never on the homepage hero** (owner: "revert any changes made to the hero"; `Hero.astro` as at 258947f). Opt-out
       `data-parallax="off"` (gallery, lightbox strips/bands, menu). Never contained artwork, placeholders, video or photos
       under 200px tall; none under reduced motion. It replaced the CSS frame-grow/frame-parallax/cover-drift effects.
+      Phones (2026-12-09): cached viewport height (re-measured on width change only) and eased motion (0.18 per frame);
+      never size a parallax frame in dvh.
     - Every inner page opens on a photograph cover at about 75% of the screen (`PageIntro` with `photo`; owner, 2026-12-04).
     - Phones: a fixed bottom action bar (`PhoneActionBar.astro`: Call, WhatsApp, Book); the header's Book is hidden below
       640px (owner, 2026-12-04), desktop keeps "Book now" in the header. Homepage hero: a static scroll cue

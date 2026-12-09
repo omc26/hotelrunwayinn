@@ -733,6 +733,11 @@ Format: date — decision.
     Same day: "increase strength by 2 to all photos that has already applied to and revert any changes made to the hero
     until the last photo change". Strengths doubled (covers 0.16, others 0.22; zooms unchanged), and the homepage hero
     has no parallax again (`Hero.astro` as at 258947f, the dusk photograph commit).
+  - **Parallax on phones (owner, 2026-12-09):** choppy when the scroll direction reversed (the address bar changes
+    innerHeight and fires resize). The viewport height is now cached and re-measured only when the width changes; each
+    photo eases towards its target (0.18 per frame, snapping on entry) and the loop stops once everything has settled.
+    No frame uses dvh. Strengths, zooms and reduced motion unchanged. GSAP is not used for the parallax, so its mobile
+    settings do not apply.
 
 ## 16. Unresolved items (TBC)
 
