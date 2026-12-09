@@ -16,9 +16,9 @@ noindex redirect pages).
 | `/best-lounge-varanasi-airport` | Aqua Lounge is the Best Rooftop Lounge … | `/aqua-lounge/` |
 | `/varanasi-hotel-airport-gallery` | Best Airport Rooms Restaurant Banquet … | `/gallery/` |
 | `/varanasi-runway-inn-contact` | The Runway Inn Airport Boutique Hotel. | `/location/` |
-| `/best-banquet-varanasi-hotel` | Banquet for parties at best Event Venue … | **TBC**: a Banquets page if the owner confirms the halls; otherwise `/aqua-lounge/` |
+| `/best-banquet-varanasi-hotel` | Banquet for parties at best Event Venue … | `/aqua-lounge/` (owner, 2026-12-09: no banquets page) |
 
-Netlify / Cloudflare Pages `_redirects` (once the domain and the banquet decision are confirmed):
+Netlify / Cloudflare Pages `_redirects` (once the host is chosen):
 
 ```
 /varanasi-best-hotel-room          /rooms/        301
@@ -29,13 +29,12 @@ Netlify / Cloudflare Pages `_redirects` (once the domain and the banquet decisio
 /best-lounge-varanasi-airport      /aqua-lounge/  301
 /varanasi-hotel-airport-gallery    /gallery/      301
 /varanasi-runway-inn-contact       /location/     301
-/best-banquet-varanasi-hotel       /aqua-lounge/  301   # or /banquets/ once built
+/best-banquet-varanasi-hotel       /aqua-lounge/  301
 ```
 
 Content on the old site that differs from the owner-approved facts (flagged, not copied):
-- "a stellar 4.5-star rating on Google" (owner-stated rating: 4.1).
+- "a stellar 4.5-star rating on Google": the owner confirmed 4.1 (2026-12-09).
 - Four room categories including the Maharaja Luxury Family Suite (removed by the owner 2026-12-02), with sizes
   150 / 240 / 288 / 518 sq ft (sizes not published, owner 2026-12-03).
-- Banquets: "MEHFIL" (ground floor) and "JALSA" (3rd floor, theatre/U-shape/cluster/classroom, approx. 200+ guests): not
-  in the owner package; needs owner confirmation before publishing.
+- Banquets "MEHFIL" and "JALSA": not on the new site (owner, 2026-12-09: no banquets).
 - "Pick Up & Drop": the new site publishes the owner-approved wording (chargeable, on prior enquiry).

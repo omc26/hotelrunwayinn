@@ -20,6 +20,7 @@ const { lang, path } = Astro.props;
 const s = t.en;
 const langAttr = lang === 'en' ? undefined : 'en';
 const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang, p.route), current: p.route === path });
+import { analyticsEnabled } from '../site/analytics';
 ---
 <footer class="site-footer" data-pagefind-ignore lang={langAttr}>
   <div class="container footer-main">
@@ -78,6 +79,7 @@ const link = (p: { route: string; label: string }) => ({ ...p, ...pageHref(lang,
         </ul>
       </nav>
     )}
+    {analyticsEnabled && <p class="footer-consent text-footnote"><a href="#" data-consent-open role="button">Cookie settings</a></p>}
     <p class="footer-copyright text-footnote">© {new Date().getFullYear()} <Fact id="legal.entityName" /></p>
   </div>
 </footer>

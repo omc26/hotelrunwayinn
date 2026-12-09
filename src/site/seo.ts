@@ -1,6 +1,7 @@
 // Search and AI-crawler outputs (PROJECT_BRIEF.md §9), built only from Confirmed facts and the page structure.
 // Never add a property the registry cannot back with a Confirmed value. The owner-confirmed street address is
-// included as recorded (2026-12-03); no opening hours, price range, rating or geo. Check-in/out times, the pet policy,
+// included as recorded (2026-12-03); no opening hours, price range or rating. Geo coordinates come from the owner's
+// Plus Code (2026-12-09). Check-in/out times, the pet policy,
 // parking and the room amenities are owner-confirmed (2026-12-03) and included (final pass, 2026-12-04).
 import { confirmedFact, factText, type FactId, type FactLink } from '../facts';
 import { allPages } from './navigation';
@@ -27,6 +28,7 @@ export function hotelStructuredData(homeUrl: string, logoUrl: string) {
   const amenities = (confirmedFact('rooms.amenities') as readonly string[] | undefined) ?? [];
   const feature = (name: string) => ({ '@type': 'LocationFeatureSpecification', name, value: true });
   const profile = linkHref('google.profile');
+  const geo = text('location.geo')?.split(',').map((n) => Number(n.trim()));
   return {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
@@ -36,6 +38,7 @@ export function hotelStructuredData(homeUrl: string, logoUrl: string) {
     ...(tel ? { telephone: tel } : {}),
     ...(email ? { email } : {}),
     ...(address ? { address } : {}),
+    ...(geo && geo.length === 2 && geo.every(Number.isFinite) ? { geo: { '@type': 'GeoCoordinates', latitude: geo[0], longitude: geo[1] } } : {}),
     ...(restaurants.length ? { containsPlace: restaurants } : {}),
     ...(checkin ? { checkinTime: checkin } : {}),
     ...(checkout ? { checkoutTime: checkout } : {}),

@@ -58,6 +58,8 @@ export const facts = {
   'booking.more.googleHotels': { status: 'confirmed', label: 'Google Hotels listing', value: { text: 'Google Hotels', href: 'https://www.google.com/travel/hotels/entity/ChoIiNDuwsiN55DQARoNL2cvMTFoNm03dmZqZhAB' }, source: 'PROJECT_BRIEF.md §7, §15 (2026-12-02, footer only)', note: 'Checked 2026-12-02 in Chromium: resolves to the Hotel Runway Inn listing (title "Hotel Runway Inn Varanasi - Google hotels"; Babatpur).' },
 
   // ---------- Location (brief §6 Location & Contact) ----------
+  'location.plusCode': { status: 'confirmed', label: 'Google Plus Code', value: 'CVV4+R6X', source: 'Owner, conversation 2026-12-09 ("CVV4+R6X Lal Bahadur Shastri International Airport, Varanasi, 16 GHA, Babatpur, Uttar Pradesh 221006")' },
+  'location.geo': { status: 'confirmed', label: 'Coordinates (latitude, longitude)', value: '25.444612, 82.855609', source: 'Owner Plus Code CVV4+R6X (2026-12-09), decoded with the Open Location Code algorithm (full code 7MQ4CVV4+R6X, centre of the 3 m cell)', note: 'Used in the Hotel structured data only.' },
   'location.airportWalkable': { status: 'confirmed', label: 'Airport proximity', value: 'The airport is within walking distance.', source: 'PROJECT_BRIEF.md §6 Location & Contact' },
   'location.map': {
     status: 'tbc', label: 'Interactive map location', source: 'PROJECT_BRIEF.md §6 Location & Contact, §11, §16.13',

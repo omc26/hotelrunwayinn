@@ -6,6 +6,9 @@ import SiteFonts from '../components/SiteFonts.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import PhoneActionBar from '../components/PhoneActionBar.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { analyticsEnabled } from '../site/analytics';
+import { legalPages } from '../site/navigation';
 import { hindiEnabled, siteStage } from '../site.config';
 import { allPages, hindiRoutes } from '../site/navigation';
 import { getImage } from 'astro:assets';
@@ -57,6 +60,10 @@ const homeAbsolute = getAbsoluteLocaleUrl('en', '');
 const structured = path === '' && lang === 'en'
   ? JSON.stringify(hotelStructuredData(homeAbsolute, new URL(`${base}brand/derived/${logo.files[3].name}`, homeAbsolute).href))
   : null;
+// Analytics needs the reviewed Cookie Policy on a production build (brief §11; src/site/analytics.ts).
+if (analyticsEnabled && siteStage === 'production' && !legalPages.some((p) => p.key === 'cookies')) {
+  throw new Error('Analytics is configured but the Cookie Policy page is not published: add the lawyer-reviewed legal pages first.');
+}
 ---
 <!doctype html>
 <html lang={lang} data-stage={siteStage} data-no-loader={loader ? undefined : ''} data-home={path === '' ? '' : undefined}>
@@ -216,6 +223,7 @@ const structured = path === '' && lang === 'en'
 
     <SiteFooter lang={lang} path={path} />
     <PhoneActionBar />
+    <ConsentBanner />
 
     <script>
       import '../scripts/enter';
@@ -228,6 +236,7 @@ const structured = path === '' && lang === 'en'
       import '../scripts/nav';
       import '../scripts/video';
       import '../scripts/accordion';
+      import '../scripts/consent';
     </script>
   </body>
 </html>

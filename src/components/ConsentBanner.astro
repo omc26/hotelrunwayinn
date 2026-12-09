@@ -1,0 +1,22 @@
+---
+// Consent banner (brief §11; owner, 2026-12-09). Rendered only when analytics IDs are configured (src/site/analytics.ts).
+// Nothing is loaded until the visitor chooses "Allow analytics"; "Essential only" stores the refusal. The choice is kept
+// in this browser only and can be changed from the footer ("Cookie settings").
+import { analyticsConfig, analyticsEnabled } from '../site/analytics';
+import { legalPages } from '../site/navigation';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const cookies = legalPages.find((p) => p.key === 'cookies');
+const tools = [analyticsConfig.ga4MeasurementId && 'Google Analytics', analyticsConfig.clarityProjectId && 'Microsoft Clarity'].filter(Boolean).join(' and ');
+---
+{analyticsEnabled && (
+  <section class="consent" aria-labelledby="consent-title" hidden data-ga4={analyticsConfig.ga4MeasurementId || undefined}
+    data-clarity={analyticsConfig.clarityProjectId || undefined} data-pagefind-ignore data-clarity-mask="true">
+    <h2 class="consent-title" id="consent-title">Cookies</h2>
+    <p class="consent-text">We would like to use {tools} to see how the website is used, so we can improve it. Nothing is
+      collected unless you allow it.{cookies && <> <a href={`${base}${cookies.route}`}>Cookie Policy</a></>}</p>
+    <div class="consent-actions">
+      <button type="button" class="consent-allow" data-consent="granted">Allow analytics</button>
+      <button type="button" class="consent-deny" data-consent="denied">Essential only</button>
+    </div>
+  </section>
+)}

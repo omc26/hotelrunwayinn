@@ -766,6 +766,17 @@ Format: date — decision.
     spacing values on tokens; 416 unused CSS declarations removed (no visual change, verified pixel for pixel); type
     checking added (`tsconfig.json`, dev dependencies `@astrojs/check` 0.9.12 and `typescript` 6.0.3, `npm run check`, part
     of `npm test`), with the errors it found fixed. Details: `docs/design-system.md`.
+  - **Launch checklist answers (owner, 2026-12-09):**
+    - No banquets page (the old banquet address redirects to Aqua Lounge).
+    - Google rating stays 4.1 (the old site's "4.5" is not used).
+    - Location: Plus Code CVV4+R6X; coordinates 25.444612, 82.855609 (decoded from the full code 7MQ4CVV4+R6X), in
+      the Hotel structured data.
+    - No change to the opening animation for Speed Index. Hosting: wait.
+    - Legal pages: "legal pages are seen, launch them". The lawyer-reviewed text has not been supplied to the
+      project; the pages return as soon as it is.
+    - Analytics: "turn on analytics". The consent banner and loader are built and stay off until the GA4 and Clarity
+      IDs are supplied and the reviewed Privacy and Cookie Policies are published (brief §11).
+    - Trust items (awards, press, testimonials): later. Direct-booking perk and "best for" room lines: remind later.
 
 ## 16. Unresolved items (TBC)
 
