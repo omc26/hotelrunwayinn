@@ -757,6 +757,9 @@ Format: date — decision.
     autoplay is refused, e.g. iOS Low Power Mode). The pause button stays (WCAG 2.2.2) and is the only way to keep it
     paused. Reduced motion keeps the still photograph. Save-Data: plays anyway (owner, same day: "data savers play
     video anyway").
+  - **Business Class link (owner, 2026-12-09):** "it opens the rooms tab but it is already scrolled down". The homepage
+    card links to `rooms/?room=business-class` (was `#business-class`): Rooms opens at the top (cover and entrance as
+    usual) with the Business Class panel already open.
 
 ## 16. Unresolved items (TBC)
 

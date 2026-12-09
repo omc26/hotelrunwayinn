@@ -79,7 +79,7 @@ const spaces = spacesFact.kind === 'placeholder' ? [] : (spacesFact.value as rea
       <p class="home-section-lead">Three categories, from <Fact id="room.premiumEconomy.name" /> to the <Fact id="room.juniorFamilySuite.name" />, each furnished for a restful night and a calm morning. Maximum occupancy: <Fact id="rooms.occupancy" />.</p>
     </div>
     <div class="feature-single">
-      <a class="feature-link feature-card is-lead" href={`${base}rooms/#${featured.key}`}>
+      <a class="feature-link feature-card is-lead" href={`${base}rooms/?room=${featured.key}`}>
         {/* The graded derivative already has the corner watermark cropped away (scripts/grade-photos.mjs); focus 50% 100% keeps the bed and floor in the 16:9 frame. */}
         <MediaFrame photo="business-class-01-primary-room-overview-daylight" section="home" need="Room photograph" ratio="16 / 9" focus="50% 100%" sizes="(min-width: 1024px) 62vw, 100vw" class="feature-main reveal" />
         <span class="feature-caption">

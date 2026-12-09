@@ -86,4 +86,12 @@ const roomPhotos = await Promise.all(rooms.map(async (r) => Promise.all(r.more.m
       </dl>
     </div>
   </section>
+  <script>
+    // Arriving from a room link (e.g. the homepage's Business Class card, rooms/?room=business-class): the page opens at
+    // the top, cover and entrance as usual, with that room's panel already open (owner, 2026-12-09: "it is already
+    // scrolled down"). A #fragment would have jumped past the cover.
+    const key = new URLSearchParams(location.search).get('room');
+    const room = key ? document.getElementById(key) : null;
+    if (room instanceof HTMLDetailsElement) room.open = true;
+  </script>
 </BaseLayout>

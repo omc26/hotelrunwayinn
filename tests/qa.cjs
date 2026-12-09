@@ -696,13 +696,13 @@ const pages = () => fs.readdirSync('dist', { recursive: true }).filter((f) => f.
       await p.goto(BASE, { waitUntil: 'load' });
       const feat = await p.evaluate(() => ({
         names: [...document.querySelectorAll('#featured-rooms .feature-card h3 .fact')].map((x) => x.childNodes[0].textContent.trim()),
-        links: [...document.querySelectorAll('#featured-rooms .feature-link')].map((a) => new URL(a.href).hash),
+        links: [...document.querySelectorAll('#featured-rooms .feature-link')].map((a) => new URL(a.href).search),
         others: [...document.querySelectorAll('#featured-rooms .feature-others a')].map((a) => [a.textContent.trim(), new URL(a.href).hash]),
         onward: document.querySelector('#featured-rooms > p > .onward')?.textContent.trim(),
         areas: /sq\.?\s*ft/i.test(document.body.textContent),
       }));
       check('8 Pages', 'Homepage featured room: Business Class only (owner), then one "View all rooms" link (no per-room rows); no room areas',
-        JSON.stringify(feat.names) === JSON.stringify(FX.featuredRooms) && JSON.stringify(feat.links) === '["#business-class"]'
+        JSON.stringify(feat.names) === JSON.stringify(FX.featuredRooms) && JSON.stringify(feat.links) === '["?room=business-class"]' /* opens Rooms at the top with Business Class open (owner, 2026-12-09) */
         && feat.others.length === 0 && feat.onward === 'View all rooms' && !feat.areas, JSON.stringify(feat));
       await p.goto(BASE + 'rooms/', { waitUntil: 'load' });
       const openBody = await p.$eval('.room-list details[open] .room-body', (b) => { const r = b.getBoundingClientRect(); return r.height > 100; });
